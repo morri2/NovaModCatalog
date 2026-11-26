@@ -1,0 +1,653 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Table name="TradeConnections_DomainYieldModifiers">
+		<Column name="TradeConnectionType" type="text" reference="TradeConnections(Type)" />
+		<Column name="DomainType" type="text" reference="Yields(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Modifier" type="integer" notnull="true" />
+	</Table>
+	<TradeConnections_DomainYieldModifiers>
+		<Delete />
+		<Row>
+			<TradeConnectionType>TRADE_CONNECTION_INTERNATIONAL</TradeConnectionType>
+			<DomainType>DOMAIN_SEA</DomainType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Modifier>100</Modifier>
+		</Row>
+		<Row>
+			<TradeConnectionType>TRADE_CONNECTION_FOOD</TradeConnectionType>
+			<DomainType>DOMAIN_SEA</DomainType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Modifier>100</Modifier>
+		</Row>
+		<Row>
+			<TradeConnectionType>TRADE_CONNECTION_PRODUCTION</TradeConnectionType>
+			<DomainType>DOMAIN_SEA</DomainType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Modifier>100</Modifier>
+		</Row>
+	</TradeConnections_DomainYieldModifiers>
+	<Table name="TradeConnections_Yields">
+		<Column name="TradeConnectionType" type="text" reference="TradeConnections(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="OriginBaseValue" type="integer" default="0" />
+		<Column name="DestinationBaseValue" type="integer" default="0" />
+	</Table>
+	<TradeConnections_Yields>
+		<Delete />
+		<Row>
+			<TradeConnectionType>TRADE_CONNECTION_INTERNATIONAL</TradeConnectionType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<OriginBaseValue>100</OriginBaseValue>
+			<DestinationBaseValue>100</DestinationBaseValue>
+		</Row>
+		<Row>
+			<TradeConnectionType>TRADE_CONNECTION_FOOD</TradeConnectionType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<DestinationBaseValue>300</DestinationBaseValue>
+		</Row>
+		<Row>
+			<TradeConnectionType>TRADE_CONNECTION_PRODUCTION</TradeConnectionType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<DestinationBaseValue>300</DestinationBaseValue>
+		</Row>
+	</TradeConnections_Yields>
+	<Table name="TradeConnections_BaseYieldEraBonus">
+		<Column name="TradeConnectionType" type="text" reference="TradeConnections(Type)" />
+		<Column name="EraType" type="integer" reference="Eras(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="OriginBonus" type="integer" />
+		<Column name="DestinationBonus" type="integer" />
+	</Table>
+	<TradeConnections_BaseYieldEraBonus>
+		<Delete />
+		<Row>
+			<TradeConnectionType>TRADE_CONNECTION_FOOD</TradeConnectionType>
+			<EraType>ERA_CLASSICAL</EraType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<DestinationBonus>50</DestinationBonus>
+		</Row>
+		<Row>
+			<TradeConnectionType>TRADE_CONNECTION_PRODUCTION</TradeConnectionType>
+			<EraType>ERA_CLASSICAL</EraType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<DestinationBonus>50</DestinationBonus>
+		</Row>
+		<Row>
+			<TradeConnectionType>TRADE_CONNECTION_FOOD</TradeConnectionType>
+			<EraType>ERA_MEDIEVAL</EraType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<DestinationBonus>100</DestinationBonus>
+		</Row>
+		<Row>
+			<TradeConnectionType>TRADE_CONNECTION_PRODUCTION</TradeConnectionType>
+			<EraType>ERA_MEDIEVAL</EraType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<DestinationBonus>100</DestinationBonus>
+		</Row>
+		<Row>
+			<TradeConnectionType>TRADE_CONNECTION_FOOD</TradeConnectionType>
+			<EraType>ERA_RENAISSANCE</EraType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<DestinationBonus>150</DestinationBonus>
+		</Row>
+		<Row>
+			<TradeConnectionType>TRADE_CONNECTION_PRODUCTION</TradeConnectionType>
+			<EraType>ERA_RENAISSANCE</EraType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<DestinationBonus>150</DestinationBonus>
+		</Row>
+		<Row>
+			<TradeConnectionType>TRADE_CONNECTION_FOOD</TradeConnectionType>
+			<EraType>ERA_INDUSTRIAL</EraType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<DestinationBonus>200</DestinationBonus>
+		</Row>
+		<Row>
+			<TradeConnectionType>TRADE_CONNECTION_PRODUCTION</TradeConnectionType>
+			<EraType>ERA_INDUSTRIAL</EraType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<DestinationBonus>200</DestinationBonus>
+		</Row>
+		<Row>
+			<TradeConnectionType>TRADE_CONNECTION_FOOD</TradeConnectionType>
+			<EraType>ERA_MODERN</EraType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<DestinationBonus>250</DestinationBonus>
+		</Row>
+		<Row>
+			<TradeConnectionType>TRADE_CONNECTION_PRODUCTION</TradeConnectionType>
+			<EraType>ERA_MODERN</EraType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<DestinationBonus>250</DestinationBonus>
+		</Row>
+		<Row>
+			<TradeConnectionType>TRADE_CONNECTION_FOOD</TradeConnectionType>
+			<EraType>ERA_POSTMODERN</EraType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<DestinationBonus>300</DestinationBonus>
+		</Row>
+		<Row>
+			<TradeConnectionType>TRADE_CONNECTION_PRODUCTION</TradeConnectionType>
+			<EraType>ERA_POSTMODERN</EraType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<DestinationBonus>300</DestinationBonus>
+		</Row>
+		<Row>
+			<TradeConnectionType>TRADE_CONNECTION_FOOD</TradeConnectionType>
+			<EraType>ERA_FUTURE</EraType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<DestinationBonus>350</DestinationBonus>
+		</Row>
+		<Row>
+			<TradeConnectionType>TRADE_CONNECTION_PRODUCTION</TradeConnectionType>
+			<EraType>ERA_FUTURE</EraType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<DestinationBonus>350</DestinationBonus>
+		</Row>
+	</TradeConnections_BaseYieldEraBonus>
+	<Table name="TradeConnections">
+		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text"  unique="true" notnull="true" />
+	</Table> 
+	<TradeConnections>
+		<Delete />
+		<!-- DO NOT CHANGE THIS. THIS IS ORDERED TO MATCH AN EXISTING INTERNAL ENUM. -->
+		<Row>
+			<ID>0</ID> 
+			<Type>TRADE_CONNECTION_INTERNATIONAL</Type> 
+		</Row>
+		<Row> 
+			<ID>1</ID> 
+			<Type>TRADE_CONNECTION_FOOD</Type> 
+		</Row>
+		<Row> 
+			<ID>2</ID> 
+			<Type>TRADE_CONNECTION_PRODUCTION</Type> 
+		</Row>
+	</TradeConnections> 
+
+	<Table name="HurryInfos">
+		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text"  unique="true" notnull="true" />
+		<Column name="Description" type="text"  />
+		<Column name="PolicyPrereq" type="text"  />
+		<Column name="GoldPerProduction" type="integer"  default="0"/>
+		<Column name="ProductionPerPopulation" type="integer"  default="0"/>
+		<Column name="GoldPerBeaker" type="integer"  default="0"/>
+		<Column name="GoldPerCulture" type="integer"  default="0"/>
+	</Table> 
+	<HurryInfos>
+		<Delete />
+
+		<Row> 
+			<ID>0</ID> 
+			<Type>HURRY_POPULATION</Type> 
+			<Description>TXT_KEY_HURRY_POPULATION</Description> 
+			<ProductionPerPopulation>60</ProductionPerPopulation> 
+		</Row>
+		<Row> 
+			<ID>1</ID> 
+			<Type>HURRY_GOLD</Type> 
+			<Description>TXT_KEY_HURRY_GOLD</Description> 
+			<GoldPerProduction>6</GoldPerProduction> 
+		</Row>
+	</HurryInfos> 
+
+	<Table name="Process_Flavors">
+		<Column name="ProcessType" type="text"  />
+		<Column name="FlavorType" type="text"  />
+		<Column name="Flavor" type="integer"  notnull="true" />
+	</Table> 
+	<Process_Flavors>
+		<Delete />
+
+		<Row> 
+			<ProcessType>PROCESS_WEALTH</ProcessType> 
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType> 
+			<Flavor>5</Flavor> 
+		</Row>
+		<Row> 
+			<ProcessType>PROCESS_WEALTH</ProcessType> 
+			<FlavorType>FLAVOR_GOLD</FlavorType> 
+			<Flavor>5</Flavor> 
+		</Row>
+		<Row> 
+			<ProcessType>PROCESS_RESEARCH</ProcessType> 
+			<FlavorType>FLAVOR_SCIENCE</FlavorType> 
+			<Flavor>4</Flavor> 
+		</Row>
+		<Row> 
+			<ProcessType>PROCESS_RESEARCH</ProcessType> 
+			<FlavorType>FLAVOR_SPACESHIP</FlavorType> 
+			<Flavor>5</Flavor> 
+		</Row>
+		<Row> 
+			<ProcessType>PROCESS_RESEARCH</ProcessType> 
+			<FlavorType>FLAVOR_NUKE</FlavorType> 
+			<Flavor>1</Flavor> 
+		</Row>
+		<Row> 
+			<ProcessType>PROCESS_WORLD_FAIR</ProcessType> 
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType> 
+			<Flavor>30</Flavor> 
+		</Row>
+		<Row> 
+			<ProcessType>PROCESS_WORLD_FAIR</ProcessType> 
+			<FlavorType>FLAVOR_CULTURE</FlavorType> 
+			<Flavor>60</Flavor> 
+		</Row>
+		<Row> 
+			<ProcessType>PROCESS_WORLD_GAMES</ProcessType> 
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType> 
+			<Flavor>30</Flavor> 
+		</Row>
+		<Row> 
+			<ProcessType>PROCESS_WORLD_GAMES</ProcessType> 
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType> 
+			<Flavor>50</Flavor> 
+		</Row>
+		<Row> 
+			<ProcessType>PROCESS_WORLD_GAMES</ProcessType> 
+			<FlavorType>FLAVOR_CULTURE</FlavorType> 
+			<Flavor>40</Flavor> 
+		</Row>
+		<Row> 
+			<ProcessType>PROCESS_INTERNATIONAL_SPACE_STATION</ProcessType> 
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType> 
+			<Flavor>30</Flavor> 
+		</Row>
+		<Row> 
+			<ProcessType>PROCESS_INTERNATIONAL_SPACE_STATION</ProcessType> 
+			<FlavorType>FLAVOR_SCIENCE</FlavorType> 
+			<Flavor>50</Flavor> 
+		</Row>
+		<Row> 
+			<ProcessType>PROCESS_INTERNATIONAL_SPACE_STATION</ProcessType> 
+			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType> 
+			<Flavor>40</Flavor> 
+		</Row>
+		<Row> 
+			<ProcessType>PROCESS_INTERNATIONAL_SPACE_STATION</ProcessType> 
+			<FlavorType>FLAVOR_WONDER</FlavorType> 
+			<Flavor>40</Flavor> 
+		</Row>
+	</Process_Flavors> 
+
+	<Table name="Process_ProductionYields">
+		<Column name="ProcessType" type="text"  />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  notnull="true" />
+	</Table> 
+	<Process_ProductionYields>
+		<Delete />
+
+		<Row> 
+			<ProcessType>PROCESS_WEALTH</ProcessType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>25</Yield> 
+		</Row>
+		<Row> 
+			<ProcessType>PROCESS_RESEARCH</ProcessType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>25</Yield> 
+		</Row>
+	</Process_ProductionYields> 
+
+	<Table name="Processes">
+		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text"  unique="true" notnull="true" />
+		<Column name="Description" type="text"  />
+		<Column name="Help" type="text"  />
+		<Column name="Strategy" type="text"  />
+		<Column name="TechPrereq" type="text"  />
+		<Column name="PortraitIndex" type="integer"  default="-1"/>
+		<Column name="IconAtlas" type="text"  default="NULL"/>
+	</Table> 
+	<Processes>
+		<Delete />
+
+		<Row> 
+			<ID>0</ID> 
+			<Type>PROCESS_WEALTH</Type> 
+			<Description>TXT_KEY_PROCESS_WEALTH</Description> 
+			<Help>TXT_KEY_PROCESS_WEALTH_HELP</Help> 
+			<Strategy>TXT_KEY_PROCESS_WEALTH_STRATEGY</Strategy> 
+			<TechPrereq>TECH_GUILDS</TechPrereq> 
+			<PortraitIndex>8</PortraitIndex> 
+			<IconAtlas>CITIZEN_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>1</ID> 
+			<Type>PROCESS_RESEARCH</Type> 
+			<Description>TXT_KEY_PROCESS_RESEARCH</Description> 
+			<Help>TXT_KEY_PROCESS_RESEARCH_HELP</Help> 
+			<Strategy>TXT_KEY_PROCESS_RESEARCH_STRATEGY</Strategy> 
+			<TechPrereq>TECH_EDUCATION</TechPrereq> 
+			<PortraitIndex>7</PortraitIndex> 
+			<IconAtlas>CITIZEN_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>2</ID> 
+			<Type>PROCESS_WORLD_FAIR</Type> 
+			<Description>TXT_KEY_PROCESS_WORLD_FAIR</Description> 
+			<Help>TXT_KEY_PROCESS_WORLD_FAIR_HELP</Help> 
+			<Strategy>TXT_KEY_PROCESS_WORLD_FAIR_HELP</Strategy> 
+			<PortraitIndex>0</PortraitIndex> 
+			<IconAtlas>INTL_PROJECT_ATLAS_EXP2</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>3</ID> 
+			<Type>PROCESS_WORLD_GAMES</Type> 
+			<Description>TXT_KEY_PROCESS_WORLD_GAMES</Description> 
+			<Help>TXT_KEY_PROCESS_WORLD_GAMES_HELP</Help> 
+			<Strategy>TXT_KEY_PROCESS_WORLD_GAMES_HELP</Strategy> 
+			<PortraitIndex>0</PortraitIndex> 
+			<IconAtlas>INTL_PROJECT_ATLAS_EXP2</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>4</ID> 
+			<Type>PROCESS_INTERNATIONAL_SPACE_STATION</Type> 
+			<Description>TXT_KEY_PROCESS_INTERNATIONAL_SPACE_STATION</Description> 
+			<Help>TXT_KEY_PROCESS_INTERNATIONAL_SPACE_STATION_HELP</Help> 
+			<Strategy>TXT_KEY_PROCESS_INTERNATIONAL_SPACE_STATION_HELP</Strategy> 
+			<PortraitIndex>0</PortraitIndex> 
+			<IconAtlas>INTL_PROJECT_ATLAS_EXP2</IconAtlas> 
+		</Row>
+	</Processes> 
+
+	<Table name="SpecialistFlavors">
+		<Column name="SpecialistType" type="text"  />
+		<Column name="FlavorType" type="text"  />
+		<Column name="Flavor" type="integer"  />
+	</Table> 
+	<SpecialistFlavors>
+		<Delete />
+
+	</SpecialistFlavors> 
+
+	<Table name="SpecialistYields">
+		<Column name="SpecialistType" type="text"  />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  />
+	</Table> 
+	<SpecialistYields>
+		<Delete />
+
+		<Row> 
+			<SpecialistType>SPECIALIST_CITIZEN</SpecialistType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row>
+			<SpecialistType>SPECIALIST_WRITER</SpecialistType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<SpecialistType>SPECIALIST_ARTIST</SpecialistType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<SpecialistType>SPECIALIST_MUSICIAN</SpecialistType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+	</SpecialistYields> 
+
+	<Table name="Specialists">
+		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text"  unique="true" notnull="true" />
+		<Column name="Description" type="text"  />
+		<Column name="Help" type="text"  />
+		<Column name="Civilopedia" type="text"  />
+		<Column name="Strategy" type="text"  />
+		<Column name="GreatPeopleTitle" type="text"  />
+		<Column name="PortraitIndex" type="integer"  default="-1"/>
+		<Column name="IconAtlas" type="text"  default="NULL"/>
+		<Column name="Visible" type="boolean"  default="false"/>
+		<Column name="Cost" type="integer"  default="0"/>
+		<Column name="Experience" type="integer"  default="0"/>
+		<Column name="GreatPeopleRateChange" type="integer"  default="0"/>
+		<Column name="CulturePerTurn" type="integer"  default="0"/>
+		<Column name="GreatPeopleUnitClass" type="text"  default="NULL"/>
+		<Column name="IconString" type="text" />
+		<Column name="GreatPersonIconString" type="text" />
+	</Table> 
+	<Specialists>
+		<Delete />
+
+		<Row> 
+			<ID>0</ID> 
+			<Type>SPECIALIST_CITIZEN</Type> 
+			<Description>TXT_KEY_SPECIALIST_CITIZEN</Description> 
+			<Strategy>TXT_KEY_SPECIALIST_CITIZEN_STRATEGY</Strategy> 
+			<PortraitIndex>5</PortraitIndex> 
+			<IconAtlas>CITIZEN_ATLAS</IconAtlas> 
+			<Visible>true</Visible> 
+			<IconString>[ICON_CITIZEN_RED]</IconString>
+		</Row>
+		<Row> 
+			<ID>1</ID> 
+			<Type>SPECIALIST_WRITER</Type> 
+			<Description>TXT_KEY_SPECIALIST_WRITER</Description> 
+			<Strategy>TXT_KEY_SPECIALIST_WRITER_STRATEGY</Strategy> 
+			<GreatPeopleTitle>TXT_KEY_SPECIALIST_WRITER_TITLE</GreatPeopleTitle> 
+			<PortraitIndex>4</PortraitIndex> 
+			<IconAtlas>CITIZEN_ATLAS</IconAtlas> 
+			<Visible>true</Visible> 
+			<GreatPeopleRateChange>3</GreatPeopleRateChange> 
+			<GreatPeopleUnitClass>UNITCLASS_WRITER</GreatPeopleUnitClass> 
+			<IconString>[ICON_CITIZEN_MAGENTA]</IconString>
+			<GreatPersonIconString>[ICON_GREAT_WRITER]</GreatPersonIconString>
+		</Row>
+		<Row> 
+			<ID>2</ID> 
+			<Type>SPECIALIST_ARTIST</Type> 
+			<Description>TXT_KEY_SPECIALIST_ARTIST</Description> 
+			<Strategy>TXT_KEY_SPECIALIST_ARTIST_STRATEGY</Strategy> 
+			<GreatPeopleTitle>TXT_KEY_SPECIALIST_ARTIST_TITLE</GreatPeopleTitle> 
+			<PortraitIndex>4</PortraitIndex> 
+			<IconAtlas>CITIZEN_ATLAS</IconAtlas> 
+			<Visible>true</Visible> 
+			<GreatPeopleRateChange>3</GreatPeopleRateChange> 
+			<GreatPeopleUnitClass>UNITCLASS_ARTIST</GreatPeopleUnitClass> 
+			<IconString>[ICON_CITIZEN_MAGENTA]</IconString>
+			<GreatPersonIconString>[ICON_GREAT_ARTIST]</GreatPersonIconString>
+		</Row>
+		<Row> 
+			<ID>3</ID> 
+			<Type>SPECIALIST_MUSICIAN</Type> 
+			<Description>TXT_KEY_SPECIALIST_MUSICIAN</Description> 
+			<Strategy>TXT_KEY_SPECIALIST_MUSICIAN_STRATEGY</Strategy> 
+			<GreatPeopleTitle>TXT_KEY_SPECIALIST_MUSICIAN_TITLE</GreatPeopleTitle> 
+			<PortraitIndex>4</PortraitIndex> 
+			<IconAtlas>CITIZEN_ATLAS</IconAtlas> 
+			<Visible>true</Visible> 
+			<GreatPeopleRateChange>3</GreatPeopleRateChange> 
+			<GreatPeopleUnitClass>UNITCLASS_MUSICIAN</GreatPeopleUnitClass> 
+			<IconString>[ICON_CITIZEN_MAGENTA]</IconString>
+			<GreatPersonIconString>[ICON_GREAT_MUSICIAN]</GreatPersonIconString>
+		</Row>
+		<Row> 
+			<ID>4</ID> 
+			<Type>SPECIALIST_SCIENTIST</Type> 
+			<Description>TXT_KEY_SPECIALIST_SCIENTIST</Description> 
+			<Strategy>TXT_KEY_SPECIALIST_SCIENTIST_STRATEGY</Strategy> 
+			<GreatPeopleTitle>TXT_KEY_SPECIALIST_SCIENTIST_TITLE</GreatPeopleTitle> 
+			<PortraitIndex>2</PortraitIndex> 
+			<IconAtlas>CITIZEN_ATLAS</IconAtlas> 
+			<Visible>true</Visible> 
+			<GreatPeopleRateChange>3</GreatPeopleRateChange> 
+			<GreatPeopleUnitClass>UNITCLASS_SCIENTIST</GreatPeopleUnitClass> 
+			<IconString>[ICON_CITIZEN_BLUE]</IconString>
+			<GreatPersonIconString>[ICON_GREAT_SCIENTIST]</GreatPersonIconString>
+		</Row>
+		<Row> 
+			<ID>5</ID> 
+			<Type>SPECIALIST_MERCHANT</Type> 
+			<Description>TXT_KEY_SPECIALIST_MERCHANT</Description> 
+			<Strategy>TXT_KEY_SPECIALIST_MERCHANT_STRATEGY</Strategy> 
+			<GreatPeopleTitle>TXT_KEY_SPECIALIST_MERCHANT_TITLE</GreatPeopleTitle> 
+			<PortraitIndex>3</PortraitIndex> 
+			<IconAtlas>CITIZEN_ATLAS</IconAtlas> 
+			<Visible>true</Visible> 
+			<GreatPeopleRateChange>3</GreatPeopleRateChange> 
+			<GreatPeopleUnitClass>UNITCLASS_MERCHANT</GreatPeopleUnitClass> 
+			<IconString>[ICON_CITIZEN_GOLD]</IconString>
+			<GreatPersonIconString>[ICON_GREAT_MERCHANT]</GreatPersonIconString>
+		</Row>
+		<Row> 
+			<ID>6</ID> 
+			<Type>SPECIALIST_ENGINEER</Type> 
+			<Description>TXT_KEY_SPECIALIST_ENGINEER</Description> 
+			<Strategy>TXT_KEY_SPECIALIST_ENGINEER_STRATEGY</Strategy> 
+			<GreatPeopleTitle>TXT_KEY_SPECIALIST_ENGINEER_TITLE</GreatPeopleTitle> 
+			<PortraitIndex>1</PortraitIndex> 
+			<IconAtlas>CITIZEN_ATLAS</IconAtlas> 
+			<Visible>true</Visible> 
+			<GreatPeopleRateChange>3</GreatPeopleRateChange> 
+			<GreatPeopleUnitClass>UNITCLASS_ENGINEER</GreatPeopleUnitClass> 
+			<IconString>[ICON_CITIZEN_ORANGE]</IconString>
+			<GreatPersonIconString>[ICON_GREAT_ENGINEER]</GreatPersonIconString>
+		</Row>
+	</Specialists> 
+
+	<Table name="Trades">
+		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text"  unique="true" notnull="true" />
+		<Column name="Description" type="text"  />
+		<Column name="InitialPercent" type="integer"  default="0"/>
+		<Column name="AIWeightPercent" type="integer"  default="0"/>
+	</Table> 
+	<Trades>
+		<Delete />
+
+		<Row> 
+			<ID>0</ID> 
+			<Type>TRADE_GOLD</Type> 
+			<Description>TXT_KEY_GOLD</Description> 
+			<InitialPercent>100</InitialPercent> 
+			<AIWeightPercent>100</AIWeightPercent> 
+		</Row>
+		<Row> 
+			<ID>1</ID> 
+			<Type>TRADE_RESEARCH</Type> 
+			<Description>TXT_KEY_TRADE_RESEARCH</Description> 
+			<AIWeightPercent>125</AIWeightPercent> 
+		</Row>
+		<Row> 
+			<ID>2</ID> 
+			<Type>TRADE_CULTURE</Type> 
+			<Description>TXT_KEY_TRADE_CULTURE</Description> 
+			<AIWeightPercent>1</AIWeightPercent> 
+		</Row>
+	</Trades> 
+
+	<Table name="Yields">
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text" unique="true" notnull="true" />
+		<Column name="Description" type="text"  />
+		<Column name="IconString" type="text"  />
+		<Column name="HillsChange" type="integer" default="0"/>
+		<Column name="MountainChange" type="integer" default="0"/>
+		<Column name="LakeChange" type="integer" default="0"/>
+		<Column name="CityChange" type="integer" default="0"/>
+		<Column name="PopulationChangeOffset" type="integer" default="0"/>
+		<Column name="PopulationChangeDivisor" type="integer" default="0"/>
+		<Column name="MinCity" type="integer" default="0"/>
+		<Column name="MinCityOnHillsAdjust" type="integer" default="0"/>
+		<Column name="GoldenAgeYield" type="integer" default="0"/>
+		<Column name="GoldenAgeYieldThreshold" type="integer" default="0"/>
+		<Column name="GoldenAgeYieldMod" type="integer" default="0"/>
+		<Column name="PlayerGoldenAgeYieldMod" type="integer" default="0"/>
+		<Column name="PuppetYieldMod" type="integer" default="0"/>
+		<Column name="AIWeightPercent" type="integer"  />
+	</Table> 
+	<Yields>
+		<Delete />
+		<Row> 
+			<ID>0</ID> 
+			<Type>YIELD_FOOD</Type> 
+			<Description>TXT_KEY_YIELD_FOOD</Description> 
+			<IconString>[ICON_FOOD]</IconString> 
+			<LakeChange>2</LakeChange> 
+			<MinCity>3</MinCity> 
+			<MinCityOnHillsAdjust>-1</MinCityOnHillsAdjust> 
+			<AIWeightPercent>100</AIWeightPercent> 
+		</Row>
+		<Row> 
+			<ID>1</ID> 
+			<Type>YIELD_PRODUCTION</Type> 
+			<Description>TXT_KEY_YIELD_PRODUCTION</Description> 
+			<IconString>[ICON_PRODUCTION]</IconString> 
+			<MinCity>1</MinCity> 
+			<GoldenAgeYieldMod>20</GoldenAgeYieldMod> 
+			<AIWeightPercent>110</AIWeightPercent> 
+		</Row>
+		<Row> 
+			<ID>2</ID> 
+			<Type>YIELD_GOLD</Type> 
+			<Description>TXT_KEY_YIELD_GOLD</Description> 
+			<IconString>[ICON_GOLD]</IconString> 
+			<GoldenAgeYield>1</GoldenAgeYield> 
+			<GoldenAgeYieldThreshold>1</GoldenAgeYieldThreshold> 
+			<AIWeightPercent>80</AIWeightPercent> 
+		</Row>
+		<Row> 
+			<ID>3</ID> 
+			<Type>YIELD_SCIENCE</Type> 
+			<Description>TXT_KEY_YIELD_SCIENCE</Description> 
+			<IconString>[ICON_RESEARCH]</IconString> 
+			<PuppetYieldMod>-25</PuppetYieldMod>
+			<AIWeightPercent>80</AIWeightPercent> 
+		</Row>
+		<Row> 
+			<ID>4</ID> 
+			<Type>YIELD_CULTURE</Type> 
+			<Description>TXT_KEY_YIELD_CULTURE</Description> 
+			<IconString>[ICON_CULTURE]</IconString>
+			<PlayerGoldenAgeYieldMod>20</PlayerGoldenAgeYieldMod>
+			<PuppetYieldMod>-25</PuppetYieldMod>
+			<AIWeightPercent>80</AIWeightPercent> 
+		</Row>
+		<Row> 
+			<ID>5</ID> 
+			<Type>YIELD_FAITH</Type> 
+			<Description>TXT_KEY_YIELD_FAITH</Description> 
+			<IconString>[ICON_PEACE]</IconString> 
+			<AIWeightPercent>80</AIWeightPercent> 
+		</Row>
+		<Row>
+			<ID>6</ID> 
+			<Type>YIELD_GOLDEN_AGE_POINTS</Type> 
+			<Description>TXT_KEY_YIELD_GOLDEN_AGE_POINTS</Description> 
+			<IconString>[ICON_GOLDEN_AGE]</IconString> 
+			<PlayerGoldenAgeYieldMod>-100</PlayerGoldenAgeYieldMod>
+			<AIWeightPercent>80</AIWeightPercent> 
+		</Row>
+		<Row>
+			<ID>7</ID> 
+			<Type>YIELD_TOURISM</Type> 
+			<Description>TXT_KEY_YIELD_TOURISM</Description> 
+			<IconString>[ICON_TOURISM]</IconString> 
+			<AIWeightPercent>80</AIWeightPercent> 
+		</Row>
+	</Yields>
+</GameData>

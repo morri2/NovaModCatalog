@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData> 
+
+	<Table name="Project_Flavors">
+		<Column name="ProjectType" type="text"  />
+		<Column name="FlavorType" type="text"  />
+		<Column name="Flavor" type="integer"  notnull="true" />
+	</Table> 
+	<Project_Flavors>
+		<Delete />
+
+		<Row> 
+			<ProjectType>PROJECT_APOLLO_PROGRAM</ProjectType> 
+			<FlavorType>FLAVOR_SPACESHIP</FlavorType> 
+			<Flavor>250</Flavor> 
+		</Row>
+		<Row> 
+			<ProjectType>PROJECT_APOLLO_PROGRAM</ProjectType> 
+			<FlavorType>FLAVOR_WONDER</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<ProjectType>PROJECT_APOLLO_PROGRAM</ProjectType> 
+			<FlavorType>FLAVOR_SCIENCE</FlavorType> 
+			<Flavor>25</Flavor> 
+		</Row>
+		<Row> 
+			<ProjectType>PROJECT_MANHATTAN_PROJECT</ProjectType> 
+			<FlavorType>FLAVOR_NUKE</FlavorType> 
+			<Flavor>250</Flavor> 
+		</Row>
+		<Row> 
+			<ProjectType>PROJECT_MANHATTAN_PROJECT</ProjectType> 
+			<FlavorType>FLAVOR_OFFENSE</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<ProjectType>PROJECT_MANHATTAN_PROJECT</ProjectType> 
+			<FlavorType>FLAVOR_DEFENSE</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+	</Project_Flavors> 
+
+	<Table name="Project_Prereqs">
+		<Column name="ProjectType" type="text" reference="Projects(Type)" />
+		<Column name="PrereqProjectType" type="text" reference="Projects(Type)" />
+		<Column name="AmountNeeded" type="integer"  default="1"/>
+	</Table> 
+	<Project_Prereqs>
+		<Delete />
+
+		<Row> 
+			<ProjectType>PROJECT_SS_COCKPIT</ProjectType> 
+			<PrereqProjectType>PROJECT_APOLLO_PROGRAM</PrereqProjectType> 
+		</Row>
+		<Row> 
+			<ProjectType>PROJECT_SS_STASIS_CHAMBER</ProjectType> 
+			<PrereqProjectType>PROJECT_APOLLO_PROGRAM</PrereqProjectType> 
+		</Row>
+		<Row> 
+			<ProjectType>PROJECT_SS_ENGINE</ProjectType> 
+			<PrereqProjectType>PROJECT_APOLLO_PROGRAM</PrereqProjectType> 
+		</Row>
+		<Row> 
+			<ProjectType>PROJECT_SS_BOOSTER</ProjectType> 
+			<PrereqProjectType>PROJECT_APOLLO_PROGRAM</PrereqProjectType> 
+		</Row>
+	</Project_Prereqs> 
+
+	<Table name="Project_ResourceQuantityRequirements">
+		<Column name="ProjectType" type="text" reference="Projects(Type)"  />
+		<Column name="ResourceType" type="text"  reference="Resources(Type)" />
+		<Column name="Quantity" type="integer"  notnull="true" />
+	</Table> 
+	<Project_ResourceQuantityRequirements>
+		<Delete />
+
+	</Project_ResourceQuantityRequirements> 
+
+	<Table name="Project_VictoryThresholds">
+		<Column name="ProjectType" type="text" reference="Projects(Type)" />
+		<Column name="VictoryType" type="text" reference="Victories(Type)" />
+		<Column name="Threshold" type="integer"  notnull="true" />
+		<Column name="MinThreshold" type="integer"  default="0"/>
+	</Table> 
+	<Project_VictoryThresholds>
+		<Delete />
+
+		<Row> 
+			<ProjectType>PROJECT_SS_COCKPIT</ProjectType> 
+			<VictoryType>VICTORY_SPACE_RACE</VictoryType> 
+			<Threshold>1</Threshold> 
+			<MinThreshold>1</MinThreshold> 
+		</Row>
+		<Row> 
+			<ProjectType>PROJECT_SS_STASIS_CHAMBER</ProjectType> 
+			<VictoryType>VICTORY_SPACE_RACE</VictoryType> 
+			<Threshold>1</Threshold> 
+			<MinThreshold>1</MinThreshold> 
+		</Row>
+		<Row> 
+			<ProjectType>PROJECT_SS_ENGINE</ProjectType> 
+			<VictoryType>VICTORY_SPACE_RACE</VictoryType> 
+			<Threshold>1</Threshold> 
+			<MinThreshold>1</MinThreshold> 
+		</Row>
+		<Row> 
+			<ProjectType>PROJECT_SS_BOOSTER</ProjectType> 
+			<VictoryType>VICTORY_SPACE_RACE</VictoryType> 
+			<Threshold>3</Threshold> 
+			<MinThreshold>3</MinThreshold> 
+		</Row>
+	</Project_VictoryThresholds> 
+
+	<Table name="Projects">
+		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text"  unique="true" notnull="true" />
+		<Column name="Description" type="text"  />
+		<Column name="Civilopedia" type="text"  />
+		<Column name="Strategy" type="text"  />
+		<Column name="Help" type="text"  />
+		<Column name="Requirements" type="text"  />
+		<Column name="MaxGlobalInstances" type="integer"  default="0"/>
+		<Column name="MaxTeamInstances" type="integer"  default="0"/>
+		<Column name="Cost" type="integer"  default="0"/>
+		<Column name="NukeInterception" type="integer"  default="0"/>
+		<Column name="CultureBranchesRequired" type="integer"  default="0"/>
+		<Column name="TechShare" type="integer"  default="0"/>
+		<Column name="VictoryDelayPercent" type="integer"  default="0"/>
+		<Column name="Spaceship" type="boolean"  default="false"/>
+		<Column name="Religious" type="boolean"  default="false"/>
+		<Column name="AllowsNukes" type="boolean"  default="false"/>
+		<Column name="MovieDefineTag" type="text"  default="NULL"/>
+		<Column name="VictoryPrereq" type="text"  default="NULL"/>
+		<Column name="TechPrereq" type="text"  default="NULL"/>
+		<Column name="EveryoneSpecialUnit" type="text"  default="NULL"/>
+		<Column name="CreateSound" type="text"  default="NULL"/>
+		<Column name="AnyonePrereqProject" type="text"  default="NULL"/>
+		<Column name="PortraitIndex" type="integer"  default="-1"/>
+		<Column name="IconAtlas" type="text"  default="NULL"/>
+	</Table> 
+	<Projects>
+		<Delete />
+
+		<Row> 
+			<ID>0</ID> 
+			<Type>PROJECT_MANHATTAN_PROJECT</Type> 
+			<Description>TXT_KEY_PROJECT_MANHATTAN_PROJECT</Description> 
+			<Civilopedia>TXT_KEY_PROJECT_MANHATTAN_PROJECT_PEDIA</Civilopedia> 
+			<Strategy>TXT_KEY_PROJECT_MANHATTAN_PROJECT_STRATEGY</Strategy> 
+			<Help>TXT_KEY_PROJECT_MANHATTAN_PROJECT_HELP</Help> 
+			<MaxGlobalInstances>-1</MaxGlobalInstances> 
+			<MaxTeamInstances>1</MaxTeamInstances> 
+			<Cost>750</Cost> 
+			<AllowsNukes>true</AllowsNukes> 
+			<TechPrereq>TECH_ATOMIC_THEORY</TechPrereq> 
+			<PortraitIndex>41</PortraitIndex> 
+			<IconAtlas>BW_ATLAS_2</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>1</ID> 
+			<Type>PROJECT_APOLLO_PROGRAM</Type> 
+			<Description>TXT_KEY_PROJECT_APOLLO_PROGRAM</Description> 
+			<Civilopedia>TXT_KEY_PROJECT_APOLLO_PROGRAM_PEDIA</Civilopedia> 
+			<Strategy>TXT_KEY_PROJECT_APOLLO_PROGRAM_STRATEGY</Strategy> 
+			<Help>TXT_KEY_PROJECT_APOLLO_PROGRAM_HELP</Help> 
+			<MaxGlobalInstances>-1</MaxGlobalInstances> 
+			<MaxTeamInstances>1</MaxTeamInstances> 
+			<Cost>750</Cost> 
+			<VictoryPrereq>VICTORY_SPACE_RACE</VictoryPrereq> 
+			<TechPrereq>TECH_ROCKETRY</TechPrereq> 
+			<PortraitIndex>33</PortraitIndex> 
+			<IconAtlas>BW_ATLAS_2</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>2</ID> 
+			<Type>PROJECT_SS_COCKPIT</Type> 
+			<Description>TXT_KEY_SS_COCKPIT</Description> 
+			<Civilopedia>TXT_KEY_PROJECT_SS_COCKPIT_PEDIA</Civilopedia> 
+			<Strategy>TXT_KEY_PROJECT_SS_COCKPIT_STRATEGY</Strategy> 
+			<Help>TXT_KEY_UNIT_HELP_SS_PART</Help> 
+			<MaxGlobalInstances>-1</MaxGlobalInstances> 
+			<MaxTeamInstances>1</MaxTeamInstances> 
+			<Cost>-1</Cost> 
+			<Spaceship>true</Spaceship> 
+			<VictoryPrereq>VICTORY_SPACE_RACE</VictoryPrereq> 
+			<PortraitIndex>36</PortraitIndex> 
+			<IconAtlas>BW_ATLAS_2</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>3</ID> 
+			<Type>PROJECT_SS_STASIS_CHAMBER</Type> 
+			<Description>TXT_KEY_SS_STASIS_CHAMBER</Description> 
+			<Civilopedia>TXT_KEY_PROJECT_SS_STASIS_CHAMBER_PEDIA</Civilopedia> 
+			<Strategy>TXT_KEY_PROJECT_SS_STASIS_CHAMBER_STRATEGY</Strategy> 
+			<Help>TXT_KEY_UNIT_HELP_SS_PART</Help> 
+			<MaxGlobalInstances>-1</MaxGlobalInstances> 
+			<MaxTeamInstances>1</MaxTeamInstances> 
+			<Cost>-1</Cost> 
+			<Spaceship>true</Spaceship> 
+			<VictoryPrereq>VICTORY_SPACE_RACE</VictoryPrereq> 
+			<PortraitIndex>38</PortraitIndex> 
+			<IconAtlas>BW_ATLAS_2</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>4</ID> 
+			<Type>PROJECT_SS_ENGINE</Type> 
+			<Description>TXT_KEY_SS_ENGINE</Description> 
+			<Civilopedia>TXT_KEY_PROJECT_SS_ENGINE_PEDIA</Civilopedia> 
+			<Strategy>TXT_KEY_PROJECT_SS_ENGINE_STRATEGY</Strategy> 
+			<Help>TXT_KEY_UNIT_HELP_SS_PART</Help> 
+			<MaxGlobalInstances>-1</MaxGlobalInstances> 
+			<MaxTeamInstances>1</MaxTeamInstances> 
+			<Cost>-1</Cost> 
+			<Spaceship>true</Spaceship> 
+			<VictoryPrereq>VICTORY_SPACE_RACE</VictoryPrereq> 
+			<PortraitIndex>39</PortraitIndex> 
+			<IconAtlas>BW_ATLAS_2</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>5</ID> 
+			<Type>PROJECT_SS_BOOSTER</Type> 
+			<Description>TXT_KEY_SS_BOOSTER</Description> 
+			<Civilopedia>TXT_KEY_PROJECT_SS_BOOSTER_PEDIA</Civilopedia> 
+			<Strategy>TXT_KEY_PROJECT_SS_BOOSTER_STRATEGY</Strategy> 
+			<Help>TXT_KEY_UNIT_HELP_SS_BOOSTER</Help> 
+			<MaxGlobalInstances>-1</MaxGlobalInstances> 
+			<MaxTeamInstances>3</MaxTeamInstances> 
+			<Cost>-1</Cost> 
+			<Spaceship>true</Spaceship> 
+			<VictoryPrereq>VICTORY_SPACE_RACE</VictoryPrereq> 
+			<PortraitIndex>35</PortraitIndex> 
+			<IconAtlas>BW_ATLAS_2</IconAtlas> 
+		</Row>
+	</Projects>
+	
+	<Table name="Victories">
+		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text"  unique="true" notnull="true" />
+		<Column name="Description" type="text"  />
+		<Column name="VictoryStatement" type="text"  />
+		<Column name="VictoryBackground" type="text"  />
+		<Column name="Civilopedia" type="text"  />
+		<Column name="WinsGame" type="boolean"  default="false"/>
+		<Column name="TargetScore" type="boolean"  default="false"/>
+		<Column name="EndScore" type="boolean"  default="false"/>
+		<Column name="Conquest" type="boolean"  default="false"/>
+		<Column name="Influential" type="boolean"  default="false"/>
+		<Column name="DiploVote" type="boolean"  default="false"/>
+		<Column name="Permanent" type="boolean"  default="false"/>
+		<Column name="ReligionInAllCities" type="boolean"  default="false"/>
+		<Column name="FindAllNaturalWonders" type="boolean"  default="false"/>
+		<Column name="PopulationPercentLead" type="integer"  default="0"/>
+		<Column name="LandPercent" type="integer"  default="0"/>
+		<Column name="MinLandPercent" type="integer"  default="0"/>
+		<Column name="NumCultureCities" type="integer"  default="0"/>
+		<Column name="TotalCultureRatio" type="integer"  default="0"/>
+		<Column name="VictoryDelayTurns" type="integer"  default="0"/>
+		<Column name="VictoryMovie" type="text"  />
+		<Column name="CityCulture" type="text"  default="NULL"/>
+		<Column name="Audio" type="text"  default="NULL"/>
+	</Table> 
+	<Victories>
+		<Delete />
+
+		<Row> 
+			<ID>0</ID> 
+			<Type>VICTORY_TIME</Type> 
+			<Description>TXT_KEY_VICTORY_TIME</Description> 
+			<VictoryStatement>TXT_KEY_VICTORY_TIME_BANG</VictoryStatement> 
+			<VictoryBackground>Victory_Score.dds</VictoryBackground> 
+			<Civilopedia>TXT_KEY_VICTORY_TIME_PEDIA</Civilopedia> 
+			<WinsGame>true</WinsGame> 
+			<EndScore>true</EndScore> 
+			<Permanent>true</Permanent> 
+			<Audio>AS2D_VICTORY_SPEECH_ALTERNATE_CONQUEST_VICTORY</Audio> 
+		</Row>
+		<Row> 
+			<ID>1</ID> 
+			<Type>VICTORY_SPACE_RACE</Type> 
+			<Description>TXT_KEY_VICTORY_SPACE_RACE</Description> 
+			<VictoryStatement>TXT_KEY_VICTORY_TECHNOLOGY_BANG</VictoryStatement> 
+			<VictoryBackground>Victory_Scientific.dds</VictoryBackground> 
+			<Civilopedia>TXT_KEY_VICTORY_SPACE_RACE_READY</Civilopedia> 
+			<WinsGame>true</WinsGame> 
+			<Audio>AS2D_VICTORY_SPEECH_SCIENCE_VICTORY</Audio> 
+		</Row>
+		<Row> 
+			<ID>2</ID> 
+			<Type>VICTORY_DOMINATION</Type> 
+			<Description>TXT_KEY_VICTORY_DOMINATION</Description> 
+			<VictoryStatement>TXT_KEY_VICTORY_DOMINATION_BANG</VictoryStatement> 
+			<VictoryBackground>Victory_Military.dds</VictoryBackground> 
+			<Civilopedia>TXT_KEY_VICTORY_DOMINATION_PEDIA</Civilopedia> 
+			<WinsGame>true</WinsGame> 
+			<Conquest>true</Conquest> 
+			<Audio>AS2D_VICTORY_SPEECH_CONQUEST_VICTORY</Audio> 
+		</Row>
+		<Row> 
+			<ID>3</ID> 
+			<Type>VICTORY_CULTURAL</Type> 
+			<Description>TXT_KEY_VICTORY_CULTURAL</Description> 
+			<VictoryStatement>TXT_KEY_VICTORY_CULTURE_BANG</VictoryStatement> 
+			<VictoryBackground>Victory_Cultural.dds</VictoryBackground> 
+			<Civilopedia>TXT_KEY_VICTORY_CULTURAL_PEDIA</Civilopedia> 
+			<WinsGame>true</WinsGame> 
+			<Influential>true</Influential> 
+			<Audio>AS2D_VICTORY_SPEECH_CULTURE_VICTORY</Audio> 
+		</Row>
+		<Row> 
+			<ID>4</ID> 
+			<Type>VICTORY_DIPLOMATIC</Type> 
+			<Description>TXT_KEY_VICTORY_DIPLOMATIC</Description> 
+			<VictoryStatement>TXT_KEY_VICTORY_ECONOMIC_BANG</VictoryStatement> 
+			<VictoryBackground>Victory_Diplomatic.dds</VictoryBackground> 
+			<Civilopedia>TXT_KEY_VICTORY_DIPLOMATIC_PEDIA</Civilopedia> 
+			<WinsGame>true</WinsGame> 
+			<DiploVote>true</DiploVote> 
+			<Audio>AS2D_VICTORY_SPEECH_DIPLOMATIC_VICTORY</Audio> 
+		</Row>
+		<Row> 
+			<ID>5</ID> 
+			<Type>VICTORY_SCRAP</Type> 
+			<Description>TXT_KEY_VICTORY_SCRAP</Description> 
+			<VictoryStatement>TXT_KEY_VICTORY_SCRAP_BANG</VictoryStatement> 
+			<VictoryBackground>WonderConceptChristoRedentor.dds</VictoryBackground> 
+			<Civilopedia>TXT_KEY_VICTORY_SCRAP_PEDIA</Civilopedia> 
+			<PopulationPercentLead>200</PopulationPercentLead> 
+			<Audio>AS2D_VICTORY_SPEECH_SCRAP</Audio> 
+		</Row>
+	</Victories> 
+
+	<Table name="VictoryPointAwards">
+		<Column name="VictoryType" type="text" reference="Victories(Type)" />
+		<Column name="VictoryPoints" type="integer"  notnull="true" />
+	</Table> 
+	<VictoryPointAwards>
+		<Delete />
+
+	</VictoryPointAwards>
+</GameData>

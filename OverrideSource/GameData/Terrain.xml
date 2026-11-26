@@ -1,0 +1,1972 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+
+	<Table name="Terrain_MountainYieldChanges">
+		<Column name="TerrainType" type="text"  />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  default="0"/>
+	</Table> 
+	<Terrain_MountainYieldChanges>
+		<Delete />
+		<Row> 
+			<TerrainType>TERRAIN_GRASS</TerrainType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>-2</Yield> 
+		</Row>
+		<Row> 
+			<TerrainType>TERRAIN_PLAINS</TerrainType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>-1</Yield> 
+		</Row>
+		<Row> 
+			<TerrainType>TERRAIN_PLAINS</TerrainType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>-1</Yield> 
+		</Row>
+		<Row> 
+			<TerrainType>TERRAIN_TUNDRA</TerrainType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>-1</Yield> 
+		</Row>
+	</Terrain_MountainYieldChanges>
+
+	<Table name="Feature_MountainYieldChanges">
+		<Column name="FeatureType" type="text"  />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  default="0"/>
+	</Table> 
+	<Feature_MountainYieldChanges>
+		<Delete />
+	</Feature_MountainYieldChanges> 
+
+	<Table name="Climates">
+		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text"  unique="true" notnull="true" />
+		<Column name="Description" type="text"  />
+		<Column name="DesertPercentChange" type="integer"  default="0"/>
+		<Column name="JungleLatitude" type="integer"  />
+		<Column name="HillRange" type="integer"  />
+		<Column name="MountainPercent" type="integer"  />
+		<Column name="SnowLatitudeChange" type="float"  default="0.0"/>
+		<Column name="TundraLatitudeChange" type="float"  default="0.0"/>
+		<Column name="GrassLatitudeChange" type="float"  default="0.0"/>
+		<Column name="DesertBottomLatitudeChange" type="float"  default="0.0"/>
+		<Column name="DesertTopLatitudeChange" type="float"  default="0.0"/>
+		<Column name="IceLatitude" type="float"  />
+		<Column name="RandIceLatitude" type="float"  />
+	</Table> 
+	<Climates>
+		<Delete />
+
+		<Row> 
+			<ID>0</ID> 
+			<Type>CLIMATE_TEMPERATE</Type> 
+			<Description>TXT_KEY_CLIMATE_TEMPERATE</Description> 
+			<JungleLatitude>5</JungleLatitude> 
+			<HillRange>5</HillRange> 
+			<MountainPercent>25</MountainPercent> 
+			<SnowLatitudeChange>0</SnowLatitudeChange> 
+			<TundraLatitudeChange>0</TundraLatitudeChange> 
+			<GrassLatitudeChange>0</GrassLatitudeChange> 
+			<DesertBottomLatitudeChange>0</DesertBottomLatitudeChange> 
+			<DesertTopLatitudeChange>0</DesertTopLatitudeChange> 
+			<IceLatitude>0.95</IceLatitude> 
+			<RandIceLatitude>0.25</RandIceLatitude> 
+		</Row>
+		<Row> 
+			<ID>1</ID> 
+			<Type>CLIMATE_TROPICAL</Type> 
+			<Description>TXT_KEY_CLIMATE_TROPICAL</Description> 
+			<DesertPercentChange>-10</DesertPercentChange> 
+			<JungleLatitude>2</JungleLatitude> 
+			<HillRange>5</HillRange> 
+			<MountainPercent>25</MountainPercent> 
+			<SnowLatitudeChange>0.1</SnowLatitudeChange> 
+			<TundraLatitudeChange>0.1</TundraLatitudeChange> 
+			<GrassLatitudeChange>0</GrassLatitudeChange> 
+			<DesertBottomLatitudeChange>0</DesertBottomLatitudeChange> 
+			<DesertTopLatitudeChange>0</DesertTopLatitudeChange> 
+			<IceLatitude>0.95</IceLatitude> 
+			<RandIceLatitude>0.2</RandIceLatitude> 
+		</Row>
+		<Row> 
+			<ID>2</ID> 
+			<Type>CLIMATE_ARID</Type> 
+			<Description>TXT_KEY_CLIMATE_ARID</Description> 
+			<DesertPercentChange>20</DesertPercentChange> 
+			<JungleLatitude>6</JungleLatitude> 
+			<HillRange>5</HillRange> 
+			<MountainPercent>25</MountainPercent> 
+			<SnowLatitudeChange>0</SnowLatitudeChange> 
+			<TundraLatitudeChange>0</TundraLatitudeChange> 
+			<GrassLatitudeChange>0</GrassLatitudeChange> 
+			<DesertBottomLatitudeChange>-0.1</DesertBottomLatitudeChange> 
+			<DesertTopLatitudeChange>0.1</DesertTopLatitudeChange> 
+			<IceLatitude>0.95</IceLatitude> 
+			<RandIceLatitude>0.2</RandIceLatitude> 
+		</Row>
+		<Row> 
+			<ID>3</ID> 
+			<Type>CLIMATE_ROCKY</Type> 
+			<Description>TXT_KEY_CLIMATE_ROCKY</Description> 
+			<JungleLatitude>5</JungleLatitude> 
+			<HillRange>7</HillRange> 
+			<MountainPercent>35</MountainPercent> 
+			<SnowLatitudeChange>-0.025</SnowLatitudeChange> 
+			<TundraLatitudeChange>-0.05</TundraLatitudeChange> 
+			<GrassLatitudeChange>0</GrassLatitudeChange> 
+			<DesertBottomLatitudeChange>0</DesertBottomLatitudeChange> 
+			<DesertTopLatitudeChange>-0.05</DesertTopLatitudeChange> 
+			<IceLatitude>0.95</IceLatitude> 
+			<RandIceLatitude>0.25</RandIceLatitude> 
+		</Row>
+		<Row> 
+			<ID>4</ID> 
+			<Type>CLIMATE_COLD</Type> 
+			<Description>TXT_KEY_CLIMATE_COLD</Description> 
+			<DesertPercentChange>-10</DesertPercentChange> 
+			<JungleLatitude>6</JungleLatitude> 
+			<HillRange>5</HillRange> 
+			<MountainPercent>25</MountainPercent> 
+			<SnowLatitudeChange>-0.1</SnowLatitudeChange> 
+			<TundraLatitudeChange>-0.15</TundraLatitudeChange> 
+			<GrassLatitudeChange>0</GrassLatitudeChange> 
+			<DesertBottomLatitudeChange>0</DesertBottomLatitudeChange> 
+			<DesertTopLatitudeChange>-0.1</DesertTopLatitudeChange> 
+			<IceLatitude>0.9</IceLatitude> 
+			<RandIceLatitude>0.5</RandIceLatitude> 
+		</Row>
+	</Climates> 
+
+	<Table name="FakeFeatures">
+		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text"  unique="true" notnull="true" />
+		<Column name="Description" type="text"  />
+		<Column name="Civilopedia" type="text"  />
+		<Column name="ArtDefineTag" type="text"  />
+		<Column name="StartingLocationWeight" type="integer"  default="0"/>
+		<Column name="Movement" type="integer"  default="0"/>
+		<Column name="SeeThrough" type="integer"  default="0"/>
+		<Column name="Defense" type="integer"  default="0"/>
+		<Column name="InfluenceCost" type="integer"  default="0"/>
+		<Column name="AppearanceProbability" type="integer"  default="0"/>
+		<Column name="DisappearanceProbability" type="integer"  default="0"/>
+		<Column name="Growth" type="integer"  default="0"/>
+		<Column name="GrowthTerrainType" type="text"  />
+		<Column name="TurnDamage" type="integer"  default="0"/>
+		<Column name="YieldNotAdditive" type="boolean"  default="false"/>
+		<Column name="NoCoast" type="boolean"  default="false"/>
+		<Column name="NoRiver" type="boolean"  default="false"/>
+		<Column name="NoAdjacent" type="boolean"  default="false"/>
+		<Column name="RequiresFlatlands" type="boolean"  default="false"/>
+		<Column name="RequiresRiver" type="boolean"  default="false"/>
+		<Column name="AddsFreshWater" type="boolean"  default="false"/>
+		<Column name="Impassable" type="boolean"  default="false"/>
+		<Column name="NoCity" type="boolean"  default="false"/>
+		<Column name="NoImprovement" type="boolean"  default="false"/>
+		<Column name="VisibleAlways" type="boolean"  default="false"/>
+		<Column name="NukeImmune" type="boolean"  default="false"/>
+		<Column name="NaturalWonder" type="boolean"  default="false"/>
+		<Column name="Rough" type="boolean"  default="false"/>
+		<Column name="WorldSoundscapeAudioScript" type="text"  />
+		<Column name="EffectType" type="text"  />
+		<Column name="EffectProbability" type="integer"  default="0"/>
+		<Column name="EffectTypeTag" type="text"  />
+		<Column name="AdvancedStartRemoveCost" type="integer"  default="0"/>
+		<Column name="PortraitIndex" type="integer"  default="-1"/>
+		<Column name="IconAtlas" type="text"  default="NULL"/>
+	</Table> 
+	<FakeFeatures>
+		<Delete />
+
+		<Row> 
+			<ID>0</ID> 
+			<Type>FEATURE_LAKE</Type> 
+			<Description>TXT_KEY_CIV5_FEATURES_LAKE_TITLE</Description> 
+			<Civilopedia>TXT_KEY_CIV5_FEATURES_LAKE_TEXT</Civilopedia> 
+			<Impassable>true</Impassable> 
+			<PortraitIndex>10</PortraitIndex> 
+			<IconAtlas>TERRAIN_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>1</ID> 
+			<Type>FEATURE_RIVER</Type> 
+			<Description>TXT_KEY_CIV5_FEATURES_RIVER_TITLE</Description> 
+			<Civilopedia>TXT_KEY_CIV5_FEATURES_RIVER_TEXT</Civilopedia> 
+			<Movement>TXT_KEY_CIV5_FEATURES_RIVER_MVT_TEXT</Movement> 
+			<PortraitIndex>13</PortraitIndex> 
+			<IconAtlas>TERRAIN_ATLAS</IconAtlas> 
+		</Row>
+	</FakeFeatures> 
+
+	<Table name="Feature_HillsYieldChanges">
+		<Column name="FeatureType" type="text"  />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  />
+	</Table> 
+	<Feature_HillsYieldChanges>
+		<Delete />
+
+	</Feature_HillsYieldChanges> 
+
+	<Table name="Feature_RiverYieldChanges">
+		<Column name="FeatureType" type="text"  />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  />
+	</Table> 
+	<Feature_RiverYieldChanges>
+		<Delete />
+
+	</Feature_RiverYieldChanges> 
+
+	<Table name="Feature_TerrainBooleans">
+		<Column name="FeatureType" type="text"  />
+		<Column name="TerrainType" type="text"  />
+	</Table> 
+	<Feature_TerrainBooleans>
+		<Delete />
+
+		<Row> 
+			<FeatureType>FEATURE_ICE</FeatureType> 
+			<TerrainType>TERRAIN_COAST</TerrainType> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_ICE</FeatureType> 
+			<TerrainType>TERRAIN_OCEAN</TerrainType> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_JUNGLE</FeatureType> 
+			<TerrainType>TERRAIN_GRASS</TerrainType> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_MARSH</FeatureType> 
+			<TerrainType>TERRAIN_GRASS</TerrainType> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_OASIS</FeatureType> 
+			<TerrainType>TERRAIN_DESERT</TerrainType> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_FLOOD_PLAINS</FeatureType> 
+			<TerrainType>TERRAIN_DESERT</TerrainType> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_FOREST</FeatureType> 
+			<TerrainType>TERRAIN_GRASS</TerrainType> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_FOREST</FeatureType> 
+			<TerrainType>TERRAIN_PLAINS</TerrainType> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_FOREST</FeatureType> 
+			<TerrainType>TERRAIN_TUNDRA</TerrainType> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_ATOLL</FeatureType> 
+			<TerrainType>TERRAIN_COAST</TerrainType> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_ATOLL</FeatureType> 
+			<TerrainType>TERRAIN_OCEAN</TerrainType> 
+		</Row>
+		<Row>
+			<FeatureType>FEATURE_SHALLOWS</FeatureType>
+			<TerrainType>TERRAIN_COAST</TerrainType>
+		</Row>
+		<Row>
+			<FeatureType>FEATURE_SHALLOWS</FeatureType>
+			<TerrainType>TERRAIN_OCEAN</TerrainType>
+		</Row>
+	</Feature_TerrainBooleans> 
+
+	<Table name="Feature_YieldChanges">
+		<Column name="FeatureType" type="text"  />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  />
+	</Table> 
+	<Feature_YieldChanges>
+		<Delete />
+
+		<Row> 
+			<FeatureType>FEATURE_LAKE</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_LAKE</FeatureType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_JUNGLE</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_JUNGLE</FeatureType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>-1</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_MARSH</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>-1</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_OASIS</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_OASIS</FeatureType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_FLOOD_PLAINS</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_FOREST</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_FOREST</FeatureType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_ATOLL</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_ATOLL</FeatureType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_FALLOUT</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>-3</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_FALLOUT</FeatureType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>-3</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_FALLOUT</FeatureType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>-3</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_CRATER</FeatureType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_CRATER</FeatureType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>5</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_FUJI</FeatureType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>0</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_FUJI</FeatureType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_FUJI</FeatureType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>4</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_MESA</FeatureType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_MESA</FeatureType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_REEF</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_REEF</FeatureType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_REEF</FeatureType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_REEF</FeatureType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_VOLCANO</FeatureType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>8</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_GIBRALTAR</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_GIBRALTAR</FeatureType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>7</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_GEYSER</FeatureType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>4</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_POTOSI</FeatureType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>10</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_EL_DORADO</FeatureType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>5</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_SRI_PADA</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_SRI_PADA</FeatureType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>4</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_MT_SINAI</FeatureType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>8</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_MT_KAILASH</FeatureType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>6</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_ULURU</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_ULURU</FeatureType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>6</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_LAKE_VICTORIA</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>6</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_LAKE_VICTORIA</FeatureType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_KILIMANJARO</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_KILIMANJARO</FeatureType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_SOLOMONS_MINES</FeatureType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>6</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_CRATER</FeatureType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_MESA</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_VOLCANO</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_POTOSI</FeatureType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_WATER_DUMMY_HILL</FeatureType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_WATER_DUMMY_RES</FeatureType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_WATER_DUMMY_SHEEP</FeatureType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<FeatureType>FEATURE_WATER_DUMMY_SHEEP</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>-1</Yield> 
+		</Row>
+	</Feature_YieldChanges> 
+
+	<Table name="Features">
+		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text"  unique="true" notnull="true" />
+		<Column name="Description" type="text"  />
+		<Column name="Civilopedia" type="text"  />
+		<Column name="Help" type="text"  default="NULL"/>
+		<Column name="ArtDefineTag" type="text"  />
+		<Column name="StartingLocationWeight" type="integer"  default="0"/>
+		<Column name="Movement" type="integer"  default="0"/>
+		<Column name="SeeThrough" type="integer"  default="0"/>
+		<Column name="Defense" type="integer"  default="0"/>
+		<Column name="InfluenceCost" type="integer"  default="0"/>
+		<Column name="AppearanceProbability" type="integer"  default="0"/>
+		<Column name="DisappearanceProbability" type="integer"  default="0"/>
+		<Column name="Growth" type="integer"  default="0"/>
+		<Column name="GrowthTerrainType" type="text"  />
+		<Column name="TurnDamage" type="integer"  default="0"/>
+		<Column name="AdjacentUnitFreePromotion" type="text"  />
+		<Column name="FirstFinderGold" type="integer"  default="0"/>
+		<Column name="InBorderHappiness" type="integer"  default="0"/>
+		<Column name="OccurrenceFrequency" type="integer"  default="0"/>
+		<Column name="YieldNotAdditive" type="boolean"  default="false"/>
+		<Column name="NoCoast" type="boolean"  default="false"/>
+		<Column name="NoRiver" type="boolean"  default="false"/>
+		<Column name="NoAdjacent" type="boolean"  default="false"/>
+		<Column name="RequiresFlatlands" type="boolean"  default="false"/>
+		<Column name="RequiresRiver" type="boolean"  default="false"/>
+		<Column name="AddsFreshWater" type="boolean"  default="false"/>
+		<Column name="Impassable" type="boolean"  default="false"/>
+		<Column name="NoCity" type="boolean"  default="false"/>
+		<Column name="NoImprovement" type="boolean"  default="false"/>
+		<Column name="VisibleAlways" type="boolean"  default="false"/>
+		<Column name="NukeImmune" type="boolean"  default="false"/>
+		<Column name="NaturalWonder" type="boolean"  default="false"/>
+		<Column name="Rough" type="boolean"  default="false"/>
+		<Column name="WorldSoundscapeAudioScript" type="text"  />
+		<Column name="EffectType" type="text"  />
+		<Column name="EffectProbability" type="integer"  default="0"/>
+		<Column name="EffectTypeTag" type="text"  />
+		<Column name="AdvancedStartRemoveCost" type="integer"  default="0"/>
+		<Column name="PortraitIndex" type="integer"  default="-1"/>
+		<Column name="IconAtlas" type="text"  default="NULL"/>
+	</Table> 
+	<Features>
+		<Delete />
+
+		<Row> 
+			<ID>0</ID> 
+			<Type>FEATURE_ICE</Type> 
+			<Description>TXT_KEY_FEATURE_ICE</Description> 
+			<Civilopedia>TXT_KEY_FEATURE_ICE_PEDIA</Civilopedia> 
+			<ArtDefineTag>ART_DEF_FEATURE_ICE</ArtDefineTag> 
+			<Movement>1</Movement> 
+			<InfluenceCost>3</InfluenceCost> 
+			<Impassable>true</Impassable> 
+			<EffectTypeTag>SNOW</EffectTypeTag> 
+			<PortraitIndex>6</PortraitIndex> 
+			<IconAtlas>TERRAIN_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>1</ID> 
+			<Type>FEATURE_JUNGLE</Type> 
+			<Description>TXT_KEY_FEATURE_JUNGLE</Description> 
+			<Civilopedia>TXT_KEY_CIV5_FEATURES_JUNGLE_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_FEATURE_JUNGLE</ArtDefineTag> 
+			<StartingLocationWeight>-10</StartingLocationWeight> 
+			<Movement>2</Movement> 
+			<SeeThrough>1</SeeThrough> 
+			<Defense>25</Defense> 
+			<InfluenceCost>1</InfluenceCost> 
+			<Growth>16</Growth> 
+			<GrowthTerrainType>TERRAIN_PLAINS</GrowthTerrainType> 
+			<Rough>true</Rough> 
+			<WorldSoundscapeAudioScript>ASSS_AMBIENCE_JUNGLE</WorldSoundscapeAudioScript> 
+			<EffectType>EFFECT_BIRDSCATTER</EffectType> 
+			<EffectProbability>15</EffectProbability> 
+			<EffectTypeTag>LEAVES</EffectTypeTag> 
+			<PortraitIndex>7</PortraitIndex> 
+			<IconAtlas>TERRAIN_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>2</ID> 
+			<Type>FEATURE_MARSH</Type> 
+			<Description>TXT_KEY_FEATURE_MARSH</Description> 
+			<Civilopedia>TXT_KEY_CIV5_FEATURES_MARSH_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_FEATURE_MARSH</ArtDefineTag> 
+			<StartingLocationWeight>-10</StartingLocationWeight> 
+			<Movement>3</Movement> 
+			<Defense>-15</Defense> 
+			<InfluenceCost>1</InfluenceCost> 
+			<RequiresFlatlands>true</RequiresFlatlands> 
+			<WorldSoundscapeAudioScript>ASSS_AMBIENCE_SWAMP</WorldSoundscapeAudioScript> 
+			<EffectTypeTag>MUD</EffectTypeTag> 
+			<PortraitIndex>8</PortraitIndex> 
+			<IconAtlas>TERRAIN_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>3</ID> 
+			<Type>FEATURE_OASIS</Type> 
+			<Description>TXT_KEY_FEATURE_OASIS</Description> 
+			<Civilopedia>TXT_KEY_CIV5_FEATURES_OASIS_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_FEATURE_OASIS</ArtDefineTag> 
+			<Movement>1</Movement> 
+			<Defense>-10</Defense> 
+			<InfluenceCost>-1</InfluenceCost> 
+			<AppearanceProbability>500</AppearanceProbability> 
+			<NoCoast>true</NoCoast> 
+			<NoRiver>true</NoRiver> 
+			<NoAdjacent>true</NoAdjacent> 
+			<RequiresFlatlands>true</RequiresFlatlands> 
+			<AddsFreshWater>true</AddsFreshWater> 
+			<NoImprovement>true</NoImprovement> 
+			<WorldSoundscapeAudioScript>ASSS_AMBIENCE_JUNGLE</WorldSoundscapeAudioScript> 
+			<EffectTypeTag>WATER</EffectTypeTag> 
+			<PortraitIndex>0</PortraitIndex> 
+			<IconAtlas>NEW_TERRAIN_ATLAS_DLC</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>4</ID> 
+			<Type>FEATURE_FLOOD_PLAINS</Type> 
+			<Description>TXT_KEY_FEATURE_FLOOD_PLAINS</Description> 
+			<Civilopedia>TXT_KEY_CIV5_FEATURES_FLOODPLAINS_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_FEATURE_FLOOD_PLAINS</ArtDefineTag> 
+			<Movement>1</Movement> 
+			<Defense>-10</Defense> 
+			<InfluenceCost>-1</InfluenceCost> 
+			<AppearanceProbability>10000</AppearanceProbability> 
+			<RequiresFlatlands>true</RequiresFlatlands> 
+			<RequiresRiver>true</RequiresRiver> 
+			<PortraitIndex>2</PortraitIndex> 
+			<IconAtlas>TERRAIN_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>5</ID> 
+			<Type>FEATURE_FOREST</Type> 
+			<Description>TXT_KEY_FEATURE_FOREST</Description> 
+			<Civilopedia>TXT_KEY_CIV5_FEATURES_FOREST_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_FEATURE_FOREST</ArtDefineTag> 
+			<Movement>2</Movement> 
+			<SeeThrough>1</SeeThrough> 
+			<Defense>25</Defense> 
+			<InfluenceCost>1</InfluenceCost> 
+			<Growth>8</Growth> 
+			<YieldNotAdditive>true</YieldNotAdditive> 
+			<Rough>true</Rough> 
+			<WorldSoundscapeAudioScript>ASSS_AMBIENCE_FOREST</WorldSoundscapeAudioScript> 
+			<EffectType>EFFECT_BIRDSCATTER</EffectType> 
+			<EffectProbability>15</EffectProbability> 
+			<EffectTypeTag>LEAVES</EffectTypeTag> 
+			<PortraitIndex>3</PortraitIndex> 
+			<IconAtlas>TERRAIN_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>6</ID> 
+			<Type>FEATURE_FALLOUT</Type> 
+			<Description>TXT_KEY_FEATURE_FALLOUT</Description> 
+			<Civilopedia>TXT_KEY_FEATURE_FALLOUT_PEDIA</Civilopedia> 
+			<ArtDefineTag>ART_DEF_FEATURE_FALLOUT</ArtDefineTag> 
+			<Movement>2</Movement> 
+			<Defense>-15</Defense> 
+			<DisappearanceProbability>500</DisappearanceProbability> 
+			<NoImprovement>true</NoImprovement> 
+			<PortraitIndex>17</PortraitIndex> 
+			<IconAtlas>TERRAIN_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>7</ID> 
+			<Type>FEATURE_CRATER</Type> 
+			<Description>TXT_KEY_FEATURE_CRATER</Description> 
+			<Civilopedia>TXT_KEY_CIV5_FEATURES_BARRINGER_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_FEATURE_CRATER</ArtDefineTag> 
+			<Movement>1</Movement> 
+			<SeeThrough>2</SeeThrough> 
+			<InfluenceCost>-3</InfluenceCost> 
+			<OccurrenceFrequency>10</OccurrenceFrequency> 
+			<YieldNotAdditive>true</YieldNotAdditive> 
+			<Impassable>true</Impassable> 
+			<NoImprovement>true</NoImprovement> 
+			<NaturalWonder>true</NaturalWonder> 
+			<Rough>true</Rough> 
+			<PortraitIndex>2</PortraitIndex> 
+			<IconAtlas>NW_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>8</ID> 
+			<Type>FEATURE_FUJI</Type> 
+			<Description>TXT_KEY_FEATURE_MT_FUJI</Description> 
+			<Civilopedia>TXT_KEY_CIV5_FEATURES_FUJI_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_FEATURE_FUJI</ArtDefineTag> 
+			<Movement>1</Movement> 
+			<SeeThrough>2</SeeThrough> 
+			<InfluenceCost>-3</InfluenceCost> 
+			<InBorderHappiness>2</InBorderHappiness> 
+			<OccurrenceFrequency>10</OccurrenceFrequency> 
+			<YieldNotAdditive>true</YieldNotAdditive> 
+			<Impassable>true</Impassable> 
+			<NoImprovement>true</NoImprovement> 
+			<NaturalWonder>true</NaturalWonder> 
+			<Rough>true</Rough> 
+			<PortraitIndex>3</PortraitIndex> 
+			<IconAtlas>NW_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>9</ID> 
+			<Type>FEATURE_MESA</Type> 
+			<Description>TXT_KEY_FEATURE_MESA</Description> 
+			<Civilopedia>TXT_KEY_CIV5_FEATURES_GRANDMESA_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_FEATURE_MESA</ArtDefineTag> 
+			<Movement>1</Movement> 
+			<SeeThrough>2</SeeThrough> 
+			<InfluenceCost>-3</InfluenceCost> 
+			<OccurrenceFrequency>10</OccurrenceFrequency> 
+			<YieldNotAdditive>true</YieldNotAdditive> 
+			<Impassable>true</Impassable> 
+			<NoImprovement>true</NoImprovement> 
+			<NaturalWonder>true</NaturalWonder> 
+			<Rough>true</Rough> 
+			<PortraitIndex>7</PortraitIndex> 
+			<IconAtlas>NW_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>10</ID> 
+			<Type>FEATURE_REEF</Type> 
+			<Description>TXT_KEY_FEATURE_REEF</Description> 
+			<Civilopedia>TXT_KEY_CIV5_FEATURES_GREATBARRIERREEF_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_FEATURE_REEF</ArtDefineTag> 
+			<Movement>1</Movement> 
+			<InfluenceCost>-3</InfluenceCost> 
+			<OccurrenceFrequency>10</OccurrenceFrequency> 
+			<YieldNotAdditive>true</YieldNotAdditive> 
+			<Impassable>true</Impassable> 
+			<NoImprovement>true</NoImprovement> 
+			<NaturalWonder>true</NaturalWonder> 
+			<Rough>true</Rough> 
+			<PortraitIndex>1</PortraitIndex> 
+			<IconAtlas>NW_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>11</ID> 
+			<Type>FEATURE_VOLCANO</Type> 
+			<Description>TXT_KEY_FEATURE_VOLCANO</Description> 
+			<Civilopedia>TXT_KEY_CIV5_FEATURES_KRAKATOA_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_FEATURE_VOLCANO</ArtDefineTag> 
+			<Movement>1</Movement> 
+			<SeeThrough>2</SeeThrough> 
+			<InfluenceCost>-3</InfluenceCost> 
+			<OccurrenceFrequency>10</OccurrenceFrequency> 
+			<YieldNotAdditive>true</YieldNotAdditive> 
+			<Impassable>true</Impassable> 
+			<NoImprovement>true</NoImprovement> 
+			<NaturalWonder>true</NaturalWonder> 
+			<Rough>true</Rough> 
+			<PortraitIndex>5</PortraitIndex> 
+			<IconAtlas>NW_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>12</ID> 
+			<Type>FEATURE_GIBRALTAR</Type> 
+			<Description>TXT_KEY_FEATURE_GIBRALTAR</Description> 
+			<Civilopedia>TXT_KEY_CIV5_FEATURES_GIBRALTER_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_FEATURE_GIBRALTAR</ArtDefineTag> 
+			<Movement>1</Movement> 
+			<SeeThrough>2</SeeThrough> 
+			<InfluenceCost>-3</InfluenceCost> 
+			<OccurrenceFrequency>10</OccurrenceFrequency> 
+			<YieldNotAdditive>true</YieldNotAdditive> 
+			<Impassable>true</Impassable> 
+			<NoImprovement>true</NoImprovement> 
+			<NaturalWonder>true</NaturalWonder> 
+			<Rough>true</Rough> 
+			<PortraitIndex>8</PortraitIndex> 
+			<IconAtlas>NW_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>13</ID> 
+			<Type>FEATURE_GEYSER</Type> 
+			<Description>TXT_KEY_FEATURE_GEYSER</Description> 
+			<Civilopedia>TXT_KEY_CIV5_FEATURES_OLDFAITHFUL_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_FEATURE_GEYSER</ArtDefineTag> 
+			<Movement>1</Movement> 
+			<SeeThrough>2</SeeThrough> 
+			<InfluenceCost>-3</InfluenceCost> 
+			<InBorderHappiness>4</InBorderHappiness> 
+			<OccurrenceFrequency>10</OccurrenceFrequency> 
+			<YieldNotAdditive>true</YieldNotAdditive> 
+			<Impassable>true</Impassable> 
+			<NoImprovement>true</NoImprovement> 
+			<NaturalWonder>true</NaturalWonder> 
+			<Rough>true</Rough> 
+			<PortraitIndex>4</PortraitIndex> 
+			<IconAtlas>NW_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>14</ID> 
+			<Type>FEATURE_FOUNTAIN_YOUTH</Type> 
+			<Description>TXT_KEY_FEATURE_FOUNTAIN_YOUTH</Description> 
+			<Civilopedia>TXT_KEY_CIV5_FEATURES_FOUNTAIN_YOUTH_TEXT</Civilopedia> 
+			<Help>TXT_KEY_CIV5_FEATURES_FOUNTAIN_YOUTH_HELP</Help> 
+			<ArtDefineTag>ART_DEF_FEATURE_FOUNTAIN_YOUTH</ArtDefineTag> 
+			<Movement>1</Movement> 
+			<SeeThrough>2</SeeThrough> 
+			<InfluenceCost>-3</InfluenceCost> 
+			<AdjacentUnitFreePromotion>PROMOTION_FASTER_HEAL</AdjacentUnitFreePromotion> 
+			<InBorderHappiness>6</InBorderHappiness> 
+			<OccurrenceFrequency>1</OccurrenceFrequency> 
+			<YieldNotAdditive>true</YieldNotAdditive> 
+			<AddsFreshWater>true</AddsFreshWater> 
+			<Impassable>true</Impassable> 
+			<NoImprovement>true</NoImprovement> 
+			<NaturalWonder>true</NaturalWonder> 
+			<Rough>true</Rough> 
+			<PortraitIndex>1</PortraitIndex> 
+			<IconAtlas>NW_ATLAS_DLC</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>15</ID> 
+			<Type>FEATURE_POTOSI</Type> 
+			<Description>TXT_KEY_FEATURE_POTOSI</Description> 
+			<Civilopedia>TXT_KEY_CIV5_FEATURES_POTOSI_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_FEATURE_POTOSI</ArtDefineTag> 
+			<Movement>1</Movement> 
+			<SeeThrough>2</SeeThrough> 
+			<InfluenceCost>-3</InfluenceCost> 
+			<OccurrenceFrequency>5</OccurrenceFrequency> 
+			<YieldNotAdditive>true</YieldNotAdditive> 
+			<Impassable>true</Impassable> 
+			<NoImprovement>true</NoImprovement> 
+			<NaturalWonder>true</NaturalWonder> 
+			<Rough>true</Rough> 
+			<PortraitIndex>2</PortraitIndex> 
+			<IconAtlas>NW_ATLAS_DLC</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>16</ID> 
+			<Type>FEATURE_EL_DORADO</Type> 
+			<Description>TXT_KEY_FEATURE_EL_DORADO</Description> 
+			<Civilopedia>TXT_KEY_CIV5_FEATURES_EL_DORADO_TEXT</Civilopedia> 
+			<Help>TXT_KEY_CIV5_FEATURES_EL_DORADO_HELP</Help> 
+			<ArtDefineTag>ART_DEF_FEATURE_EL_DORADO</ArtDefineTag> 
+			<Movement>1</Movement> 
+			<SeeThrough>2</SeeThrough> 
+			<InfluenceCost>-3</InfluenceCost> 
+			<FirstFinderGold>150</FirstFinderGold> 
+			<OccurrenceFrequency>2</OccurrenceFrequency> 
+			<YieldNotAdditive>true</YieldNotAdditive> 
+			<Impassable>true</Impassable> 
+			<NoImprovement>true</NoImprovement> 
+			<NaturalWonder>true</NaturalWonder> 
+			<Rough>true</Rough> 
+			<PortraitIndex>0</PortraitIndex> 
+			<IconAtlas>NW_ATLAS_DLC</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>17</ID> 
+			<Type>FEATURE_ATOLL</Type> 
+			<Description>TXT_KEY_FEATURE_ATOLL</Description> 
+			<Civilopedia>TXT_KEY_CIV5_FEATURES_ATOLL_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_FEATURE_ATOLL</ArtDefineTag> 
+			<Movement>1</Movement> 
+			<InfluenceCost>-1</InfluenceCost> 
+			<NoImprovement>true</NoImprovement> 
+			<PortraitIndex>1</PortraitIndex> 
+			<IconAtlas>NEW_TERRAIN_ATLAS_DLC</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>18</ID> 
+			<Type>FEATURE_SRI_PADA</Type> 
+			<Description>TXT_KEY_FEATURE_SRI_PADA</Description> 
+			<Civilopedia>TXT_KEY_CIV5_FEATURES_SRI_PADA_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_FEATURE_SRI_PADA</ArtDefineTag> 
+			<Movement>1</Movement> 
+			<SeeThrough>2</SeeThrough> 
+			<InfluenceCost>-3</InfluenceCost> 
+			<InBorderHappiness>2</InBorderHappiness> 
+			<OccurrenceFrequency>10</OccurrenceFrequency> 
+			<YieldNotAdditive>true</YieldNotAdditive> 
+			<Impassable>true</Impassable> 
+			<NoImprovement>true</NoImprovement> 
+			<NaturalWonder>true</NaturalWonder> 
+			<Rough>true</Rough> 
+			<PortraitIndex>10</PortraitIndex> 
+			<IconAtlas>EXPANSION_BW_ATLAS_2</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>19</ID> 
+			<Type>FEATURE_MT_SINAI</Type> 
+			<Description>TXT_KEY_FEATURE_MT_SINAI</Description> 
+			<Civilopedia>TXT_KEY_CIV5_FEATURES_MT_SINAI_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_FEATURE_MT_SINAI</ArtDefineTag> 
+			<Movement>1</Movement> 
+			<SeeThrough>2</SeeThrough> 
+			<InfluenceCost>-3</InfluenceCost> 
+			<OccurrenceFrequency>10</OccurrenceFrequency> 
+			<YieldNotAdditive>true</YieldNotAdditive> 
+			<Impassable>true</Impassable> 
+			<NoImprovement>true</NoImprovement> 
+			<NaturalWonder>true</NaturalWonder> 
+			<Rough>true</Rough> 
+			<PortraitIndex>9</PortraitIndex> 
+			<IconAtlas>EXPANSION_BW_ATLAS_2</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>20</ID> 
+			<Type>FEATURE_MT_KAILASH</Type> 
+			<Description>TXT_KEY_FEATURE_MT_KAILASH</Description> 
+			<Civilopedia>TXT_KEY_CIV5_FEATURES_MT_KAILASH_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_FEATURE_MT_KAILASH</ArtDefineTag> 
+			<Movement>1</Movement> 
+			<SeeThrough>2</SeeThrough> 
+			<InfluenceCost>-3</InfluenceCost> 
+			<InBorderHappiness>2</InBorderHappiness> 
+			<OccurrenceFrequency>10</OccurrenceFrequency> 
+			<YieldNotAdditive>true</YieldNotAdditive> 
+			<Impassable>true</Impassable> 
+			<NoImprovement>true</NoImprovement> 
+			<NaturalWonder>true</NaturalWonder> 
+			<Rough>true</Rough> 
+			<PortraitIndex>8</PortraitIndex> 
+			<IconAtlas>EXPANSION_BW_ATLAS_2</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>21</ID> 
+			<Type>FEATURE_ULURU</Type> 
+			<Description>TXT_KEY_FEATURE_ULURU</Description> 
+			<Civilopedia>TXT_KEY_CIV5_FEATURES_ULURU_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_FEATURE_ULURU</ArtDefineTag> 
+			<Movement>1</Movement> 
+			<SeeThrough>2</SeeThrough> 
+			<InfluenceCost>-3</InfluenceCost> 
+			<OccurrenceFrequency>10</OccurrenceFrequency> 
+			<YieldNotAdditive>true</YieldNotAdditive> 
+			<Impassable>true</Impassable> 
+			<NoImprovement>true</NoImprovement> 
+			<NaturalWonder>true</NaturalWonder> 
+			<Rough>true</Rough> 
+			<PortraitIndex>11</PortraitIndex> 
+			<IconAtlas>EXPANSION_BW_ATLAS_2</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>22</ID> 
+			<Type>FEATURE_LAKE_VICTORIA</Type> 
+			<Description>TXT_KEY_FEATURE_LAKE_VICTORIA</Description> 
+			<Civilopedia>TXT_KEY_CIV5_FEATURES_LAKE_VICTORIA_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_FEATURE_LAKE_VICTORIA</ArtDefineTag> 
+			<Movement>1</Movement> 
+			<InfluenceCost>-3</InfluenceCost> 
+			<OccurrenceFrequency>10</OccurrenceFrequency> 
+			<YieldNotAdditive>true</YieldNotAdditive> 
+			<AddsFreshWater>true</AddsFreshWater> 
+			<Impassable>true</Impassable> 
+			<NoImprovement>true</NoImprovement> 
+			<NaturalWonder>true</NaturalWonder> 
+			<Rough>true</Rough> 
+			<PortraitIndex>3</PortraitIndex> 
+			<IconAtlas>EXPANSION2_WONDER_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>23</ID> 
+			<Type>FEATURE_KILIMANJARO</Type> 
+			<Description>TXT_KEY_FEATURE_KILIMANJARO</Description> 
+			<Civilopedia>TXT_KEY_CIV5_FEATURES_KILIMANJARO_TEXT</Civilopedia> 
+			<Help>TXT_KEY_CIV5_FEATURES_KILIMANJARO_HELP</Help> 
+			<ArtDefineTag>ART_DEF_FEATURE_KILIMANJARO</ArtDefineTag> 
+			<Movement>1</Movement> 
+			<SeeThrough>2</SeeThrough> 
+			<InfluenceCost>-3</InfluenceCost> 
+			<AdjacentUnitFreePromotion>PROMOTION_ALTITUDE_TRAINING</AdjacentUnitFreePromotion> 
+			<OccurrenceFrequency>10</OccurrenceFrequency> 
+			<YieldNotAdditive>true</YieldNotAdditive> 
+			<Impassable>true</Impassable> 
+			<NoImprovement>true</NoImprovement> 
+			<NaturalWonder>true</NaturalWonder> 
+			<Rough>true</Rough> 
+			<PortraitIndex>4</PortraitIndex> 
+			<IconAtlas>EXPANSION2_WONDER_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>24</ID> 
+			<Type>FEATURE_SOLOMONS_MINES</Type> 
+			<Description>TXT_KEY_FEATURE_SOLOMONS_MINES</Description> 
+			<Civilopedia>TXT_KEY_CIV5_FEATURES_SOLOMONS_MINES_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_FEATURE_SOLOMONS_MINES</ArtDefineTag> 
+			<Movement>1</Movement> 
+			<SeeThrough>2</SeeThrough> 
+			<InfluenceCost>-3</InfluenceCost> 
+			<OccurrenceFrequency>4</OccurrenceFrequency> 
+			<YieldNotAdditive>true</YieldNotAdditive> 
+			<Impassable>true</Impassable> 
+			<NoImprovement>true</NoImprovement> 
+			<NaturalWonder>true</NaturalWonder> 
+			<Rough>true</Rough> 
+			<PortraitIndex>2</PortraitIndex> 
+			<IconAtlas>EXPANSION2_WONDER_ATLAS</IconAtlas> 
+		</Row>
+		<Row>
+			<Type>FEATURE_SHALLOWS</Type>
+			<Description>TXT_KEY_FEATURE_SHALLOWS</Description>
+			<Civilopedia>TXT_KEY_FEATURE_SHALLOWS_TEXT</Civilopedia>
+			<Help>TXT_KEY_FEATURE_SHALLOWS_HELP</Help>
+			<ArtDefineTag>ART_DEF_FEATURE_FORD</ArtDefineTag>
+			<Movement>1</Movement>
+			<Defense>-15</Defense>
+			<InfluenceCost>1</InfluenceCost>
+			<NoCity>true</NoCity>
+			<NukeImmune>true</NukeImmune>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>NEW_TERRAIN_ATLAS_DLC</IconAtlas>
+		</Row>
+	</Features> 
+
+	<Table name="Natural_Wonder_Placement">
+		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
+		<Column name="NaturalWonderType" type="text"  notnull="true" />
+		<Column name="EligibilityMethodNumber" type="integer"  default="-1"/>
+		<Column name="OccurrenceFrequency" type="integer"  default="10"/>
+		<Column name="RequireBiggestLandmass" type="boolean"  default="false"/>
+		<Column name="AvoidBiggestLandmass" type="boolean"  default="false"/>
+		<Column name="RequireFreshWater" type="boolean"  default="false"/>
+		<Column name="AvoidFreshWater" type="boolean"  default="true"/>
+		<Column name="LandBased" type="boolean"  default="true"/>
+		<Column name="RequireLandAdjacentToOcean" type="boolean"  default="false"/>
+		<Column name="AvoidLandAdjacentToOcean" type="boolean"  default="false"/>
+		<Column name="RequireLandOnePlotInland" type="boolean"  default="false"/>
+		<Column name="AvoidLandOnePlotInland" type="boolean"  default="false"/>
+		<Column name="RequireLandTwoOrMorePlotsInland" type="boolean"  default="false"/>
+		<Column name="AvoidLandTwoOrMorePlotsInland" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeAnyPlotType" type="boolean"  default="true"/>
+		<Column name="CoreTileCanBeFlatland" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeHills" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeMountain" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeOcean" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeAnyTerrainType" type="boolean"  default="true"/>
+		<Column name="CoreTileCanBeGrass" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBePlains" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeDesert" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeTundra" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeSnow" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeShallowWater" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeDeepWater" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeAnyFeatureType" type="boolean"  default="true"/>
+		<Column name="CoreTileCanBeNoFeature" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeForest" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeJungle" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeOasis" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeFloodPlains" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeMarsh" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeIce" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeAtoll" type="boolean"  default="false"/>
+		<Column name="AdjacentTilesCareAboutPlotTypes" type="boolean"  default="false"/>
+		<Column name="AdjacentTilesAvoidAnyland" type="boolean"  default="false"/>
+		<Column name="AdjacentTilesRequireFlatland" type="boolean"  default="false"/>
+		<Column name="RequiredNumberOfAdjacentFlatland" type="integer"  default="0"/>
+		<Column name="AdjacentTilesRequireHills" type="boolean"  default="false"/>
+		<Column name="RequiredNumberOfAdjacentHills" type="integer"  default="0"/>
+		<Column name="AdjacentTilesRequireMountain" type="boolean"  default="false"/>
+		<Column name="RequiredNumberOfAdjacentMountain" type="integer"  default="0"/>
+		<Column name="AdjacentTilesRequireHillsPlusMountains" type="boolean"  default="false"/>
+		<Column name="RequiredNumberOfAdjacentHillsPlusMountains" type="integer"  default="0"/>
+		<Column name="AdjacentTilesRequireOcean" type="boolean"  default="false"/>
+		<Column name="RequiredNumberOfAdjacentOcean" type="integer"  default="0"/>
+		<Column name="AdjacentTilesAvoidFlatland" type="boolean"  default="false"/>
+		<Column name="MaximumAllowedAdjacentFlatland" type="integer"  default="99"/>
+		<Column name="AdjacentTilesAvoidHills" type="boolean"  default="false"/>
+		<Column name="MaximumAllowedAdjacentHills" type="integer"  default="99"/>
+		<Column name="AdjacentTilesAvoidMountain" type="boolean"  default="false"/>
+		<Column name="MaximumAllowedAdjacentMountain" type="integer"  default="99"/>
+		<Column name="AdjacentTilesAvoidHillsPlusMountains" type="boolean"  default="false"/>
+		<Column name="MaximumAllowedAdjacentHillsPlusMountains" type="integer"  default="99"/>
+		<Column name="AdjacentTilesAvoidOcean" type="boolean"  default="false"/>
+		<Column name="MaximumAllowedAdjacentOcean" type="integer"  default="99"/>
+		<Column name="AdjacentTilesCareAboutTerrainTypes" type="boolean"  default="false"/>
+		<Column name="AdjacentTilesRequireGrass" type="boolean"  default="false"/>
+		<Column name="RequiredNumberOfAdjacentGrass" type="integer"  default="0"/>
+		<Column name="AdjacentTilesRequirePlains" type="boolean"  default="false"/>
+		<Column name="RequiredNumberOfAdjacentPlains" type="integer"  default="0"/>
+		<Column name="AdjacentTilesRequireDesert" type="boolean"  default="false"/>
+		<Column name="RequiredNumberOfAdjacentDesert" type="integer"  default="0"/>
+		<Column name="AdjacentTilesRequireTundra" type="boolean"  default="false"/>
+		<Column name="RequiredNumberOfAdjacentTundra" type="integer"  default="0"/>
+		<Column name="AdjacentTilesRequireSnow" type="boolean"  default="false"/>
+		<Column name="RequiredNumberOfAdjacentSnow" type="integer"  default="0"/>
+		<Column name="AdjacentTilesRequireShallowWater" type="boolean"  default="false"/>
+		<Column name="RequiredNumberOfAdjacentShallowWater" type="integer"  default="0"/>
+		<Column name="AdjacentTilesRequireDeepWater" type="boolean"  default="false"/>
+		<Column name="RequiredNumberOfAdjacentDeepWater" type="integer"  default="0"/>
+		<Column name="AdjacentTilesAvoidGrass" type="boolean"  default="false"/>
+		<Column name="MaximumAllowedAdjacentGrass" type="integer"  default="99"/>
+		<Column name="AdjacentTilesAvoidPlains" type="boolean"  default="false"/>
+		<Column name="MaximumAllowedAdjacentPlains" type="integer"  default="99"/>
+		<Column name="AdjacentTilesAvoidDesert" type="boolean"  default="false"/>
+		<Column name="MaximumAllowedAdjacentDesert" type="integer"  default="99"/>
+		<Column name="AdjacentTilesAvoidTundra" type="boolean"  default="false"/>
+		<Column name="MaximumAllowedAdjacentTundra" type="integer"  default="99"/>
+		<Column name="AdjacentTilesAvoidSnow" type="boolean"  default="true"/>
+		<Column name="MaximumAllowedAdjacentSnow" type="integer"  default="0"/>
+		<Column name="AdjacentTilesAvoidShallowWater" type="boolean"  default="false"/>
+		<Column name="MaximumAllowedAdjacentShallowWater" type="integer"  default="99"/>
+		<Column name="AdjacentTilesAvoidDeepWater" type="boolean"  default="false"/>
+		<Column name="MaximumAllowedAdjacentDeepWater" type="integer"  default="99"/>
+		<Column name="AdjacentTilesCareAboutFeatureTypes" type="boolean"  default="false"/>
+		<Column name="AdjacentTilesRequireNoFeature" type="boolean"  default="false"/>
+		<Column name="RequiredNumberOfAdjacentNoFeature" type="integer"  default="0"/>
+		<Column name="AdjacentTilesRequireForest" type="boolean"  default="false"/>
+		<Column name="RequiredNumberOfAdjacentForest" type="integer"  default="0"/>
+		<Column name="AdjacentTilesRequireJungle" type="boolean"  default="false"/>
+		<Column name="RequiredNumberOfAdjacentJungle" type="integer"  default="0"/>
+		<Column name="AdjacentTilesRequireOasis" type="boolean"  default="false"/>
+		<Column name="RequiredNumberOfAdjacentOasis" type="integer"  default="0"/>
+		<Column name="AdjacentTilesRequireFloodPlains" type="boolean"  default="false"/>
+		<Column name="RequiredNumberOfAdjacentFloodPlains" type="integer"  default="0"/>
+		<Column name="AdjacentTilesRequireMarsh" type="boolean"  default="false"/>
+		<Column name="RequiredNumberOfAdjacentMarsh" type="integer"  default="0"/>
+		<Column name="AdjacentTilesRequireIce" type="boolean"  default="false"/>
+		<Column name="RequiredNumberOfAdjacentIce" type="integer"  default="0"/>
+		<Column name="AdjacentTilesRequireAtoll" type="boolean"  default="false"/>
+		<Column name="RequiredNumberOfAdjacentAtoll" type="integer"  default="0"/>
+		<Column name="AdjacentTilesAvoidNoFeature" type="boolean"  default="false"/>
+		<Column name="MaximumAllowedAdjacentNoFeature" type="integer"  default="99"/>
+		<Column name="AdjacentTilesAvoidForest" type="boolean"  default="false"/>
+		<Column name="MaximumAllowedAdjacentForest" type="integer"  default="99"/>
+		<Column name="AdjacentTilesAvoidJungle" type="boolean"  default="false"/>
+		<Column name="MaximumAllowedAdjacentJungle" type="integer"  default="99"/>
+		<Column name="AdjacentTilesAvoidOasis" type="boolean"  default="false"/>
+		<Column name="MaximumAllowedAdjacentOasis" type="integer"  default="99"/>
+		<Column name="AdjacentTilesAvoidFloodPlains" type="boolean"  default="false"/>
+		<Column name="MaximumAllowedAdjacentFloodPlains" type="integer"  default="99"/>
+		<Column name="AdjacentTilesAvoidMarsh" type="boolean"  default="false"/>
+		<Column name="MaximumAllowedAdjacentMarsh" type="integer"  default="99"/>
+		<Column name="AdjacentTilesAvoidIce" type="boolean"  default="true"/>
+		<Column name="MaximumAllowedAdjacentIce" type="integer"  default="0"/>
+		<Column name="AdjacentTilesAvoidAtoll" type="boolean"  default="false"/>
+		<Column name="MaximumAllowedAdjacentAtoll" type="integer"  default="99"/>
+		<Column name="TileChangesMethodNumber" type="integer"  default="-1"/>
+		<Column name="ChangeCoreTileToMountain" type="boolean"  default="false"/>
+		<Column name="ChangeCoreTileToFlatland" type="boolean"  default="false"/>
+		<Column name="ChangeCoreTileTerrainToGrass" type="boolean"  default="false"/>
+		<Column name="ChangeCoreTileTerrainToPlains" type="boolean"  default="false"/>
+		<Column name="SetAdjacentTilesToShallowWater" type="boolean"  default="false"/>
+	</Table> 
+	<Natural_Wonder_Placement>
+		<Delete />
+
+		<Row> 
+			<ID>0</ID> 
+			<NaturalWonderType>FEATURE_CRATER</NaturalWonderType> 
+			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
+			<CoreTileCanBeAnyTerrainType>false</CoreTileCanBeAnyTerrainType> 
+			<CoreTileCanBeDesert>true</CoreTileCanBeDesert> 
+			<CoreTileCanBeTundra>true</CoreTileCanBeTundra> 
+			<AdjacentTilesCareAboutPlotTypes>true</AdjacentTilesCareAboutPlotTypes> 
+			<AdjacentTilesAvoidMountain>true</AdjacentTilesAvoidMountain> 
+			<MaximumAllowedAdjacentMountain>2</MaximumAllowedAdjacentMountain> 
+			<AdjacentTilesAvoidHillsPlusMountains>true</AdjacentTilesAvoidHillsPlusMountains> 
+			<MaximumAllowedAdjacentHillsPlusMountains>4</MaximumAllowedAdjacentHillsPlusMountains> 
+			<AdjacentTilesCareAboutTerrainTypes>true</AdjacentTilesCareAboutTerrainTypes> 
+			<AdjacentTilesAvoidGrass>true</AdjacentTilesAvoidGrass> 
+			<MaximumAllowedAdjacentGrass>0</MaximumAllowedAdjacentGrass> 
+			<ChangeCoreTileToMountain>true</ChangeCoreTileToMountain> 
+		</Row>
+		<Row> 
+			<ID>1</ID> 
+			<NaturalWonderType>FEATURE_FUJI</NaturalWonderType> 
+			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
+			<CoreTileCanBeAnyTerrainType>false</CoreTileCanBeAnyTerrainType> 
+			<CoreTileCanBeGrass>true</CoreTileCanBeGrass> 
+			<CoreTileCanBePlains>true</CoreTileCanBePlains> 
+			<AdjacentTilesCareAboutPlotTypes>true</AdjacentTilesCareAboutPlotTypes> 
+			<AdjacentTilesAvoidHills>true</AdjacentTilesAvoidHills> 
+			<MaximumAllowedAdjacentHills>2</MaximumAllowedAdjacentHills> 
+			<AdjacentTilesAvoidMountain>true</AdjacentTilesAvoidMountain> 
+			<MaximumAllowedAdjacentMountain>0</MaximumAllowedAdjacentMountain> 
+			<AdjacentTilesCareAboutTerrainTypes>true</AdjacentTilesCareAboutTerrainTypes> 
+			<AdjacentTilesAvoidDesert>true</AdjacentTilesAvoidDesert> 
+			<MaximumAllowedAdjacentDesert>0</MaximumAllowedAdjacentDesert> 
+			<AdjacentTilesAvoidTundra>true</AdjacentTilesAvoidTundra> 
+			<MaximumAllowedAdjacentTundra>0</MaximumAllowedAdjacentTundra> 
+			<AdjacentTilesCareAboutFeatureTypes>true</AdjacentTilesCareAboutFeatureTypes> 
+			<AdjacentTilesAvoidMarsh>true</AdjacentTilesAvoidMarsh> 
+			<MaximumAllowedAdjacentMarsh>0</MaximumAllowedAdjacentMarsh> 
+			<ChangeCoreTileToMountain>true</ChangeCoreTileToMountain> 
+			<ChangeCoreTileTerrainToGrass>true</ChangeCoreTileTerrainToGrass> 
+		</Row>
+		<Row> 
+			<ID>2</ID> 
+			<NaturalWonderType>FEATURE_MESA</NaturalWonderType> 
+			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
+			<CoreTileCanBeAnyTerrainType>false</CoreTileCanBeAnyTerrainType> 
+			<CoreTileCanBePlains>true</CoreTileCanBePlains> 
+			<CoreTileCanBeDesert>true</CoreTileCanBeDesert> 
+			<CoreTileCanBeTundra>true</CoreTileCanBeTundra> 
+			<AdjacentTilesCareAboutPlotTypes>true</AdjacentTilesCareAboutPlotTypes> 
+			<AdjacentTilesRequireHills>true</AdjacentTilesRequireHills> 
+			<RequiredNumberOfAdjacentHills>2</RequiredNumberOfAdjacentHills> 
+			<AdjacentTilesAvoidMountain>true</AdjacentTilesAvoidMountain> 
+			<MaximumAllowedAdjacentMountain>2</MaximumAllowedAdjacentMountain> 
+			<AdjacentTilesCareAboutTerrainTypes>true</AdjacentTilesCareAboutTerrainTypes> 
+			<AdjacentTilesAvoidGrass>true</AdjacentTilesAvoidGrass> 
+			<MaximumAllowedAdjacentGrass>0</MaximumAllowedAdjacentGrass> 
+			<ChangeCoreTileToMountain>true</ChangeCoreTileToMountain> 
+		</Row>
+		<Row> 
+			<ID>3</ID> 
+			<NaturalWonderType>FEATURE_REEF</NaturalWonderType> 
+			<EligibilityMethodNumber>1</EligibilityMethodNumber> 
+			<TileChangesMethodNumber>1</TileChangesMethodNumber> 
+		</Row>
+		<Row> 
+			<ID>4</ID> 
+			<NaturalWonderType>FEATURE_VOLCANO</NaturalWonderType> 
+			<LandBased>false</LandBased> 
+			<CoreTileCanBeAnyTerrainType>false</CoreTileCanBeAnyTerrainType> 
+			<CoreTileCanBeShallowWater>true</CoreTileCanBeShallowWater> 
+			<AdjacentTilesCareAboutPlotTypes>true</AdjacentTilesCareAboutPlotTypes> 
+			<AdjacentTilesAvoidAnyland>true</AdjacentTilesAvoidAnyland> 
+			<AdjacentTilesCareAboutTerrainTypes>true</AdjacentTilesCareAboutTerrainTypes> 
+			<AdjacentTilesRequireShallowWater>true</AdjacentTilesRequireShallowWater> 
+			<RequiredNumberOfAdjacentShallowWater>4</RequiredNumberOfAdjacentShallowWater> 
+			<AdjacentTilesCareAboutFeatureTypes>true</AdjacentTilesCareAboutFeatureTypes> 
+			<ChangeCoreTileToMountain>true</ChangeCoreTileToMountain> 
+			<ChangeCoreTileTerrainToGrass>true</ChangeCoreTileTerrainToGrass> 
+			<SetAdjacentTilesToShallowWater>true</SetAdjacentTilesToShallowWater> 
+		</Row>
+		<Row> 
+			<ID>5</ID> 
+			<NaturalWonderType>FEATURE_GIBRALTAR</NaturalWonderType> 
+			<EligibilityMethodNumber>2</EligibilityMethodNumber> 
+			<TileChangesMethodNumber>2</TileChangesMethodNumber> 
+		</Row>
+		<Row> 
+			<ID>6</ID> 
+			<NaturalWonderType>FEATURE_GEYSER</NaturalWonderType> 
+			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
+			<AdjacentTilesCareAboutPlotTypes>true</AdjacentTilesCareAboutPlotTypes> 
+			<AdjacentTilesRequireHillsPlusMountains>true</AdjacentTilesRequireHillsPlusMountains> 
+			<RequiredNumberOfAdjacentHillsPlusMountains>3</RequiredNumberOfAdjacentHillsPlusMountains> 
+			<AdjacentTilesAvoidMountain>true</AdjacentTilesAvoidMountain> 
+			<MaximumAllowedAdjacentMountain>4</MaximumAllowedAdjacentMountain> 
+			<AdjacentTilesAvoidDesert>true</AdjacentTilesAvoidDesert> 
+			<MaximumAllowedAdjacentDesert>3</MaximumAllowedAdjacentDesert> 
+			<AdjacentTilesAvoidTundra>true</AdjacentTilesAvoidTundra> 
+			<MaximumAllowedAdjacentTundra>3</MaximumAllowedAdjacentTundra> 
+			<ChangeCoreTileToMountain>true</ChangeCoreTileToMountain> 
+		</Row>
+		<Row> 
+			<ID>7</ID> 
+			<NaturalWonderType>FEATURE_FOUNTAIN_YOUTH</NaturalWonderType> 
+			<OccurrenceFrequency>5</OccurrenceFrequency> 
+			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
+			<ChangeCoreTileToFlatland>true</ChangeCoreTileToFlatland> 
+			<ChangeCoreTileTerrainToPlains>true</ChangeCoreTileTerrainToPlains> 
+		</Row>
+		<Row> 
+			<ID>8</ID> 
+			<NaturalWonderType>FEATURE_POTOSI</NaturalWonderType> 
+			<OccurrenceFrequency>5</OccurrenceFrequency> 
+			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
+			<AdjacentTilesCareAboutPlotTypes>true</AdjacentTilesCareAboutPlotTypes> 
+			<AdjacentTilesRequireHills>true</AdjacentTilesRequireHills> 
+			<RequiredNumberOfAdjacentHills>1</RequiredNumberOfAdjacentHills> 
+			<ChangeCoreTileToMountain>true</ChangeCoreTileToMountain> 
+		</Row>
+		<Row> 
+			<ID>9</ID> 
+			<NaturalWonderType>FEATURE_EL_DORADO</NaturalWonderType> 
+			<OccurrenceFrequency>5</OccurrenceFrequency> 
+			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
+			<AdjacentTilesCareAboutFeatureTypes>true</AdjacentTilesCareAboutFeatureTypes> 
+			<AdjacentTilesRequireJungle>true</AdjacentTilesRequireJungle> 
+			<RequiredNumberOfAdjacentJungle>1</RequiredNumberOfAdjacentJungle> 
+			<ChangeCoreTileToFlatland>true</ChangeCoreTileToFlatland> 
+			<ChangeCoreTileTerrainToPlains>true</ChangeCoreTileTerrainToPlains> 
+		</Row>
+		<Row> 
+			<ID>14</ID> 
+			<NaturalWonderType>FEATURE_SRI_PADA</NaturalWonderType> 
+			<CoreTileCanBeAnyTerrainType>false</CoreTileCanBeAnyTerrainType> 
+			<CoreTileCanBeGrass>true</CoreTileCanBeGrass> 
+			<CoreTileCanBePlains>true</CoreTileCanBePlains> 
+			<AdjacentTilesCareAboutTerrainTypes>true</AdjacentTilesCareAboutTerrainTypes> 
+			<AdjacentTilesAvoidDesert>true</AdjacentTilesAvoidDesert> 
+			<MaximumAllowedAdjacentDesert>0</MaximumAllowedAdjacentDesert> 
+			<AdjacentTilesAvoidTundra>true</AdjacentTilesAvoidTundra> 
+			<MaximumAllowedAdjacentTundra>0</MaximumAllowedAdjacentTundra> 
+			<AdjacentTilesCareAboutFeatureTypes>true</AdjacentTilesCareAboutFeatureTypes> 
+			<AdjacentTilesAvoidMarsh>true</AdjacentTilesAvoidMarsh> 
+			<MaximumAllowedAdjacentMarsh>0</MaximumAllowedAdjacentMarsh> 
+			<ChangeCoreTileToMountain>true</ChangeCoreTileToMountain> 
+		</Row>
+		<Row> 
+			<ID>15</ID> 
+			<NaturalWonderType>FEATURE_MT_SINAI</NaturalWonderType> 
+			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
+			<CoreTileCanBeAnyTerrainType>false</CoreTileCanBeAnyTerrainType> 
+			<CoreTileCanBePlains>true</CoreTileCanBePlains> 
+			<CoreTileCanBeDesert>true</CoreTileCanBeDesert> 
+			<AdjacentTilesCareAboutTerrainTypes>true</AdjacentTilesCareAboutTerrainTypes> 
+			<AdjacentTilesRequireDesert>true</AdjacentTilesRequireDesert> 
+			<RequiredNumberOfAdjacentDesert>3</RequiredNumberOfAdjacentDesert> 
+			<AdjacentTilesAvoidGrass>true</AdjacentTilesAvoidGrass> 
+			<MaximumAllowedAdjacentGrass>0</MaximumAllowedAdjacentGrass> 
+			<AdjacentTilesAvoidTundra>true</AdjacentTilesAvoidTundra> 
+			<MaximumAllowedAdjacentTundra>0</MaximumAllowedAdjacentTundra> 
+			<AdjacentTilesCareAboutFeatureTypes>true</AdjacentTilesCareAboutFeatureTypes> 
+			<AdjacentTilesAvoidMarsh>true</AdjacentTilesAvoidMarsh> 
+			<MaximumAllowedAdjacentMarsh>0</MaximumAllowedAdjacentMarsh> 
+			<ChangeCoreTileToMountain>true</ChangeCoreTileToMountain> 
+		</Row>
+		<Row> 
+			<ID>16</ID> 
+			<NaturalWonderType>FEATURE_MT_KAILASH</NaturalWonderType> 
+			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
+			<CoreTileCanBeAnyTerrainType>false</CoreTileCanBeAnyTerrainType> 
+			<CoreTileCanBeGrass>true</CoreTileCanBeGrass> 
+			<CoreTileCanBePlains>true</CoreTileCanBePlains> 
+			<AdjacentTilesRequireHillsPlusMountains>true</AdjacentTilesRequireHillsPlusMountains> 
+			<RequiredNumberOfAdjacentHillsPlusMountains>4</RequiredNumberOfAdjacentHillsPlusMountains> 
+			<AdjacentTilesCareAboutTerrainTypes>true</AdjacentTilesCareAboutTerrainTypes> 
+			<AdjacentTilesAvoidDesert>true</AdjacentTilesAvoidDesert> 
+			<MaximumAllowedAdjacentDesert>1</MaximumAllowedAdjacentDesert> 
+			<AdjacentTilesCareAboutFeatureTypes>true</AdjacentTilesCareAboutFeatureTypes> 
+			<AdjacentTilesAvoidMarsh>true</AdjacentTilesAvoidMarsh> 
+			<MaximumAllowedAdjacentMarsh>0</MaximumAllowedAdjacentMarsh> 
+			<ChangeCoreTileToMountain>true</ChangeCoreTileToMountain> 
+		</Row>
+		<Row> 
+			<ID>17</ID> 
+			<NaturalWonderType>FEATURE_ULURU</NaturalWonderType> 
+			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
+			<CoreTileCanBeAnyTerrainType>false</CoreTileCanBeAnyTerrainType> 
+			<CoreTileCanBePlains>true</CoreTileCanBePlains> 
+			<CoreTileCanBeDesert>true</CoreTileCanBeDesert> 
+			<AdjacentTilesCareAboutTerrainTypes>true</AdjacentTilesCareAboutTerrainTypes> 
+			<AdjacentTilesRequirePlains>true</AdjacentTilesRequirePlains> 
+			<RequiredNumberOfAdjacentPlains>3</RequiredNumberOfAdjacentPlains> 
+			<AdjacentTilesAvoidGrass>true</AdjacentTilesAvoidGrass> 
+			<MaximumAllowedAdjacentGrass>0</MaximumAllowedAdjacentGrass> 
+			<AdjacentTilesAvoidTundra>true</AdjacentTilesAvoidTundra> 
+			<MaximumAllowedAdjacentTundra>0</MaximumAllowedAdjacentTundra> 
+			<AdjacentTilesCareAboutFeatureTypes>true</AdjacentTilesCareAboutFeatureTypes> 
+			<AdjacentTilesAvoidMarsh>true</AdjacentTilesAvoidMarsh> 
+			<MaximumAllowedAdjacentMarsh>0</MaximumAllowedAdjacentMarsh> 
+			<ChangeCoreTileToMountain>true</ChangeCoreTileToMountain> 
+		</Row>
+		<Row> 
+			<ID>18</ID> 
+			<NaturalWonderType>FEATURE_LAKE_VICTORIA</NaturalWonderType> 
+			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
+			<ChangeCoreTileToFlatland>true</ChangeCoreTileToFlatland> 
+			<ChangeCoreTileTerrainToPlains>true</ChangeCoreTileTerrainToPlains> 
+		</Row>
+		<Row> 
+			<ID>19</ID> 
+			<NaturalWonderType>FEATURE_KILIMANJARO</NaturalWonderType> 
+			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
+			<CoreTileCanBeAnyTerrainType>false</CoreTileCanBeAnyTerrainType> 
+			<CoreTileCanBeGrass>true</CoreTileCanBeGrass> 
+			<CoreTileCanBePlains>true</CoreTileCanBePlains> 
+			<AdjacentTilesCareAboutPlotTypes>true</AdjacentTilesCareAboutPlotTypes> 
+			<AdjacentTilesRequireHills>true</AdjacentTilesRequireHills> 
+			<RequiredNumberOfAdjacentHills>2</RequiredNumberOfAdjacentHills> 
+			<AdjacentTilesAvoidMountain>true</AdjacentTilesAvoidMountain> 
+			<MaximumAllowedAdjacentMountain>2</MaximumAllowedAdjacentMountain> 
+			<ChangeCoreTileToMountain>true</ChangeCoreTileToMountain> 
+		</Row>
+		<Row> 
+			<ID>20</ID> 
+			<NaturalWonderType>FEATURE_SOLOMONS_MINES</NaturalWonderType> 
+			<OccurrenceFrequency>4</OccurrenceFrequency> 
+			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
+			<AdjacentTilesCareAboutPlotTypes>true</AdjacentTilesCareAboutPlotTypes> 
+			<AdjacentTilesAvoidMountain>true</AdjacentTilesAvoidMountain> 
+			<MaximumAllowedAdjacentMountain>2</MaximumAllowedAdjacentMountain> 
+			<ChangeCoreTileToFlatland>true</ChangeCoreTileToFlatland> 
+			<ChangeCoreTileTerrainToPlains>true</ChangeCoreTileTerrainToPlains> 
+		</Row>
+	</Natural_Wonder_Placement> 
+
+	<Table name="Regions">
+		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text"  unique="true" notnull="true" />
+		<Column name="Description" type="text"  />
+	</Table> 
+	<Regions>
+		<Delete />
+
+		<Row> 
+			<ID>0</ID> 
+			<Type>REGION_UNDEFINED</Type> 
+			<Description>TXT_KEY_REGION_UNDEFINED</Description> 
+		</Row>
+		<Row> 
+			<ID>1</ID> 
+			<Type>REGION_TUNDRA</Type> 
+			<Description>TXT_KEY_REGION_TUNDRA</Description> 
+		</Row>
+		<Row> 
+			<ID>2</ID> 
+			<Type>REGION_JUNGLE</Type> 
+			<Description>TXT_KEY_REGION_JUNGLE</Description> 
+		</Row>
+		<Row> 
+			<ID>3</ID> 
+			<Type>REGION_FOREST</Type> 
+			<Description>TXT_KEY_REGION_FOREST</Description> 
+		</Row>
+		<Row> 
+			<ID>4</ID> 
+			<Type>REGION_DESERT</Type> 
+			<Description>TXT_KEY_REGION_DESERT</Description> 
+		</Row>
+		<Row> 
+			<ID>5</ID> 
+			<Type>REGION_HILLS</Type> 
+			<Description>TXT_KEY_REGION_HILLS</Description> 
+		</Row>
+		<Row> 
+			<ID>6</ID> 
+			<Type>REGION_PLAINS</Type> 
+			<Description>TXT_KEY_REGION_PLAINS</Description> 
+		</Row>
+		<Row> 
+			<ID>7</ID> 
+			<Type>REGION_GRASS</Type> 
+			<Description>TXT_KEY_REGION_GRASS</Description> 
+		</Row>
+		<Row> 
+			<ID>8</ID> 
+			<Type>REGION_HYBRID</Type> 
+			<Description>TXT_KEY_REGION_HYBRID</Description> 
+		</Row>
+		<Row> 
+			<ID>9</ID> 
+			<Type>REGION_WETLANDS</Type> 
+			<Description>WetLands Region Type</Description> 
+		</Row>
+	</Regions> 
+
+	<Table name="SeaLevels">
+		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text"  unique="true" notnull="true" />
+		<Column name="Description" type="text"  />
+		<Column name="SeaLevelChange" type="integer"  notnull="true" />
+	</Table> 
+	<SeaLevels>
+		<Delete />
+
+		<Row> 
+			<ID>0</ID> 
+			<Type>SEALEVEL_LOW</Type> 
+			<Description>TXT_KEY_SEALEVEL_LOW</Description> 
+			<SeaLevelChange>-8</SeaLevelChange> 
+		</Row>
+		<Row> 
+			<ID>1</ID> 
+			<Type>SEALEVEL_MEDIUM</Type> 
+			<Description>TXT_KEY_SEALEVEL_MEDIUM</Description> 
+			<SeaLevelChange>0</SeaLevelChange> 
+		</Row>
+		<Row> 
+			<ID>2</ID> 
+			<Type>SEALEVEL_HIGH</Type> 
+			<Description>TXT_KEY_SEALEVEL_HIGH</Description> 
+			<SeaLevelChange>6</SeaLevelChange> 
+		</Row>
+	</SeaLevels> 
+
+	<Table name="Terrain_HillsYieldChanges">
+		<Column name="TerrainType" type="text"  />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  default="0"/>
+	</Table> 
+	<Terrain_HillsYieldChanges>
+		<Delete />
+
+		<Row> 
+			<TerrainType>TERRAIN_GRASS</TerrainType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>-2</Yield> 
+		</Row>
+		<Row> 
+			<TerrainType>TERRAIN_GRASS</TerrainType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TerrainType>TERRAIN_PLAINS</TerrainType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>-1</Yield> 
+		</Row>
+		<Row> 
+			<TerrainType>TERRAIN_PLAINS</TerrainType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TerrainType>TERRAIN_DESERT</TerrainType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TerrainType>TERRAIN_TUNDRA</TerrainType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>-1</Yield> 
+		</Row>
+		<Row> 
+			<TerrainType>TERRAIN_TUNDRA</TerrainType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+	</Terrain_HillsYieldChanges> 
+
+	<Table name="Terrain_RiverYieldChanges">
+		<Column name="TerrainType" type="text"  />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  default="0"/>
+	</Table> 
+	<Terrain_RiverYieldChanges>
+		<Delete />
+
+	</Terrain_RiverYieldChanges> 
+
+	<Table name="Terrain_Yields">
+		<Column name="TerrainType" type="text"  />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  default="0"/>
+	</Table> 
+	<Terrain_Yields>
+		<Delete />
+
+		<Row> 
+			<TerrainType>TERRAIN_GRASS</TerrainType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TerrainType>TERRAIN_PLAINS</TerrainType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TerrainType>TERRAIN_PLAINS</TerrainType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TerrainType>TERRAIN_TUNDRA</TerrainType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TerrainType>TERRAIN_COAST</TerrainType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TerrainType>TERRAIN_OCEAN</TerrainType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+	</Terrain_Yields> 
+
+	<Table name="Terrains">
+		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text"  unique="true" notnull="true" />
+		<Column name="Description" type="text"  />
+		<Column name="Civilopedia" type="text"  />
+		<Column name="ArtDefineTag" type="text"  />
+		<Column name="Water" type="boolean"  default="false"/>
+		<Column name="Impassable" type="boolean"  default="false"/>
+		<Column name="Found" type="boolean"  default="false"/>
+		<Column name="FoundCoast" type="boolean"  default="false"/>
+		<Column name="FoundFreshWater" type="boolean"  default="false"/>
+		<Column name="Movement" type="integer"  default="1"/>
+		<Column name="SeeFrom" type="integer"  default="1"/>
+		<Column name="SeeThrough" type="integer"  default="1"/>
+		<Column name="BuildModifier" type="integer"  default="0"/>
+		<Column name="Defense" type="integer"  default="0"/>
+		<Column name="InfluenceCost" type="integer"  default="0"/>
+		<Column name="Button" type="text"  />
+		<Column name="WorldSoundscapeAudioScript" type="text"  />
+		<Column name="GraphicalOnly" type="boolean"  default="false"/>
+		<Column name="PortraitIndex" type="integer"  default="-1"/>
+		<Column name="EffectTypeTag" type="text"  />
+		<Column name="IconAtlas" type="text"  default="NULL"/>
+	</Table> 
+	<Terrains>
+		<Delete />
+
+		<Row> 
+			<ID>0</ID> 
+			<Type>TERRAIN_GRASS</Type> 
+			<Description>TXT_KEY_TERRAIN_GRASS</Description> 
+			<Civilopedia>TXT_KEY_CIV5_TERRAIN_GRASSLAND_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_TERRAIN_GRASS</ArtDefineTag> 
+			<Found>true</Found> 
+			<InfluenceCost>1</InfluenceCost> 
+			<Button>Art/Interface\Buttons\WorldBuilder\Terrain_Grass.dds</Button> 
+			<WorldSoundscapeAudioScript>ASSS_AMBIENCE_GRASSLANDS</WorldSoundscapeAudioScript> 
+			<PortraitIndex>4</PortraitIndex> 
+			<EffectTypeTag>DIRT</EffectTypeTag> 
+			<IconAtlas>TERRAIN_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>1</ID> 
+			<Type>TERRAIN_PLAINS</Type> 
+			<Description>TXT_KEY_TERRAIN_PLAINS</Description> 
+			<Civilopedia>TXT_KEY_CIV5_TERRAIN_PLAINS_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_TERRAIN_PLAINS</ArtDefineTag> 
+			<Found>true</Found> 
+			<InfluenceCost>1</InfluenceCost> 
+			<Button>Art/Interface\Buttons\WorldBuilder\Terrain_Plains.dds</Button> 
+			<WorldSoundscapeAudioScript>ASSS_AMBIENCE_GRASSLANDS</WorldSoundscapeAudioScript> 
+			<PortraitIndex>12</PortraitIndex> 
+			<EffectTypeTag>DIRT</EffectTypeTag> 
+			<IconAtlas>TERRAIN_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>2</ID> 
+			<Type>TERRAIN_DESERT</Type> 
+			<Description>TXT_KEY_TERRAIN_DESERT</Description> 
+			<Civilopedia>TXT_KEY_CIV5_TERRAIN_DESERT_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_TERRAIN_DESERT</ArtDefineTag> 
+			<Found>true</Found> 
+			<InfluenceCost>2</InfluenceCost> 
+			<Button>Art/Interface\Buttons\WorldBuilder\Terrain_Desert.dds</Button> 
+			<WorldSoundscapeAudioScript>ASSS_AMBIENCE_DESERT</WorldSoundscapeAudioScript> 
+			<PortraitIndex>1</PortraitIndex> 
+			<EffectTypeTag>SAND</EffectTypeTag> 
+			<IconAtlas>TERRAIN_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>3</ID> 
+			<Type>TERRAIN_TUNDRA</Type> 
+			<Description>TXT_KEY_TERRAIN_TUNDRA</Description> 
+			<Civilopedia>TXT_KEY_CIV5_TERRAIN_TUNDRA_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_TERRAIN_TUNDRA</ArtDefineTag> 
+			<Found>true</Found> 
+			<InfluenceCost>2</InfluenceCost> 
+			<Button>Art/Interface\Buttons\WorldBuilder\Terrain_Tundra.dds</Button> 
+			<WorldSoundscapeAudioScript>ASSS_AMBIENCE_TUNDRA</WorldSoundscapeAudioScript> 
+			<PortraitIndex>16</PortraitIndex> 
+			<EffectTypeTag>DIRT</EffectTypeTag> 
+			<IconAtlas>TERRAIN_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>4</ID> 
+			<Type>TERRAIN_SNOW</Type> 
+			<Description>TXT_KEY_TERRAIN_SNOW</Description> 
+			<Civilopedia>TXT_KEY_CIV5_TERRAIN_SNOW_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_TERRAIN_SNOW</ArtDefineTag> 
+			<Found>true</Found> 
+			<InfluenceCost>2</InfluenceCost> 
+			<Button>Art/Interface\Buttons\WorldBuilder\Terrain_Ice.dds</Button> 
+			<WorldSoundscapeAudioScript>ASSS_AMBIENCE_TUNDRA</WorldSoundscapeAudioScript> 
+			<PortraitIndex>15</PortraitIndex> 
+			<EffectTypeTag>SNOW</EffectTypeTag> 
+			<IconAtlas>TERRAIN_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>5</ID> 
+			<Type>TERRAIN_COAST</Type> 
+			<Description>TXT_KEY_TERRAIN_COAST</Description> 
+			<Civilopedia>TXT_KEY_CIV5_TERRAIN_COAST_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_TERRAIN_COAST</ArtDefineTag> 
+			<Water>true</Water> 
+			<SeeFrom>0</SeeFrom> 
+			<SeeThrough>0</SeeThrough> 
+			<InfluenceCost>2</InfluenceCost> 
+			<Button>Art/Interface\Buttons\WorldBuilder\Terrain_Coast.dds</Button> 
+			<WorldSoundscapeAudioScript>ASSS_AMBIENCE_COAST</WorldSoundscapeAudioScript> 
+			<PortraitIndex>14</PortraitIndex> 
+			<EffectTypeTag>WATER</EffectTypeTag> 
+			<IconAtlas>TERRAIN_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>6</ID> 
+			<Type>TERRAIN_OCEAN</Type> 
+			<Description>TXT_KEY_TERRAIN_OCEAN</Description> 
+			<Civilopedia>TXT_KEY_CIV5_TERRAIN_OCEAN_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_TERRAIN_OCEAN</ArtDefineTag> 
+			<Water>true</Water> 
+			<SeeFrom>0</SeeFrom> 
+			<SeeThrough>0</SeeThrough> 
+			<InfluenceCost>3</InfluenceCost> 
+			<Button>Art/Interface\Buttons\WorldBuilder\Terrain_Ocean.dds</Button> 
+			<WorldSoundscapeAudioScript>ASSS_AMBIENCE_DEEP_OCEAN</WorldSoundscapeAudioScript> 
+			<PortraitIndex>11</PortraitIndex> 
+			<EffectTypeTag>WATER</EffectTypeTag> 
+			<IconAtlas>TERRAIN_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>7</ID> 
+			<Type>TERRAIN_MOUNTAIN</Type> 
+			<Description>TXT_KEY_TERRAIN_MOUNTAIN</Description> 
+			<Civilopedia>TXT_KEY_CIV5_SPECIALTERRAIN_MOUNTAINS_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_TERRAIN_MOUNTAIN</ArtDefineTag> 
+			<Water>true</Water> 
+			<SeeFrom>0</SeeFrom> 
+			<SeeThrough>0</SeeThrough> 
+			<Button>Art/Interface\Buttons\WorldBuilder\Terrain_Mountain.dds</Button> 
+			<WorldSoundscapeAudioScript>ASSS_AMBIENCE_GRASSLANDS</WorldSoundscapeAudioScript> 
+			<GraphicalOnly>true</GraphicalOnly> 
+			<PortraitIndex>9</PortraitIndex> 
+			<EffectTypeTag>DIRT</EffectTypeTag> 
+			<IconAtlas>TERRAIN_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>8</ID> 
+			<Type>TERRAIN_HILL</Type> 
+			<Description>TXT_KEY_TERRAIN_HILL</Description> 
+			<Civilopedia>TXT_KEY_CIV5_SPECIALTERRAIN_HILLS_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_TERRAIN_HILL</ArtDefineTag> 
+			<Water>true</Water> 
+			<SeeFrom>0</SeeFrom> 
+			<SeeThrough>0</SeeThrough> 
+			<Button>Art/Interface\Buttons\WorldBuilder\Terrain_Hill.dds</Button> 
+			<WorldSoundscapeAudioScript>ASSS_AMBIENCE_GRASSLANDS</WorldSoundscapeAudioScript> 
+			<GraphicalOnly>true</GraphicalOnly> 
+			<PortraitIndex>5</PortraitIndex> 
+			<EffectTypeTag>DIRT</EffectTypeTag> 
+			<IconAtlas>TERRAIN_ATLAS</IconAtlas> 
+		</Row>
+	</Terrains> 
+
+	<Table name="Worlds">
+		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text"  unique="true" notnull="true" />
+		<Column name="Description" type="text"  />
+		<Column name="Help" type="text"  />
+		<Column name="DefaultPlayers" type="integer"  />
+		<Column name="DefaultMinorCivs" type="integer"  />
+		<Column name="FogTilesPerBarbarianCamp" type="integer"  />
+		<Column name="NumNaturalWonders" type="integer"  />
+		<Column name="UnitNameModifier" type="integer"  />
+		<Column name="TargetNumCities" type="integer"  />
+		<Column name="NumFreeBuildingResources" type="integer"  />
+		<Column name="BuildingClassPrereqModifier" type="integer"  />
+		<Column name="MaxConscriptModifier" type="integer"  />
+		<Column name="GridWidth" type="integer"  />
+		<Column name="GridHeight" type="integer"  />
+		<Column name="MaxActiveReligions" type="integer"  />
+		<Column name="TerrainGrainChange" type="integer"  />
+		<Column name="FeatureGrainChange" type="integer"  />
+		<Column name="ResearchPercent" type="integer"  />
+		<Column name="NumCitiesUnhappinessPercent" type="integer"  />
+		<Column name="NumCitiesPolicyCostMod" type="integer"  />
+		<Column name="NumCitiesTechCostMod" type="integer"  />
+		<Column name="AdvancedStartPointsMod" type="integer"  />
+		<Column name="EstimatedNumCities" type="integer"  />
+		<Column name="PortraitIndex" type="integer"  default="-1"/>
+		<Column name="IconAtlas" type="text"  default="NULL"/>
+	</Table> 
+	<Worlds>
+		<Delete />
+
+		<Row> 
+			<ID>0</ID> 
+			<Type>WORLDSIZE_DUEL</Type> 
+			<Description>TXT_KEY_WORLD_DUEL</Description> 
+			<Help>TXT_KEY_WORLD_DUEL_HELP</Help> 
+			<DefaultPlayers>2</DefaultPlayers> 
+			<DefaultMinorCivs>4</DefaultMinorCivs> 
+			<FogTilesPerBarbarianCamp>13</FogTilesPerBarbarianCamp> 
+			<NumNaturalWonders>2</NumNaturalWonders> 
+			<UnitNameModifier>50</UnitNameModifier> 
+			<TargetNumCities>4</TargetNumCities> 
+			<NumFreeBuildingResources>1</NumFreeBuildingResources> 
+			<BuildingClassPrereqModifier>0</BuildingClassPrereqModifier> 
+			<MaxConscriptModifier>-50</MaxConscriptModifier> 
+			<GridWidth>40</GridWidth> 
+			<GridHeight>24</GridHeight> 
+			<MaxActiveReligions>2</MaxActiveReligions> 
+			<TerrainGrainChange>-1</TerrainGrainChange> 
+			<FeatureGrainChange>-1</FeatureGrainChange> 
+			<ResearchPercent>100</ResearchPercent> 
+			<NumCitiesUnhappinessPercent>100</NumCitiesUnhappinessPercent> 
+			<NumCitiesPolicyCostMod>10</NumCitiesPolicyCostMod> 
+			<NumCitiesTechCostMod>5</NumCitiesTechCostMod> 
+			<AdvancedStartPointsMod>80</AdvancedStartPointsMod> 
+			<EstimatedNumCities>13</EstimatedNumCities> 
+			<PortraitIndex>0</PortraitIndex> 
+			<IconAtlas>WORLDSIZE_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>1</ID> 
+			<Type>WORLDSIZE_TINY</Type> 
+			<Description>TXT_KEY_WORLD_TINY</Description> 
+			<Help>TXT_KEY_WORLD_TINY_HELP</Help> 
+			<DefaultPlayers>4</DefaultPlayers> 
+			<DefaultMinorCivs>8</DefaultMinorCivs> 
+			<FogTilesPerBarbarianCamp>18</FogTilesPerBarbarianCamp> 
+			<NumNaturalWonders>3</NumNaturalWonders> 
+			<UnitNameModifier>40</UnitNameModifier> 
+			<TargetNumCities>4</TargetNumCities> 
+			<NumFreeBuildingResources>1</NumFreeBuildingResources> 
+			<BuildingClassPrereqModifier>0</BuildingClassPrereqModifier> 
+			<MaxConscriptModifier>-25</MaxConscriptModifier> 
+			<GridWidth>56</GridWidth> 
+			<GridHeight>36</GridHeight> 
+			<MaxActiveReligions>3</MaxActiveReligions> 
+			<TerrainGrainChange>-1</TerrainGrainChange> 
+			<FeatureGrainChange>-1</FeatureGrainChange> 
+			<ResearchPercent>100</ResearchPercent> 
+			<NumCitiesUnhappinessPercent>100</NumCitiesUnhappinessPercent> 
+			<NumCitiesPolicyCostMod>10</NumCitiesPolicyCostMod> 
+			<NumCitiesTechCostMod>5</NumCitiesTechCostMod> 
+			<AdvancedStartPointsMod>85</AdvancedStartPointsMod> 
+			<EstimatedNumCities>26</EstimatedNumCities> 
+			<PortraitIndex>1</PortraitIndex> 
+			<IconAtlas>WORLDSIZE_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>2</ID> 
+			<Type>WORLDSIZE_SMALL</Type> 
+			<Description>TXT_KEY_WORLD_SMALL</Description> 
+			<Help>TXT_KEY_WORLD_SMALL_HELP</Help> 
+			<DefaultPlayers>6</DefaultPlayers> 
+			<DefaultMinorCivs>12</DefaultMinorCivs> 
+			<FogTilesPerBarbarianCamp>23</FogTilesPerBarbarianCamp> 
+			<NumNaturalWonders>3</NumNaturalWonders> 
+			<UnitNameModifier>30</UnitNameModifier> 
+			<TargetNumCities>5</TargetNumCities> 
+			<NumFreeBuildingResources>3</NumFreeBuildingResources> 
+			<BuildingClassPrereqModifier>25</BuildingClassPrereqModifier> 
+			<MaxConscriptModifier>0</MaxConscriptModifier> 
+			<GridWidth>66</GridWidth> 
+			<GridHeight>42</GridHeight> 
+			<MaxActiveReligions>4</MaxActiveReligions> 
+			<TerrainGrainChange>0</TerrainGrainChange> 
+			<FeatureGrainChange>0</FeatureGrainChange> 
+			<ResearchPercent>100</ResearchPercent> 
+			<NumCitiesUnhappinessPercent>100</NumCitiesUnhappinessPercent> 
+			<NumCitiesPolicyCostMod>10</NumCitiesPolicyCostMod> 
+			<NumCitiesTechCostMod>5</NumCitiesTechCostMod> 
+			<AdvancedStartPointsMod>90</AdvancedStartPointsMod> 
+			<EstimatedNumCities>39</EstimatedNumCities> 
+			<PortraitIndex>2</PortraitIndex> 
+			<IconAtlas>WORLDSIZE_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>3</ID> 
+			<Type>WORLDSIZE_STANDARD</Type> 
+			<Description>TXT_KEY_WORLD_STANDARD</Description> 
+			<Help>TXT_KEY_WORLD_STANDARD_HELP</Help> 
+			<DefaultPlayers>8</DefaultPlayers> 
+			<DefaultMinorCivs>16</DefaultMinorCivs> 
+			<FogTilesPerBarbarianCamp>27</FogTilesPerBarbarianCamp> 
+			<NumNaturalWonders>4</NumNaturalWonders> 
+			<UnitNameModifier>20</UnitNameModifier> 
+			<TargetNumCities>5</TargetNumCities> 
+			<NumFreeBuildingResources>5</NumFreeBuildingResources> 
+			<BuildingClassPrereqModifier>50</BuildingClassPrereqModifier> 
+			<MaxConscriptModifier>25</MaxConscriptModifier> 
+			<GridWidth>80</GridWidth> 
+			<GridHeight>52</GridHeight> 
+			<MaxActiveReligions>5</MaxActiveReligions> 
+			<TerrainGrainChange>0</TerrainGrainChange> 
+			<FeatureGrainChange>0</FeatureGrainChange> 
+			<ResearchPercent>110</ResearchPercent> 
+			<NumCitiesUnhappinessPercent>100</NumCitiesUnhappinessPercent> 
+			<NumCitiesPolicyCostMod>10</NumCitiesPolicyCostMod> 
+			<NumCitiesTechCostMod>5</NumCitiesTechCostMod> 
+			<AdvancedStartPointsMod>100</AdvancedStartPointsMod> 
+			<EstimatedNumCities>52</EstimatedNumCities> 
+			<PortraitIndex>3</PortraitIndex> 
+			<IconAtlas>WORLDSIZE_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>4</ID> 
+			<Type>WORLDSIZE_LARGE</Type> 
+			<Description>TXT_KEY_WORLD_LARGE</Description> 
+			<Help>TXT_KEY_WORLD_LARGE_HELP</Help> 
+			<DefaultPlayers>10</DefaultPlayers> 
+			<DefaultMinorCivs>20</DefaultMinorCivs> 
+			<FogTilesPerBarbarianCamp>30</FogTilesPerBarbarianCamp> 
+			<NumNaturalWonders>6</NumNaturalWonders> 
+			<UnitNameModifier>10</UnitNameModifier> 
+			<TargetNumCities>6</TargetNumCities> 
+			<NumFreeBuildingResources>6</NumFreeBuildingResources> 
+			<BuildingClassPrereqModifier>75</BuildingClassPrereqModifier> 
+			<MaxConscriptModifier>50</MaxConscriptModifier> 
+			<GridWidth>104</GridWidth> 
+			<GridHeight>64</GridHeight> 
+			<MaxActiveReligions>6</MaxActiveReligions> 
+			<TerrainGrainChange>1</TerrainGrainChange> 
+			<FeatureGrainChange>1</FeatureGrainChange> 
+			<ResearchPercent>120</ResearchPercent> 
+			<NumCitiesUnhappinessPercent>80</NumCitiesUnhappinessPercent> 
+			<NumCitiesPolicyCostMod>7.5</NumCitiesPolicyCostMod> 
+			<NumCitiesTechCostMod>3.75</NumCitiesTechCostMod> 
+			<AdvancedStartPointsMod>110</AdvancedStartPointsMod> 
+			<EstimatedNumCities>80</EstimatedNumCities> 
+			<PortraitIndex>4</PortraitIndex> 
+			<IconAtlas>WORLDSIZE_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>5</ID> 
+			<Type>WORLDSIZE_HUGE</Type> 
+			<Description>TXT_KEY_WORLD_HUGE</Description> 
+			<Help>TXT_KEY_WORLD_HUGE_HELP</Help> 
+			<DefaultPlayers>12</DefaultPlayers> 
+			<DefaultMinorCivs>24</DefaultMinorCivs> 
+			<FogTilesPerBarbarianCamp>35</FogTilesPerBarbarianCamp> 
+			<NumNaturalWonders>7</NumNaturalWonders> 
+			<UnitNameModifier>0</UnitNameModifier> 
+			<TargetNumCities>6</TargetNumCities> 
+			<NumFreeBuildingResources>7</NumFreeBuildingResources> 
+			<BuildingClassPrereqModifier>100</BuildingClassPrereqModifier> 
+			<MaxConscriptModifier>75</MaxConscriptModifier> 
+			<GridWidth>128</GridWidth> 
+			<GridHeight>80</GridHeight> 
+			<MaxActiveReligions>7</MaxActiveReligions> 
+			<TerrainGrainChange>1</TerrainGrainChange> 
+			<FeatureGrainChange>1</FeatureGrainChange> 
+			<ResearchPercent>130</ResearchPercent> 
+			<NumCitiesUnhappinessPercent>60</NumCitiesUnhappinessPercent> 
+			<NumCitiesPolicyCostMod>5</NumCitiesPolicyCostMod> 
+			<NumCitiesTechCostMod>2.5</NumCitiesTechCostMod> 
+			<AdvancedStartPointsMod>120</AdvancedStartPointsMod> 
+			<EstimatedNumCities>132</EstimatedNumCities> 
+			<PortraitIndex>5</PortraitIndex> 
+			<IconAtlas>WORLDSIZE_ATLAS</IconAtlas> 
+		</Row>
+	</Worlds>
+</GameData>

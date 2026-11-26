@@ -1,0 +1,5194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+
+	<Table name="Policy_TradeRouteYieldModifiers">
+		<Column name="PolicyType" type="text" reference="Policies(Type)" />
+		<Column name="TradeConnectionType" type="text" reference="TradeConnections(Type)" />
+		<Column name="DomainType" type="text" reference="Domains(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="YieldModifier" type="integer" notnull="true" />
+	</Table> 
+	<Policy_TradeRouteYieldModifiers>
+		<Delete />
+		<Row>
+			<PolicyType>POLICY_IRON_CURTAIN</PolicyType>
+			<TradeConnectionType>TRADE_CONNECTION_FOOD</TradeConnectionType>
+			<DomainType>DOMAIN_LAND</DomainType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldModifier>200</YieldModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_IRON_CURTAIN</PolicyType>
+			<TradeConnectionType>TRADE_CONNECTION_FOOD</TradeConnectionType>
+			<DomainType>DOMAIN_SEA</DomainType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldModifier>200</YieldModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_IRON_CURTAIN</PolicyType>
+			<TradeConnectionType>TRADE_CONNECTION_PRODUCTION</TradeConnectionType>
+			<DomainType>DOMAIN_LAND</DomainType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldModifier>200</YieldModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_IRON_CURTAIN</PolicyType>
+			<TradeConnectionType>TRADE_CONNECTION_PRODUCTION</TradeConnectionType>
+			<DomainType>DOMAIN_SEA</DomainType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldModifier>200</YieldModifier>
+		</Row>
+	</Policy_TradeRouteYieldModifiers>
+
+	<Table name="Policy_TradeRouteYieldChanges">
+		<Column name="PolicyType" type="text" reference="Policies(Type)" />
+		<Column name="TradeConnectionType" type="text" reference="TradeConnections(Type)" />
+		<Column name="DomainType" type="text" reference="Domains(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="YieldTimes100" type="integer" notnull="true" />
+		<Column name="CityStateOnly" type="boolean" default="false" />
+	</Table> 
+	<!-- if CityStateOnly is true, then TradeConnectionType can be left alone as INTERNATIONAL is assumed, it doesnt play well with the Tooltip if you leave it out though. -->
+	<Policy_TradeRouteYieldChanges>
+		<Delete />
+		<Row>
+			<PolicyType>POLICY_MERCHANT_CONFEDERACY</PolicyType>
+			<TradeConnectionType>TRADE_CONNECTION_INTERNATIONAL</TradeConnectionType>
+			<DomainType>DOMAIN_LAND</DomainType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldTimes100>200</YieldTimes100>
+			<CityStateOnly>true</CityStateOnly>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MERCHANT_CONFEDERACY</PolicyType>
+			<TradeConnectionType>TRADE_CONNECTION_INTERNATIONAL</TradeConnectionType>
+			<DomainType>DOMAIN_LAND</DomainType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldTimes100>200</YieldTimes100>
+			<CityStateOnly>true</CityStateOnly>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MERCHANT_CONFEDERACY</PolicyType>
+			<TradeConnectionType>TRADE_CONNECTION_INTERNATIONAL</TradeConnectionType>
+			<DomainType>DOMAIN_SEA</DomainType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldTimes100>200</YieldTimes100>
+			<CityStateOnly>true</CityStateOnly>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MERCHANT_CONFEDERACY</PolicyType>
+			<TradeConnectionType>TRADE_CONNECTION_INTERNATIONAL</TradeConnectionType>
+			<DomainType>DOMAIN_SEA</DomainType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldTimes100>200</YieldTimes100>
+			<CityStateOnly>true</CityStateOnly>
+		</Row>
+	</Policy_TradeRouteYieldChanges>
+
+	<Table name="Policy_GreatPersonImprovement_Adjacency_YieldBonus">
+		<Column name="PolicyType" type="text" reference="Policies(Type)" />
+		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" />
+	</Table>
+	<Policy_GreatPersonImprovement_Adjacency_YieldBonus>
+		<Delete />
+		
+		<Row>
+			<PolicyType>POLICY_NEW_DEAL</PolicyType>
+			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_NEW_DEAL</PolicyType>
+			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_NEW_DEAL</PolicyType>
+			<ImprovementType>IMPROVEMENT_DOCK</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_NEW_DEAL</PolicyType>
+			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_NEW_DEAL</PolicyType>
+			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_NEW_DEAL</PolicyType>
+			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+	</Policy_GreatPersonImprovement_Adjacency_YieldBonus>
+
+	<Table name="Policy_TerrainYieldChanges">
+		<Column name="PolicyType" type="text" reference="Policies(Type)" />
+		<Column name="TerrainType" type="text" reference="Terrains(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="YieldChange" type="integer" />
+		<Column name="Unimproved" type="boolean" default="false" />
+		<Column name="NoResource" type="boolean" default="false" />
+		<Column name="ExcludeLakes" type="boolean" default="false" />
+	</Table>
+	<Policy_TerrainYieldChanges>
+		<Delete />
+		<Row>
+			<PolicyType>POLICY_TREASURE_FLEETS</PolicyType>
+			<TerrainType>TERRAIN_COAST</TerrainType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>1</YieldChange>
+			<Unimproved>true</Unimproved>
+			<NoResource>true</NoResource>
+			<ExcludeLakes>true</ExcludeLakes>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_TREASURE_FLEETS</PolicyType>
+			<TerrainType>TERRAIN_COAST</TerrainType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+			<Unimproved>true</Unimproved>
+			<NoResource>true</NoResource>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_TREASURE_FLEETS</PolicyType>
+			<TerrainType>TERRAIN_OCEAN</TerrainType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+			<Unimproved>true</Unimproved>
+			<NoResource>true</NoResource>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_TREASURE_FLEETS</PolicyType>
+			<TerrainType>TERRAIN_OCEAN</TerrainType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>1</YieldChange>
+			<Unimproved>true</Unimproved>
+			<NoResource>true</NoResource>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType>
+			<TerrainType>TERRAIN_OCEAN</TerrainType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>1</YieldChange>
+			<Unimproved>true</Unimproved>
+			<NoResource>true</NoResource>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType>
+			<TerrainType>TERRAIN_COAST</TerrainType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>1</YieldChange>
+			<Unimproved>true</Unimproved>
+			<NoResource>true</NoResource>
+		</Row>
+	
+	</Policy_TerrainYieldChanges>
+
+	<Table name="Policy_FeatureYieldChanges">
+		<Column name="PolicyType" type="text" reference="Policies(Type)" />
+		<Column name="FeatureType" type="text" reference="Features(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="YieldChange" type="integer" />
+		<Column name="Unimproved" type="boolean" default="false" />
+		<Column name="NoResource" type="boolean" default="false" />
+	</Table>
+	<Policy_FeatureYieldChanges>
+		<Delete />
+
+	</Policy_FeatureYieldChanges> 
+
+	<Table name="Policies">
+		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text"  unique="true" notnull="true" />
+		<Column name="Description" type="text"  default="write a bug on this"/>
+		<Column name="Civilopedia" type="text"  />
+		<Column name="Strategy" type="text"  />
+		<Column name="Help" type="text"  />
+		<Column name="PolicyBranchType" type="text"  default="NULL"/>
+		<Column name="NumExtraBranches" type="integer"  default="0"/>
+		<Column name="CultureCost" type="integer"  default="0"/> <!-- Does Nothing -->
+		<Column name="GridX" type="integer"  default="0"/>
+		<Column name="GridY" type="integer"  default="0"/>
+		<Column name="Level" type="integer"  default="0"/>
+		<Column name="PolicyCostModifier" type="integer"  default="0"/>
+		<Column name="CulturePerCity" type="integer"  default="0"/>
+		<Column name="CulturePerWonder" type="integer"  default="0"/>
+		<Column name="CultureWonderMultiplier" type="integer"  default="0"/>
+		<Column name="CulturePerTechResearched" type="integer"  default="0"/>
+		<Column name="CultureImprovementChange" type="integer"  default="0"/>
+		<Column name="CultureFromKills" type="integer"  default="0"/>
+		<Column name="CultureFromBarbarianKills" type="integer"  default="0"/>
+		<Column name="GoldFromKills" type="integer"  default="0"/>
+		<Column name="EmbarkedExtraMoves" type="integer"  default="0"/>
+		<Column name="AttackBonusTurns" type="integer"  default="0"/>
+		<Column name="GoldenAgeTurns" type="integer"  default="0"/>
+		<Column name="GoldenAgeMeterMod" type="integer"  default="0"/>
+		<Column name="GoldenAgeDurationMod" type="integer"  default="0"/>
+		<Column name="NumFreeTechs" type="integer"  default="0"/>
+		<Column name="NumFreePolicies" type="integer"  default="0"/>
+		<Column name="NumFreeGreatPeople" type="integer"  default="0"/>
+		<Column name="MedianTechPercentChange" type="integer"  default="0"/>
+		<Column name="StrategicResourceMod" type="integer"  default="0"/>
+		<Column name="WonderProductionModifier" type="integer"  default="0"/>
+		<Column name="BuildingProductionModifier" type="integer"  default="0"/>
+		<Column name="GreatPeopleRateModifier" type="integer"  default="0"/>
+		<Column name="GreatGeneralRateModifier" type="integer"  default="0"/>
+		<Column name="GreatAdmiralRateModifier" type="integer"  default="0"/>
+		<Column name="GreatWriterRateModifier" type="integer"  default="0"/>
+		<Column name="GreatArtistRateModifier" type="integer"  default="0"/>
+		<Column name="GreatMusicianRateModifier" type="integer"  default="0"/>
+		<Column name="GreatMerchantRateModifier" type="integer"  default="0"/>
+		<Column name="GreatScientistRateModifier" type="integer"  default="0"/>
+		<Column name="DomesticGreatGeneralRateModifier" type="integer"  default="0"/>
+		<Column name="ExtraHappiness" type="integer"  default="0"/>
+		<Column name="ExtraHappinessPerCity" type="integer"  default="0"/>
+		<Column name="UnhappinessMod" type="integer"  default="0"/>
+		<Column name="CityCountUnhappinessMod" type="integer"  default="0"/>
+		<Column name="OccupiedPopulationUnhappinessMod" type="integer"  default="0"/>
+		<Column name="CapitalUnhappinessMod" type="integer"  default="0"/>
+		<Column name="FreeExperience" type="integer"  default="0"/>
+		<Column name="WorkerSpeedModifier" type="integer"  default="0"/>
+		<Column name="AllFeatureProduction" type="integer"  default="0"/>
+		<Column name="ImprovementCostModifier" type="integer"  default="0"/>
+		<Column name="ImprovementUpgradeRateModifier" type="integer"  default="0"/>
+		<Column name="SpecialistProductionModifier" type="integer"  default="0"/>
+		<Column name="SpecialistUpgradeModifier" type="integer"  default="0"/>
+		<Column name="MilitaryProductionModifier" type="integer"  default="0"/>
+		<Column name="BaseFreeUnits" type="integer"  default="0"/>
+		<Column name="BaseFreeMilitaryUnits" type="integer"  default="0"/>
+		<Column name="FreeUnitsPopulationPercent" type="integer"  default="0"/>
+		<Column name="FreeMilitaryUnitsPopulationPercent" type="integer"  default="0"/>
+		<Column name="HappinessPerGarrisonedUnit" type="integer"  default="0"/>
+		<Column name="CulturePerGarrisonedUnit" type="integer"  default="0"/>
+		<Column name="HappinessPerTradeRoute" type="integer"  default="0"/>
+		<Column name="HappinessPerXPopulation" type="integer"  default="0"/>
+		<Column name="ExtraHappinessPerLuxury" type="integer"  default="0"/>
+		<Column name="UnhappinessFromUnitsMod" type="integer"  default="0"/>
+		<Column name="NumExtraBuilders" type="integer"  default="0"/>
+		<Column name="PlotGoldCostMod" type="integer"  default="0"/>
+		<Column name="PlotCultureCostModifier" type="integer"  default="0"/>
+		<Column name="PlotCultureExponentModifier" type="integer"  default="0"/>
+		<Column name="NumCitiesPolicyCostDiscount" type="integer"  default="0"/>
+		<Column name="GarrisonedCityRangeStrikeModifier" type="integer"  default="0"/>
+		<Column name="UnitPurchaseCostModifier" type="integer"  default="0"/>
+		<Column name="BuildingPurchaseCostModifier" type="integer"  default="0"/>
+		<Column name="CityConnectionTradeRouteGoldModifier" type="integer"  default="0"/>
+		<Column name="TradeMissionGoldModifier" type="integer"  default="0"/>
+		<Column name="FaithCostModifier" type="integer"  default="0"/>
+		<Column name="CulturalPlunderMultiplier" type="integer"  default="0"/>
+		<Column name="StealTechSlowerModifier" type="integer"  default="0"/>
+		<Column name="StealTechFasterModifier" type="integer"  default="0"/>
+		<Column name="CatchSpiesModifier" type="integer"  default="0"/>
+		<Column name="GoldPerUnit" type="integer"  default="0"/>
+		<Column name="GoldPerMilitaryUnit" type="integer"  default="0"/>
+		<Column name="RouteGoldMaintenanceMod" type="integer"  default="0"/>
+		<Column name="BuildingGoldMaintenanceMod" type="integer"  default="0"/>
+		<Column name="UnitGoldMaintenanceMod" type="integer"  default="0"/>
+		<Column name="UnitSupplyMod" type="integer"  default="0"/>
+		<Column name="UnitUpgradeCostMod" type="integer"  default="0"/>
+		<Column name="CityStrengthMod" type="integer"  default="0"/>
+		<Column name="CityGrowthMod" type="integer"  default="0"/>
+		<Column name="CapitalGrowthMod" type="integer"  default="0"/>
+		<Column name="SettlerProductionModifier" type="integer"  default="0"/>
+		<Column name="CapitalSettlerProductionModifier" type="integer"  default="0"/>
+		<Column name="NewCityExtraPopulation" type="integer"  default="0"/>
+		<Column name="FreeFoodBox" type="integer"  default="0"/>
+		<Column name="HappyPerMilitaryUnit" type="integer"  default="0"/>
+		<Column name="MilitaryFoodProduction" type="boolean"  default="false"/>
+		<Column name="HappinessToCulture" type="integer"  default="0"/>
+		<Column name="HappinessToScience" type="integer"  default="0"/>
+		<Column name="NumCitiesFreeCultureBuilding" type="integer"  default="0"/>
+		<Column name="NumCitiesFreeFoodBuilding" type="integer"  default="0"/>
+		<Column name="HalfSpecialistUnhappiness" type="boolean"  default="false"/>
+		<Column name="HalfMoreSpecialistUnhappiness" type="boolean" default="false"/>
+		<Column name="HalfSpecialistFood" type="boolean"  default="false"/>
+		<Column name="MaxConscript" type="integer"  default="0"/>
+		<Column name="UnitSightRangeChange" type="integer"  default="0"/>
+		<Column name="WoundedUnitDamageMod" type="integer"  default="0"/>
+		<Column name="BarbarianCombatBonus" type="integer"  default="0"/>
+		<Column name="AlwaysSeeBarbCamps" type="boolean"  default="false"/>
+		<Column name="RevealAllCapitals" type="boolean"  default="false"/>
+		<Column name="FreeSpecialist" type="integer"  default="0"/>
+		<Column name="ExpModifier" type="integer"  default="0"/>
+		<Column name="ExpInBorderModifier" type="integer"  default="0"/>
+		<Column name="MinorQuestFriendshipMod" type="integer"  default="0"/>
+		<Column name="MinorGoldFriendshipMod" type="integer"  default="0"/>
+		<Column name="MinorFriendshipMinimum" type="integer"  default="0"/>
+		<Column name="MinorFriendshipDecayMod" type="integer"  default="0"/>
+		<Column name="OtherPlayersMinorFriendshipDecayMod" type="integer"  default="0"/>
+		<Column name="CityStateUnitFrequencyModifier" type="integer"  default="0"/>
+		<Column name="CommonFoeTourismModifier" type="integer"  default="0"/>
+		<Column name="LessHappyTourismModifier" type="integer"  default="0"/>
+		<Column name="SharedIdeologyTourismModifier" type="integer"  default="0"/>
+		<Column name="LandTradeRouteGoldChange" type="integer"  default="0"/>
+		<Column name="SeaTradeRouteGoldChange" type="integer"  default="0"/>
+		<Column name="SharedIdeologyTradeGoldChange" type="integer"  default="0"/>
+		<Column name="RiggingElectionModifier" type="integer"  default="0"/>
+		<Column name="MilitaryUnitGiftExtraInfluence" type="integer"  default="0"/>
+		<Column name="ProtectedMinorPerTurnInfluence" type="integer"  default="0"/>
+		<Column name="AfraidMinorPerTurnInfluence" type="integer"  default="0"/>
+		<Column name="MinorBullyScoreModifier" type="integer"  default="0"/>
+		<Column name="CityStateTradeChange" type="integer"  default="0"/>
+		<Column name="ThemingBonusMultiplier" type="integer"  default="0"/>
+		<Column name="InternalTradeRouteYieldModifier" type="integer"  default="0"/>
+		<Column name="SharedReligionTourismModifier" type="integer"  default="0"/>
+		<Column name="TradeRouteTourismModifier" type="integer"  default="0"/>
+		<Column name="OpenBordersTourismModifier" type="integer"  default="0"/>
+		<Column name="MinorGreatPeopleAllies" type="boolean"  default="false"/>
+		<Column name="MinorScienceAllies" type="boolean"  default="false"/>
+		<Column name="MinorResourceBonus" type="boolean"  default="false"/>
+		<Column name="GarrisonFreeMaintenance" type="boolean"  default="false"/>
+		<Column name="GoldenAgeCultureBonusDisabled" type="boolean"  default="false"/>
+		<Column name="SecondReligionPantheon" type="boolean"  default="false"/>
+		<Column name="AddReformationBelief" type="boolean"  default="false"/>
+		<Column name="EnablesSSPartHurry" type="boolean"  default="false"/>
+		<Column name="EnablesSSPartPurchase" type="boolean"  default="false"/>
+		<Column name="AbleToAnnexCityStates" type="boolean"  default="false"/>
+		<Column name="OneShot" type="boolean"  default="false"/>
+		<Column name="IncludesOneShotFreeUnits" type="boolean"  default="false"/>
+		<Column name="WeLoveTheKing" type="text"  default="NULL"/>
+		<Column name="FreeBuildingOnConquest" type="text"  default="NULL"/>
+		<Column name="TechPrereq" type="text"  default="NULL"/>
+		<Column name="PortraitIndex" type="integer"  default="0"/>
+		<Column name="IconAtlas" type="text"  default="NULL"/>
+		<Column name="IconAtlasAchieved" type="text"  default="NULL"/>
+		<Column name="ExtraTourismPerGreatWork" type="INTEGER"  default="0"/>
+		<Column name="NumCitiesResearchCostDiscount" type="INTEGER"  default="0"/>
+		<Column name="ScienceFromKills" type="INTEGER"  default="0"/>
+		<Column name="ProductionFromGarrison" type="INTEGER"  default="0"/>
+		<Column name="MinorMilitaryNumExtraUnitsToGift" type="INTEGER"  default="0"/>
+		<Column name="CityStateBonusModifier" type="INTEGER"  default="0"/>
+		<Column name="NumCitiesFreeAestheticsSchools" type="INTEGER"  default="0"/>
+		<Column name="NumCitiesFreePietyGardens" type="INTEGER"  default="0"/>
+		<Column name="TourismPerWonder" type="INTEGER"  default="0"/>
+		<Column name="InternalTradeRouteGoldChange" type="INTEGER"  default="0"/>
+		<Column name="ExtraTerritoryClaim" type="INTEGER"  default="0"/>
+		<Column name="IdeologyPressureUnhappinessModifier" type="INTEGER"  default="0"/>
+		<Column name="SpreadModifierOwnedCities" type="INTEGER"  default="0"/>
+		<Column name="SpreadModifierUnownedCities" type="INTEGER"  default="0"/>
+		<Column name="TourismPerCity" type="INTEGER"  default="0"/>
+		<Column name="NumExtraSpies" type="INTEGER"  default="0"/>
+		<Column name="NumExtraLeagueVotes" type="INTEGER"  default="0"/>
+		<Column name="NumTradeRouteBonus" type="INTEGER"  default="0"/>
+		<Column name="GlobalMoveChange" type="integer" default="0"/>
+		<Column name="GlobalMoveChangeFriendly" type="integer" default="0"/>
+		<Column name="GlobalMoveChangeEnemy" type="integer" default="0"/>
+		<Column name="MinorBullyInfluenceReward" type="integer" default="0"/>
+		<Column name="MinorBullyNoPenalty" type="boolean" default="false"/>
+	</Table> 
+	<Policies>
+		<Delete />
+		<Row>
+			<ID>0</ID>
+			<Type>POLICY_LIBERTY</Type>
+			<Description>TXT_KEY_POLICY_LIBERTY</Description>
+			<Civilopedia>TXT_KEY_CIV5_POLICY_LIBERTY_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_LIBERTY_HELP</Help>
+			<CulturePerCity>1</CulturePerCity>
+			<PortraitIndex>24</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>1</ID>
+			<Type>POLICY_COLLECTIVE_RULE</Type>
+			<Description>TXT_KEY_POLICY_COLLECTIVE_RULE</Description>
+			<Civilopedia>TXT_KEY_CIV5_POLICY_COLLECTIVERULE_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_COLLECTIVE_RULE_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_LIBERTY</PolicyBranchType>
+			<GridX>1</GridX>
+			<GridY>2</GridY>
+			<CapitalSettlerProductionModifier>50</CapitalSettlerProductionModifier>
+			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>2</ID>
+			<Type>POLICY_CITIZENSHIP</Type>
+			<Description>TXT_KEY_POLICY_CITIZENSHIP</Description>
+			<Civilopedia>TXT_KEY_CIV5_POLICY_CITIZENSHIP_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_CITIZENSHIP_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_LIBERTY</PolicyBranchType>
+			<GridX>4</GridX>
+			<GridY>1</GridY>
+			<WorkerSpeedModifier>25</WorkerSpeedModifier>
+			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
+			<PortraitIndex>26</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>3</ID>
+			<Type>POLICY_REPUBLIC</Type>
+			<Description>TXT_KEY_POLICY_REPUBLIC</Description>
+			<Civilopedia>TXT_KEY_CIV5_POLICY_REPUBLIC_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_REPUBLIC_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_LIBERTY</PolicyBranchType>
+			<GridX>1</GridX>
+			<GridY>1</GridY>
+			<BuildingProductionModifier>5</BuildingProductionModifier>
+			<PortraitIndex>27</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>4</ID>
+			<Type>POLICY_REPRESENTATION</Type>
+			<Description>TXT_KEY_POLICY_REPRESENTATION</Description>
+			<Civilopedia>TXT_KEY_CIV5_POLICY_REPRESENTATION_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_REPRESENTATION_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_LIBERTY</PolicyBranchType>
+			<GridX>3</GridX>
+			<GridY>2</GridY>
+			<GoldenAgeTurns>10</GoldenAgeTurns>
+			<NumCitiesPolicyCostDiscount>-33</NumCitiesPolicyCostDiscount>
+			<PortraitIndex>28</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>5</ID>
+			<Type>POLICY_MERITOCRACY</Type>
+			<Description>TXT_KEY_POLICY_MERITOCRACY</Description>
+			<Civilopedia>TXT_KEY_CIV5_POLICY_MERITOCRACY_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_MERITOCRACY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_LIBERTY</PolicyBranchType>
+			<GridX>5</GridX>
+			<GridY>2</GridY>
+			<UnhappinessMod>-5</UnhappinessMod>
+			<HappinessPerTradeRoute>100</HappinessPerTradeRoute>
+			<CityConnectionTradeRouteGoldModifier>15</CityConnectionTradeRouteGoldModifier>
+			<PortraitIndex>29</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>6</ID>
+			<Type>POLICY_TRADITION</Type>
+			<Description>TXT_KEY_POLICY_TRADITION</Description>
+			<Civilopedia>TXT_KEY_CIV5_POLICY_TRADITION_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_TRADITION_HELP</Help>
+			<PlotCultureExponentModifier>-25</PlotCultureExponentModifier>
+			<PortraitIndex>54</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>7</ID>
+			<Type>POLICY_ARISTOCRACY</Type>
+			<Description>TXT_KEY_POLICY_ARISTOCRACY</Description>
+			<Civilopedia>TXT_KEY_POLICY_ARISTOCRACY_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_ARISTOCRACY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_TRADITION</PolicyBranchType>
+			<GridX>1</GridX>
+			<GridY>1</GridY>
+			<WonderProductionModifier>15</WonderProductionModifier>
+			<HappinessPerXPopulation>10</HappinessPerXPopulation>
+			<PortraitIndex>55</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>8</ID>
+			<Type>POLICY_OLIGARCHY</Type>
+			<Description>TXT_KEY_POLICY_OLIGARCHY</Description>
+			<Civilopedia>TXT_KEY_POLICY_OLIGARCHY_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_OLIGARCHY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_TRADITION</PolicyBranchType>
+			<GridX>5</GridX>
+			<GridY>1</GridY>
+			<GarrisonedCityRangeStrikeModifier>50</GarrisonedCityRangeStrikeModifier>
+			<GarrisonFreeMaintenance>true</GarrisonFreeMaintenance>
+			<PortraitIndex>56</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>9</ID>
+			<Type>POLICY_LEGALISM</Type>
+			<Description>TXT_KEY_POLICY_LEGALISM</Description>
+			<Civilopedia>TXT_KEY_POLICY_LEGALISM_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_LEGALISM_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_TRADITION</PolicyBranchType>
+			<GridX>3</GridX>
+			<GridY>1</GridY>
+			<NumCitiesFreeCultureBuilding>4</NumCitiesFreeCultureBuilding>
+			<OneShot>true</OneShot>
+			<PortraitIndex>57</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>10</ID>
+			<Type>POLICY_LANDED_ELITE</Type>
+			<Description>TXT_KEY_POLICY_LANDED_ELITE</Description>
+			<Civilopedia>TXT_KEY_POLICY_LANDEDELITE_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_LANDED_ELITE_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_TRADITION</PolicyBranchType>
+			<GridX>2</GridX>
+			<GridY>2</GridY>
+			<CapitalGrowthMod>15</CapitalGrowthMod>
+			<PortraitIndex>58</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>11</ID>
+			<Type>POLICY_MONARCHY</Type>
+			<Description>TXT_KEY_POLICY_MONARCHY</Description>
+			<Civilopedia>TXT_KEY_POLICY_MONARCHY_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_MONARCHY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_TRADITION</PolicyBranchType>
+			<GridX>4</GridX>
+			<GridY>2</GridY>
+			<CapitalUnhappinessMod>-50</CapitalUnhappinessMod>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>12</ID>
+			<Type>POLICY_HONOR</Type>
+			<Description>TXT_KEY_POLICY_BRANCH_HONOR</Description>
+			<Civilopedia>TXT_KEY_POLICY_HONOR_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICTY_HONOR_HELP</Help>
+			<CultureFromKills>100</CultureFromKills>
+			<BarbarianCombatBonus>33</BarbarianCombatBonus>
+			<AlwaysSeeBarbCamps>true</AlwaysSeeBarbCamps>
+			<PortraitIndex>18</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>13</ID>
+			<Type>POLICY_WARRIOR_CODE</Type>
+			<Description>TXT_KEY_POLICY_WARRIOR_CODE</Description>
+			<Civilopedia>TXT_KEY_POLICY_WARRIORCODE_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_WARRIOR_CODE_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_HONOR</PolicyBranchType>
+			<GridX>2</GridX>
+			<GridY>1</GridY>
+			<GoldFromKills>100</GoldFromKills>
+			<BaseFreeUnits>4</BaseFreeUnits>
+			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
+			<PortraitIndex>19</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>14</ID>
+			<Type>POLICY_DISCIPLINE</Type>
+			<Description>TXT_KEY_POLICY_DISCIPLINE</Description>
+			<Civilopedia>TXT_KEY_POLICY_DISCIPLINE_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_DISCIPLINE_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_HONOR</PolicyBranchType>
+			<GridX>3</GridX>
+			<GridY>2</GridY>
+			<ExpModifier>50</ExpModifier>
+			<PortraitIndex>20</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>15</ID>
+			<Type>POLICY_MILITARY_TRADITION</Type>
+			<Description>TXT_KEY_POLICY_MILITARY_TRADITION</Description>
+			<Civilopedia>TXT_KEY_POLICY_MILITARYTRADITION_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_MILITARY_TRADITION_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_HONOR</PolicyBranchType>
+			<GridX>5</GridX>
+			<GridY>2</GridY>
+			<PortraitIndex>21</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>16</ID>
+			<Type>POLICY_MILITARY_CASTE</Type>
+			<Description>TXT_KEY_POLICY_MILITARY_CASTE</Description>
+			<Civilopedia>TXT_KEY_POLICY_MILITARYCASTE_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_MILITARY_CASTE_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_HONOR</PolicyBranchType>
+			<GridX>1</GridX>
+			<GridY>2</GridY>
+			<HappinessPerGarrisonedUnit>1</HappinessPerGarrisonedUnit>
+			<CulturePerGarrisonedUnit>2</CulturePerGarrisonedUnit>
+			<GarrisonFreeMaintenance>true</GarrisonFreeMaintenance>
+			<PortraitIndex>22</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>17</ID>
+			<Type>POLICY_PROFESSIONAL_ARMY</Type>
+			<Description>TXT_KEY_POLICY_PROFESSIONAL_ARMY</Description>
+			<Civilopedia>TXT_KEY_POLICY_PROFESSIONALARMY_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_PROFESSIONAL_ARMY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_HONOR</PolicyBranchType>
+			<GridX>5</GridX>
+			<GridY>1</GridY>
+			<PortraitIndex>23</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>18</ID>
+			<Type>POLICY_PIETY</Type>
+			<Description>TXT_KEY_POLICY_BRANCH_PIETY</Description>
+			<Civilopedia>TXT_KEY_POLICY_PIETY_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_PIETY_HELP</Help>
+			<PortraitIndex>42</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>19</ID>
+			<Type>POLICY_ORGANIZED_RELIGION</Type>
+			<Description>TXT_KEY_POLICY_ORGANIZED_RELIGION</Description>
+			<Civilopedia>TXT_KEY_POLICY_ORGANIZEDRELIGION_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_ORGANIZED_RELIGION_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_PIETY</PolicyBranchType>
+			<GridX>3</GridX>
+			<GridY>1</GridY>
+			<PortraitIndex>43</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>20</ID>
+			<Type>POLICY_MANDATE_OF_HEAVEN</Type>
+			<Description>TXT_KEY_POLICY_MANDATE_OF_HEAVEN</Description>
+			<Civilopedia>TXT_KEY_POLICY_MANDATEOFHEAVEN_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_MANDATE_OF_HEAVEN_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_PIETY</PolicyBranchType>
+			<GridX>1</GridX>
+			<GridY>1</GridY>
+			<FaithCostModifier>-20</FaithCostModifier>
+			<PortraitIndex>44</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>21</ID>
+			<Type>POLICY_THEOCRACY</Type>
+			<Description>TXT_KEY_POLICY_THEOCRACY</Description>
+			<Civilopedia>TXT_KEY_POLICY_THEOCRACY_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_THEOCRACY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_PIETY</PolicyBranchType>
+			<GridX>5</GridX>
+			<GridY>1</GridY>
+			<PortraitIndex>45</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>22</ID>
+			<Type>POLICY_REFORMATION</Type>
+			<Description>TXT_KEY_POLICY_REFORMATION</Description>
+			<Civilopedia>TXT_KEY_POLICY_REFORMATION_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_REFORMATION_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_PIETY</PolicyBranchType>
+			<GridX>2</GridX>
+			<GridY>2</GridY>
+			<PlotCultureExponentModifier>-15</PlotCultureExponentModifier>
+			<AddReformationBelief>true</AddReformationBelief>
+			<OneShot>true</OneShot>
+			<PortraitIndex>46</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>23</ID>
+			<Type>POLICY_FREE_RELIGION</Type>
+			<Description>TXT_KEY_POLICY_FREE_RELIGION</Description>
+			<Civilopedia>TXT_KEY_POLICY_FREERELIGION_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_FREE_RELIGION_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_PIETY</PolicyBranchType>
+			<GridX>4</GridX>
+			<GridY>2</GridY>
+			<SecondReligionPantheon>true</SecondReligionPantheon>
+			<PortraitIndex>47</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>24</ID>
+			<Type>POLICY_PATRONAGE</Type>
+			<Description>TXT_KEY_POLICY_BRANCH_PATRONAGE</Description>
+			<Civilopedia>TXT_KEY_POLICY_PATRONAGE_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_BRANCH_PATRONAGE_HELP</Help>
+			<MinorFriendshipMinimum>20</MinorFriendshipMinimum>
+			<PortraitIndex>36</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>25</ID>
+			<Type>POLICY_PHILANTHROPY</Type>
+			<Description>TXT_KEY_POLICY_PHILANTHROPY</Description>
+			<Civilopedia>TXT_KEY_POLICY_PHILANTHROPY_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_PHILANTHROPY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_PATRONAGE</PolicyBranchType>
+			<GridX>5</GridX>
+			<GridY>2</GridY>
+			<MinorGoldFriendshipMod>25</MinorGoldFriendshipMod>
+			<MinorFriendshipDecayMod>-25</MinorFriendshipDecayMod>
+			<PortraitIndex>37</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>26</ID>
+			<Type>POLICY_CONSULATES</Type>
+			<Description>TXT_KEY_POLICY_CONSULATES</Description>
+			<Civilopedia>TXT_KEY_POLICY_CONSULATES_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_CONSULATES_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_PATRONAGE</PolicyBranchType>
+			<GridX>3</GridX>
+			<GridY>3</GridY>
+			<PortraitIndex>38</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+			<NumExtraLeagueVotes>1</NumExtraLeagueVotes>
+		</Row>
+		<Row>
+			<ID>27</ID>
+			<Type>POLICY_SCHOLASTICISM</Type>
+			<Description>TXT_KEY_POLICY_SCHOLASTICISM</Description>
+			<Civilopedia>TXT_KEY_POLICY_SCHOLASTICISM_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_SCHOLASTICISM_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_PATRONAGE</PolicyBranchType>
+			<GridX>1</GridX>
+			<GridY>2</GridY>
+			<MinorScienceAllies>true</MinorScienceAllies>
+			<PortraitIndex>39</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>28</ID>
+			<Type>POLICY_CULTURAL_DIPLOMACY</Type>
+			<Description>TXT_KEY_POLICY_CULTURAL_DIPLOMACY</Description>
+			<Civilopedia>TXT_KEY_POLICY_CULTURALDIPLOMACY_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_CULTURAL_DIPLOMACY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_PATRONAGE</PolicyBranchType>
+			<GridX>3</GridX>
+			<GridY>2</GridY>
+			<MinorResourceBonus>true</MinorResourceBonus>
+			<PortraitIndex>40</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>29</ID>
+			<Type>POLICY_MERCHANT_CONFEDERACY</Type>
+			<Description>TXT_KEY_POLICY_MERCHANT_CONFEDERACY</Description>
+			<Civilopedia>TXT_KEY_POLICY_MERCHANT_CONFEDERACY_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_MERCHANT_CONFEDERACY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_PATRONAGE</PolicyBranchType>
+			<GridX>3</GridX>
+			<GridY>1</GridY>
+			<ProtectedMinorPerTurnInfluence>100</ProtectedMinorPerTurnInfluence>
+			<PortraitIndex>41</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>30</ID>
+			<Type>POLICY_COMMERCE</Type>
+			<Description>TXT_KEY_POLICY_BRANCH_COMMERCE</Description>
+			<Civilopedia>TXT_KEY_POLICY_COMMERCE_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_COMMERCE_HELP</Help>
+			<GreatMerchantRateModifier>33</GreatMerchantRateModifier>
+			<PortraitIndex>6</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>31</ID>
+			<Type>POLICY_TRADE_UNIONS</Type>
+			<Description>TXT_KEY_POLICY_TRADE_UNIONS</Description>
+			<Civilopedia>TXT_KEY_POLICY_TRADEUNIONS_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_TRADE_UNIONS_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_COMMERCE</PolicyBranchType>
+			<GridX>5</GridX>
+			<GridY>1</GridY>
+			<IconAtlas>EXPANSIONPATCH_POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>EXPANSIONPATCH_POLICY_ACHIEVED_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>32</ID>
+			<Type>POLICY_ENTREPRENEURSHIP</Type>
+			<Description>TXT_KEY_POLICY_ENTREPRENEURSHIP</Description>
+			<Civilopedia>TXT_KEY_POLICY_ENTREPRENEURSHIP_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_ENTREPRENEURSHIP_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_COMMERCE</PolicyBranchType>
+			<GridX>1</GridX>
+			<GridY>2</GridY>
+			<RouteGoldMaintenanceMod>-25</RouteGoldMaintenanceMod>
+			<BuildingGoldMaintenanceMod>-25</BuildingGoldMaintenanceMod>
+			<PortraitIndex>3</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+			<NumTradeRouteBonus>2</NumTradeRouteBonus>
+		</Row>
+		<Row>
+			<ID>33</ID>
+			<Type>POLICY_MERCANTILISM</Type>
+			<Description>TXT_KEY_POLICY_MERCANTILISM</Description>
+			<Civilopedia>TXT_KEY_POLICY_MERCANTILISM_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_MERCANTILISM_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_COMMERCE</PolicyBranchType>
+			<GridX>3</GridX>
+			<GridY>2</GridY>
+			<InternalTradeRouteYieldModifier />
+			<PortraitIndex>9</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>34</ID>
+			<Type>POLICY_CARAVANS</Type>
+			<Description>TXT_KEY_POLICY_CARAVANS</Description>
+			<Civilopedia>TXT_KEY_POLICY_CARAVANS_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_CARAVANS_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_COMMERCE</PolicyBranchType>
+			<GridX>2</GridX>
+			<GridY>1</GridY>
+			<PortraitIndex>9</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>35</ID>
+			<Type>POLICY_PROTECTIONISM</Type>
+			<Description>TXT_KEY_POLICY_PROTECTIONISM</Description>
+			<Civilopedia>TXT_KEY_POLICY_PROTECTIONISM_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_PROTECTIONISM_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_COMMERCE</PolicyBranchType>
+			<GridX>3</GridX>
+			<GridY>3</GridY>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>36</ID>
+			<Type>POLICY_RATIONALISM</Type>
+			<Description>TXT_KEY_POLICY_BRANCH_RATIONALISM</Description>
+			<Civilopedia>TXT_KEY_POLICY_RATIONALISM_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_RATIONALISM_HELP</Help>
+			<GreatScientistRateModifier>20</GreatScientistRateModifier>
+			<PortraitIndex>48</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>37</ID>
+			<Type>POLICY_SECULARISM</Type>
+			<Description>TXT_KEY_POLICY_SECULARISM</Description>
+			<Civilopedia>TXT_KEY_POLICY_SECULARISM_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_SECULARISM_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_RATIONALISM</PolicyBranchType>
+			<GridX>3</GridX>
+			<GridY>3</GridY>
+			<PortraitIndex>49</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>38</ID>
+			<Type>POLICY_HUMANISM</Type>
+			<Description>TXT_KEY_POLICY_HUMANISM</Description>
+			<Civilopedia>TXT_KEY_POLICY_HUMANISM_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_HUMANISM_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_RATIONALISM</PolicyBranchType>
+			<GridX>5</GridX>
+			<GridY>1</GridY>
+			<PortraitIndex>52</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>39</ID>
+			<Type>POLICY_FREE_THOUGHT</Type>
+			<Description>TXT_KEY_POLICY_FREE_THOUGHT</Description>
+			<Civilopedia>TXT_KEY_POLICY_FREETHOUGHT_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_FREE_THOUGHT_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_RATIONALISM</PolicyBranchType>
+			<GridX>3</GridX>
+			<GridY>1</GridY>
+			<PortraitIndex>51</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>40</ID>
+			<Type>POLICY_SOVEREIGNTY</Type>
+			<Description>TXT_KEY_POLICY_SOVEREIGNTY</Description>
+			<Civilopedia>TXT_KEY_POLICY_SOVEREIGNTY_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_SOVEREIGNTY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_RATIONALISM</PolicyBranchType>
+			<GridX>1</GridX>
+			<GridY>1</GridY>
+			<PortraitIndex>50</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>41</ID>
+			<Type>POLICY_SCIENTIFIC_REVOLUTION</Type>
+			<Description>TXT_KEY_POLICY_SCIENTIFIC_REVOLUTION</Description>
+			<Civilopedia>TXT_KEY_POLICY_SCIENTIFICREVOLUTION_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_SCIENTIFIC_REVOLUTION_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_RATIONALISM</PolicyBranchType>
+			<GridX>3</GridX>
+			<GridY>2</GridY>
+			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
+			<PortraitIndex>53</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>42</ID>
+			<Type>POLICY_TRADITION_FINISHER</Type>
+			<Description>TXT_KEY_POLICY_BRANCH_TRADITION</Description>
+			<CityGrowthMod>15</CityGrowthMod>
+			<NumCitiesFreeFoodBuilding>4</NumCitiesFreeFoodBuilding>
+		</Row>
+		<Row>
+			<ID>43</ID>
+			<Type>POLICY_LIBERTY_FINISHER</Type>
+			<Description>TXT_KEY_POLICY_BRANCH_LIBERTY</Description>
+			<NumFreeGreatPeople>1</NumFreeGreatPeople>
+			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
+		</Row>
+		<Row>
+			<ID>44</ID>
+			<Type>POLICY_HONOR_FINISHER</Type>
+			<Description>TXT_KEY_POLICY_BRANCH_HONOR</Description>
+			<ScienceFromKills>100</ScienceFromKills>
+		</Row>
+		<Row>
+			<ID>45</ID>
+			<Type>POLICY_PIETY_FINISHER</Type>
+			<Description>TXT_KEY_POLICY_BRANCH_PIETY</Description>
+			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
+			<NumCitiesFreePietyGardens>4</NumCitiesFreePietyGardens>
+		</Row>
+		<Row>
+			<ID>46</ID>
+			<Type>POLICY_PATRONAGE_FINISHER</Type>
+			<Description>TXT_KEY_POLICY_BRANCH_PATRONAGE</Description>
+			<MinorGreatPeopleAllies>true</MinorGreatPeopleAllies>
+			<MinorMilitaryNumExtraUnitsToGift>1</MinorMilitaryNumExtraUnitsToGift>
+			<CityStateBonusModifier>50</CityStateBonusModifier>
+		</Row>
+		<Row>
+			<ID>47</ID>
+			<Type>POLICY_COMMERCE_FINISHER</Type>
+			<Description>TXT_KEY_POLICY_BRANCH_COMMERCE</Description>
+			<TradeMissionGoldModifier>100</TradeMissionGoldModifier>
+			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
+		</Row>
+		<Row>
+			<ID>48</ID>
+			<Type>POLICY_RATIONALISM_FINISHER</Type>
+			<Description>TXT_KEY_POLICY_BRANCH_RATIONALISM</Description>
+			<HappinessToScience>10</HappinessToScience>
+			<OneShot>true</OneShot>
+		</Row>
+		<Row>
+			<ID>49</ID>
+			<Type>POLICY_AESTHETICS</Type>
+			<Description>TXT_KEY_POLICY_AESTHETICS</Description>
+			<Civilopedia>TXT_KEY_POLICY_AESTHETICS_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_BRANCH_AESTHETICS_HELP</Help>
+			<GreatWriterRateModifier>25</GreatWriterRateModifier>
+			<GreatArtistRateModifier>25</GreatArtistRateModifier>
+			<GreatMusicianRateModifier>25</GreatMusicianRateModifier>
+			<PortraitIndex>6</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>50</ID>
+			<Type>POLICY_CULTURAL_CENTERS</Type>
+			<Description>TXT_KEY_POLICY_CULTURAL_CENTERS</Description>
+			<Civilopedia>TXT_KEY_POLICY_CULTURAL_CENTERS_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_CULTURAL_CENTERS_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AESTHETICS</PolicyBranchType>
+			<GridX>3</GridX>
+			<GridY>1</GridY>
+			<PortraitIndex>2</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>51</ID>
+			<Type>POLICY_FINE_ARTS</Type>
+			<Description>TXT_KEY_POLICY_FINE_ARTS</Description>
+			<Civilopedia>TXT_KEY_POLICY_FINE_ARTS_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_FINE_ARTS_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AESTHETICS</PolicyBranchType>
+			<GridX>4</GridX>
+			<GridY>3</GridY>
+			<PortraitIndex>4</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+			<NumCitiesFreeAestheticsSchools>99</NumCitiesFreeAestheticsSchools>
+		</Row>
+		<Row>
+			<ID>52</ID>
+			<Type>POLICY_FLOURISHING_OF_ARTS</Type>
+			<Description>TXT_KEY_POLICY_FLOURISHING_OF_ARTS</Description>
+			<Civilopedia>TXT_KEY_POLICY_FLOURISHING_OF_ARTS_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_FLOURISHING_OF_ARTS_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AESTHETICS</PolicyBranchType>
+			<GridX>2</GridX>
+			<GridY>3</GridY>
+			<GoldenAgeTurns>10</GoldenAgeTurns>
+			<PortraitIndex>5</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>53</ID>
+			<Type>POLICY_ARTISTIC_GENIUS</Type>
+			<Description>TXT_KEY_POLICY_ARTISTIC_GENIUS</Description>
+			<Civilopedia>TXT_KEY_POLICY_ARTISTIC_GENIUS_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_ARTISTIC_GENIUS_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AESTHETICS</PolicyBranchType>
+			<GridX>4</GridX>
+			<GridY>2</GridY>
+			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>54</ID>
+			<Type>POLICY_ETHICS</Type>
+			<Description>TXT_KEY_POLICY_ETHICS</Description>
+			<Civilopedia>TXT_KEY_POLICY_ETHICS_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_ETHICS_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AESTHETICS</PolicyBranchType>
+			<GridX>2</GridX>
+			<GridY>2</GridY>
+			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>EXPANSIONPATCH_POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>EXPANSIONPATCH_POLICY_ACHIEVED_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>55</ID>
+			<Type>POLICY_AESTHETICS_FINISHER</Type>
+			<Description>TXT_KEY_POLICY_BRANCH_AESTHETICS</Description>
+			<NumFreePolicies>1</NumFreePolicies>
+			<ThemingBonusMultiplier>100</ThemingBonusMultiplier>
+		</Row>
+		<Row>
+			<ID>56</ID>
+			<Type>POLICY_EXPLORATION</Type>
+			<Description>TXT_KEY_POLICY_BRANCH_EXPLORATION</Description>
+			<Civilopedia>TXT_KEY_POLICY_EXPLORATION_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_BRANCH_EXPLORATION_HELP</Help>
+			<PortraitIndex>6</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>57</ID>
+			<Type>POLICY_MARITIME_INFRASTRUCTURE</Type>
+			<Description>TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE</Description>
+			<Civilopedia>TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_EXPLORATION</PolicyBranchType>
+			<GridX>3</GridX>
+			<GridY>1</GridY>
+			<PortraitIndex>6</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>58</ID>
+			<Type>POLICY_NAVAL_TRADITION</Type>
+			<Description>TXT_KEY_POLICY_NAVAL_TRADITION</Description>
+			<Civilopedia>TXT_KEY_POLICY_NAVALTRADITION_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_NAVAL_TRADITION_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_EXPLORATION</PolicyBranchType>
+			<GridX>1</GridX>
+			<GridY>1</GridY>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>59</ID>
+			<Type>POLICY_MERCHANT_NAVY</Type>
+			<Description>TXT_KEY_POLICY_MERCHANT_NAVY</Description>
+			<Civilopedia>TXT_KEY_POLICY_MERCHANTNAVY_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_MERCHANT_NAVY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_EXPLORATION</PolicyBranchType>
+			<GridX>5</GridX>
+			<GridY>1</GridY>
+			<NewCityExtraPopulation>2</NewCityExtraPopulation>
+			<PortraitIndex>8</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+			<ExtraTerritoryClaim>6</ExtraTerritoryClaim>
+		</Row>
+		<Row>
+			<ID>60</ID>
+			<Type>POLICY_NAVIGATION_SCHOOL</Type>
+			<Description>TXT_KEY_POLICY_NAVIGATION_SCHOOL</Description>
+			<Civilopedia>TXT_KEY_POLICY_NAVIGATION_SCHOOL_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_NAVIGATION_SCHOOL_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_EXPLORATION</PolicyBranchType>
+			<GridX>3</GridX>
+			<GridY>2</GridY>
+			<PortraitIndex>7</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>61</ID>
+			<Type>POLICY_TREASURE_FLEETS</Type>
+			<Description>TXT_KEY_POLICY_TREASURE_FLEETS</Description>
+			<Civilopedia>TXT_KEY_POLICY_TREASURE_FLEETS_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_TREASURE_FLEETS_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_EXPLORATION</PolicyBranchType>
+			<GridX>3</GridX>
+			<GridY>3</GridY>
+			<PortraitIndex>8</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>62</ID>
+			<Type>POLICY_EXPLORATION_FINISHER</Type>
+			<Description>TXT_KEY_POLICY_BRANCH_EXPLORATION</Description>
+			<GreatAdmiralRateModifier>100</GreatAdmiralRateModifier>
+			<ExtraHappinessPerLuxury>1</ExtraHappinessPerLuxury>
+			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
+		</Row>
+		<Row>
+			<ID>63</ID>
+			<Type>POLICY_OPEN_SOCIETY</Type>
+			<Description>TXT_KEY_POLICY_OPEN_SOCIETY</Description>
+			<Civilopedia>TXT_KEY_POLICY_OPEN_SOCIETY_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_OPEN_SOCIETY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<Level>1</Level>
+			<GreatPeopleRateModifier>25</GreatPeopleRateModifier>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>64</ID>
+			<Type>POLICY_CREATIVE_EXPRESSION</Type>
+			<Description>TXT_KEY_POLICY_CREATIVE_EXPRESSION</Description>
+			<Civilopedia>TXT_KEY_POLICY_CREATIVE_EXPRESSION_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_CREATIVE_EXPRESSION_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<Level>1</Level>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>65</ID>
+			<Type>POLICY_CIVIL_SOCIETY</Type>
+			<Description>TXT_KEY_POLICY_CIVIL_SOCIETY</Description>
+			<Civilopedia>TXT_KEY_POLICY_CIVILSOCIETY_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_CIVIL_SOCIETY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<Level>1</Level>
+			<HalfSpecialistFood>true</HalfSpecialistFood>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>66</ID>
+			<Type>POLICY_VOLUNTEER_ARMY</Type>
+			<Description>TXT_KEY_POLICY_VOLUNTEER_ARMY</Description>
+			<Civilopedia>TXT_KEY_POLICY_VOLUNTEER_ARMY_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_VOLUNTEER_ARMY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<Level>1</Level>
+			<BaseFreeUnits>3</BaseFreeUnits>
+			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>67</ID>
+			<Type>POLICY_COVERT_ACTION</Type>
+			<Description>TXT_KEY_POLICY_COVERT_ACTION</Description>
+			<Civilopedia>TXT_KEY_POLICY_COVERT_ACTION_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_COVERT_ACTION_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<Level>1</Level>
+			<RiggingElectionModifier>100</RiggingElectionModifier>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+			<NumExtraSpies>1</NumExtraSpies>
+		</Row>
+		<Row>
+			<ID>68</ID>
+			<Type>POLICY_URBANIZATION</Type>
+			<Description>TXT_KEY_POLICY_URBANIZATION</Description>
+			<Civilopedia>TXT_KEY_POLICY_URBANIZATION_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_URBANIZATION_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<Level>2</Level>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>69</ID>
+			<Type>POLICY_CAPITALISM</Type>
+			<Description>TXT_KEY_POLICY_CAPITALISM</Description>
+			<Civilopedia>TXT_KEY_POLICY_CAPITALISM_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_CAPITALISM_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<Level>1</Level>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>70</ID>
+			<Type>POLICY_ECONOMIC_UNION</Type>
+			<Description>TXT_KEY_POLICY_ECONOMIC_UNION</Description>
+			<Civilopedia>TXT_KEY_POLICY_ECONOMIC_UNION_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_ECONOMIC_UNION_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<Level>1</Level>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+			<NumTradeRouteBonus>2</NumTradeRouteBonus>
+		</Row>
+		<Row>
+			<ID>71</ID>
+			<Type>POLICY_FREE_MIND</Type>
+			<Description>TXT_KEY_POLICY_FREE_MIND</Description>
+			<Civilopedia>TXT_KEY_POLICY_FREE_MIND_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_FREE_MIND_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<Level>2</Level>
+			<GreatWriterRateModifier>33</GreatWriterRateModifier>
+			<GreatArtistRateModifier>33</GreatArtistRateModifier>
+			<GreatMusicianRateModifier>33</GreatMusicianRateModifier>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>72</ID>
+			<Type>POLICY_UNIVERSAL_SUFFRAGE</Type>
+			<Description>TXT_KEY_POLICY_UNIVERSAL_SUFFRAGE</Description>
+			<Civilopedia>TXT_KEY_POLICY_UNIVERSALSUFFRAGE_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_UNIVERSAL_SUFFRAGE_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<Level>2</Level>
+			<GoldenAgeDurationMod>50</GoldenAgeDurationMod>
+			<HalfSpecialistUnhappiness>true</HalfSpecialistUnhappiness>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>73</ID>
+			<Type>POLICY_NEW_DEAL</Type>
+			<Description>TXT_KEY_POLICY_NEW_DEAL</Description>
+			<Civilopedia>TXT_KEY_POLICY_NEW_DEAL_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_NEW_DEAL_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<Level>2</Level>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>74</ID>
+			<Type>POLICY_ARSENAL_DEMOCRACY</Type>
+			<Description>TXT_KEY_POLICY_ARSENAL_DEMOCRACY</Description>
+			<Civilopedia>TXT_KEY_POLICY_ARSENAL_DEMOCRACY_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_ARSENAL_DEMOCRACY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<Level>2</Level>
+			<CityStrengthMod>25</CityStrengthMod>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>75</ID>
+			<Type>POLICY_MEDIA_CULTURE</Type>
+			<Description>TXT_KEY_POLICY_MEDIA_CULTURE</Description>
+			<Civilopedia>TXT_KEY_POLICY_MEDIA_CULTURE_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_MEDIA_CULTURE_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<Level>3</Level>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>76</ID>
+			<Type>POLICY_TREATY_ORGANIZATION</Type>
+			<Description>TXT_KEY_POLICY_TREATY_ORGANIZATION</Description>
+			<Civilopedia>TXT_KEY_POLICY_TREATY_ORGANIZATION_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_TREATY_ORGANIZATION_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<Level>3</Level>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>77</ID>
+			<Type>POLICY_SPACE_PROCUREMENTS</Type>
+			<Description>TXT_KEY_POLICY_SPACE_PROCUREMENTS</Description>
+			<Civilopedia>TXT_KEY_POLICY_SPACE_PROCUREMENTS_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_SPACE_PROCUREMENTS_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<Level>3</Level>
+			<EnablesSSPartPurchase>true</EnablesSSPartPurchase>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>78</ID>
+			<Type>POLICY_HERO_OF_THE_PEOPLE</Type>
+			<Description>TXT_KEY_POLICY_HERO_OF_THE_PEOPLE</Description>
+			<Civilopedia>TXT_KEY_POLICY_HERO_OF_THE_PEOPLE_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_HERO_OF_THE_PEOPLE_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<Level>1</Level>
+			<GreatPeopleRateModifier>20</GreatPeopleRateModifier>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>79</ID>
+			<Type>POLICY_SOCIALIST_REALISM</Type>
+			<Description>TXT_KEY_POLICY_SOCIALIST_REALISM</Description>
+			<Civilopedia>TXT_KEY_POLICY_SOCIALIST_REALISM_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_SOCIALIST_REALISM_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<Level>1</Level>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>80</ID>
+			<Type>POLICY_SKYSCRAPERS</Type>
+			<Description>TXT_KEY_POLICY_SKYSCRAPERS</Description>
+			<Civilopedia>TXT_KEY_POLICY_SKYSCRAPERS_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_SKYSCRAPERS_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<Level>1</Level>
+			<BuildingPurchaseCostModifier>-50</BuildingPurchaseCostModifier>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>81</ID>
+			<Type>POLICY_PATRIOTIC_WAR</Type>
+			<Description>TXT_KEY_POLICY_PATRIOTIC_WAR</Description>
+			<Civilopedia>TXT_KEY_POLICY_PATRIOTIC_WAR_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_PATRIOTIC_WAR_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<Level>2</Level>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+			<GlobalMoveChangeFriendly>1</GlobalMoveChangeFriendly>
+		</Row>
+		<Row>
+			<ID>82</ID>
+			<Type>POLICY_DOUBLE_AGENTS</Type>
+			<Description>TXT_KEY_POLICY_DOUBLE_AGENTS</Description>
+			<Civilopedia>TXT_KEY_POLICY_DOUBLE_AGENTS_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_DOUBLE_AGENTS_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<Level>1</Level>
+			<CatchSpiesModifier>100</CatchSpiesModifier>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>83</ID>
+			<Type>POLICY_YOUNG_PIONEERS</Type>
+			<Description>TXT_KEY_POLICY_YOUNG_PIONEERS</Description>
+			<Civilopedia>TXT_KEY_POLICY_YOUNG_PIONEERS_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_YOUNG_PIONEERS_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<Level>1</Level>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>84</ID>
+			<Type>POLICY_ACADEMY_SCIENCES</Type>
+			<Description>TXT_KEY_POLICY_ACADEMY_SCIENCES</Description>
+			<Civilopedia>TXT_KEY_POLICY_ACADEMY_SCIENCES_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_ACADEMY_SCIENCES_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<Level>2</Level>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>85</ID>
+			<Type>POLICY_PARTY_LEADERSHIP</Type>
+			<Description>TXT_KEY_POLICY_PARTY_LEADERSHIP</Description>
+			<Civilopedia>TXT_KEY_POLICY_PARTY_LEADERSHIP_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_PARTY_LEADERSHIP_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<Level>1</Level>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>86</ID>
+			<Type>POLICY_RESETTLEMENT</Type>
+			<Description>TXT_KEY_POLICY_RESETTLEMENT</Description>
+			<Civilopedia>TXT_KEY_POLICY_RESETTLEMENT_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_RESETTLEMENT_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<Level>1</Level>
+			<NewCityExtraPopulation>4</NewCityExtraPopulation>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+			<ExtraTerritoryClaim>6</ExtraTerritoryClaim>
+		</Row>
+		<Row>
+			<ID>87</ID>
+			<Type>POLICY_CULTURAL_REVOLUTION</Type>
+			<Description>TXT_KEY_POLICY_CULTURAL_REVOLUTION</Description>
+			<Civilopedia>TXT_KEY_POLICY_CULTURAL_REVOLUTION_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_CULTURAL_REVOLUTION_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<Level>2</Level>
+			<GoldenAgeTurns>10</GoldenAgeTurns>
+			<LessHappyTourismModifier>50</LessHappyTourismModifier>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+			<IdeologyPressureUnhappinessModifier>-50</IdeologyPressureUnhappinessModifier>
+		</Row>
+		<Row>
+			<ID>88</ID>
+			<Type>POLICY_WORKERS_FACULTIES</Type>
+			<Description>TXT_KEY_POLICY_WORKERS_FACULTIES</Description>
+			<Civilopedia>TXT_KEY_POLICY_WORKERS_FACULTIES_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_WORKERS_FACULTIES_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<Level>2</Level>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>89</ID>
+			<Type>POLICY_FIVE_YEAR_PLAN</Type>
+			<Description>TXT_KEY_POLICY_FIVE_YEAR_PLAN</Description>
+			<Civilopedia>TXT_KEY_POLICY_FIVE_YEAR_PLAN_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_FIVE_YEAR_PLAN_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<Level>2</Level>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>90</ID>
+			<Type>POLICY_DICTATORSHIP_PROLETARIAT</Type>
+			<Description>TXT_KEY_POLICY_DICTATORSHIP_PROLETARIAT</Description>
+			<Civilopedia>TXT_KEY_POLICY_DICTATORSHIP_PROLETARIAT_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_DICTATORSHIP_PROLETARIAT_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<Level>3</Level>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>91</ID>
+			<Type>POLICY_IRON_CURTAIN</Type>
+			<Description>TXT_KEY_POLICY_IRON_CURTAIN</Description>
+			<Civilopedia>TXT_KEY_POLICY_IRON_CURTAIN_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_IRON_CURTAIN_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<Level>3</Level>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>92</ID>
+			<Type>POLICY_SPACEFLIGHT_PIONEERS</Type>
+			<Description>TXT_KEY_POLICY_SPACEFLIGHT_PIONEERS</Description>
+			<Civilopedia>TXT_KEY_POLICY_SPACEFLIGHT_PIONEERS_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_SPACEFLIGHT_PIONEERS_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<Level>3</Level>
+			<EnablesSSPartHurry>true</EnablesSSPartHurry>
+			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>93</ID>
+			<Type>POLICY_ELITE_FORCES</Type>
+			<Description>TXT_KEY_POLICY_ELITE_FORCES</Description>
+			<Civilopedia>TXT_KEY_POLICY_ELITE_FORCES_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_ELITE_FORCES_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<Level>1</Level>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>94</ID>
+			<Type>POLICY_MOBILIZATION</Type>
+			<Description>TXT_KEY_POLICY_MOBILIZATION</Description>
+			<Civilopedia>TXT_KEY_POLICY_MOBILIZATION_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_MOBILIZATION_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<Level>1</Level>
+			<UnitPurchaseCostModifier>-25</UnitPurchaseCostModifier>
+			<UnitGoldMaintenanceMod>-25</UnitGoldMaintenanceMod>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>95</ID>
+			<Type>POLICY_UNITED_FRONT</Type>
+			<Description>TXT_KEY_POLICY_UNITED_FRONT</Description>
+			<Civilopedia>TXT_KEY_POLICY_UNITEDFRONT_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_UNITED_FRONT_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<Level>1</Level>
+			<CityStateUnitFrequencyModifier>100</CityStateUnitFrequencyModifier>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>96</ID>
+			<Type>POLICY_FUTURISM</Type>
+			<Description>TXT_KEY_POLICY_FUTURISM</Description>
+			<Civilopedia>TXT_KEY_POLICY_FUTURISM_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_FUTURISM_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<Level>1</Level>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>97</ID>
+			<Type>POLICY_INDUSTRIAL_ESPIONAGE</Type>
+			<Description>TXT_KEY_POLICY_INDUSTRIAL_ESPIONAGE</Description>
+			<Civilopedia>TXT_KEY_POLICY_INDUSTRIAL_ESPIONAGE_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_INDUSTRIAL_ESPIONAGE_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<Level>1</Level>
+			<StealTechFasterModifier>100</StealTechFasterModifier>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>98</ID>
+			<Type>POLICY_MILITARISM</Type>
+			<Description>TXT_KEY_POLICY_MILITARISM</Description>
+			<Civilopedia>TXT_KEY_POLICY_MILITARISM_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_MILITARISM_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<Level>1</Level>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>99</ID>
+			<Type>POLICY_FORTIFIED_BORDERS</Type>
+			<Description>TXT_KEY_POLICY_FORTIFIED_BORDERS</Description>
+			<Civilopedia>TXT_KEY_POLICY_FORTIFIED_BORDERS_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_FORTIFIED_BORDERS_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<Level>1</Level>
+			<ExtraHappiness>12</ExtraHappiness>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>100</ID>
+			<Type>POLICY_LIGHTNING_WARFARE</Type>
+			<Description>TXT_KEY_POLICY_LIGHTNING_WARFARE</Description>
+			<Civilopedia>TXT_KEY_POLICY_LIGHTNING_WARFARE_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_LIGHTNING_WARFARE_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<Level>2</Level>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>101</ID>
+			<Type>POLICY_POLICE_STATE</Type>
+			<Description>TXT_KEY_POLICY_POLICE_STATE</Description>
+			<Civilopedia>TXT_KEY_POLICY_POLICESTATE_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_POLICE_STATE_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<Level>2</Level>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>102</ID>
+			<Type>POLICY_NATIONALISM</Type>
+			<Description>TXT_KEY_POLICY_NATIONALISM</Description>
+			<Civilopedia>TXT_KEY_POLICY_NATIONALISM_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_NATIONALISM_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<Level>2</Level>
+			<ExpInBorderModifier>100</ExpInBorderModifier>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>103</ID>
+			<Type>POLICY_THIRD_ALTERNATIVE</Type>
+			<Description>TXT_KEY_POLICY_THIRD_ALTERNATIVE</Description>
+			<Civilopedia>TXT_KEY_POLICY_THIRD_ALTERNATIVE_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_THIRD_ALTERNATIVE_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<Level>2</Level>
+			<StrategicResourceMod>200</StrategicResourceMod>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>104</ID>
+			<Type>POLICY_TOTAL_WAR</Type>
+			<Description>TXT_KEY_POLICY_TOTAL_WAR</Description>
+			<Civilopedia>TXT_KEY_POLICY_TOTALWAR_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_TOTAL_WAR_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<Level>2</Level>
+			<FreeExperience>15</FreeExperience>
+			<MilitaryProductionModifier>15</MilitaryProductionModifier>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>105</ID>
+			<Type>POLICY_CULT_PERSONALITY</Type>
+			<Description>TXT_KEY_POLICY_CULT_PERSONALITY</Description>
+			<Civilopedia>TXT_KEY_POLICY_CULT_PERSONALITY_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_CULT_PERSONALITY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<Level>3</Level>
+			<CommonFoeTourismModifier>100</CommonFoeTourismModifier>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>106</ID>
+			<Type>POLICY_GUNBOAT_DIPLOMACY</Type>
+			<Description>TXT_KEY_POLICY_GUNBOAT_DIPLOMACY</Description>
+			<Civilopedia>TXT_KEY_POLICY_GUNBOAT_DIPLOMACY_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_GUNBOAT_DIPLOMACY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<Level>3</Level>
+			<MinorBullyScoreModifier>50</MinorBullyScoreModifier>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+			<MinorBullyInfluenceReward>5000</MinorBullyInfluenceReward>
+			<MinorBullyNoPenalty>true</MinorBullyNoPenalty>
+		</Row>
+		<Row>
+			<ID>107</ID>
+			<Type>POLICY_NEW_ORDER</Type>
+			<Description>TXT_KEY_POLICY_NEW_ORDER</Description>
+			<Civilopedia>TXT_KEY_POLICY_NEW_ORDER_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_NEW_ORDER_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<Level>3</Level>
+			<AttackBonusTurns>50</AttackBonusTurns>
+			<OneShot>true</OneShot>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>108</ID>
+			<Type>POLICY_UNIVERSAL_HEALTHCARE_F</Type>
+			<Description>TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE</Description>
+			<Civilopedia>TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<Level>2</Level>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>109</ID>
+			<Type>POLICY_PEOPLE_ARMY</Type>
+			<Description>TXT_KEY_POLICY_PEOPLE_ARMY</Description>
+			<Civilopedia>TXT_KEY_POLICY_NATIONALISM_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_PEOPLE_ARMY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<Level>2</Level>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>110</ID>
+			<Type>POLICY_IRON_FIST</Type>
+			<Description>TXT_KEY_POLICY_IRON_FIST</Description>
+			<Civilopedia>TXT_KEY_POLICY_NATIONALISM_TEXT</Civilopedia> 
+			<Help>TXT_KEY_POLICY_IRON_FIST_HELP</Help> 
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType> 
+			<CultureCost>10</CultureCost> 
+			<Level>2</Level> 
+			<CultureFromKills>100</CultureFromKills> 
+			<GoldFromKills>100</GoldFromKills> 
+			<ExpModifier>50</ExpModifier> 
+			<PortraitIndex>10</PortraitIndex> 
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas> 
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved> 
+			<ScienceFromKills>100</ScienceFromKills> 
+		</Row>
+		<Row> 
+			<ID>119</ID> 
+			<Type>POLICY_DUMMY_TURKEY</Type> 
+			<Description>Dummy</Description> 
+			<Civilopedia>TXT_KEY_CIV5_POLICY_LIBERTY_TEXT</Civilopedia> 
+			<Help>NotVisible</Help> 
+			<CultureCost>-1</CultureCost> 
+			<PortraitIndex>24</PortraitIndex> 
+			<IconAtlas>POLICY_ATLAS</IconAtlas> 
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved> 
+		</Row>
+		<Row> 
+			<ID>120</ID> 
+			<Type>POLICY_DUMMY_KILWA</Type> 
+			<Description>Dummy</Description> 
+			<Civilopedia>TXT_KEY_CIV5_POLICY_LIBERTY_TEXT</Civilopedia> 
+			<Help>NotVisible</Help> 
+			<CultureCost>-1</CultureCost> 
+			<PortraitIndex>24</PortraitIndex> 
+			<IconAtlas>POLICY_ATLAS</IconAtlas> 
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved> 
+			<InternalTradeRouteGoldChange>400</InternalTradeRouteGoldChange>
+		</Row>
+		<Row>
+			<ID>122</ID>
+			<Type>POLICY_DUMMY_MAORI</Type>
+			<Description>Dummy</Description>
+			<Civilopedia>TXT_KEY_CIV5_POLICY_LIBERTY_TEXT</Civilopedia>
+			<Help>NotVisible</Help>
+			<CultureCost>-1</CultureCost>
+			<PortraitIndex>24</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>124</ID>
+			<Type>POLICY_DUMMY_VIETNAM</Type>
+			<Description>Dummy</Description>
+			<Civilopedia>Dummy</Civilopedia>
+			<Help>NotVisible</Help>
+			<CultureCost>-1</CultureCost>
+			<PortraitIndex>24</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>125</ID>
+			<Type>POLICY_DUMMY_CUBA</Type>
+			<Description>Dummy</Description>
+			<Civilopedia>Dummy</Civilopedia>
+			<Help>NotVisible</Help>
+			<CultureCost>-1</CultureCost>
+			<PortraitIndex>24</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>127</ID>
+			<Type>POLICY_DUMMY_MANCHURIA</Type>
+			<Description>Dummy</Description>
+			<Civilopedia>Dummy</Civilopedia>
+			<Help>NotVisible</Help>
+			<CultureCost>-1</CultureCost>
+			<PortraitIndex>24</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>131</ID>
+			<Type>POLICY_DUMMY_YUGO_AUTO</Type>
+			<Description>Dummy</Description>
+			<Civilopedia>Dummy</Civilopedia>
+			<Help>NotVisible</Help>
+			<CultureCost>-1</CultureCost>
+			<MilitaryProductionModifier>15</MilitaryProductionModifier>
+			<PortraitIndex>24</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>132</ID>
+			<Type>POLICY_DUMMY_YUGO_FREEDOM</Type>
+			<Description>Dummy</Description>
+			<Civilopedia>Dummy</Civilopedia>
+			<Help>NotVisible</Help>
+			<CultureCost>-1</CultureCost>
+			<PortraitIndex>24</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>133</ID>
+			<Type>POLICY_DUMMY_YUGO_ORDER</Type>
+			<Description>Dummy</Description>
+			<Civilopedia>Dummy</Civilopedia>
+			<Help>NotVisible</Help>
+			<CultureCost>-1</CultureCost>
+			<PortraitIndex>24</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>134</ID>
+			<Type>POLICY_DUMMY_YUGO_A</Type>
+			<Description>Dummy</Description>
+			<Civilopedia>Dummy</Civilopedia>
+			<Help>NotVisible</Help>
+			<CultureCost>-1</CultureCost>
+			<PortraitIndex>24</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>135</ID>
+			<Type>POLICY_DUMMY_YUGO_B</Type>
+			<Description>Dummy</Description>
+			<Civilopedia>Dummy</Civilopedia>
+			<Help>NotVisible</Help>
+			<CultureCost>-1</CultureCost>
+			<PortraitIndex>24</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+	</Policies>
+
+	<Table name="PolicyBranchTypes">
+		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text"  unique="true" notnull="true" />
+		<Column name="Description" type="text"  />
+		<Column name="Civilopedia" type="text"  />
+		<Column name="Strategy" type="text"  />
+		<Column name="Help" type="text"  />
+		<Column name="Title" type="text"  />
+		<Column name="EraPrereq" type="text"  default="NULL"/>
+		<Column name="FreePolicy" type="text"  default="NULL"/>
+		<Column name="FreeFinishingPolicy" type="text"  default="NULL"/>
+		<Column name="FirstAdopterFreePolicies" type="integer"  default="0"/>
+		<Column name="SecondAdopterFreePolicies" type="integer"  default="0"/>
+		<Column name="PurchaseByLevel" type="boolean"  default="false"/>
+		<Column name="LockedWithoutReligion" type="boolean"  default="false"/>
+		<Column name="AIMutuallyExclusive" type="boolean"  default="false"/>
+		<Column name="AIDelayNoReligion" type="boolean"  default="false"/>
+		<Column name="AIDelayNoCulture" type="boolean"  default="false"/>
+		<Column name="AIDelayNoCityStates" type="boolean"  default="false"/>
+		<Column name="AIDelayNoScience" type="boolean"  default="false"/>
+	</Table> 
+	<PolicyBranchTypes>
+		<Delete />
+
+		<Row> 
+			<ID>0</ID> 
+			<Type>POLICY_BRANCH_TRADITION</Type> 
+			<Description>TXT_KEY_POLICY_BRANCH_TRADITION</Description> 
+			<Help>TXT_KEY_POLICY_BRANCH_TRADITION_HELP</Help> 
+			<Title>TXT_KEY_TRADITION_TITLE</Title> 
+			<FreePolicy>POLICY_TRADITION</FreePolicy> 
+			<FreeFinishingPolicy>POLICY_TRADITION_FINISHER</FreeFinishingPolicy> 
+		</Row>
+		<Row> 
+			<ID>1</ID> 
+			<Type>POLICY_BRANCH_LIBERTY</Type> 
+			<Description>TXT_KEY_POLICY_BRANCH_LIBERTY</Description> 
+			<Help>TXT_KEY_POLICY_BRANCH_LIBERTY_HELP</Help> 
+			<Title>TXT_KEY_LIBERTY_TITLE</Title> 
+			<FreePolicy>POLICY_LIBERTY</FreePolicy> 
+			<FreeFinishingPolicy>POLICY_LIBERTY_FINISHER</FreeFinishingPolicy> 
+		</Row>
+		<Row> 
+			<ID>2</ID> 
+			<Type>POLICY_BRANCH_HONOR</Type> 
+			<Description>TXT_KEY_POLICY_BRANCH_HONOR</Description> 
+			<Help>TXT_KEY_POLICY_BRANCH_HONOR_HELP</Help> 
+			<Title>TXT_KEY_HONOR_TITLE</Title> 
+			<FreePolicy>POLICY_HONOR</FreePolicy> 
+			<FreeFinishingPolicy>POLICY_HONOR_FINISHER</FreeFinishingPolicy> 
+		</Row>
+		<Row> 
+			<ID>3</ID> 
+			<Type>POLICY_BRANCH_PIETY</Type> 
+			<Description>TXT_KEY_POLICY_BRANCH_PIETY</Description> 
+			<Help>TXT_KEY_POLICY_BRANCH_PIETY_HELP</Help> 
+			<Title>TXT_KEY_PIETY_TITLE</Title> 
+			<FreePolicy>POLICY_PIETY</FreePolicy> 
+			<FreeFinishingPolicy>POLICY_PIETY_FINISHER</FreeFinishingPolicy> 
+			<LockedWithoutReligion>true</LockedWithoutReligion> 
+			<AIDelayNoReligion>true</AIDelayNoReligion> 
+		</Row>
+		<Row> 
+			<ID>4</ID> 
+			<Type>POLICY_BRANCH_PATRONAGE</Type> 
+			<Description>TXT_KEY_POLICY_BRANCH_PATRONAGE</Description> 
+			<Help>TXT_KEY_POLICY_BRANCH_PATRONAGE_HELP</Help> 
+			<Title>TXT_KEY_PATRONAGE_TITLE</Title> 
+			<EraPrereq>ERA_CLASSICAL</EraPrereq> 
+			<FreePolicy>POLICY_PATRONAGE</FreePolicy> 
+			<FreeFinishingPolicy>POLICY_PATRONAGE_FINISHER</FreeFinishingPolicy> 
+			<AIDelayNoCityStates>true</AIDelayNoCityStates> 
+		</Row>
+		<Row> 
+			<ID>5</ID> 
+			<Type>POLICY_BRANCH_AESTHETICS</Type> 
+			<Description>TXT_KEY_POLICY_BRANCH_AESTHETICS</Description> 
+			<Help>TXT_KEY_POLICY_BRANCH_AESTHETICS_HELP</Help> 
+			<Title>TXT_KEY_AESTHETICS_TITLE</Title> 
+			<EraPrereq>ERA_CLASSICAL</EraPrereq> 
+			<FreePolicy>POLICY_AESTHETICS</FreePolicy> 
+			<FreeFinishingPolicy>POLICY_AESTHETICS_FINISHER</FreeFinishingPolicy> 
+		</Row>
+		<Row> 
+			<ID>6</ID> 
+			<Type>POLICY_BRANCH_COMMERCE</Type> 
+			<Description>TXT_KEY_POLICY_BRANCH_COMMERCE</Description> 
+			<Help>TXT_KEY_POLICY_BRANCH_COMMERCE_HELP</Help> 
+			<Title>TXT_KEY_COMMERCE_TITLE</Title> 
+			<EraPrereq>ERA_MEDIEVAL</EraPrereq> 
+			<FreePolicy>POLICY_COMMERCE</FreePolicy> 
+			<FreeFinishingPolicy>POLICY_COMMERCE_FINISHER</FreeFinishingPolicy> 
+		</Row>
+		<Row> 
+			<ID>7</ID> 
+			<Type>POLICY_BRANCH_EXPLORATION</Type> 
+			<Description>TXT_KEY_POLICY_BRANCH_EXPLORATION</Description> 
+			<Help>TXT_KEY_POLICY_BRANCH_EXPLORATION_HELP</Help> 
+			<Title>TXT_KEY_EXPLORATION_TITLE</Title> 
+			<EraPrereq>ERA_MEDIEVAL</EraPrereq> 
+			<FreePolicy>POLICY_EXPLORATION</FreePolicy> 
+			<FreeFinishingPolicy>POLICY_EXPLORATION_FINISHER</FreeFinishingPolicy> 
+		</Row>
+		<Row> 
+			<ID>8</ID> 
+			<Type>POLICY_BRANCH_RATIONALISM</Type> 
+			<Description>TXT_KEY_POLICY_BRANCH_RATIONALISM</Description> 
+			<Help>TXT_KEY_POLICY_BRANCH_RATIONALISM_HELP</Help> 
+			<Title>TXT_KEY_RATIONALISM_TITLE</Title> 
+			<EraPrereq>ERA_RENAISSANCE</EraPrereq> 
+			<FreePolicy>POLICY_RATIONALISM</FreePolicy> 
+			<FreeFinishingPolicy>POLICY_RATIONALISM_FINISHER</FreeFinishingPolicy> 
+			<AIDelayNoScience>true</AIDelayNoScience> 
+		</Row>
+		<Row> 
+			<ID>9</ID> 
+			<Type>POLICY_BRANCH_FREEDOM</Type> 
+			<Description>TXT_KEY_POLICY_BRANCH_FREEDOM</Description> 
+			<Help>TXT_KEY_POLICY_BRANCH_FREEDOM_HELP</Help> 
+			<Title>TXT_KEY_FREEDOM_TITLE</Title> 
+			<EraPrereq>ERA_INDUSTRIAL</EraPrereq> 
+			<FirstAdopterFreePolicies>1</FirstAdopterFreePolicies> 
+			<SecondAdopterFreePolicies>1</SecondAdopterFreePolicies> 
+			<PurchaseByLevel>true</PurchaseByLevel> 
+			<AIDelayNoScience>true</AIDelayNoScience> 
+		</Row>
+		<Row> 
+			<ID>10</ID> 
+			<Type>POLICY_BRANCH_ORDER</Type> 
+			<Description>TXT_KEY_POLICY_BRANCH_ORDER</Description> 
+			<Help>TXT_KEY_POLICY_BRANCH_ORDER_HELP</Help> 
+			<Title>TXT_KEY_ORDER_TITLE</Title> 
+			<EraPrereq>ERA_INDUSTRIAL</EraPrereq> 
+			<FirstAdopterFreePolicies>1</FirstAdopterFreePolicies> 
+			<SecondAdopterFreePolicies>1</SecondAdopterFreePolicies> 
+			<PurchaseByLevel>true</PurchaseByLevel> 
+			<AIDelayNoScience>true</AIDelayNoScience> 
+		</Row>
+		<Row> 
+			<ID>11</ID> 
+			<Type>POLICY_BRANCH_AUTOCRACY</Type> 
+			<Description>TXT_KEY_POLICY_BRANCH_AUTOCRACY</Description> 
+			<Help>TXT_KEY_POLICY_BRANCH_AUTOCRACY_HELP</Help> 
+			<Title>TXT_KEY_AUTOCRACY_TITLE</Title> 
+			<EraPrereq>ERA_INDUSTRIAL</EraPrereq> 
+			<FirstAdopterFreePolicies>1</FirstAdopterFreePolicies> 
+			<SecondAdopterFreePolicies>1</SecondAdopterFreePolicies> 
+			<PurchaseByLevel>true</PurchaseByLevel> 
+			<AIDelayNoScience>true</AIDelayNoScience> 
+		</Row>
+	</PolicyBranchTypes> 
+
+	<Table name="PolicyBranch_Disables">
+		<Column name="PolicyBranchType" type="text"  />
+		<Column name="PolicyBranchDisable" type="text"  />
+	</Table> 
+	<PolicyBranch_Disables>
+		<Delete />
+
+	</PolicyBranch_Disables> 
+
+	<Table name="Policy_YieldFromKills">
+		<Column name="PolicyType" type="text" reference="Policies(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" />
+		<Column name="Max" type="integer" />
+	</Table>
+	<Policy_YieldFromKills>
+		<Delete />
+		<!-- NOTE: the <Yield> field is a % of the killed unit combat str, this table is Capped to 30 max per yield per kill -->
+		
+	</Policy_YieldFromKills>
+
+	<Table name="Policy_ResourceClassYieldChanges">
+		<Column name="PolicyType" type="text" reference="Policies(Type)" />
+		<Column name="ResourceClassType" type="text"  />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="YieldChange" type="integer"  />
+	</Table> 
+	<!-- NOTE: Iron and Horses are RESOURCECLASS_RUSH and all the other Strategics are RESOURCECLASS_MODERN, Artifacts and Hidden Artifacts are excluded from this. -->
+	<Policy_ResourceClassYieldChanges>
+		<Delete />
+		
+	</Policy_ResourceClassYieldChanges>
+	
+	<Table name="Policy_ResourceYieldChanges">
+		<Column name="PolicyType" type="text" reference="Policies(Type)" />
+		<Column name="ResourceType" type="text"  reference="Resources(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="YieldChange" type="integer"  />
+	</Table>
+	<Policy_ResourceYieldChanges>
+		<Delete />
+		<!-- Iron -->
+		<Row>
+			<PolicyType>POLICY_DICTATORSHIP_PROLETARIAT</PolicyType>
+			<ResourceType>RESOURCE_IRON</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DICTATORSHIP_PROLETARIAT</PolicyType>
+			<ResourceType>RESOURCE_IRON</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DICTATORSHIP_PROLETARIAT</PolicyType>
+			<ResourceType>RESOURCE_IRON</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<!-- Coal -->
+		<Row>
+			<PolicyType>POLICY_DICTATORSHIP_PROLETARIAT</PolicyType>
+			<ResourceType>RESOURCE_COAL</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DICTATORSHIP_PROLETARIAT</PolicyType>
+			<ResourceType>RESOURCE_COAL</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DICTATORSHIP_PROLETARIAT</PolicyType>
+			<ResourceType>RESOURCE_COAL</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<!-- Aluminum -->
+		<Row>
+			<PolicyType>POLICY_DICTATORSHIP_PROLETARIAT</PolicyType>
+			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DICTATORSHIP_PROLETARIAT</PolicyType>
+			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DICTATORSHIP_PROLETARIAT</PolicyType>
+			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<!-- Oil -->
+		<Row>
+			<PolicyType>POLICY_DICTATORSHIP_PROLETARIAT</PolicyType>
+			<ResourceType>RESOURCE_OIL</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DICTATORSHIP_PROLETARIAT</PolicyType>
+			<ResourceType>RESOURCE_OIL</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DICTATORSHIP_PROLETARIAT</PolicyType>
+			<ResourceType>RESOURCE_OIL</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<!-- Uranium -->
+		<Row>
+			<PolicyType>POLICY_DICTATORSHIP_PROLETARIAT</PolicyType>
+			<ResourceType>RESOURCE_URANIUM</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DICTATORSHIP_PROLETARIAT</PolicyType>
+			<ResourceType>RESOURCE_URANIUM</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DICTATORSHIP_PROLETARIAT</PolicyType>
+			<ResourceType>RESOURCE_URANIUM</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+	</Policy_ResourceYieldChanges>
+
+	<Table name="Policy_ResourceQuantity">
+		<Column name="PolicyType" type="text" reference="Policies(Type)" />
+		<Column name="ResourceType" type="text" reference="Resources(Type)" />
+		<Column name="Quantity" type="integer" notnull="true" />
+	</Table>
+	<Policy_ResourceQuantity>
+		<Delete />
+		<!-- Tier 3 Order Policy -->
+		<Row>
+			<PolicyType>POLICY_DICTATORSHIP_PROLETARIAT</PolicyType>
+			<ResourceType>RESOURCE_IRON</ResourceType>
+			<Quantity>4</Quantity>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DICTATORSHIP_PROLETARIAT</PolicyType>
+			<ResourceType>RESOURCE_HORSE</ResourceType>
+			<Quantity>4</Quantity>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DICTATORSHIP_PROLETARIAT</PolicyType>
+			<ResourceType>RESOURCE_COAL</ResourceType>
+			<Quantity>4</Quantity>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DICTATORSHIP_PROLETARIAT</PolicyType>
+			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
+			<Quantity>4</Quantity>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DICTATORSHIP_PROLETARIAT</PolicyType>
+			<ResourceType>RESOURCE_OIL</ResourceType>
+			<Quantity>4</Quantity>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DICTATORSHIP_PROLETARIAT</PolicyType>
+			<ResourceType>RESOURCE_URANIUM</ResourceType>
+			<Quantity>2</Quantity>
+		</Row>
+	</Policy_ResourceQuantity>
+
+	<Table name="Policy_CityStateRelationshipYieldBonus">
+		<Column name="PolicyType" type="text" reference="Policies(Type)" />
+		<Column name="EraType" type="text" reference="Eras(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="FriendYieldBonusTimes100" type="integer" />
+		<Column name="AllyYieldBonusTimes100" type="integer" />
+	</Table> 
+	<Policy_CityStateRelationshipYieldBonus>
+		<Delete />
+
+		<Row> 
+			<PolicyType>POLICY_SCHOLASTICISM</PolicyType> 
+			<EraType>ERA_CLASSICAL</EraType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<FriendYieldBonusTimes100>100</FriendYieldBonusTimes100> 
+			<AllyYieldBonusTimes100>100</AllyYieldBonusTimes100> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SCHOLASTICISM</PolicyType> 
+			<EraType>ERA_MEDIEVAL</EraType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<FriendYieldBonusTimes100>200</FriendYieldBonusTimes100> 
+			<AllyYieldBonusTimes100>300</AllyYieldBonusTimes100> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SCHOLASTICISM</PolicyType> 
+			<EraType>ERA_RENAISSANCE</EraType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<FriendYieldBonusTimes100>300</FriendYieldBonusTimes100> 
+			<AllyYieldBonusTimes100>600</AllyYieldBonusTimes100> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SCHOLASTICISM</PolicyType> 
+			<EraType>ERA_INDUSTRIAL</EraType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<FriendYieldBonusTimes100>400</FriendYieldBonusTimes100> 
+			<AllyYieldBonusTimes100>1000</AllyYieldBonusTimes100> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SCHOLASTICISM</PolicyType> 
+			<EraType>ERA_MODERN</EraType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<FriendYieldBonusTimes100>500</FriendYieldBonusTimes100> 
+			<AllyYieldBonusTimes100>1500</AllyYieldBonusTimes100> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SCHOLASTICISM</PolicyType> 
+			<EraType>ERA_POSTMODERN</EraType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<FriendYieldBonusTimes100>600</FriendYieldBonusTimes100> 
+			<AllyYieldBonusTimes100>2100</AllyYieldBonusTimes100> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SCHOLASTICISM</PolicyType> 
+			<EraType>ERA_FUTURE</EraType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<FriendYieldBonusTimes100>700</FriendYieldBonusTimes100> 
+			<AllyYieldBonusTimes100>2800</AllyYieldBonusTimes100> 
+		</Row>
+	</Policy_CityStateRelationshipYieldBonus>
+	
+	<Table name="Policy_BuildingClassCultureChanges">
+		<Column name="PolicyType" type="text"  />
+		<Column name="BuildingClassType" type="text" reference="BuildingClasses(Type)" />
+		<Column name="CultureChange" type="integer"  />
+	</Table> 
+	<Policy_BuildingClassCultureChanges>
+		<Delete />
+		<!-- Do Not Use this. -->
+	</Policy_BuildingClassCultureChanges> 
+
+	<Table name="Policy_BuildingClassHappiness">
+		<Column name="PolicyType" type="text"  />
+		<Column name="BuildingClassType" type="text" reference="BuildingClasses(Type)" />
+		<Column name="Happiness" type="integer"  />
+	</Table> 
+	<Policy_BuildingClassHappiness>
+		<Delete />
+		<!-- Discipline -->
+		<Row>
+			<PolicyType>POLICY_DISCIPLINE</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
+			<Happiness>4</Happiness>
+		</Row>
+		<!-- Naval Tradition -->
+		<Row> 
+			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_HARBOR</BuildingClassType> 
+			<Happiness>1</Happiness> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_SEAPORT</BuildingClassType> 
+			<Happiness>1</Happiness> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_LIGHTHOUSE</BuildingClassType> 
+			<Happiness>1</Happiness> 
+		</Row>
+		<!-- Socialist Realism -->
+		<Row> 
+			<PolicyType>POLICY_SOCIALIST_REALISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType> 
+			<Happiness>2</Happiness> 
+		</Row>
+		<!-- Academy of the Sciences -->
+		<Row> 
+			<PolicyType>POLICY_ACADEMY_SCIENCES</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_OBSERVATORY</BuildingClassType> 
+			<Happiness>1</Happiness> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ACADEMY_SCIENCES</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_PUBLIC_SCHOOL</BuildingClassType> 
+			<Happiness>1</Happiness> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ACADEMY_SCIENCES</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_LABORATORY</BuildingClassType> 
+			<Happiness>1</Happiness> 
+		</Row>
+		<!-- Young Pioneers -->
+		<Row> 
+			<PolicyType>POLICY_YOUNG_PIONEERS</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType> 
+			<Happiness>1</Happiness> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_YOUNG_PIONEERS</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType> 
+			<Happiness>1</Happiness> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_YOUNG_PIONEERS</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_HYDRO_PLANT</BuildingClassType> 
+			<Happiness>1</Happiness> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_YOUNG_PIONEERS</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_SOLAR_PLANT</BuildingClassType> 
+			<Happiness>1</Happiness> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_YOUNG_PIONEERS</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_NUCLEAR_PLANT</BuildingClassType> 
+			<Happiness>1</Happiness> 
+		</Row>
+		<!-- Militarism -->
+		<Row> 
+			<PolicyType>POLICY_MILITARISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
+			<Happiness>1</Happiness> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MILITARISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType> 
+			<Happiness>1</Happiness> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MILITARISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MILITARY_ACADEMY</BuildingClassType> 
+			<Happiness>1</Happiness> 
+		</Row>
+		<!-- Police State -->
+		<Row> 
+			<PolicyType>POLICY_POLICE_STATE</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType> 
+			<Happiness>2</Happiness> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_POLICE_STATE</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_CONSTABLE</BuildingClassType> 
+			<Happiness>2</Happiness> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_POLICE_STATE</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_POLICE_STATION</BuildingClassType> 
+			<Happiness>2</Happiness> 
+		</Row>
+		<!-- Military Caste -->
+		<Row>
+			<PolicyType>POLICY_MILITARY_CASTE</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType> 
+			<Happiness>2</Happiness> 
+		</Row>
+		<!-- Mandate of Heaven -->
+		<Row> 
+			<PolicyType>POLICY_MANDATE_OF_HEAVEN</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType> 
+			<Happiness>1</Happiness> 
+		</Row>
+		<!-- Protectionism -->
+		<Row> 
+			<PolicyType>POLICY_PROTECTIONISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType> 
+			<Happiness>4</Happiness> 
+		</Row>
+		<!-- Capitalism -->
+		<Row> 
+			<PolicyType>POLICY_CAPITALISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType> 
+			<Happiness>1</Happiness> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CAPITALISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType> 
+			<Happiness>1</Happiness> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CAPITALISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType> 
+			<Happiness>1</Happiness> 
+		</Row>
+		<!-- Cultural Centers -->
+		<Row> 
+			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_WRITERS_GUILD</BuildingClassType> 
+			<Happiness>1</Happiness> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MUSICIANS_GUILD</BuildingClassType> 
+			<Happiness>1</Happiness> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_ARTISTS_GUILD</BuildingClassType> 
+			<Happiness>1</Happiness> 
+		</Row>
+		<!-- Universal Healthcare - Freedom -->
+		<Row> 
+			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE_F</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_HOSPITAL</BuildingClassType> 
+			<Happiness>2</Happiness> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE_F</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MEDICAL_LAB</BuildingClassType> 
+			<Happiness>2</Happiness> 
+		</Row>
+	</Policy_BuildingClassHappiness> 
+
+	<Table name="Policy_BuildingClassProductionModifiers">
+		<Column name="PolicyType" type="text"  />
+		<Column name="BuildingClassType" type="text" reference="BuildingClasses(Type)" />
+		<Column name="ProductionModifier" type="integer"  />
+	</Table> 
+	<Policy_BuildingClassProductionModifiers>
+		<Delete />
+		<!-- Piety Opener -->
+		<Row> 
+			<PolicyType>POLICY_PIETY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PIETY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<!-- Cultural Centers -->
+		<Row> 
+			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType> 
+			<ProductionModifier>100</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType> 
+			<ProductionModifier>100</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MUSEUM</BuildingClassType> 
+			<ProductionModifier>100</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType> 
+			<ProductionModifier>100</ProductionModifier> 
+		</Row>
+		<!-- Professional Army -->
+		<Row> 
+			<PolicyType>POLICY_PROFESSIONAL_ARMY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
+			<ProductionModifier>100</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PROFESSIONAL_ARMY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType> 
+			<ProductionModifier>100</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PROFESSIONAL_ARMY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MILITARY_ACADEMY</BuildingClassType> 
+			<ProductionModifier>100</ProductionModifier> 
+		</Row>
+		<!-- Socialist Realism -->
+		<Row> 
+			<PolicyType>POLICY_SOCIALIST_REALISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType> 
+			<ProductionModifier>100</ProductionModifier> 
+		</Row>
+		<!-- Worker's Faculties -->
+		<Row> 
+			<PolicyType>POLICY_WORKERS_FACULTIES</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType> 
+			<ProductionModifier>100</ProductionModifier> 
+		</Row>
+		<!-- Police State -->
+		<Row> 
+			<PolicyType>POLICY_POLICE_STATE</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_POLICE_STATE</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_CONSTABLE</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_POLICE_STATE</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_POLICE_STATION</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<!-- Liberty Finisher, National Wonders -->
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType> 
+			<ProductionModifier>33</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType> 
+			<ProductionModifier>33</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType> 
+			<ProductionModifier>33</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_HERMITAGE</BuildingClassType> 
+			<ProductionModifier>33</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType> 
+			<ProductionModifier>33</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType> 
+			<ProductionModifier>33</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType> 
+			<ProductionModifier>33</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType> 
+			<ProductionModifier>33</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_INTELLIGENCE_AGENCY</BuildingClassType> 
+			<ProductionModifier>33</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_TOURIST_CENTER</BuildingClassType> 
+			<ProductionModifier>33</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_OXFORD_UNIVERSITY</BuildingClassType> 
+			<ProductionModifier>33</ProductionModifier> 
+		</Row>
+		<!-- Liberty Finisher, Prereq Buildings -->
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_CONSTABLE</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_HOTEL</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<!-- Military Tradition -->
+		<Row> 
+			<PolicyType>POLICY_MILITARY_TRADITION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<!-- Maritime Infastructure -->
+		<Row> 
+			<PolicyType>POLICY_MARITIME_INFRASTRUCTURE</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_LIGHTHOUSE</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MARITIME_INFRASTRUCTURE</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_HARBOR</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MARITIME_INFRASTRUCTURE</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_SEAPORT</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<!-- Discipline -->
+		<Row> 
+			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType> 
+			<ProductionModifier>100</ProductionModifier> 
+		</Row>
+		<!-- Humanism -->
+		<Row> 
+			<PolicyType>POLICY_HUMANISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_HUMANISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_HUMANISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_OBSERVATORY</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_HUMANISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_PUBLIC_SCHOOL</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_HUMANISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_LABORATORY</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<!-- Universal Healthcare - Freedom -->
+		<Row> 
+			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE_F</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_HOSPITAL</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE_F</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MEDICAL_LAB</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<!-- Mandate of Heaven, should only be for Georgia -->
+		<Row> 
+			<PolicyType>POLICY_MANDATE_OF_HEAVEN</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_CATHEDRAL</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MANDATE_OF_HEAVEN</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MOSQUE</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MANDATE_OF_HEAVEN</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_PAGODA</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MANDATE_OF_HEAVEN</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_GURDWARA</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MANDATE_OF_HEAVEN</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_SYNAGOGUE</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MANDATE_OF_HEAVEN</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_VIHARA</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MANDATE_OF_HEAVEN</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MANDIR</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<!-- Silk Road -->
+		<Row> 
+			<PolicyType>POLICY_CARAVANS</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CARAVANS</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CARAVANS</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType> 
+			<ProductionModifier>100</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MILITARY_ACADEMY</BuildingClassType> 
+			<ProductionModifier>100</ProductionModifier> 
+		</Row>
+	</Policy_BuildingClassProductionModifiers> 
+
+	<Table name="Policy_BuildingClassYieldChanges">
+		<Column name="PolicyType" type="text" reference="Policies(Type)" />
+		<Column name="BuildingClassType" type="text" reference="BuildingClasses(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="YieldChange" type="integer"  />
+	</Table> 
+	<Policy_BuildingClassYieldChanges>
+		<Delete />
+		<!-- Tradition Opener -->
+		<Row> 
+			<PolicyType>POLICY_TRADITION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldChange>3</YieldChange> 
+		</Row>
+		<!-- Legalism, National Wonders -->
+		<Row> 
+			<PolicyType>POLICY_LEGALISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldChange>2</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LEGALISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldChange>2</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LEGALISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldChange>2</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LEGALISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_HERMITAGE</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldChange>2</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LEGALISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldChange>2</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LEGALISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldChange>2</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LEGALISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>  
+			<YieldChange>2</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LEGALISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldChange>2</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LEGALISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_INTELLIGENCE_AGENCY</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldChange>2</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LEGALISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_TOURIST_CENTER</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldChange>2</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LEGALISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_OXFORD_UNIVERSITY</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldChange>2</YieldChange> 
+		</Row>
+		<!-- Representation -->
+		<Row> 
+			<PolicyType>POLICY_REPRESENTATION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<!-- Naval Tradition, Lighthouse -->
+		<Row> 
+			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_LIGHTHOUSE</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<!-- Naval Tradition, Harbor -->
+		<Row> 
+			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_HARBOR</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<!-- Naval Tradition, Seaport -->
+		<Row> 
+			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_SEAPORT</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<!-- Mercantilism, Market -->
+		<Row> 
+			<PolicyType>POLICY_MERCANTILISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldChange>2</YieldChange> 
+		</Row>
+		<!-- Mercantilism, Bank -->
+		<Row> 
+			<PolicyType>POLICY_MERCANTILISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldChange>2</YieldChange> 
+		</Row>
+		<!-- Mercantilism, Stock Exchange -->
+		<Row> 
+			<PolicyType>POLICY_MERCANTILISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldChange>2</YieldChange> 
+		</Row>
+		<!-- Sovereignty, Library -->
+		<Row> 
+			<PolicyType>POLICY_SOVEREIGNTY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<!-- Sovereignty, University -->
+		<Row> 
+			<PolicyType>POLICY_SOVEREIGNTY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<!-- Sovereignty, Observatory -->
+		<Row> 
+			<PolicyType>POLICY_SOVEREIGNTY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_OBSERVATORY</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<!-- Sovereignty, Research Labs -->
+		<Row> 
+			<PolicyType>POLICY_SOVEREIGNTY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_LABORATORY</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<!-- Sovereignty, Public School -->
+		<Row> 
+			<PolicyType>POLICY_SOVEREIGNTY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_PUBLIC_SCHOOL</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<!-- Professional Army, Barracks -->
+		<Row> 
+			<PolicyType>POLICY_PROFESSIONAL_ARMY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PROFESSIONAL_ARMY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PROFESSIONAL_ARMY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<!-- Professional Army, Armory -->
+		 <Row> 
+			<PolicyType>POLICY_PROFESSIONAL_ARMY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PROFESSIONAL_ARMY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PROFESSIONAL_ARMY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<!-- Professional Army, Military Academy -->
+		<Row> 
+			<PolicyType>POLICY_PROFESSIONAL_ARMY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MILITARY_ACADEMY</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PROFESSIONAL_ARMY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MILITARY_ACADEMY</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PROFESSIONAL_ARMY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MILITARY_ACADEMY</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<!-- Military Tradition -->
+		<Row> 
+			<PolicyType>POLICY_MILITARY_TRADITION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<YieldChange>3</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MILITARY_TRADITION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<YieldChange>3</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MILITARY_TRADITION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<YieldChange>3</YieldChange> 
+		</Row>
+		<!-- Honor Finisher -->
+		<Row> 
+			<PolicyType>POLICY_HONOR_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_HONOR_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<!-- Piety Opener -->
+		 <Row> 
+			<PolicyType>POLICY_PIETY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PIETY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<!-- Organized Religion, Shrine -->
+		<Row> 
+			<PolicyType>POLICY_ORGANIZED_RELIGION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ORGANIZED_RELIGION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<!-- Organized Religion, Temple -->
+		<Row> 
+			<PolicyType>POLICY_ORGANIZED_RELIGION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ORGANIZED_RELIGION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<!-- Mandate of Heaven -->
+		<Row> 
+			<PolicyType>POLICY_MANDATE_OF_HEAVEN</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MANDATE_OF_HEAVEN</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<!-- Free Religion -->
+		<Row> 
+			<PolicyType>POLICY_FREE_RELIGION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldChange>2</YieldChange> 
+		</Row>
+		<!-- Theocracy, Shrine -->
+		<Row> 
+			<PolicyType>POLICY_THEOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<!-- Theocracy, Temple -->
+		<Row> 
+			<PolicyType>POLICY_THEOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<!-- Artistic Genius, Amphitheater -->
+		<Row> 
+			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<!-- Artistic Genius, Opera House -->
+		<Row> 
+			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<!-- Artistic Genius, Museum -->
+		<Row> 
+			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MUSEUM</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<!-- Artistic Genius, Broadcast Tower -->
+		<Row> 
+			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<!-- Protectionism -->
+		<Row> 
+			<PolicyType>POLICY_PROTECTIONISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<YieldChange>4</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PROTECTIONISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldChange>4</YieldChange> 
+		</Row>
+		<!-- Discipline -->
+		<Row> 
+			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<YieldChange>4</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<YieldChange>4</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldChange>4</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<YieldChange>4</YieldChange> 
+		</Row>
+		<!-- Urbanization, Windmill -->
+		<Row> 
+			<PolicyType>POLICY_URBANIZATION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<YieldChange>2</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_URBANIZATION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldChange>2</YieldChange> 
+		</Row>
+		<!-- Urbanization, Workshop -->
+		<Row> 
+			<PolicyType>POLICY_URBANIZATION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<YieldChange>2</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_URBANIZATION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldChange>2</YieldChange> 
+		</Row>
+		<!-- Urbanization, Factory -->
+		<Row> 
+			<PolicyType>POLICY_URBANIZATION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<YieldChange>2</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_URBANIZATION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldChange>2</YieldChange> 
+		</Row>
+		<!-- Universal Healthcare - Freedom, Hospital -->
+		<Row> 
+			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE_F</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_HOSPITAL</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldChange>2</YieldChange> 
+		</Row>
+		<!-- Universal Healthcare - Freedom, Medical Lab -->
+		<Row> 
+			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE_F</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MEDICAL_LAB</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldChange>2</YieldChange> 
+		</Row>
+		<!-- People's Army, Armory -->
+		 <Row> 
+			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldChange>2</YieldChange> 
+		</Row>
+		<Row>
+			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldChange>2</YieldChange> 
+		</Row>
+		<!-- People's Army, Military Academy -->
+		 <Row> 
+			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MILITARY_ACADEMY</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldChange>2</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MILITARY_ACADEMY</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldChange>2</YieldChange> 
+		</Row> 
+	</Policy_BuildingClassYieldChanges> 
+
+	<Table name="Policy_BuildingClassYieldModifiers">
+		<Column name="PolicyType" type="text" reference="Policies(Type)" />
+		<Column name="BuildingClassType" type="text" reference="BuildingClasses(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="YieldMod" type="integer"  />
+	</Table> 
+	<Policy_BuildingClassYieldModifiers>
+		<Delete />
+		<Row> 
+			<PolicyType>POLICY_MEDIA_CULTURE</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType> 
+			<YieldType>YIELD_TOURISM</YieldType> 
+			<YieldMod>34</YieldMod> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FINE_ARTS</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType> 
+			<YieldType>YIELD_TOURISM</YieldType> 
+			<YieldMod>20</YieldMod> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FINE_ARTS</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType> 
+			<YieldType>YIELD_TOURISM</YieldType> 
+			<YieldMod>20</YieldMod> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FINE_ARTS</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MUSEUM</BuildingClassType> 
+			<YieldType>YIELD_TOURISM</YieldType> 
+			<YieldMod>20</YieldMod> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FINE_ARTS</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType> 
+			<YieldType>YIELD_TOURISM</YieldType> 
+			<YieldMod>20</YieldMod> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NATIONALISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType> 
+			<YieldType>YIELD_TOURISM</YieldType> 
+			<YieldMod>10</YieldMod> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NATIONALISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
+			<YieldType>YIELD_TOURISM</YieldType> 
+			<YieldMod>10</YieldMod> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NATIONALISM</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MILITARY_ACADEMY</BuildingClassType> 
+			<YieldType>YIELD_TOURISM</YieldType> 
+			<YieldMod>10</YieldMod> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_THEOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<YieldMod>33</YieldMod> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_WORKERS_FACULTIES</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldMod>25</YieldMod> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FREE_RELIGION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldMod>25</YieldMod> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FREE_MIND</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_THEATRE</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<YieldMod>20</YieldMod> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FREE_MIND</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_STADIUM</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<YieldMod>20</YieldMod> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FREE_MIND</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<YieldMod>20</YieldMod> 
+		</Row>
+	</Policy_BuildingClassYieldModifiers> 
+
+	<Table name="Policy_CapitalYieldChanges">
+		<Column name="PolicyType" type="text" reference="Policies(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  notnull="true" />
+	</Table> 
+	<Policy_CapitalYieldChanges>
+		<Delete />
+
+		<Row> 
+			<PolicyType>POLICY_LANDED_ELITE</PolicyType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_THIRD_ALTERNATIVE</PolicyType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>5</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_THIRD_ALTERNATIVE</PolicyType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>5</Yield> 
+		</Row>
+	</Policy_CapitalYieldChanges> 
+
+	<Table name="Policy_CapitalYieldModifiers">
+		<Column name="PolicyType" type="text" reference="Policies(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  notnull="true" />
+	</Table> 
+	<Policy_CapitalYieldModifiers>
+		<Delete />
+
+	</Policy_CapitalYieldModifiers> 
+
+	<Table name="Policy_CapitalYieldPerPopChanges">
+		<Column name="PolicyType" type="text" reference="Policies(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  notnull="true" />
+	</Table> 
+	<Policy_CapitalYieldPerPopChanges>
+		<Delete />
+
+		<Row> 
+			<PolicyType>POLICY_MONARCHY</PolicyType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>50</Yield> 
+		</Row>
+	</Policy_CapitalYieldPerPopChanges> 
+
+	<Table name="Policy_CityYieldChanges">
+		<Column name="PolicyType" type="text" reference="Policies(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  notnull="true" />
+	</Table> 
+	<Policy_CityYieldChanges>
+		<Delete />
+
+		<Row> 
+			<PolicyType>POLICY_REPUBLIC</PolicyType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FIVE_YEAR_PLAN</PolicyType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PARTY_LEADERSHIP</PolicyType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PARTY_LEADERSHIP</PolicyType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PARTY_LEADERSHIP</PolicyType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PARTY_LEADERSHIP</PolicyType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PARTY_LEADERSHIP</PolicyType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_DUMMY_YUGO_ORDER</PolicyType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_DUMMY_YUGO_ORDER</PolicyType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NAVIGATION_SCHOOL</PolicyType> 
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>2</Yield> 
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MARITIME_INFRASTRUCTURE</PolicyType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row>
+			<PolicyType>POLICY_HONOR_FINISHER</PolicyType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+	</Policy_CityYieldChanges> 
+
+	<Table name="Policy_CoastalCityYieldChanges">
+		<Column name="PolicyType" type="text" reference="Policies(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  notnull="true" />
+	</Table> 
+	<Policy_CoastalCityYieldChanges>
+		<Delete />
+	</Policy_CoastalCityYieldChanges> 
+
+	<Table name="Policy_Disables">
+		<Column name="PolicyType" type="text"  />
+		<Column name="PolicyDisable" type="text"  />
+	</Table> 
+	<Policy_Disables>
+		<Delete />
+
+	</Policy_Disables> 
+
+	<Table name="Policy_Flavors">
+		<Column name="PolicyType" type="text" reference="Policies(Type)" />
+		<Column name="FlavorType" type="text"  />
+		<Column name="Flavor" type="integer"  notnull="true" />
+	</Table> 
+	<Policy_Flavors>
+		<Delete />
+
+		<Row> 
+			<PolicyType>POLICY_LIBERTY</PolicyType> 
+			<FlavorType>FLAVOR_EXPANSION</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_COLLECTIVE_RULE</PolicyType> 
+			<FlavorType>FLAVOR_EXPANSION</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CITIZENSHIP</PolicyType> 
+			<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_REPUBLIC</PolicyType> 
+			<FlavorType>FLAVOR_EXPANSION</FlavorType> 
+			<Flavor>5</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_REPUBLIC</PolicyType> 
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType> 
+			<Flavor>15</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_REPRESENTATION</PolicyType> 
+			<FlavorType>FLAVOR_EXPANSION</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_REPRESENTATION</PolicyType> 
+			<FlavorType>FLAVOR_CULTURE</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MERITOCRACY</PolicyType> 
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType> 
+			<Flavor>15</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MERITOCRACY</PolicyType> 
+			<FlavorType>FLAVOR_EXPANSION</FlavorType> 
+			<Flavor>5</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_TRADITION</PolicyType> 
+			<FlavorType>FLAVOR_CULTURE</FlavorType> 
+			<Flavor>5</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_TRADITION</PolicyType> 
+			<FlavorType>FLAVOR_GROWTH</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_TRADITION</PolicyType> 
+			<FlavorType>FLAVOR_WONDER</FlavorType> 
+			<Flavor>5</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<FlavorType>FLAVOR_WONDER</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_OLIGARCHY</PolicyType> 
+			<FlavorType>FLAVOR_DEFENSE</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_OLIGARCHY</PolicyType> 
+			<FlavorType>FLAVOR_GOLD</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LEGALISM</PolicyType> 
+			<FlavorType>FLAVOR_CULTURE</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LANDED_ELITE</PolicyType> 
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MONARCHY</PolicyType> 
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MONARCHY</PolicyType> 
+			<FlavorType>FLAVOR_GOLD</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_HONOR</PolicyType> 
+			<FlavorType>FLAVOR_OFFENSE</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_HONOR</PolicyType> 
+			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_WARRIOR_CODE</PolicyType> 
+			<FlavorType>FLAVOR_OFFENSE</FlavorType> 
+			<Flavor>5</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_WARRIOR_CODE</PolicyType> 
+			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_WARRIOR_CODE</PolicyType> 
+			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType> 
+			<Flavor>5</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
+			<FlavorType>FLAVOR_OFFENSE</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
+			<FlavorType>FLAVOR_DEFENSE</FlavorType> 
+			<Flavor>5</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
+			<FlavorType>FLAVOR_MOBILE</FlavorType> 
+			<Flavor>5</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MILITARY_TRADITION</PolicyType> 
+			<FlavorType>FLAVOR_OFFENSE</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MILITARY_TRADITION</PolicyType> 
+			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MILITARY_CASTE</PolicyType> 
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MILITARY_CASTE</PolicyType> 
+			<FlavorType>FLAVOR_CULTURE</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PROFESSIONAL_ARMY</PolicyType> 
+			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType> 
+			<Flavor>15</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PROFESSIONAL_ARMY</PolicyType> 
+			<FlavorType>FLAVOR_GOLD</FlavorType> 
+			<Flavor>5</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PIETY</PolicyType> 
+			<FlavorType>FLAVOR_RELIGION</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ORGANIZED_RELIGION</PolicyType> 
+			<FlavorType>FLAVOR_RELIGION</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MANDATE_OF_HEAVEN</PolicyType> 
+			<FlavorType>FLAVOR_RELIGION</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_THEOCRACY</PolicyType> 
+			<FlavorType>FLAVOR_GOLD</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_REFORMATION</PolicyType> 
+			<FlavorType>FLAVOR_RELIGION</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FREE_RELIGION</PolicyType> 
+			<FlavorType>FLAVOR_RELIGION</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PATRONAGE</PolicyType> 
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PHILANTHROPY</PolicyType> 
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PHILANTHROPY</PolicyType> 
+			<FlavorType>FLAVOR_GOLD</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CONSULATES</PolicyType> 
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SCHOLASTICISM</PolicyType> 
+			<FlavorType>FLAVOR_SCIENCE</FlavorType> 
+			<Flavor>15</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SCHOLASTICISM</PolicyType> 
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType> 
+			<Flavor>5</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType> 
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType> 
+			<Flavor>15</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType> 
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType> 
+			<Flavor>5</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MERCHANT_CONFEDERACY</PolicyType> 
+			<FlavorType>FLAVOR_GOLD</FlavorType> 
+			<Flavor>15</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_AESTHETICS</PolicyType> 
+			<FlavorType>FLAVOR_CULTURE</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType> 
+			<FlavorType>FLAVOR_CULTURE</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FINE_ARTS</PolicyType> 
+			<FlavorType>FLAVOR_CULTURE</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FLOURISHING_OF_ARTS</PolicyType> 
+			<FlavorType>FLAVOR_CULTURE</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType> 
+			<FlavorType>FLAVOR_CULTURE</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ETHICS</PolicyType> 
+			<FlavorType>FLAVOR_CULTURE</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_COMMERCE</PolicyType> 
+			<FlavorType>FLAVOR_GOLD</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ENTREPRENEURSHIP</PolicyType> 
+			<FlavorType>FLAVOR_GOLD</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ENTREPRENEURSHIP</PolicyType> 
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_TRADE_UNIONS</PolicyType> 
+			<FlavorType>FLAVOR_GOLD</FlavorType> 
+			<Flavor>15</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_TRADE_UNIONS</PolicyType> 
+			<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType> 
+			<Flavor>5</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CARAVANS</PolicyType> 
+			<FlavorType>FLAVOR_GOLD</FlavorType> 
+			<Flavor>1</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MERCANTILISM</PolicyType> 
+			<FlavorType>FLAVOR_GOLD</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MERCANTILISM</PolicyType> 
+			<FlavorType>FLAVOR_SCIENCE</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PROTECTIONISM</PolicyType> 
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_EXPLORATION</PolicyType> 
+			<FlavorType>FLAVOR_NAVAL</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MARITIME_INFRASTRUCTURE</PolicyType> 
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType> 
+			<Flavor>15</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MARITIME_INFRASTRUCTURE</PolicyType> 
+			<FlavorType>FLAVOR_NAVAL</FlavorType> 
+			<Flavor>5</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType> 
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType> 
+			<Flavor>15</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType> 
+			<FlavorType>FLAVOR_NAVAL</FlavorType> 
+			<Flavor>5</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MERCHANT_NAVY</PolicyType> 
+			<FlavorType>FLAVOR_GOLD</FlavorType> 
+			<Flavor>15</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MERCHANT_NAVY</PolicyType> 
+			<FlavorType>FLAVOR_NAVAL</FlavorType> 
+			<Flavor>5</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NAVIGATION_SCHOOL</PolicyType> 
+			<FlavorType>FLAVOR_NAVAL</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType> 
+			<FlavorType>FLAVOR_GOLD</FlavorType> 
+			<Flavor>1</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_RATIONALISM</PolicyType> 
+			<FlavorType>FLAVOR_SCIENCE</FlavorType> 
+			<Flavor>12</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_RATIONALISM</PolicyType> 
+			<FlavorType>FLAVOR_SPACESHIP</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SECULARISM</PolicyType> 
+			<FlavorType>FLAVOR_SCIENCE</FlavorType> 
+			<Flavor>12</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SECULARISM</PolicyType> 
+			<FlavorType>FLAVOR_SPACESHIP</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SOVEREIGNTY</PolicyType> 
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SOVEREIGNTY</PolicyType> 
+			<FlavorType>FLAVOR_SCIENCE</FlavorType> 
+			<Flavor>12</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FREE_THOUGHT</PolicyType> 
+			<FlavorType>FLAVOR_SCIENCE</FlavorType> 
+			<Flavor>12</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FREE_THOUGHT</PolicyType> 
+			<FlavorType>FLAVOR_GOLD</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_HUMANISM</PolicyType> 
+			<FlavorType>FLAVOR_SCIENCE</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_HUMANISM</PolicyType> 
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType> 
+			<Flavor>12</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SCIENTIFIC_REVOLUTION</PolicyType> 
+			<FlavorType>FLAVOR_SCIENCE</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SCIENTIFIC_REVOLUTION</PolicyType> 
+			<FlavorType>FLAVOR_SPACESHIP</FlavorType> 
+			<Flavor>8</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_TRADITION_FINISHER</PolicyType> 
+			<FlavorType>FLAVOR_GROWTH</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_TRADITION_FINISHER</PolicyType> 
+			<FlavorType>FLAVOR_SCIENCE</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_HONOR_FINISHER</PolicyType> 
+			<FlavorType>FLAVOR_GOLD</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PIETY_FINISHER</PolicyType> 
+			<FlavorType>FLAVOR_CULTURE</FlavorType> 
+			<Flavor>5</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PIETY_FINISHER</PolicyType> 
+			<FlavorType>FLAVOR_RELIGION</FlavorType> 
+			<Flavor>15</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PATRONAGE_FINISHER</PolicyType> 
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_AESTHETICS_FINISHER</PolicyType> 
+			<FlavorType>FLAVOR_CULTURE</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_COMMERCE_FINISHER</PolicyType> 
+			<FlavorType>FLAVOR_GOLD</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType> 
+			<FlavorType>FLAVOR_CULTURE</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_RATIONALISM_FINISHER</PolicyType> 
+			<FlavorType>FLAVOR_SCIENCE</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_OPEN_SOCIETY</PolicyType> 
+			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType> 
+			<Flavor>23</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_OPEN_SOCIETY</PolicyType> 
+			<FlavorType>FLAVOR_CULTURE</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CREATIVE_EXPRESSION</PolicyType> 
+			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CREATIVE_EXPRESSION</PolicyType> 
+			<FlavorType>FLAVOR_CULTURE</FlavorType> 
+			<Flavor>23</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CIVIL_SOCIETY</PolicyType> 
+			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType> 
+			<Flavor>15</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CIVIL_SOCIETY</PolicyType> 
+			<FlavorType>FLAVOR_GROWTH</FlavorType> 
+			<Flavor>18</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_VOLUNTEER_ARMY</PolicyType> 
+			<FlavorType>FLAVOR_OFFENSE</FlavorType> 
+			<Flavor>18</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_VOLUNTEER_ARMY</PolicyType> 
+			<FlavorType>FLAVOR_DEFENSE</FlavorType> 
+			<Flavor>15</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_COVERT_ACTION</PolicyType> 
+			<FlavorType>FLAVOR_ESPIONAGE</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_COVERT_ACTION</PolicyType> 
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType> 
+			<Flavor>13</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_URBANIZATION</PolicyType> 
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType> 
+			<Flavor>33</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_URBANIZATION</PolicyType> 
+			<FlavorType>FLAVOR_GROWTH</FlavorType> 
+			<Flavor>11</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CAPITALISM</PolicyType> 
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType> 
+			<Flavor>25</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CAPITALISM</PolicyType> 
+			<FlavorType>FLAVOR_GOLD</FlavorType> 
+			<Flavor>8</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ECONOMIC_UNION</PolicyType> 
+			<FlavorType>FLAVOR_GOLD</FlavorType> 
+			<Flavor>44</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FREE_MIND</PolicyType> 
+			<FlavorType>FLAVOR_CULTURE</FlavorType> 
+			<Flavor>44</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_UNIVERSAL_SUFFRAGE</PolicyType> 
+			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_UNIVERSAL_SUFFRAGE</PolicyType> 
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType> 
+			<Flavor>9</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_UNIVERSAL_SUFFRAGE</PolicyType> 
+			<FlavorType>FLAVOR_GROWTH</FlavorType> 
+			<Flavor>9</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_UNIVERSAL_SUFFRAGE</PolicyType> 
+			<FlavorType>FLAVOR_GOLD</FlavorType> 
+			<Flavor>6</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NEW_DEAL</PolicyType> 
+			<FlavorType>FLAVOR_RELIGION</FlavorType> 
+			<Flavor>8</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NEW_DEAL</PolicyType> 
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType> 
+			<Flavor>9</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NEW_DEAL</PolicyType> 
+			<FlavorType>FLAVOR_GOLD</FlavorType> 
+			<Flavor>9</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NEW_DEAL</PolicyType> 
+			<FlavorType>FLAVOR_SCIENCE</FlavorType> 
+			<Flavor>9</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NEW_DEAL</PolicyType> 
+			<FlavorType>FLAVOR_CULTURE</FlavorType> 
+			<Flavor>9</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARSENAL_DEMOCRACY</PolicyType> 
+			<FlavorType>FLAVOR_OFFENSE</FlavorType> 
+			<Flavor>17</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARSENAL_DEMOCRACY</PolicyType> 
+			<FlavorType>FLAVOR_DEFENSE</FlavorType> 
+			<Flavor>17</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARSENAL_DEMOCRACY</PolicyType> 
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MEDIA_CULTURE</PolicyType> 
+			<FlavorType>FLAVOR_CULTURE</FlavorType> 
+			<Flavor>66</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_TREATY_ORGANIZATION</PolicyType> 
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType> 
+			<Flavor>66</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SPACE_PROCUREMENTS</PolicyType> 
+			<FlavorType>FLAVOR_SPACESHIP</FlavorType> 
+			<Flavor>66</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_HERO_OF_THE_PEOPLE</PolicyType> 
+			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType> 
+			<Flavor>23</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_HERO_OF_THE_PEOPLE</PolicyType> 
+			<FlavorType>FLAVOR_CULTURE</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SOCIALIST_REALISM</PolicyType> 
+			<FlavorType>FLAVOR_CULTURE</FlavorType> 
+			<Flavor>8</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SOCIALIST_REALISM</PolicyType> 
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType> 
+			<Flavor>25</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SKYSCRAPERS</PolicyType> 
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType> 
+			<Flavor>13</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SKYSCRAPERS</PolicyType> 
+			<FlavorType>FLAVOR_GOLD</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PATRIOTIC_WAR</PolicyType> 
+			<FlavorType>FLAVOR_DEFENSE</FlavorType> 
+			<Flavor>33</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_DOUBLE_AGENTS</PolicyType> 
+			<FlavorType>FLAVOR_ESPIONAGE</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_DOUBLE_AGENTS</PolicyType> 
+			<FlavorType>FLAVOR_SCIENCE</FlavorType> 
+			<Flavor>13</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_YOUNG_PIONEERS</PolicyType> 
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType> 
+			<Flavor>25</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_YOUNG_PIONEERS</PolicyType> 
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType> 
+			<Flavor>8</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ACADEMY_SCIENCES</PolicyType> 
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType> 
+			<Flavor>33</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ACADEMY_SCIENCES</PolicyType> 
+			<FlavorType>FLAVOR_SCIENCE</FlavorType> 
+			<Flavor>11</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PARTY_LEADERSHIP</PolicyType> 
+			<FlavorType>FLAVOR_GROWTH</FlavorType> 
+			<Flavor>9</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PARTY_LEADERSHIP</PolicyType> 
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType> 
+			<Flavor>9</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PARTY_LEADERSHIP</PolicyType> 
+			<FlavorType>FLAVOR_GOLD</FlavorType> 
+			<Flavor>8</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PARTY_LEADERSHIP</PolicyType> 
+			<FlavorType>FLAVOR_SCIENCE</FlavorType> 
+			<Flavor>9</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PARTY_LEADERSHIP</PolicyType> 
+			<FlavorType>FLAVOR_CULTURE</FlavorType> 
+			<Flavor>9</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_RESETTLEMENT</PolicyType> 
+			<FlavorType>FLAVOR_EXPANSION</FlavorType> 
+			<Flavor>44</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CULTURAL_REVOLUTION</PolicyType> 
+			<FlavorType>FLAVOR_CULTURE</FlavorType> 
+			<Flavor>44</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_WORKERS_FACULTIES</PolicyType> 
+			<FlavorType>FLAVOR_SCIENCE</FlavorType> 
+			<Flavor>24</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_WORKERS_FACULTIES</PolicyType> 
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FIVE_YEAR_PLAN</PolicyType> 
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType> 
+			<Flavor>24</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FIVE_YEAR_PLAN</PolicyType> 
+			<FlavorType>FLAVOR_EXPANSION</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_DICTATORSHIP_PROLETARIAT</PolicyType> 
+			<FlavorType>FLAVOR_CULTURE</FlavorType> 
+			<Flavor>66</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_IRON_CURTAIN</PolicyType> 
+			<FlavorType>FLAVOR_OFFENSE</FlavorType> 
+			<Flavor>66</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SPACEFLIGHT_PIONEERS</PolicyType> 
+			<FlavorType>FLAVOR_SPACESHIP</FlavorType> 
+			<Flavor>66</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ELITE_FORCES</PolicyType> 
+			<FlavorType>FLAVOR_OFFENSE</FlavorType> 
+			<Flavor>18</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ELITE_FORCES</PolicyType> 
+			<FlavorType>FLAVOR_DEFENSE</FlavorType> 
+			<Flavor>15</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MOBILIZATION</PolicyType> 
+			<FlavorType>FLAVOR_GOLD</FlavorType> 
+			<Flavor>15</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MOBILIZATION</PolicyType> 
+			<FlavorType>FLAVOR_OFFENSE</FlavorType> 
+			<Flavor>9</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MOBILIZATION</PolicyType> 
+			<FlavorType>FLAVOR_DEFENSE</FlavorType> 
+			<Flavor>9</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType> 
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType> 
+			<Flavor>17</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType> 
+			<FlavorType>FLAVOR_OFFENSE</FlavorType> 
+			<Flavor>8</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType> 
+			<FlavorType>FLAVOR_DEFENSE</FlavorType> 
+			<Flavor>8</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_INDUSTRIAL_ESPIONAGE</PolicyType> 
+			<FlavorType>FLAVOR_ESPIONAGE</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_INDUSTRIAL_ESPIONAGE</PolicyType> 
+			<FlavorType>FLAVOR_SCIENCE</FlavorType> 
+			<Flavor>13</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MILITARISM</PolicyType> 
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType> 
+			<Flavor>33</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MILITARISM</PolicyType> 
+			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType> 
+			<Flavor>11</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FORTIFIED_BORDERS</PolicyType> 
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType> 
+			<Flavor>25</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_POLICE_STATE</PolicyType> 
+			<FlavorType>FLAVOR_OFFENSE</FlavorType> 
+			<Flavor>22</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_POLICE_STATE</PolicyType> 
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType> 
+			<Flavor>22</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NATIONALISM</PolicyType> 
+			<FlavorType>FLAVOR_TOURISM</FlavorType> 
+			<Flavor>44</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_THIRD_ALTERNATIVE</PolicyType> 
+			<FlavorType>FLAVOR_OFFENSE</FlavorType> 
+			<Flavor>24</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_THIRD_ALTERNATIVE</PolicyType> 
+			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_TOTAL_WAR</PolicyType> 
+			<FlavorType>FLAVOR_OFFENSE</FlavorType> 
+			<Flavor>24</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_TOTAL_WAR</PolicyType> 
+			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CULT_PERSONALITY</PolicyType> 
+			<FlavorType>FLAVOR_CULTURE</FlavorType> 
+			<Flavor>66</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_GUNBOAT_DIPLOMACY</PolicyType> 
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType> 
+			<Flavor>66</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NEW_ORDER</PolicyType> 
+			<FlavorType>FLAVOR_OFFENSE</FlavorType> 
+			<Flavor>66</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE_F</PolicyType> 
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType> 
+			<Flavor>25</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE_F</PolicyType> 
+			<FlavorType>FLAVOR_GROWTH</FlavorType> 
+			<Flavor>8</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType> 
+			<FlavorType>FLAVOR_OFFENSE</FlavorType> 
+			<Flavor>25</Flavor> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType> 
+			<FlavorType>FLAVOR_OFFENSE</FlavorType> 
+			<Flavor>8</Flavor> 
+		</Row>
+	</Policy_Flavors> 
+
+	<Table name="Policy_FreeItems">
+		<Column name="PolicyType" type="text"  />
+		<Column name="SetType" type="text"  notnull="true" />
+		<Column name="MinItems" type="integer"  default="1"/>
+		<Column name="MaxItems" type="integer"  default="1"/>
+	</Table> 
+	<Policy_FreeItems>
+		<Delete />
+
+	</Policy_FreeItems> 
+
+	<Table name="Policy_FreePromotionUnitCombats">
+		<Column name="PolicyType" type="text"  />
+		<Column name="PromotionType" type="text"  />
+		<Column name="UnitCombatType" type="text" reference="UnitCombatInfos(Type)"/>
+	</Table> 
+	<Policy_FreePromotionUnitCombats>
+		<Delete />
+		
+		<Row> 
+			<PolicyType>POLICY_VOLUNTEER_ARMY</PolicyType>
+			<PromotionType>PROMOTION_MORALE</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+			
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_VOLUNTEER_ARMY</PolicyType>
+			<PromotionType>PROMOTION_MORALE</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
+			
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_VOLUNTEER_ARMY</PolicyType>
+			<PromotionType>PROMOTION_MORALE</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+			
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARSENAL_DEMOCRACY</PolicyType>
+			<PromotionType>PROMOTION_DOGFIGHTING_1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType>
+		</Row>
+
+	</Policy_FreePromotionUnitCombats> 
+
+	<Table name="Policy_FreePromotions">
+		<Column name="PolicyType" type="text"  />
+		<Column name="PromotionType" type="text"  />
+	</Table> 
+	<Policy_FreePromotions>
+		<Delete />
+		<Row> 
+			<PolicyType>POLICY_EXPLORATION</PolicyType> 
+			<PromotionType>PROMOTION_NAVAL_TRADITION</PromotionType> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_DUMMY_MAORI</PolicyType> 
+			<PromotionType>PROMOTION_MAORI_CIVILIAN</PromotionType> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_DUMMY_VIETNAM</PolicyType> 
+			<PromotionType>PROMOTION_VIETNAM_CIVILIAN</PromotionType> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ELITE_FORCES</PolicyType> 
+			<PromotionType>PROMOTION_ELITE_FORCES</PromotionType> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NAVIGATION_SCHOOL</PolicyType> 
+			<PromotionType>PROMOTION_NAVIGATION_SCHOOL</PromotionType> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIGHTNING_WARFARE</PolicyType> 
+			<PromotionType>PROMOTION_LIGHTNING_WARFARE</PromotionType> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIGHTNING_WARFARE</PolicyType> 
+			<PromotionType>PROMOTION_FAST_GENERAL</PromotionType> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PATRIOTIC_WAR</PolicyType> 
+			<PromotionType>PROMOTION_NATIONALISM</PromotionType> 
+		</Row>
+		
+	</Policy_FreePromotions> 
+
+	<Table name="Policy_FreeUnitClasses">
+		<Column name="PolicyType" type="text"  />
+		<Column name="UnitClassType" type="text"  />
+		<Column name="Count" type="integer"  notnull="true" />
+	</Table> 
+	<Policy_FreeUnitClasses>
+		<Delete />
+
+		<Row> 
+			<PolicyType>POLICY_PIETY_FINISHER</PolicyType> 
+			<UnitClassType>UNITCLASS_PROPHET</UnitClassType> 
+			<Count>1</Count> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SCIENTIFIC_REVOLUTION</PolicyType> 
+			<UnitClassType>UNITCLASS_SCIENTIST</UnitClassType> 
+			<Count>1</Count> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType> 
+			<UnitClassType>UNITCLASS_ARTIST</UnitClassType> 
+			<Count>1</Count> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_COLLECTIVE_RULE</PolicyType> 
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType> 
+			<Count>1</Count> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CITIZENSHIP</PolicyType> 
+			<UnitClassType>UNITCLASS_WORKER</UnitClassType> 
+			<Count>1</Count> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_VOLUNTEER_ARMY</PolicyType> 
+			<UnitClassType>UNITCLASS_FOREIGNLEGION</UnitClassType> 
+			<Count>3</Count> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_DUMMY_CUBA</PolicyType> 
+			<UnitClassType>UNITCLASS_GREAT_WAR_INFANTRY</UnitClassType> 
+			<Count>2</Count> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SPACEFLIGHT_PIONEERS</PolicyType> 
+			<UnitClassType>UNITCLASS_ENGINEER</UnitClassType> 
+			<Count>1</Count> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SPACEFLIGHT_PIONEERS</PolicyType> 
+			<UnitClassType>UNITCLASS_SCIENTIST</UnitClassType> 
+			<Count>1</Count> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_WARRIOR_CODE</PolicyType> 
+			<UnitClassType>UNITCLASS_WARRIOR</UnitClassType> 
+			<Count>2</Count> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ETHICS</PolicyType> 
+			<UnitClassType>UNITCLASS_WRITER</UnitClassType> 
+			<Count>1</Count> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_COMMERCE_FINISHER</PolicyType> 
+			<UnitClassType>UNITCLASS_MERCHANT</UnitClassType> 
+			<Count>2</Count> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType> 
+			<UnitClassType>UNITCLASS_GREAT_ADMIRAL</UnitClassType> 
+			<Count>1</Count> 
+		</Row>
+	</Policy_FreeUnitClasses> 
+
+	<Table name="Policy_GreatWorkYieldChanges">
+		<Column name="PolicyType" type="text"  />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  notnull="true" />
+	</Table> 
+	<Policy_GreatWorkYieldChanges>
+		<Delete />
+		<!-- Creative Expression -->
+		<Row> 
+			<PolicyType>POLICY_CREATIVE_EXPRESSION</PolicyType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CREATIVE_EXPRESSION</PolicyType> 
+			<YieldType>YIELD_TOURISM</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<!-- Flourishing of the Arts -->
+		<Row> 
+			<PolicyType>POLICY_FLOURISHING_OF_ARTS</PolicyType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FLOURISHING_OF_ARTS</PolicyType> 
+			<YieldType>YIELD_TOURISM</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<!-- Artistic Genius -->
+		<Row> 
+			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+	</Policy_GreatWorkYieldChanges> 
+
+	<Table name="Policy_HurryModifiers">
+		<Column name="PolicyType" type="text"  />
+		<Column name="HurryType" type="text"  />
+		<Column name="HurryCostModifier" type="integer"  />
+	</Table> 
+	<Policy_HurryModifiers>
+		<Delete />
+
+		<Row> 
+			<PolicyType>POLICY_MERCANTILISM</PolicyType> 
+			<HurryType>HURRY_GOLD</HurryType> 
+			<HurryCostModifier>-20</HurryCostModifier> 
+		</Row>
+	</Policy_HurryModifiers> 
+
+	<Table name="Policy_ImprovementCultureChanges">
+		<Column name="PolicyType" type="text"  />
+		<Column name="ImprovementType" type="text"  />
+		<Column name="CultureChange" type="integer"  />
+	</Table> 
+	<Policy_ImprovementCultureChanges>
+		<Delete />
+
+		<Row> 
+			<PolicyType>POLICY_PIETY_FINISHER</PolicyType> 
+			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType> 
+			<CultureChange>3</CultureChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NEW_DEAL</PolicyType> 
+			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType> 
+			<CultureChange>5</CultureChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ETHICS</PolicyType> 
+			<ImprovementType>IMPROVEMENT_TRADING_POST</ImprovementType> 
+			<CultureChange>1</CultureChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ETHICS</PolicyType> 
+			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType> 
+			<CultureChange>1</CultureChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ETHICS</PolicyType> 
+			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType> 
+			<CultureChange>1</CultureChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ETHICS</PolicyType> 
+			<ImprovementType>IMPROVEMENT_CHATEAU</ImprovementType> 
+			<CultureChange>1</CultureChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ETHICS</PolicyType> 
+			<ImprovementType>IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE</ImprovementType> 
+			<CultureChange>1</CultureChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ETHICS</PolicyType> 
+			<ImprovementType>IMPROVEMENT_MOAI</ImprovementType> 
+			<CultureChange>1</CultureChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ETHICS</PolicyType> 
+			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType> 
+			<CultureChange>1</CultureChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ETHICS</PolicyType> 
+			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType> 
+			<CultureChange>1</CultureChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ETHICS</PolicyType> 
+			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType> 
+			<CultureChange>1</CultureChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ETHICS</PolicyType> 
+			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType> 
+			<CultureChange>1</CultureChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ETHICS</PolicyType> 
+			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType> 
+			<CultureChange>1</CultureChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ETHICS</PolicyType> 
+			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType> 
+			<CultureChange>1</CultureChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ETHICS</PolicyType> 
+			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType> 
+			<CultureChange>1</CultureChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ETHICS</PolicyType> 
+			<ImprovementType>IMPROVEMENT_DOCK</ImprovementType> 
+			<CultureChange>1</CultureChange> 
+		</Row>
+	</Policy_ImprovementCultureChanges> 
+
+	<Table name="Policy_ImprovementYieldChanges">
+		<Column name="PolicyType" type="text"  />
+		<Column name="ImprovementType" type="text"  />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  />
+	</Table> 
+	<Policy_ImprovementYieldChanges>
+		<Delete />
+
+		<Row> 
+			<PolicyType>POLICY_THEOCRACY</PolicyType> 
+			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_COMMERCE_FINISHER</PolicyType> 
+			<ImprovementType>IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE</ImprovementType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_COMMERCE_FINISHER</PolicyType> 
+			<ImprovementType>IMPROVEMENT_TRADING_POST</ImprovementType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<!--
+		<Row> 
+			<PolicyType>POLICY_SOVEREIGNTY</PolicyType> 
+			<ImprovementType>IMPROVEMENT_LUMBERMILL</ImprovementType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		-->
+		<Row> 
+			<PolicyType>POLICY_FREE_THOUGHT</PolicyType> 
+			<ImprovementType>IMPROVEMENT_TRADING_POST</ImprovementType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FREE_THOUGHT</PolicyType> 
+			<ImprovementType>IMPROVEMENT_CHATEAU</ImprovementType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FREE_THOUGHT</PolicyType> 
+			<ImprovementType>IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE</ImprovementType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FIVE_YEAR_PLAN</PolicyType> 
+			<ImprovementType>IMPROVEMENT_MINE</ImprovementType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FIVE_YEAR_PLAN</PolicyType> 
+			<ImprovementType>IMPROVEMENT_QUARRY</ImprovementType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NEW_DEAL</PolicyType> 
+			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>4</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NEW_DEAL</PolicyType> 
+			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>4</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NEW_DEAL</PolicyType> 
+			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>4</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NEW_DEAL</PolicyType> 
+			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>4</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NEW_DEAL</PolicyType> 
+			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>4</Yield> 
+		</Row>
+		<Row>
+			<PolicyType>POLICY_NEW_DEAL</PolicyType>
+			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_NEW_DEAL</PolicyType>
+			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_NEW_DEAL</PolicyType>
+			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_NEW_DEAL</PolicyType>
+			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_NEW_DEAL</PolicyType>
+			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PIETY_FINISHER</PolicyType> 
+			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PROTECTIONISM</PolicyType> 
+			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PROTECTIONISM</PolicyType> 
+			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>4</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FREE_THOUGHT</PolicyType> 
+			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>4</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FREE_THOUGHT</PolicyType> 
+			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>4</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType> 
+			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FREE_THOUGHT</PolicyType> 
+			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NEW_DEAL</PolicyType> 
+			<ImprovementType>IMPROVEMENT_DOCK</ImprovementType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>4</Yield> 
+		</Row>	
+		<Row> 
+			<PolicyType>POLICY_MILITARY_TRADITION</PolicyType> 
+			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MILITARY_TRADITION</PolicyType> 
+			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MILITARY_TRADITION</PolicyType> 
+			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		
+	</Policy_ImprovementYieldChanges> 
+
+	<Table name="Policy_PrereqORPolicies">
+		<Column name="PolicyType" type="text"  />
+		<Column name="PrereqPolicy" type="text"  />
+	</Table> 
+	<Policy_PrereqORPolicies>
+		<Delete />
+
+	</Policy_PrereqORPolicies> 
+
+	<Table name="Policy_PrereqPolicies">
+		<Column name="PolicyType" type="text"  />
+		<Column name="PrereqPolicy" type="text"  />
+	</Table> 
+	<Policy_PrereqPolicies>
+		<Delete />
+
+		<Row> 
+			<PolicyType>POLICY_COLLECTIVE_RULE</PolicyType> 
+			<PrereqPolicy>POLICY_REPUBLIC</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_REPRESENTATION</PolicyType> 
+			<PrereqPolicy>POLICY_CITIZENSHIP</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MERITOCRACY</PolicyType> 
+			<PrereqPolicy>POLICY_CITIZENSHIP</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LANDED_ELITE</PolicyType> 
+			<PrereqPolicy>POLICY_LEGALISM</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MONARCHY</PolicyType> 
+			<PrereqPolicy>POLICY_LEGALISM</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MILITARY_CASTE</PolicyType> 
+			<PrereqPolicy>POLICY_WARRIOR_CODE</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
+			<PrereqPolicy>POLICY_WARRIOR_CODE</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MILITARY_TRADITION</PolicyType> 
+			<PrereqPolicy>POLICY_PROFESSIONAL_ARMY</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FREE_RELIGION</PolicyType> 
+			<PrereqPolicy>POLICY_ORGANIZED_RELIGION</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_REFORMATION</PolicyType> 
+			<PrereqPolicy>POLICY_ORGANIZED_RELIGION</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SCHOLASTICISM</PolicyType> 
+			<PrereqPolicy>POLICY_MERCHANT_CONFEDERACY</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PHILANTHROPY</PolicyType> 
+			<PrereqPolicy>POLICY_MERCHANT_CONFEDERACY</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType> 
+			<PrereqPolicy>POLICY_MERCHANT_CONFEDERACY</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_CONSULATES</PolicyType> 
+			<PrereqPolicy>POLICY_CULTURAL_DIPLOMACY</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ETHICS</PolicyType> 
+			<PrereqPolicy>POLICY_CULTURAL_CENTERS</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType> 
+			<PrereqPolicy>POLICY_CULTURAL_CENTERS</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FINE_ARTS</PolicyType> 
+			<PrereqPolicy>POLICY_ETHICS</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FINE_ARTS</PolicyType> 
+			<PrereqPolicy>POLICY_ARTISTIC_GENIUS</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FLOURISHING_OF_ARTS</PolicyType> 
+			<PrereqPolicy>POLICY_ETHICS</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ENTREPRENEURSHIP</PolicyType> 
+			<PrereqPolicy>POLICY_CARAVANS</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_MERCANTILISM</PolicyType> 
+			<PrereqPolicy>POLICY_CARAVANS</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PROTECTIONISM</PolicyType> 
+			<PrereqPolicy>POLICY_MERCANTILISM</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NAVIGATION_SCHOOL</PolicyType> 
+			<PrereqPolicy>POLICY_MARITIME_INFRASTRUCTURE</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NAVIGATION_SCHOOL</PolicyType> 
+			<PrereqPolicy>POLICY_NAVAL_TRADITION</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_TREASURE_FLEETS</PolicyType> 
+			<PrereqPolicy>POLICY_NAVIGATION_SCHOOL</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SCIENTIFIC_REVOLUTION</PolicyType> 
+			<PrereqPolicy>POLICY_SOVEREIGNTY</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SCIENTIFIC_REVOLUTION</PolicyType> 
+			<PrereqPolicy>POLICY_FREE_THOUGHT</PrereqPolicy> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_SECULARISM</PolicyType> 
+			<PrereqPolicy>POLICY_SCIENTIFIC_REVOLUTION</PrereqPolicy> 
+		</Row>
+	</Policy_PrereqPolicies> 
+
+	<Table name="Policy_SpecialistExtraYields">
+		<Column name="PolicyType" type="text"  />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  notnull="true" />
+	</Table> 
+	<Policy_SpecialistExtraYields>
+		<Delete />
+
+		<Row> 
+			<PolicyType>POLICY_SECULARISM</PolicyType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_TREATY_ORGANIZATION</PolicyType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_TREATY_ORGANIZATION</PolicyType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_DUMMY_YUGO_FREEDOM</PolicyType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+	</Policy_SpecialistExtraYields> 
+
+	<Table name="Policy_TourismOnUnitCreation">
+		<Column name="PolicyType" type="text"  />
+		<Column name="UnitClassType" type="text"  />
+		<Column name="Tourism" type="integer"  notnull="true" />
+	</Table> 
+	<Policy_TourismOnUnitCreation>
+		<Delete />
+
+		<Row> 
+			<PolicyType>POLICY_FUTURISM</PolicyType> 
+			<UnitClassType>UNITCLASS_WRITER</UnitClassType> 
+			<Tourism>375</Tourism> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FUTURISM</PolicyType> 
+			<UnitClassType>UNITCLASS_ARTIST</UnitClassType> 
+			<Tourism>375</Tourism> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FUTURISM</PolicyType> 
+			<UnitClassType>UNITCLASS_MUSICIAN</UnitClassType> 
+			<Tourism>375</Tourism> 
+		</Row>
+
+	</Policy_TourismOnUnitCreation> 
+
+	<Table name="Policy_UnitCombatFreeExperiences">
+		<Column name="PolicyType" type="text"  />
+		<Column name="UnitCombatType" type="text" reference="UnitCombatInfos(Type)"/>
+		<Column name="FreeExperience" type="integer"  />
+	</Table> 
+	<Policy_UnitCombatFreeExperiences>
+		<Delete />
+
+	</Policy_UnitCombatFreeExperiences> 
+
+	<Table name="Policy_UnitCombatProductionModifiers">
+		<Column name="PolicyType" type="text"  />
+		<Column name="UnitCombatType" type="text" reference="UnitCombatInfos(Type)"/>
+		<Column name="ProductionModifier" type="integer"  />
+	</Table> 
+	<Policy_UnitCombatProductionModifiers>
+		<Delete />
+
+		<Row> 
+			<PolicyType>POLICY_AESTHETICS_FINISHER</PolicyType> 
+			<UnitCombatType>UNITCOMBAT_ARCHAEOLOGIST</UnitCombatType> 
+			<ProductionModifier>100</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARSENAL_DEMOCRACY</PolicyType> 
+			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARSENAL_DEMOCRACY</PolicyType> 
+			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARSENAL_DEMOCRACY</PolicyType> 
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARSENAL_DEMOCRACY</PolicyType> 
+			<UnitCombatType>UNITCOMBAT_NUKE</UnitCombatType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		
+	</Policy_UnitCombatProductionModifiers> 
+
+	<Table name="Policy_ValidSpecialists">
+		<Column name="PolicyType" type="text"  />
+		<Column name="SpecialistType" type="text"  />
+	</Table> 
+	<Policy_ValidSpecialists>
+		<Delete />
+
+	</Policy_ValidSpecialists> 
+
+	<Table name="Policy_YieldModifiers">
+		<Column name="PolicyType" type="text"  />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  notnull="true" />
+	</Table> 
+	<Policy_YieldModifiers>
+		<Delete />
+
+	</Policy_YieldModifiers>
+</GameData>

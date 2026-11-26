@@ -1,0 +1,5208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+
+	<Table name="Trait_TradeConnectionYieldChange">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="TradeConnectionType" type="text" reference="TradeConnections(Type)" />
+		<Column name="DomainType" type="text" reference="Domains(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="YieldTimes100" type="integer" notnull="true" />
+	</Table> 
+	<Trait_TradeConnectionYieldChange>
+		<Delete />
+		<Row>
+			<TraitType>TRAIT_MERCHANTS</TraitType>
+			<TradeConnectionType>TRADE_CONNECTION_FOOD</TradeConnectionType>
+			<DomainType>DOMAIN_LAND</DomainType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldTimes100>400</YieldTimes100>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_MERCHANTS</TraitType>
+			<TradeConnectionType>TRADE_CONNECTION_FOOD</TradeConnectionType>
+			<DomainType>DOMAIN_SEA</DomainType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldTimes100>400</YieldTimes100>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_MERCHANTS</TraitType>
+			<TradeConnectionType>TRADE_CONNECTION_PRODUCTION</TradeConnectionType>
+			<DomainType>DOMAIN_LAND</DomainType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldTimes100>400</YieldTimes100>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_MERCHANTS</TraitType>
+			<TradeConnectionType>TRADE_CONNECTION_PRODUCTION</TradeConnectionType>
+			<DomainType>DOMAIN_SEA</DomainType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldTimes100>400</YieldTimes100>
+		</Row>
+	</Trait_TradeConnectionYieldChange>
+
+	<Table name="Trait_IncomingTradeConnectionYieldChange">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="TradeConnectionType" type="text" reference="TradeConnections(Type)" />
+		<Column name="DomainType" type="text" reference="Domains(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="YieldTimes100" type="integer" notnull="true" />
+	</Table> 
+	<Trait_IncomingTradeConnectionYieldChange>
+		<Delete />
+		<Row>
+			<TraitType>TRAIT_GATEWAY_AFRICA</TraitType>
+			<TradeConnectionType>TRADE_CONNECTION_INTERNATIONAL</TradeConnectionType>
+			<DomainType>DOMAIN_LAND</DomainType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldTimes100>200</YieldTimes100>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_GATEWAY_AFRICA</TraitType>
+			<TradeConnectionType>TRADE_CONNECTION_INTERNATIONAL</TradeConnectionType>
+			<DomainType>DOMAIN_SEA</DomainType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldTimes100>100</YieldTimes100>
+		</Row>
+	</Trait_IncomingTradeConnectionYieldChange>
+
+	<Table name="Trait_YieldChangesPerTradePartner">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="DomainType" type="text" reference="Domains(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="YieldTimes100" type="integer" />
+		<Column name="EraIncreaseTimes100" type="integer" />
+	</Table> 
+	<!-- Since Morocco is kinda Janky to put on the Trade Route directly, this is for visuals, the DOMAIN_LAND numbers are used in the calculation. -->
+	<Trait_YieldChangesPerTradePartner>
+		<Delete />
+		<Row>
+			<TraitType>TRAIT_GATEWAY_AFRICA</TraitType>
+			<DomainType>DOMAIN_LAND</DomainType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldTimes100>400</YieldTimes100>
+			<EraIncreaseTimes100>100</EraIncreaseTimes100>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_GATEWAY_AFRICA</TraitType>
+			<DomainType>DOMAIN_SEA</DomainType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldTimes100>200</YieldTimes100>
+			<EraIncreaseTimes100>50</EraIncreaseTimes100>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_GATEWAY_AFRICA</TraitType>
+			<DomainType>DOMAIN_LAND</DomainType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldTimes100>200</YieldTimes100>
+			<EraIncreaseTimes100>100</EraIncreaseTimes100>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_GATEWAY_AFRICA</TraitType>
+			<DomainType>DOMAIN_SEA</DomainType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldTimes100>200</YieldTimes100>
+			<EraIncreaseTimes100>100</EraIncreaseTimes100>
+		</Row>
+	</Trait_YieldChangesPerTradePartner>
+
+	<Table name="Trait_TradeConnectionYieldModifier">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="TradeConnectionType" type="text" reference="TradeConnections(Type)" />
+		<Column name="DomainType" type="text" reference="Domains(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="YieldModifier" type="integer" notnull="true" />
+	</Table> 
+	<Trait_TradeConnectionYieldModifier>
+		<Delete />
+		<!-- Prussia -->
+		<Row>
+			<TraitType>TRAIT_PRUSSIA</TraitType>
+			<TradeConnectionType>TRADE_CONNECTION_FOOD</TradeConnectionType>
+			<DomainType>DOMAIN_LAND</DomainType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldModifier>50</YieldModifier>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_PRUSSIA</TraitType>
+			<TradeConnectionType>TRADE_CONNECTION_FOOD</TradeConnectionType>
+			<DomainType>DOMAIN_SEA</DomainType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldModifier>50</YieldModifier>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_PRUSSIA</TraitType>
+			<TradeConnectionType>TRADE_CONNECTION_PRODUCTION</TradeConnectionType>
+			<DomainType>DOMAIN_LAND</DomainType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldModifier>50</YieldModifier>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_PRUSSIA</TraitType>
+			<TradeConnectionType>TRADE_CONNECTION_PRODUCTION</TradeConnectionType>
+			<DomainType>DOMAIN_SEA</DomainType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldModifier>50</YieldModifier>
+		</Row>
+		<!-- Tunisia -->
+		<Row>
+			<TraitType>TRAIT_TUNISIA</TraitType>
+			<TradeConnectionType>TRADE_CONNECTION_FOOD</TradeConnectionType>
+			<DomainType>DOMAIN_LAND</DomainType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldModifier>100</YieldModifier>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TUNISIA</TraitType>
+			<TradeConnectionType>TRADE_CONNECTION_PRODUCTION</TradeConnectionType>
+			<DomainType>DOMAIN_LAND</DomainType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldModifier>100</YieldModifier>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TUNISIA</TraitType>
+			<TradeConnectionType>TRADE_CONNECTION_INTERNATIONAL</TradeConnectionType>
+			<DomainType>DOMAIN_LAND</DomainType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldModifier>100</YieldModifier>
+		</Row>
+	</Trait_TradeConnectionYieldModifier>
+	
+	<Table name="Trait_EmbarkAllowMissions">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="MissionType" type="text" reference="Missions(Type)" />
+	</Table>
+	<Trait_EmbarkAllowMissions>
+		<Delete />
+		<Row>
+			<TraitType>TRAIT_BUGANDA</TraitType>
+			<MissionType>MISSION_SET_UP_FOR_RANGED_ATTACK</MissionType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_BUGANDA</TraitType>
+			<MissionType>MISSION_HEAL</MissionType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_BUGANDA</TraitType>
+			<MissionType>MISSION_PARADROP</MissionType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_BUGANDA</TraitType>
+			<MissionType>MISSION_PLUNDER_TRADE_ROUTE</MissionType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_BUGANDA</TraitType>
+			<MissionType>MISSION_PILLAGE</MissionType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_BUGANDA</TraitType>
+			<MissionType>MISSION_RANGE_ATTACK</MissionType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_BUGANDA</TraitType>
+			<MissionType>MISSION_AIR_SWEEP</MissionType>
+		</Row>
+	</Trait_EmbarkAllowMissions>
+
+	<Table name="Trait_BuildCompleteTileClaimRange">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
+		<Column name="ClaimRange" type="integer" default="0" /> <!-- Workers have a work rate of 100 -->
+		<Column name="Steal" type="boolean" default="false" /> <!-- Workers have a work rate of 100 -->
+	</Table>
+	<Trait_BuildCompleteTileClaimRange>
+		<Delete />
+		<Row>
+			<TraitType>TRAIT_BY_REASON</TraitType>
+			<ImprovementType>IMPROVEMENT_FISHING_BOATS</ImprovementType>
+			<ClaimRange>1</ClaimRange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_BY_REASON</TraitType>
+			<ImprovementType>IMPROVEMENT_DOCK</ImprovementType>
+			<ClaimRange>1</ClaimRange>
+		</Row>
+	</Trait_BuildCompleteTileClaimRange>
+
+	<Table name="Trait_UnitCombatWorkRateChange">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="UnitCombatType" type="text" reference="UnitCombatInfos(Type)" />
+		<Column name="WorkRateChange" type="integer" default="0" /> <!-- Workers have a work rate of 100 -->
+	</Table>
+	<Trait_UnitCombatWorkRateChange>
+		<Delete />
+		<Row>
+			<TraitType>TRAIT_BRUNEI</TraitType>
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType>
+			<WorkRateChange>100</WorkRateChange>
+		</Row>
+	</Trait_UnitCombatWorkRateChange>
+
+	<Table name="Trait_UnitCombatBuilds">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="UnitCombatType" type="text" reference="UnitCombatInfos(Type)" />
+		<Column name="BuildType" type="integer" reference="Builds(Type)" />
+	</Table>
+	<!-- Kinda requires an entry in Trait_UnitCombatWorkRateChange to function. -->
+	<Trait_UnitCombatBuilds>
+		<Delete />
+		<Row>
+			<TraitType>TRAIT_BRUNEI</TraitType>
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType>
+			<BuildType>BUILD_FISHING_BOATS_WORKER</BuildType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_BRUNEI</TraitType>
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType>
+			<BuildType>BUILD_OFFSHORE_PLATFORM_WORKER</BuildType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_BRUNEI</TraitType>
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType>
+			<BuildType>BUILD_REPAIR</BuildType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_BRUNEI</TraitType>
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType>
+			<BuildType>BUILD_PONTOON_BRIDGE</BuildType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_BRUNEI</TraitType>
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType>
+			<BuildType>BUILD_AYER</BuildType>
+		</Row>
+	</Trait_UnitCombatBuilds>
+
+	<Table name="Trait_FreeResourceCities">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="ResourceType" type="text" reference="Resources(Type)" /> <!-- resource being placed -->
+		<Column name="ResourceQuantity" type="integer" default="1" /> <!-- the amount of the resource being placed, requires at least 1 -->
+		<Column name="TechType" type="text" reference="Technologies(Type)" /> <!-- Technology required -->
+		<Column name="NumCities" type="integer" default="0" /> 
+		<Column name="City" type="boolean" default="false" /> <!-- Placed under the city -->
+		<Column name="Found" type="boolean" default="false" /> <!-- Places in cities when they are founded -->
+		<Column name="Tech" type="boolean" default="false" /> <!-- Places in cities when the required tech is researched -->
+		<Column name="UniqueArea" type="boolean" default="false" /> <!-- Requires a unique landmass, the capital and its landmass are automatically excluded. will break if using IGE -->
+		<Column name="ClaimPlot" type="boolean" default="false" /> <!-- claim the plot the resource is placed on if its not already owned -->
+		<Column name="ResourceGroup" type="integer" default="0" /> <!-- Allows for multiple entires for a trait, sets groups to cycle through -->
+		<Column name="Priority" type="integer" default="0" /> <!-- the order resources in a group are placed, starts at 0 -->
+		<Column name="CycleGroup" type="boolean" default="false" /> <!-- cycle through the group, or not! -->
+	</Table>
+
+	<!-- V35: no longer places the resource under the city as a tile and grants it to the city itself -->
+	<Trait_FreeResourceCities>
+		<Delete />
+		<Row>
+			<TraitType>TRAIT_SPICE</TraitType>
+			<ResourceType>RESOURCE_CLOVES</ResourceType>
+			<ResourceQuantity>2</ResourceQuantity>
+			<City>true</City>
+			<Found>true</Found>
+			<UniqueArea>true</UniqueArea>
+			<ResourceGroup>1</ResourceGroup>
+			<CycleGroup>true</CycleGroup>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_SPICE</TraitType>
+			<ResourceType>RESOURCE_NUTMEG</ResourceType>
+			<ResourceQuantity>2</ResourceQuantity>
+			<City>true</City>
+			<Found>true</Found>
+			<UniqueArea>true</UniqueArea>
+			<ResourceGroup>1</ResourceGroup>
+			<Priority>1</Priority>
+			<CycleGroup>true</CycleGroup>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_SPICE</TraitType>
+			<ResourceType>RESOURCE_PEPPER</ResourceType>
+			<ResourceQuantity>2</ResourceQuantity>
+			<City>true</City>
+			<Found>true</Found>
+			<UniqueArea>true</UniqueArea>
+			<ResourceGroup>1</ResourceGroup>
+			<Priority>2</Priority>
+			<CycleGroup>true</CycleGroup>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TERROR</TraitType>
+			<ResourceType>RESOURCE_HORSE</ResourceType>
+			<TechType>TECH_CHIVALRY</TechType>
+			<Tech>true</Tech>
+			<ClaimPlot>true</ClaimPlot>
+		</Row>
+	</Trait_FreeResourceCities>
+
+	<!-- v35: now that resources are no longer placed on a tile, this table exist to still add custom yields to cities if desired-->
+	<Table name="Trait_FreeResourceCityYieldChanges">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" />
+	</Table>
+
+	<Trait_FreeResourceCityYieldChanges>
+		<Delete />
+		<Row>
+			<TraitType>TRAIT_SPICE</TraitType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+	</Trait_FreeResourceCityYieldChanges>
+
+	<Table name="Trait_GoldenAgeYieldThresholdBonus">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="ThresholdYield" type="text" reference="Yields(Type)" />
+		<Column name="ThresholdAmount" type="integer" default="0" />
+		<Column name="RwdYield" type="text" reference="Yields(Type)" />
+		<Column name="RwdAmount" type="integer" default="0" />
+	</Table>
+	<Trait_GoldenAgeYieldThresholdBonus>
+		<Delete />
+		<Row> 
+			<TraitType>TRAIT_MALI</TraitType> 
+			<ThresholdYield>YIELD_GOLD</ThresholdYield> 
+			<ThresholdAmount>1</ThresholdAmount> 
+			<RwdYield>YIELD_FAITH</RwdYield> 
+			<RwdAmount>1</RwdAmount>
+		</Row>
+	</Trait_GoldenAgeYieldThresholdBonus>
+
+	<Table name="Trait_GreatWorkYieldChanges">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="GreatWorkClassType" type="text" reference="GreatWorkClasses(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="YieldChange" type="integer" default="0" />
+	</Table>
+	<Trait_GreatWorkYieldChanges>
+		<Delete />
+		<!-- Turkey Trait -->
+		<Row> 
+			<TraitType>TRAIT_WESTERNIZATION</TraitType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WESTERNIZATION</TraitType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WESTERNIZATION</TraitType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+	</Trait_GreatWorkYieldChanges>
+
+	<Table name="Trait_GoldenAgeYieldModifiers">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="YieldModifier" type="integer" default="0" />
+	</Table>
+	<Trait_GoldenAgeYieldModifiers>
+		<Delete />
+		<Row> 
+			<TraitType>TRAIT_MC_NIHIL_SINE_DEO</TraitType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldModifier>25</YieldModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_CARNIVAL</TraitType> 
+			<YieldType>YIELD_TOURISM</YieldType> 
+			<YieldModifier>100</YieldModifier> 
+		</Row>
+	</Trait_GoldenAgeYieldModifiers>
+	<!-- END v35 new tables -->
+
+	<Table name="Trait_BuildingClassProductionModifiers">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="BuildingClassType" type="text" reference="BuildingClasses(Type)" />
+		<Column name="ProductionModifier" type="integer" notnull="true" />
+	</Table>
+	<Trait_BuildingClassProductionModifiers>
+		<Delete />
+		<!-- Manchuria Trait -->
+		<Row>
+			<TraitType>TRAIT_EIGHT_BANNERS</TraitType>
+			<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType>
+			<ProductionModifier>50</ProductionModifier>
+		</Row>
+		<!-- England Trait -->
+		<Row>
+			<TraitType>TRAIT_OCEAN_MOVEMENT</TraitType>
+			<BuildingClassType>BUILDINGCLASS_CONSTABLE</BuildingClassType>
+			<ProductionModifier>100</ProductionModifier>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_OCEAN_MOVEMENT</TraitType>
+			<BuildingClassType>BUILDINGCLASS_POLICE_STATION</BuildingClassType>
+			<ProductionModifier>100</ProductionModifier>
+		</Row>
+		<!-- Ireland Trait -->
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_CONSTABLE</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_HOTEL</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<!-- Turkey Trait -->
+		<Row> 
+			<TraitType>TRAIT_WESTERNIZATION</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WESTERNIZATION</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WESTERNIZATION</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WESTERNIZATION</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_MUSEUM</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+	</Trait_BuildingClassProductionModifiers> 
+
+	<Table name="Trait_CityEraYieldChange">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="EraType" type="text" reference="Eras(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="YieldChange" type="integer" />
+	</Table> 
+	<!-- NOTE: Can be Keyed with <YieldSettleUnit> if not set, then allows to all cities as expected. -->
+	<Trait_CityEraYieldChange>
+		<Delete />
+		<!-- Classical -->
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_CLASSICAL</EraType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_CLASSICAL</EraType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_CLASSICAL</EraType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_CLASSICAL</EraType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_CLASSICAL</EraType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_CLASSICAL</EraType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<!-- Medieval -->
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_MEDIEVAL</EraType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_MEDIEVAL</EraType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_MEDIEVAL</EraType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_MEDIEVAL</EraType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_MEDIEVAL</EraType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_MEDIEVAL</EraType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<!-- Renaissance -->
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_RENAISSANCE</EraType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>4</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_RENAISSANCE</EraType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>4</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_RENAISSANCE</EraType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>4</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_RENAISSANCE</EraType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>4</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_RENAISSANCE</EraType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>4</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_RENAISSANCE</EraType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>4</YieldChange>
+		</Row>
+		<!-- Industrial -->
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_INDUSTRIAL</EraType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>5</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_INDUSTRIAL</EraType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>5</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_INDUSTRIAL</EraType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>5</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_INDUSTRIAL</EraType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>5</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_INDUSTRIAL</EraType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>5</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_INDUSTRIAL</EraType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>5</YieldChange>
+		</Row>
+		<!-- Modern -->
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_MODERN</EraType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>6</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_MODERN</EraType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>6</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_MODERN</EraType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>6</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_MODERN</EraType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>6</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_MODERN</EraType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>6</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_MODERN</EraType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>6</YieldChange>
+		</Row>
+		<!-- Post-Modern (Atomic) -->
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_POSTMODERN</EraType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>7</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_POSTMODERN</EraType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>7</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_POSTMODERN</EraType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>7</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_POSTMODERN</EraType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>7</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_POSTMODERN</EraType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>7</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_POSTMODERN</EraType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>7</YieldChange>
+		</Row>
+		<!-- Future (Information) -->
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_FUTURE</EraType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>8</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_FUTURE</EraType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>8</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_FUTURE</EraType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>8</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_FUTURE</EraType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>8</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_FUTURE</EraType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>8</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_FUTURE</EraType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>8</YieldChange>
+		</Row>
+	</Trait_CityEraYieldChange>
+
+	<Table name="Trait_CityTechYieldChange">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="TechType" type="text" reference="Technologies(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="YieldChange" type="integer" />
+	</Table> 
+	<Trait_CityTechYieldChange>
+		<Delete />
+	</Trait_CityTechYieldChange>
+
+	<Table name="Trait_CityYieldChange">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" />
+	</Table>
+	<Trait_CityYieldChange>
+		<Delete />
+		<!-- Sumeria -->
+		<Row>
+			<TraitType>TRAIT_CRADLE_OF_CIVILIZATION</TraitType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+	</Trait_CityYieldChange>
+
+	<Table name="Trait_CapitalEraYieldChange">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="EraType" type="text" reference="Eras(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="YieldChange" type="integer" />
+	</Table> 
+	<Trait_CapitalEraYieldChange>
+		<Delete />
+		<!-- Classical -->
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_CLASSICAL</EraType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_CLASSICAL</EraType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_CLASSICAL</EraType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_CLASSICAL</EraType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_CLASSICAL</EraType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_CLASSICAL</EraType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<!-- Medieval -->
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_MEDIEVAL</EraType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_MEDIEVAL</EraType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_MEDIEVAL</EraType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_MEDIEVAL</EraType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_MEDIEVAL</EraType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_MEDIEVAL</EraType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<!-- Renaissance -->
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_RENAISSANCE</EraType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>4</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_RENAISSANCE</EraType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>4</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_RENAISSANCE</EraType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>4</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_RENAISSANCE</EraType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>4</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_RENAISSANCE</EraType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>4</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_RENAISSANCE</EraType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>4</YieldChange>
+		</Row>
+		<!-- Industrial -->
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_INDUSTRIAL</EraType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>5</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_INDUSTRIAL</EraType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>5</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_INDUSTRIAL</EraType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>5</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_INDUSTRIAL</EraType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>5</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_INDUSTRIAL</EraType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>5</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_INDUSTRIAL</EraType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>5</YieldChange>
+		</Row>
+		<!-- Modern -->
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_MODERN</EraType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>6</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_MODERN</EraType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>6</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_MODERN</EraType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>6</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_MODERN</EraType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>6</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_MODERN</EraType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>6</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_MODERN</EraType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>6</YieldChange>
+		</Row>
+		<!-- Post-Modern (Atomic) -->
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_POSTMODERN</EraType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>7</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_POSTMODERN</EraType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>7</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_POSTMODERN</EraType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>7</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_POSTMODERN</EraType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>7</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_POSTMODERN</EraType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>7</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_POSTMODERN</EraType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>7</YieldChange>
+		</Row>
+		<!-- Future (Information) -->
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_FUTURE</EraType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>8</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_FUTURE</EraType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>8</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_FUTURE</EraType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>8</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_FUTURE</EraType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>8</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_FUTURE</EraType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>8</YieldChange>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TIBET</TraitType>
+			<EraType>ERA_FUTURE</EraType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>8</YieldChange>
+		</Row>
+	</Trait_CapitalEraYieldChange>
+
+	<Table name="Trait_CapitalTechYieldChange">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="TechType" type="text" reference="Technologies(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="YieldChange" type="integer" />
+	</Table> 
+	<Trait_CapitalTechYieldChange>
+		<Delete />
+		<!-- France -->
+		<!-- v34.13 change
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<TechType>TECH_ACOUSTICS</TechType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>15</YieldChange>
+		</Row>
+		-->
+	</Trait_CapitalTechYieldChange>
+
+	<Table name="Trait_CapitalYieldChange">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" />
+	</Table> 
+	<Trait_CapitalYieldChange>
+		<Delete />
+		<!-- France -->
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+	</Trait_CapitalYieldChange>
+
+	<Table name="Trait_BanUnitMissions">
+        <Column name="TraitType" type="text" reference="Traits(Type)" />
+        <Column name="MissionType" type="text" reference="Missions(Type)" />
+    </Table>
+	<Trait_BanUnitMissions>
+		<Delete />
+		<Row>
+			<TraitType>TRAIT_BALTIC</TraitType>
+			<MissionType>MISSION_FOUND_RELIGION</MissionType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_BALTIC</TraitType>
+			<MissionType>MISSION_ENHANCE_RELIGION</MissionType>
+		</Row>
+	</Trait_BanUnitMissions>
+
+	<!-- BuildImprovementBuildTimeOverride -->
+    <!-- This table is used to override the build time of improvements for specific traits -->
+    <!-- A single trait can have multiple entries, each with a different build type and time -->
+    <!-- The ResourceClassRequired column is optional and can be used to specify a resource class required for the build time to adjust -->
+    <Table name="Trait_BuildImprovementBuildTimeOverride">
+        <Column name="TraitType" type="text" reference="Traits(Type)" notnull="true"/>
+        <Column name="BuildType" type="text" reference="Builds(Type)" notnull="true"/>
+        <Column name="Time" type="integer" notnull="true"/>
+        <Column name="ResourceClassRequired" type="text" reference="ResourceClasses(Type)" />
+    </Table>
+	<Trait_BuildImprovementBuildTimeOverride>
+		<Row>
+            <TraitType>TRAIT_STRATEGIC_RICHES</TraitType>
+            <BuildType>BUILD_MINE</BuildType>
+            <Time>0</Time>
+            <ResourceClassRequired>RESOURCECLASS_RUSH</ResourceClassRequired>
+        </Row>
+        <Row>
+            <TraitType>TRAIT_STRATEGIC_RICHES</TraitType>
+            <BuildType>BUILD_PASTURE</BuildType>
+            <Time>0</Time>
+            <ResourceClassRequired>RESOURCECLASS_RUSH</ResourceClassRequired>
+        </Row>
+        <Row>
+            <TraitType>TRAIT_STRATEGIC_RICHES</TraitType>
+            <BuildType>BUILD_WELL</BuildType>
+            <Time>0</Time>
+            <ResourceClassRequired>RESOURCECLASS_MODERN</ResourceClassRequired>
+        </Row>
+        <Row>
+            <TraitType>TRAIT_STRATEGIC_RICHES</TraitType>
+            <BuildType>BUILD_OFFSHORE_PLATFORM_WORKER</BuildType>
+            <Time>0</Time>
+            <ResourceClassRequired>RESOURCECLASS_MODERN</ResourceClassRequired>
+        </Row>
+        <Row>
+            <TraitType>TRAIT_STRATEGIC_RICHES</TraitType>
+            <BuildType>BUILD_MINE</BuildType>
+            <Time>0</Time>
+            <ResourceClassRequired>RESOURCECLASS_MODERN</ResourceClassRequired>
+        </Row>
+        <Row>
+            <TraitType>TRAIT_ARGENTINA</TraitType>
+            <BuildType>BUILD_PASTURE</BuildType>
+            <Time>400</Time>
+        </Row>
+        <Row>
+            <TraitType>TRAIT_ARGENTINA</TraitType>
+            <BuildType>BUILD_FARM</BuildType>
+            <Time>400</Time>
+        </Row>
+		<Row>
+            <TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
+            <BuildType>BUILD_MINE</BuildType>
+            <Time>400</Time>
+			<ResourceClassRequired>RESOURCECLASS_LUXURY</ResourceClassRequired>
+        </Row>
+        <Row>
+            <TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
+            <BuildType>BUILD_QUARRY</BuildType>
+            <Time>400</Time>
+			<ResourceClassRequired>RESOURCECLASS_LUXURY</ResourceClassRequired>
+        </Row>
+		<Row>
+            <TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
+            <BuildType>BUILD_CAMP</BuildType>
+            <Time>400</Time>
+			<ResourceClassRequired>RESOURCECLASS_LUXURY</ResourceClassRequired>
+        </Row>
+		<Row>
+            <TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
+            <BuildType>BUILD_FISHING_BOATS_WORKER</BuildType>
+            <Time>400</Time>
+			<ResourceClassRequired>RESOURCECLASS_LUXURY</ResourceClassRequired>
+        </Row>
+		<Row>
+            <TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
+            <BuildType>BUILD_PLANTATION</BuildType>
+            <Time>400</Time>
+			<ResourceClassRequired>RESOURCECLASS_LUXURY</ResourceClassRequired>
+        </Row>
+		<Row>
+            <TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
+            <BuildType>BUILD_RUBBER_PLANTATION</BuildType>
+            <Time>400</Time>
+			<ResourceClassRequired>RESOURCECLASS_LUXURY</ResourceClassRequired>
+        </Row>
+    </Trait_BuildImprovementBuildTimeOverride>
+	
+	<Table name="Trait_YieldFromKills">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" />
+		<Column name="Max" type="integer" />
+	</Table>
+	<Trait_YieldFromKills>
+		<Delete />
+		<!-- NOTE: the <Yield> field is a % of the killed unit combat str -->
+		<Row>
+			<TraitType>TRAIT_CARNIVAL</TraitType>
+			<YieldType>YIELD_GOLDEN_AGE_POINTS</YieldType>
+			<Yield>100</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_VATICAN</TraitType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>100</Yield>
+			<Max>30</Max>
+		</Row>
+	</Trait_YieldFromKills>
+
+	<Table name="Trait_FreePromotionUnitCombats">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="UnitCombatType" type="text" reference="UnitCombatInfos(Type)"/>
+		<Column name="PromotionType" type="text" reference="UnitPromotions(Type)" />
+	</Table> 
+	<Trait_FreePromotionUnitCombats>
+		<Delete />
+		<!-- Buganda -->
+		<Row> 
+			<TraitType>TRAIT_BUGANDA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_BUGANDA_WAR_CANOES</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_BUGANDA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
+			<PromotionType>PROMOTION_BUGANDA_WAR_CANOES</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_BUGANDA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
+			<PromotionType>PROMOTION_BUGANDA_WAR_CANOES</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_BUGANDA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+			<PromotionType>PROMOTION_BUGANDA_WAR_CANOES</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_BUGANDA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
+			<PromotionType>PROMOTION_BUGANDA_WAR_CANOES</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_BUGANDA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+			<PromotionType>PROMOTION_BUGANDA_WAR_CANOES</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_BUGANDA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+			<PromotionType>PROMOTION_BUGANDA_WAR_CANOES</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_BUGANDA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
+			<PromotionType>PROMOTION_BUGANDA_WAR_CANOES</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_BUGANDA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
+			<PromotionType>PROMOTION_BUGANDA_WAR_CANOES</PromotionType> 
+		</Row>
+		<!-- America -->
+		<Row> 
+			<TraitType>TRAIT_RIVER_EXPANSION</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_SENTRY</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_RIVER_EXPANSION</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
+			<PromotionType>PROMOTION_SENTRY</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_RIVER_EXPANSION</TraitType> 
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
+			<PromotionType>PROMOTION_SENTRY</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_RIVER_EXPANSION</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+			<PromotionType>PROMOTION_SENTRY</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_RIVER_EXPANSION</TraitType> 
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
+			<PromotionType>PROMOTION_SENTRY</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_RIVER_EXPANSION</TraitType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+			<PromotionType>PROMOTION_SENTRY</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_RIVER_EXPANSION</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+			<PromotionType>PROMOTION_SENTRY</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_RIVER_EXPANSION</TraitType> 
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
+			<PromotionType>PROMOTION_SENTRY</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_RIVER_EXPANSION</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
+			<PromotionType>PROMOTION_SENTRY</PromotionType> 
+		</Row>
+		<!-- Songhai -->
+		<Row> 
+			<TraitType>TRAIT_AMPHIB_WARLORD</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_AMPHIB_WARLORD</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_AMPHIB_WARLORD</TraitType> 
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_AMPHIB_WARLORD</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_AMPHIB_WARLORD</TraitType> 
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_AMPHIB_WARLORD</TraitType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_AMPHIB_WARLORD</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_AMPHIB_WARLORD</TraitType> 
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_AMPHIB_WARLORD</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+		<!-- Denmark -->
+		<Row> 
+			<TraitType>TRAIT_VIKING_FURY</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_FREE_PILLAGE_MOVES</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VIKING_FURY</TraitType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+			<PromotionType>PROMOTION_FREE_PILLAGE_MOVES</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VIKING_FURY</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+			<PromotionType>PROMOTION_FREE_PILLAGE_MOVES</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VIKING_FURY</TraitType> 
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
+			<PromotionType>PROMOTION_FREE_PILLAGE_MOVES</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VIKING_FURY</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+			<PromotionType>PROMOTION_FREE_PILLAGE_MOVES</PromotionType> 
+		</Row>
+		<!-- Shoshone -->
+		<Row> 
+			<TraitType>TRAIT_GREAT_EXPANSE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GREAT_EXPANSE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GREAT_EXPANSE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GREAT_EXPANSE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GREAT_EXPANSE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GREAT_EXPANSE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GREAT_EXPANSE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GREAT_EXPANSE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GREAT_EXPANSE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GREAT_EXPANSE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GREAT_EXPANSE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_CARRIER</UnitCombatType> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GREAT_EXPANSE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GREAT_EXPANSE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GREAT_EXPANSE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GREAT_EXPANSE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GREAT_EXPANSE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+		</Row>
+		<!-- Normandy -->
+		<Row> 
+			<TraitType>TRAIT_WIRR</TraitType> 
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
+			<PromotionType>PROMOTION_NORM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WIRR</TraitType> 
+			<UnitCombatType>UNITCOMBAT_CARRIER</UnitCombatType> 
+			<PromotionType>PROMOTION_NORM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WIRR</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
+			<PromotionType>PROMOTION_NORM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WIRR</TraitType> 
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
+			<PromotionType>PROMOTION_NORM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WIRR</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+			<PromotionType>PROMOTION_NORM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WIRR</TraitType> 
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
+			<PromotionType>PROMOTION_NORM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WIRR</TraitType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+			<PromotionType>PROMOTION_NORM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WIRR</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+			<PromotionType>PROMOTION_NORM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WIRR</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_NORM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WIRR</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
+			<PromotionType>PROMOTION_NORM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WIRR</TraitType> 
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_NORM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WIRR</TraitType> 
+			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType> 
+			<PromotionType>PROMOTION_NORM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WIRR</TraitType> 
+			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType> 
+			<PromotionType>PROMOTION_NORM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WIRR</TraitType> 
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType> 
+			<PromotionType>PROMOTION_NORM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WIRR</TraitType> 
+			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType> 
+			<PromotionType>PROMOTION_NORM</PromotionType> 
+		</Row>
+		<Row>
+			<TraitType>TRAIT_WIRR</TraitType> 
+			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType> 
+			<PromotionType>PROMOTION_NORM</PromotionType> 
+		</Row>
+		<!-- Sioux-->
+		<Row> 
+			<TraitType>TRAIT_PRAIRIE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_PRAIRIE</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_PRAIRIE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
+			<PromotionType>PROMOTION_PRAIRIE</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_PRAIRIE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
+			<PromotionType>PROMOTION_PRAIRIE</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_PRAIRIE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+			<PromotionType>PROMOTION_PRAIRIE</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_PRAIRIE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
+			<PromotionType>PROMOTION_PRAIRIE</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_PRAIRIE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+			<PromotionType>PROMOTION_PRAIRIE</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_PRAIRIE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+			<PromotionType>PROMOTION_PRAIRIE</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_PRAIRIE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
+			<PromotionType>PROMOTION_PRAIRIE</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_PRAIRIE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
+			<PromotionType>PROMOTION_PRAIRIE</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_PRAIRIE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType> 
+			<PromotionType>PROMOTION_PRAIRIE</PromotionType> 
+		</Row>
+		<!-- Polynesia -->
+		<Row> 
+			<TraitType>TRAIT_WAYFINDING</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_WAR_CANOES</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WAYFINDING</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
+			<PromotionType>PROMOTION_WAR_CANOES</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WAYFINDING</TraitType> 
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
+			<PromotionType>PROMOTION_WAR_CANOES</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WAYFINDING</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+			<PromotionType>PROMOTION_WAR_CANOES</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WAYFINDING</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
+			<PromotionType>PROMOTION_WAR_CANOES</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WAYFINDING</TraitType> 
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
+			<PromotionType>PROMOTION_WAR_CANOES</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WAYFINDING</TraitType> 
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
+			<PromotionType>PROMOTION_WAR_CANOES</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WAYFINDING</TraitType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+			<PromotionType>PROMOTION_WAR_CANOES</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WAYFINDING</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+			<PromotionType>PROMOTION_WAR_CANOES</PromotionType> 
+		</Row>
+		<!-- Maurya -->
+		<Row> 
+			<TraitType>TRAIT_INSCRIPTIONS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_INSCRIPTIONS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_INSCRIPTIONS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
+			<PromotionType>PROMOTION_INSCRIPTIONS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_INSCRIPTIONS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
+			<PromotionType>PROMOTION_INSCRIPTIONS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_INSCRIPTIONS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
+			<PromotionType>PROMOTION_INSCRIPTIONS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_INSCRIPTIONS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
+			<PromotionType>PROMOTION_INSCRIPTIONS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_INSCRIPTIONS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+			<PromotionType>PROMOTION_INSCRIPTIONS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_INSCRIPTIONS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_INSCRIPTIONS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_INSCRIPTIONS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType> 
+			<PromotionType>PROMOTION_INSCRIPTIONS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_INSCRIPTIONS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_CARRIER</UnitCombatType> 
+			<PromotionType>PROMOTION_INSCRIPTIONS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_INSCRIPTIONS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType> 
+			<PromotionType>PROMOTION_INSCRIPTIONS</PromotionType> 
+		</Row>
+		<!-- Oman -->
+		<Row> 
+			<TraitType>TRAIT_MC_CHAIN_OF_THE_EARTH</TraitType> 
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_OMAN</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MC_CHAIN_OF_THE_EARTH</TraitType> 
+			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType> 
+			<PromotionType>PROMOTION_OMAN</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MC_CHAIN_OF_THE_EARTH</TraitType> 
+			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType> 
+			<PromotionType>PROMOTION_OMAN</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MC_CHAIN_OF_THE_EARTH</TraitType> 
+			<UnitCombatType>UNITCOMBAT_CARRIER</UnitCombatType> 
+			<PromotionType>PROMOTION_OMAN</PromotionType> 
+		</Row>
+		<!-- Maori -->
+		<Row> 
+			<TraitType>TRAIT_MANA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_MAORI</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MANA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
+			<PromotionType>PROMOTION_MAORI</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MANA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+			<PromotionType>PROMOTION_MAORI</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MANA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
+			<PromotionType>PROMOTION_MAORI</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MANA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
+			<PromotionType>PROMOTION_MAORI</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MANA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
+			<PromotionType>PROMOTION_MAORI</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MANA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+			<PromotionType>PROMOTION_MAORI</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MANA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+			<PromotionType>PROMOTION_MAORI</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MANA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_MAORI</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MANA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType> 
+			<PromotionType>PROMOTION_MAORI</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MANA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType> 
+			<PromotionType>PROMOTION_MAORI</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MANA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_CARRIER</UnitCombatType> 
+			<PromotionType>PROMOTION_MAORI</PromotionType> 
+		</Row>
+		<!-- Chile -->
+		<Row> 
+			<TraitType>TRAIT_BY_REASON</TraitType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+			<PromotionType>PROMOTION_BY_REASON</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_BY_REASON</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_BY_REASON</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_BY_REASON</TraitType> 
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_BY_FORCE</PromotionType> 
+		</Row>
+		<!-- Romania -->
+		<Row> 
+			<TraitType>TRAIT_MC_NIHIL_SINE_DEO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_STRONGER_VS_DAMAGED_ROMANIA</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MC_NIHIL_SINE_DEO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+			<PromotionType>PROMOTION_STRONGER_VS_DAMAGED_ROMANIA</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MC_NIHIL_SINE_DEO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+			<PromotionType>PROMOTION_STRONGER_VS_DAMAGED_ROMANIA</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MC_NIHIL_SINE_DEO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
+			<PromotionType>PROMOTION_STRONGER_VS_DAMAGED_ROMANIA</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MC_NIHIL_SINE_DEO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+			<PromotionType>PROMOTION_STRONGER_VS_DAMAGED_ROMANIA</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MC_NIHIL_SINE_DEO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
+			<PromotionType>PROMOTION_STRONGER_VS_DAMAGED_ROMANIA</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MC_NIHIL_SINE_DEO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType> 
+			<PromotionType>PROMOTION_STRONGER_VS_DAMAGED_ROMANIA</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MC_NIHIL_SINE_DEO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_CARRIER</UnitCombatType> 
+			<PromotionType>PROMOTION_STRONGER_VS_DAMAGED_ROMANIA</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MC_NIHIL_SINE_DEO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType> 
+			<PromotionType>PROMOTION_STRONGER_VS_DAMAGED_ROMANIA</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MC_NIHIL_SINE_DEO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType> 
+			<PromotionType>PROMOTION_STRONGER_VS_DAMAGED_ROMANIA</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MC_NIHIL_SINE_DEO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_STRONGER_VS_DAMAGED_ROMANIA</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MC_NIHIL_SINE_DEO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType> 
+			<PromotionType>PROMOTION_STRONGER_VS_DAMAGED_ROMANIA</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MC_NIHIL_SINE_DEO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
+			<PromotionType>PROMOTION_STRONGER_VS_DAMAGED_ROMANIA</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MC_NIHIL_SINE_DEO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
+			<PromotionType>PROMOTION_STRONGER_VS_DAMAGED_ROMANIA</PromotionType> 
+		</Row><Row> 
+			<TraitType>TRAIT_MC_NIHIL_SINE_DEO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
+			<PromotionType>PROMOTION_STRONGER_VS_DAMAGED_ROMANIA</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MC_NIHIL_SINE_DEO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType> 
+			<PromotionType>PROMOTION_STRONGER_VS_DAMAGED_ROMANIA</PromotionType> 
+		</Row>
+		<!-- Vietnam -->
+		<Row> 
+			<TraitType>TRAIT_TAMGIAO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_VIETNAM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_TAMGIAO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
+			<PromotionType>PROMOTION_VIETNAM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_TAMGIAO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
+			<PromotionType>PROMOTION_VIETNAM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_TAMGIAO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+			<PromotionType>PROMOTION_VIETNAM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_TAMGIAO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
+			<PromotionType>PROMOTION_VIETNAM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_TAMGIAO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
+			<PromotionType>PROMOTION_VIETNAM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_TAMGIAO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
+			<PromotionType>PROMOTION_VIETNAM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_TAMGIAO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+			<PromotionType>PROMOTION_VIETNAM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_TAMGIAO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+			<PromotionType>PROMOTION_VIETNAM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_TAMGIAO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType> 
+			<PromotionType>PROMOTION_VIETNAM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_TAMGIAO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType> 
+			<PromotionType>PROMOTION_VIETNAM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_TAMGIAO</TraitType> 
+			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType> 
+			<PromotionType>PROMOTION_VIETNAM</PromotionType> 
+		</Row>
+		<!-- Goths -->
+		<Row> 
+			<TraitType>TRAIT_GOTHS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_MOBILITY</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GOTHS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+			<PromotionType>PROMOTION_MOBILITY</PromotionType> 
+		</Row>
+		<!-- Manchuria -->
+		<Row> 
+			<TraitType>TRAIT_EIGHT_BANNERS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+			<PromotionType>PROMOTION_VOLLEY</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_EIGHT_BANNERS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+			<PromotionType>PROMOTION_VOLLEY</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_EIGHT_BANNERS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType> 
+			<PromotionType>PROMOTION_VOLLEY</PromotionType> 
+		</Row>
+		<!-- Prussia -->
+		<Row> 
+			<TraitType>TRAIT_PRUSSIA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_GEHORSAM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_PRUSSIA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
+			<PromotionType>PROMOTION_GEHORSAM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_PRUSSIA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
+			<PromotionType>PROMOTION_GEHORSAM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_PRUSSIA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+			<PromotionType>PROMOTION_GEHORSAM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_PRUSSIA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
+			<PromotionType>PROMOTION_GEHORSAM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_PRUSSIA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
+			<PromotionType>PROMOTION_GEHORSAM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_PRUSSIA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+			<PromotionType>PROMOTION_GEHORSAM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_PRUSSIA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+			<PromotionType>PROMOTION_GEHORSAM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_PRUSSIA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
+			<PromotionType>PROMOTION_GEHORSAM</PromotionType> 
+		</Row>
+		<!-- Finland -->
+		<Row>
+			<TraitType>TRAIT_FINLAND</TraitType>
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+			<PromotionType>PROMOTION_FLANK_ATTACK_BONUS</PromotionType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_FINLAND</TraitType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+			<PromotionType>PROMOTION_FLANK_ATTACK_BONUS</PromotionType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_FINLAND</TraitType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+			<PromotionType>PROMOTION_FLANK_ATTACK_BONUS</PromotionType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_FINLAND</TraitType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+			<PromotionType>PROMOTION_FLANK_ATTACK_BONUS</PromotionType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_FINLAND</TraitType>
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType>
+			<PromotionType>PROMOTION_FLANK_ATTACK_BONUS</PromotionType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_FINLAND</TraitType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
+			<PromotionType>PROMOTION_FLANK_ATTACK_BONUS</PromotionType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_FINLAND</TraitType>
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+			<PromotionType>PROMOTION_FLANK_ATTACK_BONUS</PromotionType>
+		</Row>
+		<!-- Wales -->
+		<Row> 
+			<TraitType>TRAIT_US_WALES</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_US_WALES</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
+			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_US_WALES</TraitType> 
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
+			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_US_WALES</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_US_WALES</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
+			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_US_WALES</TraitType> 
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
+			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_US_WALES</TraitType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_US_WALES</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_US_WALES</TraitType> 
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
+			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_US_WALES</TraitType> 
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_US_WALES</TraitType> 
+			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType> 
+			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_US_WALES</TraitType> 
+			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType> 
+			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_US_WALES</TraitType> 
+			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType> 
+			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_US_WALES</TraitType> 
+			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType> 
+			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_US_WALES</TraitType> 
+			<UnitCombatType>UNITCOMBAT_CARRIER</UnitCombatType> 
+			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_US_WALES</TraitType> 
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType> 
+			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType> 
+		</Row>
+		<!-- Brunei -->
+		<Row> 
+			<TraitType>TRAIT_BRUNEI</TraitType> 
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_SUPPLY</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_BRUNEI</TraitType> 
+			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType> 
+			<PromotionType>PROMOTION_SUPPLY</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_BRUNEI</TraitType> 
+			<UnitCombatType>UNITCOMBAT_CARRIER</UnitCombatType> 
+			<PromotionType>PROMOTION_SUPPLY</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_BRUNEI</TraitType> 
+			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType> 
+			<PromotionType>PROMOTION_SUPPLY</PromotionType> 
+		</Row>
+		<!-- Tunisia -->
+		<Row> 
+			<TraitType>TRAIT_TUNISIA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
+			<PromotionType>PROMOTION_TUNISIA_CITY_ATTACK</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_TUNISIA</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+			<PromotionType>PROMOTION_TUNISIA_CITY_ATTACK</PromotionType> 
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TUNISIA</TraitType> 
+			<PromotionType>PROMOTION_TUNISIA_CITY_ATTACK</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_TUNISIA</TraitType> 
+			<PromotionType>PROMOTION_TUNISIA_CITY_ATTACK</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_TUNISIA</TraitType> 
+			<PromotionType>PROMOTION_TUNISIA_CITY_ATTACK</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_TUNISIA</TraitType> 
+			<PromotionType>PROMOTION_TUNISIA_CITY_ATTACK</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_TUNISIA</TraitType> 
+			<PromotionType>PROMOTION_TUNISIA_CITY_ATTACK</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType> 
+		</Row>
+	</Trait_FreePromotionUnitCombats> 
+
+	<Table name="Trait_FreePromotions">
+		<Column name="TraitType" type="text"  />
+		<Column name="PromotionType" type="text"  />
+	</Table> 
+	<Trait_FreePromotions>
+		<Delete />
+		<Row> 
+			<TraitType>TRAIT_MANA</TraitType>
+			<PromotionType>PROMOTION_MAORI_CIVILIAN</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_TAMGIAO</TraitType>
+			<PromotionType>PROMOTION_VIETNAM_CIVILIAN</PromotionType> 
+		</Row>
+	</Trait_FreePromotions> 
+
+	<Table name="Trait_FreeResourceFirstXCities">
+		<Column name="TraitType" type="text"  />
+		<Column name="ResourceType" type="text"  />
+		<Column name="ResourceQuantity" type="integer"  />
+		<Column name="NumCities" type="integer"  />
+	</Table> 
+	<Trait_FreeResourceFirstXCities>
+		<Delete />
+
+	</Trait_FreeResourceFirstXCities> 
+
+	<Table name="Trait_ImprovementYieldChanges">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" default="0" />
+		<Column name="FreshWaterYield" type="integer" default="0" />
+		<Column name="NonFreshWaterYield" type="integer" default="0" />
+	</Table> 
+	<Trait_ImprovementYieldChanges>
+		<Delete />
+		<!-- Nabataea -->
+		<Row> 
+			<TraitType>TRAIT_FOOD_FOR_TOUGHT</TraitType> 
+			<ImprovementType>IMPROVEMENT_FARM</ImprovementType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<FreshWaterYield>1</FreshWaterYield> 
+		</Row>
+		<!-- Japan -->
+		<Row> 
+			<TraitType>TRAIT_FIGHT_WELL_DAMAGED</TraitType> 
+			<ImprovementType>IMPROVEMENT_FISHING_BOATS</ImprovementType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<!-- Korea -->
+		<Row> 
+			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType> 
+			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType> 
+			<ImprovementType>IMPROVEMENT_DOCK</ImprovementType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType> 
+			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType> 
+			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType> 
+			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType> 
+			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType> 
+			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType> 
+			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType> 
+			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<!-- Huns -->
+		<Row> 
+			<TraitType>TRAIT_RAZE_AND_HORSES</TraitType> 
+			<ImprovementType>IMPROVEMENT_PASTURE</ImprovementType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<!-- Israel -->
+		<Row> 
+			<TraitType>TRAIT_PROMISED_LAND</TraitType> 
+			<ImprovementType>IMPROVEMENT_PASTURE</ImprovementType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<!-- Belgium -->
+		<Row> 
+			<TraitType>TRAIT_BELGIUM</TraitType> 
+			<ImprovementType>IMPROVEMENT_PLANTATION</ImprovementType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_BELGIUM</TraitType> 
+			<ImprovementType>IMPROVEMENT_RUBBER_PLANTATION</ImprovementType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<!-- Hittites -->
+		<Row> 
+			<TraitType>TRAIT_MASTERS_OF_IRON</TraitType> 
+			<ImprovementType>IMPROVEMENT_MINE</ImprovementType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<!-- Franks -->
+		<Row> 
+			<TraitType>TRAIT_HOLY_ROMAN_EMPIRE</TraitType> 
+			<ImprovementType>IMPROVEMENT_FARM</ImprovementType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<!-- Canada -->
+		<Row> 
+			<TraitType>TRAIT_FURTRADE</TraitType> 
+			<ImprovementType>IMPROVEMENT_CAMP</ImprovementType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<!-- Madagascar -->
+		<Row> 
+			<TraitType>TRAIT_MALAGASY</TraitType> 
+			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_MALAGASY</TraitType> 
+			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<!-- Vatican -->
+		<Row> 
+			<TraitType>TRAIT_VATICAN</TraitType> 
+			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VATICAN</TraitType> 
+			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VATICAN</TraitType> 
+			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VATICAN</TraitType> 
+			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VATICAN</TraitType> 
+			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VATICAN</TraitType> 
+			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VATICAN</TraitType> 
+			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VATICAN</TraitType> 
+			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VATICAN</TraitType> 
+			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VATICAN</TraitType> 
+			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VATICAN</TraitType> 
+			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VATICAN</TraitType> 
+			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VATICAN</TraitType> 
+			<ImprovementType>IMPROVEMENT_DOCK</ImprovementType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VATICAN</TraitType> 
+			<ImprovementType>IMPROVEMENT_DOCK</ImprovementType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VATICAN</TraitType> 
+			<ImprovementType>IMPROVEMENT_DOCK</ImprovementType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VATICAN</TraitType> 
+			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VATICAN</TraitType> 
+			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VATICAN</TraitType> 
+			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VATICAN</TraitType> 
+			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VATICAN</TraitType> 
+			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VATICAN</TraitType> 
+			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<!-- Colombia -->
+		<Row> 
+			<TraitType>TRAIT_INDEPENDENCE</TraitType> 
+			<ImprovementType>IMPROVEMENT_LUMBERMILL</ImprovementType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+	</Trait_ImprovementYieldChanges> 
+
+	<Table name="Trait_MaintenanceModifierUnitCombats">
+		<Column name="TraitType" type="text"  />
+		<Column name="UnitCombatType" type="text" reference="UnitCombatInfos(Type)"/>
+		<Column name="MaintenanceModifier" type="integer"  />
+	</Table> 
+	<Trait_MaintenanceModifierUnitCombats>
+		<Delete />
+		<!-- Zulu-->
+		<Row> 
+			<TraitType>TRAIT_BUFFALO_HORNS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+			<MaintenanceModifier>-50</MaintenanceModifier> 
+		</Row>
+		<!-- Manchuria -->
+		<Row> 
+			<TraitType>TRAIT_EIGHT_BANNERS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+			<MaintenanceModifier>-100</MaintenanceModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_EIGHT_BANNERS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+			<MaintenanceModifier>-100</MaintenanceModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_EIGHT_BANNERS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType> 
+			<MaintenanceModifier>-100</MaintenanceModifier> 
+		</Row>
+	</Trait_MaintenanceModifierUnitCombats> 
+
+	<Table name="Trait_MovesChangeUnitCombats">
+		<Column name="TraitType" type="text"  />
+		<Column name="UnitCombatType" type="text" reference="UnitCombatInfos(Type)"/>
+		<Column name="MovesChange" type="integer"  />
+	</Table> 
+	<Trait_MovesChangeUnitCombats>
+		<Delete />
+		<!-- Mongols -->
+		<Row> 
+			<TraitType>TRAIT_TERROR</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+			<MovesChange>1</MovesChange> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_TERROR</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
+			<MovesChange>1</MovesChange> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_TERROR</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+			<MovesChange>1</MovesChange> 
+		</Row>
+		<!-- Assyria -->
+		<Row> 
+			<TraitType>TRAIT_SIEGE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
+			<MovesChange>1</MovesChange> 
+		</Row>
+		<!-- England -->
+		<Row> 
+			<TraitType>TRAIT_OCEAN_MOVEMENT</TraitType> 
+			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType> 
+			<MovesChange>2</MovesChange> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_OCEAN_MOVEMENT</TraitType> 
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType> 
+			<MovesChange>2</MovesChange> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_OCEAN_MOVEMENT</TraitType> 
+			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType> 
+			<MovesChange>2</MovesChange> 
+		</Row>
+		<Row>
+			<TraitType>TRAIT_OCEAN_MOVEMENT</TraitType>
+			<UnitCombatType>UNITCOMBAT_CARRIER</UnitCombatType>
+			<MovesChange>2</MovesChange>
+		</Row>
+	</Trait_MovesChangeUnitCombats> 
+
+	<Table name="Trait_NoTrain">
+		<Column name="TraitType" type="text"  />
+		<Column name="UnitClassType" type="text"  notnull="true" />
+	</Table> 
+	<Trait_NoTrain>
+		<Delete />
+		<!-- Old Venice -->
+		<Row> 
+			<TraitType>TRAIT_SUPER_CITY_STATE</TraitType> 
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType> 
+		</Row>
+	</Trait_NoTrain> 
+	
+	<!-- NEW TABLE: No build. Certain traits (civs) are no longer allowed to build an improvement -->
+	<Table name="Trait_NoBuildImprovement">
+		<Column name="TraitType" type="text"  />
+		<Column name="ImprovementType" type="text"  notnull="true" />
+	</Table>
+	<Trait_NoBuildImprovement>
+		<Delete />
+		<!-- Lithuania -->
+		<Row> 
+			<TraitType>TRAIT_BALTIC</TraitType> 
+			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType> 
+		</Row>
+		
+	</Trait_NoBuildImprovement> 
+
+	<Table name="Trait_ResourceQuantityModifiers">
+		<Column name="TraitType" type="text"  />
+		<Column name="ResourceType" type="text"  />
+		<Column name="ResourceQuantityModifier" type="integer"  default="0"/>
+	</Table> 
+	<Trait_ResourceQuantityModifiers>
+		<Delete />
+		<!-- Russia -->
+        <Row> 
+			<TraitType>TRAIT_STRATEGIC_RICHES</TraitType> 
+			<ResourceType>RESOURCE_IRON</ResourceType> 
+			<ResourceQuantityModifier>100</ResourceQuantityModifier> 
+		</Row>
+		 <Row> 
+			<TraitType>TRAIT_STRATEGIC_RICHES</TraitType> 
+			<ResourceType>RESOURCE_HORSE</ResourceType> 
+			<ResourceQuantityModifier>100</ResourceQuantityModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_STRATEGIC_RICHES</TraitType> 
+			<ResourceType>RESOURCE_COAL</ResourceType> 
+			<ResourceQuantityModifier>100</ResourceQuantityModifier> 
+		</Row>
+        <Row> 
+			<TraitType>TRAIT_STRATEGIC_RICHES</TraitType> 
+			<ResourceType>RESOURCE_ALUMINUM</ResourceType> 
+			<ResourceQuantityModifier>100</ResourceQuantityModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_STRATEGIC_RICHES</TraitType> 
+			<ResourceType>RESOURCE_URANIUM</ResourceType> 
+			<ResourceQuantityModifier>100</ResourceQuantityModifier> 
+		</Row>
+		<!-- Arabia -->
+		<Row> 
+			<TraitType>TRAIT_LAND_TRADE_GOLD</TraitType> 
+			<ResourceType>RESOURCE_OIL</ResourceType> 
+			<ResourceQuantityModifier>100</ResourceQuantityModifier> 
+		</Row>
+	</Trait_ResourceQuantityModifiers> 
+
+	<Table name="Trait_SpecialistYieldChanges">
+		<Column name="TraitType" type="text"  />
+		<Column name="SpecialistType" type="text"  />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  />
+	</Table> 
+	<Trait_SpecialistYieldChanges>
+		<Delete />
+        <!-- Korea UA -->
+		<Row> 
+			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType> 
+			<SpecialistType>SPECIALIST_ARTIST</SpecialistType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType> 
+			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType> 
+			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType> 
+			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType> 
+			<SpecialistType>SPECIALIST_WRITER</SpecialistType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType> 
+			<SpecialistType>SPECIALIST_MUSICIAN</SpecialistType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+        <!-- Mysore UA -->
+		<Row> 
+			<TraitType>TRAIT_UNHAPPY_ELITE</TraitType> 
+			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_UNHAPPY_ELITE</TraitType> 
+			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_UNHAPPY_ELITE</TraitType> 
+			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_UNHAPPY_ELITE</TraitType> 
+			<SpecialistType>SPECIALIST_WRITER</SpecialistType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_UNHAPPY_ELITE</TraitType> 
+			<SpecialistType>SPECIALIST_ARTIST</SpecialistType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_UNHAPPY_ELITE</TraitType> 
+			<SpecialistType>SPECIALIST_MUSICIAN</SpecialistType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_UNHAPPY_ELITE</TraitType> 
+			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_UNHAPPY_ELITE</TraitType> 
+			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_UNHAPPY_ELITE</TraitType> 
+			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_UNHAPPY_ELITE</TraitType> 
+			<SpecialistType>SPECIALIST_WRITER</SpecialistType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_UNHAPPY_ELITE</TraitType> 
+			<SpecialistType>SPECIALIST_ARTIST</SpecialistType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_UNHAPPY_ELITE</TraitType> 
+			<SpecialistType>SPECIALIST_MUSICIAN</SpecialistType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+        <!-- Switzerland UA -->
+        <Row>
+            <TraitType>TRAIT_SWISS_BANKS</TraitType>
+            <SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
+            <YieldType>YIELD_SCIENCE</YieldType>
+            <Yield>2</Yield>
+        </Row>
+        <Row>
+            <TraitType>TRAIT_SWISS_BANKS</TraitType>
+            <SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
+            <YieldType>YIELD_PRODUCTION</YieldType>
+            <Yield>2</Yield>
+        </Row>
+        <!-- Italy UA -->
+         <Row> 
+			<TraitType>TRAIT_RINASCIMENTO</TraitType> 
+			<SpecialistType>SPECIALIST_CITIZEN</SpecialistType> <!-- Currently the UA works like this, but this table didn't used to support SPECIALIST_CITIZEN (Now does) -->
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+         <Row> 
+			<TraitType>TRAIT_RINASCIMENTO</TraitType> 
+			<SpecialistType>SPECIALIST_WRITER</SpecialistType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+         <Row> 
+			<TraitType>TRAIT_RINASCIMENTO</TraitType> 
+			<SpecialistType>SPECIALIST_ARTIST</SpecialistType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+        <Row> 
+			<TraitType>TRAIT_RINASCIMENTO</TraitType> 
+			<SpecialistType>SPECIALIST_MUSICIAN</SpecialistType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_RINASCIMENTO</TraitType> 
+			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_RINASCIMENTO</TraitType> 
+			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_RINASCIMENTO</TraitType> 
+			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<!-- Bulgaria -->
+		<Row> 
+			<TraitType>TRAIT_ONSLAUGHT</TraitType> 
+			<SpecialistType>SPECIALIST_WRITER</SpecialistType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>5</Yield> 
+		</Row> 
+	</Trait_SpecialistYieldChanges> 
+	
+	<Table name="Trait_AnySpecificSpecialistYieldChanges"> <!-- NEW TABLE: BENCHED!  If ANY specific specialist is worked in the city, apply yield bonus -->
+		<Column name="TraitType" type="text"  />
+		<Column name="SpecialistType" type="text"  />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  />
+	</Table>
+	<Trait_AnySpecificSpecialistYieldChanges>
+		<Delete />
+		<Row> 
+			<TraitType>TRAIT_SWISS_BANKS</TraitType> 
+			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_SWISS_BANKS</TraitType> 
+			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+	</Trait_AnySpecificSpecialistYieldChanges>
+
+	<Table name="Trait_Terrains">
+		<Column name="TraitType" type="text"  />
+		<Column name="TerrainType" type="text"  />
+		<Column name="StrategicResourceQuantityModifier" type="integer"  default="0"/>
+	</Table> 
+	<!-- NOTE: This table gives a % more of a Strategic Resource, if it is on a specific kind of terrain -->
+	<Trait_Terrains>
+		<Delete />
+
+	</Trait_Terrains> 
+
+	<Table name="Trait_FeatureYieldChanges">
+		<Column name="TraitType" type="text"  />
+		<Column name="FeatureType" type="text"  />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" />
+        <Column name="AllowImprovement" type="boolean"/>
+	</Table> 
+    <!-- FEATURE_ICE = LAKE since Lakes are dumb and stupid -->
+	<!-- NOTE: AllowImprovement BOOL when false will remove the yield bonus if the tile aquires an Improvement -->
+	<Trait_FeatureYieldChanges>
+		<Delete />
+        
+        <!-- Canada -->
+        <Row>
+            <TraitType>TRAIT_FURTRADE</TraitType>
+            <FeatureType>FEATURE_ICE</FeatureType>
+            <YieldType>YIELD_CULTURE</YieldType>
+            <Yield>1</Yield>
+            <AllowImprovement>true</AllowImprovement>
+        </Row>
+		<Row>
+            <TraitType>TRAIT_FURTRADE</TraitType>
+            <FeatureType>FEATURE_ICE</FeatureType>
+            <YieldType>YIELD_GOLD</YieldType>
+            <Yield>2</Yield>
+            <AllowImprovement>true</AllowImprovement>
+        </Row>
+        <!-- Armenia -->
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_FUJI</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_FUJI</FeatureType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>2</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_FUJI</FeatureType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_MT_SINAI</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_MT_SINAI</FeatureType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>2</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_MT_SINAI</FeatureType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield>
+			<AllowImprovement>false</AllowImprovement> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_POTOSI</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_POTOSI</FeatureType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>2</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_POTOSI</FeatureType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_MT_KAILASH</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_MT_KAILASH</FeatureType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>2</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_MT_KAILASH</FeatureType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_SRI_PADA</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_SRI_PADA</FeatureType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>2</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_SRI_PADA</FeatureType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_KILIMANJARO</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_KILIMANJARO</FeatureType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>2</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+        <Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_KILIMANJARO</FeatureType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_GIBRALTAR</FeatureType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_GIBRALTAR</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_GIBRALTAR</FeatureType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>2</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_ULURU</FeatureType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_ULURU</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_ULURU</FeatureType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>2</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_MESA</FeatureType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_MESA</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_MESA</FeatureType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>2</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_VOLCANO</FeatureType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_VOLCANO</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<FeatureType>FEATURE_VOLCANO</FeatureType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>2</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+        <!-- Finland -->
+		<Row>
+			<TraitType>TRAIT_FINLAND</TraitType>
+			<FeatureType>FEATURE_FOREST</FeatureType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+        <!-- Japan -->
+		<Row> 
+			<TraitType>TRAIT_FIGHT_WELL_DAMAGED</TraitType> 
+			<FeatureType>FEATURE_ATOLL</FeatureType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>2</Yield> 
+			<AllowImprovement>false</AllowImprovement>
+		</Row>
+		<!-- Vietnam -->
+		 <Row> 
+			<TraitType>TRAIT_TAMGIAO</TraitType> 
+			<FeatureType>FEATURE_JUNGLE</FeatureType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>1</Yield> 
+			<AllowImprovement>true</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_TAMGIAO</TraitType> 
+			<FeatureType>FEATURE_MARSH</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>2</Yield> 
+			<AllowImprovement>true</AllowImprovement>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_TAMGIAO</TraitType> 
+			<FeatureType>FEATURE_MARSH</FeatureType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+			<AllowImprovement>true</AllowImprovement>
+		</Row>
+	</Trait_FeatureYieldChanges> 
+
+	<Table name="Trait_YieldChanges">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" default="0" />
+	</Table> 
+	<!-- NOTE: This table is City Yield Changes, just named dumbly -->
+	<Trait_YieldChanges>
+		<Delete />
+	</Trait_YieldChanges> 
+
+	<Table name="Trait_ExtraYieldThresholds">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" default="0" />
+	</Table> 
+	<Trait_ExtraYieldThresholds>
+		<Delete />
+
+	</Trait_ExtraYieldThresholds> 
+
+	<Table name="Trait_YieldChangesIncomingTradeRoute">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" default="0" />
+	</Table> 
+	<Trait_YieldChangesIncomingTradeRoute>
+		<Delete />
+		<!-- Morocco -->
+		<Row> 
+			<TraitType>TRAIT_GATEWAY_AFRICA</TraitType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+	</Trait_YieldChangesIncomingTradeRoute> 
+
+
+	<Table name="Trait_YieldChangesNaturalWonder">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" default="0" />
+	</Table> 
+	<Trait_YieldChangesNaturalWonder>
+		<Delete />
+		<!-- Australia-->
+		 <Row>
+			<TraitType>TRAIT_AUSTRALIA</TraitType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>5</Yield>
+		 </Row>
+	</Trait_YieldChangesNaturalWonder> 
+
+	<Table name="Trait_YieldModifiers">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" default="0" />
+	</Table> 
+	<!-- Not really sure. Unused however -->
+	<Trait_YieldModifiers>
+		<Delete />
+
+	</Trait_YieldModifiers> 
+
+    <Table name="Trait_BuildingCostOverride">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="BuildingType" type="text" reference="Buildings(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Cost" type="integer" notnull="true"/>
+	</Table>
+	<!-- NOTE: This table only works with FAITH, GOLD and PRODUCTION since buildings cannot be made or purchased with anything else -->
+	<Trait_BuildingCostOverride>
+		<Delete />
+		
+        <!-- Georgia UA overrides, MANDIR MOSQUE VIHARA CATHEDRAL PAGODA GURDWARA SYNAGOGUE -->
+        <Row>
+            <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+            <BuildingType>BUILDING_MANDIR</BuildingType>
+            <YieldType>YIELD_PRODUCTION</YieldType>
+            <Cost>135</Cost> <!-- Half the Faith cost -->
+        </Row>
+        <Row>
+            <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+            <BuildingType>BUILDING_MANDIR</BuildingType>
+            <YieldType>YIELD_GOLD</YieldType>
+            <Cost>-1</Cost>
+        </Row>
+        <Row>
+            <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+            <BuildingType>BUILDING_MANDIR</BuildingType>
+            <YieldType>YIELD_FAITH</YieldType>
+            <Cost>-1</Cost>
+        </Row>
+        <Row>
+            <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+            <BuildingType>BUILDING_MOSQUE</BuildingType>
+            <YieldType>YIELD_PRODUCTION</YieldType>
+            <Cost>75</Cost> <!-- Half the Faith cost -->
+        </Row>
+        <Row>
+            <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+            <BuildingType>BUILDING_MOSQUE</BuildingType>
+            <YieldType>YIELD_GOLD</YieldType>
+            <Cost>-1</Cost>
+        </Row>
+        <Row>
+            <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+            <BuildingType>BUILDING_MOSQUE</BuildingType>
+            <YieldType>YIELD_FAITH</YieldType>
+            <Cost>-1</Cost>
+        </Row>
+        <Row>
+            <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+            <BuildingType>BUILDING_VIHARA</BuildingType>
+            <YieldType>YIELD_PRODUCTION</YieldType>
+            <Cost>75</Cost> <!-- Half the Faith cost -->
+        </Row>
+        <Row>
+            <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+            <BuildingType>BUILDING_VIHARA</BuildingType>
+            <YieldType>YIELD_GOLD</YieldType>
+            <Cost>-1</Cost>
+        </Row>
+        <Row>
+            <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+            <BuildingType>BUILDING_VIHARA</BuildingType>
+            <YieldType>YIELD_FAITH</YieldType>
+            <Cost>-1</Cost>
+        </Row>
+        <Row>
+            <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+            <BuildingType>BUILDING_CATHEDRAL</BuildingType>
+            <YieldType>YIELD_PRODUCTION</YieldType>
+            <Cost>75</Cost> <!-- Half the Faith cost -->
+        </Row>
+        <Row>
+            <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+            <BuildingType>BUILDING_CATHEDRAL</BuildingType>
+            <YieldType>YIELD_GOLD</YieldType>
+            <Cost>-1</Cost>
+        </Row>
+        <Row>
+            <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+            <BuildingType>BUILDING_CATHEDRAL</BuildingType>
+            <YieldType>YIELD_FAITH</YieldType>
+            <Cost>-1</Cost>
+        </Row>
+        <Row>
+            <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+            <BuildingType>BUILDING_PAGODA</BuildingType>
+            <YieldType>YIELD_PRODUCTION</YieldType>
+            <Cost>100</Cost> <!-- Half the Faith cost -->
+        </Row>
+        <Row>
+            <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+            <BuildingType>BUILDING_PAGODA</BuildingType>
+            <YieldType>YIELD_GOLD</YieldType>
+            <Cost>-1</Cost>
+        </Row>
+        <Row>
+            <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+            <BuildingType>BUILDING_PAGODA</BuildingType>
+            <YieldType>YIELD_FAITH</YieldType>
+            <Cost>-1</Cost>
+        </Row>
+        <Row>
+            <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+            <BuildingType>BUILDING_GURDWARA</BuildingType>
+            <YieldType>YIELD_PRODUCTION</YieldType>
+            <Cost>135</Cost> <!-- Half the Faith cost -->
+        </Row>
+        <Row>
+            <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+            <BuildingType>BUILDING_GURDWARA</BuildingType>
+            <YieldType>YIELD_GOLD</YieldType>
+            <Cost>-1</Cost>
+        </Row>
+        <Row>
+            <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+            <BuildingType>BUILDING_GURDWARA</BuildingType>
+            <YieldType>YIELD_FAITH</YieldType>
+            <Cost>-1</Cost>
+        </Row>
+        <Row>
+            <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+            <BuildingType>BUILDING_SYNAGOGUE</BuildingType>
+            <YieldType>YIELD_PRODUCTION</YieldType>
+            <Cost>100</Cost> <!-- Half the Faith cost -->
+        </Row>
+        <Row>
+            <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+            <BuildingType>BUILDING_SYNAGOGUE</BuildingType>
+            <YieldType>YIELD_GOLD</YieldType>
+            <Cost>-1</Cost>
+        </Row>
+        <Row>
+            <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+            <BuildingType>BUILDING_SYNAGOGUE</BuildingType>
+            <YieldType>YIELD_FAITH</YieldType>
+            <Cost>-1</Cost>
+        </Row>
+	</Trait_BuildingCostOverride>
+	
+	<Table name="Trait_ResourceClassYieldChange">
+		<Column name="TraitType" type="text"  />
+		<Column name="ResourceClassType" type="text"  />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" notnull="true" />
+	</Table> 
+    <!-- NOTE: Iron and Horses are RESOURCECLASS_RUSH and all the other Strategics are RESOURCECLASS_MODERN, Artifacts and Hidden Artifacts are excluded from this. -->
+	<Trait_ResourceClassYieldChange>
+		<Delete />
+		<!-- Netherlands -->
+        <Row>
+            <TraitType>TRAIT_LUXURY_RETENTION</TraitType>
+            <ResourceClassType>RESOURCECLASS_LUXURY</ResourceClassType>
+            <YieldType>YIELD_GOLD</YieldType>
+            <Yield>1</Yield>
+        </Row>
+		<!-- Belgium -->
+        <Row>
+            <TraitType>TRAIT_BELGIUM</TraitType>
+            <ResourceClassType>RESOURCECLASS_RUSH</ResourceClassType>
+            <YieldType>YIELD_GOLD</YieldType>
+            <Yield>1</Yield>
+        </Row>
+        <Row>
+            <TraitType>TRAIT_BELGIUM</TraitType>
+            <ResourceClassType>RESOURCECLASS_MODERN</ResourceClassType>
+            <YieldType>YIELD_GOLD</YieldType>
+            <Yield>1</Yield>
+        </Row>
+		<!-- Jerusalem -->
+        <Row>
+            <TraitType>TRAIT_HOLYLAND</TraitType>
+            <ResourceClassType>RESOURCECLASS_LUXURY</ResourceClassType>
+            <YieldType>YIELD_FAITH</YieldType>
+            <Yield>1</Yield>
+		</Row>
+	</Trait_ResourceClassYieldChange>
+	
+	<Table name="Trait_BuildingClassRequiredTerrainRemoval">
+		<Column name="TraitType" type="text"  />
+		<Column name="BuildingClassType" type="text" reference="BuildingClasses(Type)" />
+	</Table>
+	<Trait_BuildingClassRequiredTerrainRemoval>
+        <Delete />
+		<!-- Palmrya-->
+		 <Row>
+			<TraitType>TRAIT_PEARL_OF_THE_DESERT</TraitType>
+			<BuildingClassType>BUILDINGCLASS_WATERMILL</BuildingClassType>
+		 </Row>
+		 <Row>
+			<TraitType>TRAIT_PEARL_OF_THE_DESERT</TraitType>
+			<BuildingClassType>BUILDINGCLASS_GARDEN</BuildingClassType>
+		 </Row>
+		 <Row>
+			<TraitType>TRAIT_PEARL_OF_THE_DESERT</TraitType>
+			<BuildingClassType>BUILDINGCLASS_HYDRO_PLANT</BuildingClassType>
+		 </Row>
+	</Trait_BuildingClassRequiredTerrainRemoval>
+
+	<Table name="Trait_BuildingClassHappinessChanges">
+		<Column name="TraitType" type="text" />
+		<Column name="BuildingClassType" type="text" reference="BuildingClasses(Type)" />
+		<Column name="Happiness" type="integer" notnull="true" />
+		<Column name="GlobalHappiness" type="boolean"/>
+	</Table>
+	<!-- NOTE: Global Happiness is a BOOL value where false will make this table give a buildingclass Local Happiness -->
+	<Trait_BuildingClassHappinessChanges>
+		<Delete/>
+
+		<!-- Ireland -->
+		 <Row> 
+			<TraitType>TRAIT_GAELIC</TraitType>
+			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType> 
+			<Happiness>2</Happiness> 
+			<GlobalHappiness>false</GlobalHappiness>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType> 
+			<Happiness>2</Happiness> 
+			<GlobalHappiness>false</GlobalHappiness>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType>
+			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType> 
+			<Happiness>2</Happiness> 
+			<GlobalHappiness>false</GlobalHappiness>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType> 
+			<Happiness>2</Happiness> 
+			<GlobalHappiness>false</GlobalHappiness>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType> 
+			<Happiness>2</Happiness> 
+			<GlobalHappiness>false</GlobalHappiness>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType>
+			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType> 
+			<Happiness>2</Happiness> 
+			<GlobalHappiness>false</GlobalHappiness>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType>
+			<BuildingClassType>BUILDINGCLASS_OXFORD_UNIVERSITY</BuildingClassType> 
+			<Happiness>2</Happiness> 
+			<GlobalHappiness>false</GlobalHappiness>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType>
+			<BuildingClassType>BUILDINGCLASS_HERMITAGE</BuildingClassType> 
+			<Happiness>2</Happiness> 
+			<GlobalHappiness>false</GlobalHappiness>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType>
+			<BuildingClassType>BUILDINGCLASS_INTELLIGENCE_AGENCY</BuildingClassType> 
+			<Happiness>2</Happiness> 
+			<GlobalHappiness>false</GlobalHappiness>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType>
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType> 
+			<Happiness>2</Happiness> 
+			<GlobalHappiness>false</GlobalHappiness>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType>
+			<BuildingClassType>BUILDINGCLASS_TOURIST_CENTER</BuildingClassType> 
+			<Happiness>2</Happiness> 
+			<GlobalHappiness>false</GlobalHappiness>
+		</Row>
+		<!-- Macedonia -->
+		<Row>
+			<TraitType>TRAIT_MACEDON</TraitType>
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
+			<Happiness>1</Happiness>
+			<GlobalHappiness>true</GlobalHappiness>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_MACEDON</TraitType>
+			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType>
+			<Happiness>1</Happiness>
+			<GlobalHappiness>true</GlobalHappiness>
+		</Row>
+		<!-- England -->
+		<Row>
+			<TraitType>TRAIT_OCEAN_MOVEMENT</TraitType>
+			<BuildingClassType>BUILDINGCLASS_POLICE_STATION</BuildingClassType>
+			<Happiness>1</Happiness>
+			<GlobalHappiness>false</GlobalHappiness>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_OCEAN_MOVEMENT</TraitType>
+			<BuildingClassType>BUILDINGCLASS_CONSTABLE</BuildingClassType>
+			<Happiness>1</Happiness>
+			<GlobalHappiness>false</GlobalHappiness>
+		</Row>
+		<!-- Mail -->
+		<Row>
+			<TraitType>TRAIT_MALI</TraitType>
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+			<Happiness>3</Happiness>
+			<GlobalHappiness>true</GlobalHappiness>
+		</Row>
+	</Trait_BuildingClassHappinessChanges>
+
+	<Table name="Trait_BuildingClassYieldChanges">
+		<Column name="TraitType" type="text" />
+		<Column name="BuildingClassType" type="text" reference="BuildingClasses(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" notnull="true"/>
+	</Table>
+	<Trait_BuildingClassYieldChanges>
+		<Delete />
+		<!-- Mail -->
+		<Row>
+			<TraitType>TRAIT_MALI</TraitType>
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<!-- Georgia MANDIR MOSQUE VIHARA CATHEDRAL PAGODA GURDWARA SYNAGOGUE-->
+		<Row>
+			<TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_MANDIR</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_MOSQUE</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_VIHARA</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_CATHEDRAL</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_PAGODA</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_GURDWARA</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_SYNAGOGUE</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<!-- Macedonia -->
+		<Row>
+			<TraitType>TRAIT_MACEDON</TraitType>
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_MACEDON</TraitType>
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_MACEDON</TraitType>
+			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_MACEDON</TraitType>
+			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<!-- Turkey -->
+		 <Row> 
+			<TraitType>TRAIT_WESTERNIZATION</TraitType>
+			<BuildingClassType>BUILDINGCLASS_MUSEUM</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WESTERNIZATION</TraitType>
+			<BuildingClassType>BUILDINGCLASS_MUSEUM</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WESTERNIZATION</TraitType>
+			<BuildingClassType>BUILDINGCLASS_MUSEUM</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WESTERNIZATION</TraitType>
+			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WESTERNIZATION</TraitType>
+			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WESTERNIZATION</TraitType>
+			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WESTERNIZATION</TraitType>
+			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WESTERNIZATION</TraitType>
+			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WESTERNIZATION</TraitType>
+			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WESTERNIZATION</TraitType>
+			<BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WESTERNIZATION</TraitType>
+			<BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WESTERNIZATION</TraitType>
+			<BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<!-- Bulgaria -->
+		 <Row> 
+			<TraitType>TRAIT_ONSLAUGHT</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ONSLAUGHT</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield>
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ONSLAUGHT</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_OBSERVATORY</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ONSLAUGHT</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_PUBLIC_SCHOOL</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ONSLAUGHT</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_LABORATORY</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<!-- Germany -->
+		 <Row> 
+			<TraitType>TRAIT_GERMANY</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GERMANY</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GERMANY</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GERMANY</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_HYDRO_PLANT</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GERMANY</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GERMANY</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GERMANY</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GERMANY</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_HYDRO_PLANT</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<!-- Arabia -->
+		<Row> 
+			<TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
+			<BuildingClassType>BUILDINGCLASS_MINT</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
+			<BuildingClassType>BUILDINGCLASS_MINT</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
+			<BuildingClassType>BUILDINGCLASS_GEMCUTTER</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
+			<BuildingClassType>BUILDINGCLASS_GEMCUTTER</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
+			<BuildingClassType>BUILDINGCLASS_BREWERY</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
+			<BuildingClassType>BUILDINGCLASS_BREWERY</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
+			<BuildingClassType>BUILDINGCLASS_GROCER</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
+			<BuildingClassType>BUILDINGCLASS_GROCER</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
+			<BuildingClassType>BUILDINGCLASS_CENSER</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
+			<BuildingClassType>BUILDINGCLASS_CENSER</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
+			<BuildingClassType>BUILDINGCLASS_TEXTILE</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
+			<BuildingClassType>BUILDINGCLASS_TEXTILE</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<!-- Scotland -->
+		<Row> 
+			<TraitType>TRAIT_LAST_OF_THE_FREE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_ARTISTS_GUILD</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		 <Row> 
+			<TraitType>TRAIT_LAST_OF_THE_FREE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_ARTISTS_GUILD</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		 <Row> 
+			<TraitType>TRAIT_LAST_OF_THE_FREE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_ARTISTS_GUILD</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_LAST_OF_THE_FREE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_MUSICIANS_GUILD</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_LAST_OF_THE_FREE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_MUSICIANS_GUILD</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_LAST_OF_THE_FREE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_MUSICIANS_GUILD</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_LAST_OF_THE_FREE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_WRITERS_GUILD</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_LAST_OF_THE_FREE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_WRITERS_GUILD</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_LAST_OF_THE_FREE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_WRITERS_GUILD</BuildingClassType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<!-- Hungary -->
+		<Row>
+			<TraitType>TRAIT_VERSZ</TraitType>
+			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_VERSZ</TraitType>
+			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_VERSZ</TraitType>
+			<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_VERSZ</TraitType>
+			<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_VERSZ</TraitType>
+			<BuildingClassType>BUILDINGCLASS_ARSENAL</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_VERSZ</TraitType>
+			<BuildingClassType>BUILDINGCLASS_ARSENAL</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_VERSZ</TraitType>
+			<BuildingClassType>BUILDINGCLASS_MILITARY_BASE</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_VERSZ</TraitType>
+			<BuildingClassType>BUILDINGCLASS_MILITARY_BASE</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+	</Trait_BuildingClassYieldChanges>
+	
+	<Table name="Trait_UnitClassForceCapitalSpawn">
+		<Column name="TraitType" type="text"  />
+		<Column name="UnitClassType" type="text"  />
+	</Table>
+	<!-- NOTE: Units defined to be given by the Trait, when also defined here, appear on the capital plot. Cargo Ships and Caravans do so regardless -->
+	<Trait_UnitClassForceCapitalSpawn>
+        <Delete />
+		<Row>
+			<TraitType>TRAIT_LEADER_HIRAM</TraitType>
+			<UnitClassType>UNITCLASS_TRIREME</UnitClassType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_BY_REASON</TraitType>
+			<UnitClassType>UNITCLASS_GREAT_ADMIRAL</UnitClassType>
+		</Row>
+	</Trait_UnitClassForceCapitalSpawn>
+
+	<Table name="Trait_PuppetYieldModifiers">
+		<Column name="TraitType" type="text" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" notnull="true" />
+	</Table>
+	<!-- NOTE: Faith and Culture have Hardcoded Tooltips, BUT ARE FUNCTIONAL, for Puppet Yield Modifier. I'll fix it later ~Loup -->
+	<Trait_PuppetYieldModifiers>
+		<Delete />
+
+		<Row>
+			<TraitType>TRAIT_HORDE</TraitType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>50</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_HORDE</TraitType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>50</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_HORDE</TraitType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>50</Yield>
+		</Row>
+	</Trait_PuppetYieldModifiers>
+
+	<Table name="Trait_TerrainYieldChanges">
+		<Column name="TraitType" type="text" />
+		<Column name="TerrainType" type="text"/>
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" notnull="true" />		
+	</Table>
+	<Trait_TerrainYieldChanges>
+		<Delete />
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<TerrainType>TERRAIN_MOUNTAIN</TerrainType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<TerrainType>TERRAIN_MOUNTAIN</TerrainType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_ARMENIA</TraitType> 
+			<TerrainType>TERRAIN_MOUNTAIN</TerrainType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_NORDIC_BOUNTY</TraitType>
+			<TerrainType>TERRAIN_SNOW</TerrainType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_NORDIC_BOUNTY</TraitType>
+			<TerrainType>TERRAIN_SNOW</TerrainType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+	</Trait_TerrainYieldChanges>
+
+	<Table name="Trait_ResourceYieldChanges">
+		<Column name="TraitType" type="text" />
+		<Column name="ResourceType" type="text"/>
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" notnull="true" />		
+	</Table>
+	<Trait_ResourceYieldChanges>
+		<Delete />
+
+		<!-- Russia -->
+		<Row>
+			<TraitType>TRAIT_STRATEGIC_RICHES</TraitType>
+			<ResourceType>RESOURCE_IRON</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_STRATEGIC_RICHES</TraitType>
+			<ResourceType>RESOURCE_COAL</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_STRATEGIC_RICHES</TraitType>
+			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_STRATEGIC_RICHES</TraitType>
+			<ResourceType>RESOURCE_URANIUM</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<!-- Norway -->
+		<Row> 
+			<TraitType>TRAIT_NORDIC_BOUNTY</TraitType>
+			<ResourceType>RESOURCE_FISH</ResourceType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_NORDIC_BOUNTY</TraitType>
+			<ResourceType>RESOURCE_CRAB</ResourceType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_NORDIC_BOUNTY</TraitType>
+			<ResourceType>RESOURCE_WHALE</ResourceType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_NORDIC_BOUNTY</TraitType>
+			<ResourceType>RESOURCE_PEARLS</ResourceType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_NORDIC_BOUNTY</TraitType>
+			<ResourceType>RESOURCE_CORAL</ResourceType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<!-- Mongolia -->
+
+	</Trait_ResourceYieldChanges>
+
+	<Table name="Trait_RouteMovementChanges">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="RouteType" type="text" reference="Routes(Type)" />
+		<Column name="MovementChange" type="integer" notnull="true" />
+	</Table> 
+	<Trait_RouteMovementChanges>
+		<Delete />
+
+		<Row> 
+			<TraitType>TRAIT_HOLY_ROMAN_EMPIRE</TraitType> 
+			<RouteType>ROUTE_ROAD</RouteType> 
+			<MovementChange>-5</MovementChange> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_HOLY_ROMAN_EMPIRE</TraitType> 
+			<RouteType>ROUTE_RAILROAD</RouteType>
+			<MovementChange>-10</MovementChange> 
+		</Row>
+	</Trait_RouteMovementChanges> 
+
+    
+	<Table name="Traits">
+		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text"  unique="true" notnull="true" />
+		<Column name="Description" type="text"  />
+		<Column name="ShortDescription" type="text"  />
+		<Column name="LevelExperienceModifier" type="integer"  default="0"/>
+		<Column name="GreatPeopleRateModifier" type="integer"  default="0"/>
+		<Column name="GreatScientistRateModifier" type="integer"  default="0"/>
+		<Column name="GreatGeneralRateModifier" type="integer"  default="0"/>
+		<Column name="GreatGeneralExtraBonus" type="integer"  default="0"/>
+		<Column name="GreatPersonGiftInfluence" type="integer"  default="0"/>
+		<Column name="MaxGlobalBuildingProductionModifier" type="integer"  default="0"/>
+		<Column name="MaxTeamBuildingProductionModifier" type="integer"  default="0"/>
+		<Column name="MaxPlayerBuildingProductionModifier" type="integer"  default="0"/>
+		<Column name="CityUnhappinessModifier" type="integer"  default="0"/>
+		<Column name="PopulationUnhappinessModifier" type="integer"  default="0"/>
+		<Column name="CityStateBonusModifier" type="integer"  default="0"/>
+		<Column name="CityStateFriendshipModifier" type="integer"  default="0"/>
+		<Column name="CityStateCombatModifier" type="integer"  default="0"/>
+		<Column name="LandBarbarianConversionPercent" type="integer"  default="0"/>
+		<Column name="LandBarbarianConversionExtraUnits" type="integer"  default="0"/>
+		<Column name="SeaBarbarianConversionPercent" type="integer"  default="0"/>
+		<Column name="LandUnitMaintenanceModifier" type="integer"  default="0"/>
+		<Column name="NavalUnitMaintenanceModifier" type="integer"  default="0"/>
+		<Column name="CapitalBuildingModifier" type="integer"  default="0"/>
+		<Column name="PlotBuyCostModifier" type="integer"  default="0"/>
+		<Column name="PlotCultureCostModifier" type="integer"  default="0"/>
+		<Column name="CultureFromKills" type="integer"  default="0"/>
+		<Column name="FaithFromKills" type="integer"  default="0"/>
+		<Column name="CityCultureBonus" type="integer"  default="0"/>
+		<Column name="CapitalThemingBonusModifier" type="integer"  default="0"/>
+		<Column name="PolicyCostModifier" type="integer"  default="0"/>
+		<Column name="CityConnectionTradeRouteChange" type="integer"  default="0"/>
+		<Column name="WonderProductionModifier" type="integer"  default="0"/>
+		<Column name="PlunderModifier" type="integer"  default="0"/>
+		<Column name="ImprovementMaintenanceModifier" type="integer"  default="0"/>
+		<Column name="GoldenAgeDurationModifier" type="integer"  default="0"/>
+		<Column name="GoldenAgeMoveChange" type="integer"  default="0"/>
+		<Column name="GoldenAgeCombatModifier" type="integer"  default="0"/>
+		<Column name="GoldenAgeTourismModifier" type="integer"  default="0"/> <!-- Functionally the same as putting an entry into Trait_GoldenAgeYieldModifiers -->
+		<Column name="GoldenAgeGreatArtistRateModifier" type="integer"  default="0"/>
+		<Column name="GoldenAgeGreatMusicianRateModifier" type="integer"  default="0"/>
+		<Column name="GoldenAgeGreatWriterRateModifier" type="integer"  default="0"/>
+		<Column name="ExtraEmbarkMoves" type="integer"  default="0"/>
+		<Column name="NaturalWonderFirstFinderGold" type="integer"  default="0"/>
+		<Column name="NaturalWonderSubsequentFinderGold" type="integer"  default="0"/>
+		<Column name="NaturalWonderYieldModifier" type="integer"  default="0"/>
+		<Column name="NaturalWonderHappinessModifier" type="integer"  default="0"/>
+		<Column name="NearbyImprovementCombatBonus" type="integer"  default="0"/>
+		<Column name="NearbyImprovementBonusRange" type="integer"  default="0"/>
+		<Column name="CultureBuildingYieldChange" type="integer"  default="0"/>
+		<Column name="CombatBonusVsHigherTech" type="integer"  default="0"/>
+		<Column name="CombatBonusVsLargerCiv" type="integer"  default="0"/>
+		<Column name="RazeSpeedModifier" type="integer"  default="0"/>
+		<Column name="DOFGreatPersonModifier" type="integer"  default="0"/>
+		<Column name="LuxuryHappinessRetention" type="integer"  default="0"/>
+		<Column name="ExtraSpies" type="integer"  default="0"/>
+		<Column name="UnresearchedTechBonusFromKills" type="integer"  default="0"/>
+		<Column name="ExtraFoundedCityTerritoryClaimRange" type="integer"  default="0"/>
+		<Column name="FreeSocialPoliciesPerEra" type="integer"  default="0"/>
+		<Column name="NumTradeRoutesModifier" type="integer"  default="0"/>
+		<Column name="TradeRouteResourceModifier" type="integer"  default="0"/>
+		<Column name="UniqueLuxuryCities" type="integer"  default="0"/>
+		<Column name="UniqueLuxuryQuantity" type="integer"  default="0"/>
+		<Column name="WorkerSpeedModifier" type="integer"  default="0"/>
+		<Column name="AfraidMinorPerTurnInfluence" type="integer"  default="0"/>
+		<Column name="LandTradeRouteRangeBonus" type="integer"  default="0"/>
+		<Column name="TradeReligionModifier" type="integer"  default="0"/>
+		<Column name="TradeBuildingModifier" type="integer"  default="0"/>
+		<Column name="FightWellDamaged" type="boolean"  default="false"/>
+		<Column name="MoveFriendlyWoodsAsRoad" type="boolean"  default="false"/>
+		<Column name="FasterAlongRiver" type="boolean"  default="false"/>
+		<Column name="FasterInHills" type="boolean"  default="false"/>
+		<Column name="EmbarkedAllWater" type="boolean"  default="false"/>
+		<Column name="EmbarkedToLandFlatCost" type="boolean"  default="false"/>
+		<Column name="NoHillsImprovementMaintenance" type="boolean"  default="false"/>
+		<Column name="TechBoostFromCapitalScienceBuildings" type="boolean"  default="false"/>
+		<Column name="StaysAliveZeroCities" type="boolean"  default="false"/>
+		<Column name="FaithFromUnimprovedForest" type="boolean"  default="false"/>
+		<Column name="BonusReligiousBelief" type="boolean"  default="false"/>
+		<Column name="AbleToAnnexCityStates" type="boolean"  default="false"/>
+		<Column name="CrossesMountainsAfterGreatGeneral" type="boolean"  default="false"/>
+		<Column name="MayaCalendarBonuses" type="boolean"  default="false"/>
+		<Column name="NoAnnexing" type="boolean"  default="false"/>
+		<Column name="TechFromCityConquer" type="boolean"  default="false"/>
+		<Column name="UniqueLuxuryRequiresNewArea" type="boolean"  default="false"/>
+		<Column name="RiverTradeRoad" type="boolean"  default="false"/>
+		<Column name="AngerFreeIntrusionOfCityStates" type="boolean"  default="false"/>
+		<Column name="FreeUnit" type="text"  default="NULL"/>
+		<Column name="FreeUnitPrereqTech" type="text"  default="NULL"/>
+		<Column name="CombatBonusImprovement" type="text"  default="NULL"/>
+		<Column name="FreeBuilding" type="text"  default="NULL"/>
+		<Column name="FreeBuildingOnConquest" type="text"  default="NULL"/>
+		<Column name="YieldSettleUnit" type="text" reference="Units(Type)" default="NULL" />
+		<Column name="ObsoleteTech" type="text"  default="NULL"/>
+		<Column name="PrereqTech" type="text"  default="NULL"/>
+		<Column name="TradePartnerYieldFlatBonusPerEra" type="INTEGER"  default="0"/>
+		<Column name="SeaTradeRoutesArePlunderImmune" type="BOOLEAN"  default="false"/>
+		<Column name="ExtraHappinessPerLuxury" type="INTEGER"  default="0"/>
+		<Column name="HappinessPerReligion" type="INTEGER"  default="0"/>
+		<Column name="SciencePerGreatPersonBorn" type="INTEGER"  default="0"/>
+		<Column name="FreeBuildingPrereqTech" type="text"  default="NULL"/>
+		<Column name="CapitalFreeBuildingPrereqTech" type="text"  default="NULL"/>
+		<Column name="FreeCapitalBuilding" type="text"  default="NULL"/>
+		<Column name="NaturalWonderFirstFinderFaith" type="integer"  default="0"/>
+		<Column name="NaturalWonderSubsequentFinderFaith" type="integer"  default="0"/>
+        <Column name="NumTradeRouteBonus" type="integer"  default="0"/>
+        <Column name="MinorFriendshipMinimum" type="integer"  default="0"/>
+        <Column name="GreatEngineerRateModifier" type="integer"  default="0"/>
+        <Column name="GreatMerchantRateModifier" type="integer"  default="0"/>
+        <Column name="MinorBullyModifier" type="integer"  default="0"/>
+        <Column name="InternationalRouteGrowthModifier" type="integer"  default="0"/>
+        <Column name="LocalHappinessPerCity" type="integer"  default="0"/>
+		<Column name="GlobalHappinessPerCity" type="integer"  default="0"/>
+        <Column name="InternalTradeRouteYieldModifier" type="integer"  default="0"/>
+        <Column name="UnhappinessModifierForPuppetedCities" type="integer"  default="0"/>
+        <Column name="NumExtraLeagueVotes" type="integer"  default="0"/>
+        <Column name="FaithCostModifier" type="integer"  default="0"/>
+        <Column name="IdeologyPressureUnhappinessModifier" type="integer"  default="0"/>
+        <Column name="ForeignRelgionPressureModifier" type="integer"  default="0"/>
+        <Column name="SelfReligiousPressureModifier" type="integer"  default="0"/>
+        <Column name="HalfMoreSpecialistUnhappiness" type="BOOLEAN"  default="false"/>
+        <Column name="ReligionEnhanceReformation" type="BOOLEAN"  default="false"/>  
+		<Column name="LandTradeRouteYieldBonus" type="integer" default="0" />
+		<Column name="FriendlyLandsCitizenMoveChange" type="integer" default="0" />
+		<Column name="CiviliansEmbarkOneMove" type="boolean" default="false"/>
+		<Column name="FirstProphetCostMod" type="integer" default="0"/>
+		<Column name="EmbarkedUnitsFullStrength" type="boolean" default="false"/>
+		<Column name="CityStateUnitGiftExtraExperience" type="integer"  default="0"/>
+		<Column name="GreatGeneralSiegeBonus" type="integer"  default="0"/>
+	</Table> 
+	<Traits>
+		<Delete />
+		<Row> 
+			<ID>0</ID> 
+			<Type>TRAIT_ART_OF_WAR</Type> 
+			<Description>TXT_KEY_TRAIT_ART_OF_WAR</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_ART_OF_WAR_SHORT</ShortDescription> 
+			<GreatGeneralRateModifier>50</GreatGeneralRateModifier> 
+			<GreatGeneralExtraBonus>15</GreatGeneralExtraBonus> 
+		</Row>
+		<Row> 
+			<ID>1</ID> 
+			<Type>TRAIT_POPULATION_GROWTH</Type> 
+			<Description>TXT_KEY_TRAIT_POPULATION_GROWTH</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_POPULATION_GROWTH_SHORT</ShortDescription> 
+			<CityUnhappinessModifier>100</CityUnhappinessModifier> 
+			<PopulationUnhappinessModifier>-50</PopulationUnhappinessModifier>
+		</Row>
+		<Row> 
+			<ID>2</ID> 
+			<Type>TRAIT_STRATEGIC_RICHES</Type> 
+			<Description>TXT_KEY_TRAIT_STRATEGIC_RICHES</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_STRATEGIC_RICHES_SHORT</ShortDescription> 
+            <!-- Trait_ResourceQuantityModifiers -->
+            <!-- Trait_ResourceYieldChanges -->
+		</Row>
+		<Row> 
+			<ID>3</ID> 
+			<Type>TRAIT_OCEAN_MOVEMENT</Type> 
+			<Description>TXT_KEY_TRAIT_OCEAN_MOVEMENT</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_OCEAN_MOVEMENT_SHORT</ShortDescription> 
+			<ExtraEmbarkMoves>2</ExtraEmbarkMoves> 
+			<ExtraSpies>1</ExtraSpies> 
+            <!-- Trait_FreePromotionUnitCombats -->
+			<!-- Trait_BuildingClassHappinessChanges -->
+		</Row>
+		<Row> 
+			<ID>4</ID> 
+			<Type>TRAIT_CITY_STATE_BONUSES</Type> 
+			<Description>TXT_KEY_TRAIT_CITY_STATE_BONUSES</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_CITY_STATE_BONUSES_SHORT</ShortDescription> 
+			<CityStateBonusModifier>50</CityStateBonusModifier> 
+			<CityStateUnitGiftExtraExperience>15</CityStateUnitGiftExtraExperience> 
+		</Row>
+		<Row> 
+			<ID>5</ID> 
+			<Type>TRAIT_CITY_STATE_FRIENDSHIP</Type> 
+			<Description>TXT_KEY_TRAIT_CITY_STATE_FRIENDSHIP</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_CITY_STATE_FRIENDSHIP_SHORT</ShortDescription> 
+			<CityStateFriendshipModifier>100</CityStateFriendshipModifier> <!-- NOTE: if a positive value is defined, then the Trait gives Open Borders with CS -->
+			 <!-- Note: THIS IS NOT NEEDED FOR GREECE -->
+		</Row>
+		<Row> 
+			<ID>6</ID> 
+			<Type>TRAIT_FIGHT_WELL_DAMAGED</Type> 
+			<Description>TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED_SHORT</ShortDescription> 
+			<FightWellDamaged>true</FightWellDamaged>
+			<!-- Trait_FeatureYieldChanges -->
+			<!-- Trait_ImprovementYieldChanges-->
+		</Row>
+		<Row> 
+			<ID>7</ID> 
+			<Type>TRAIT_GERMANY</Type>
+			<Description>TXT_KEY_TRAIT_GERMANY</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_GERMANY_SHORT</ShortDescription>
+			<GreatEngineerRateModifier>33</GreatEngineerRateModifier>
+			<!-- Trait_BuildingClassYieldChanges -->
+		</Row>
+		<Row> 
+			<ID>8</ID> 
+			<Type>TRAIT_OTTOMANS</Type>
+			<Description>TXT_KEY_TRAIT_OTTOMANS</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_OTTOMANS_SHORT</ShortDescription> 
+			<HappinessPerReligion>1</HappinessPerReligion>
+			<!-- Has Code in Lua\Civilizations\Lekmod_ottomans.lua -->
+		</Row>
+		<Row> 
+			<ID>9</ID> 
+			<Type>TRAIT_IGNORE_TERRAIN_IN_FOREST</Type> 
+			<Description>TXT_KEY_TRAIT_IGNORE_TERRAIN_IN_FOREST</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_IGNORE_TERRAIN_IN_FOREST_SHORT</ShortDescription> 
+			<MoveFriendlyWoodsAsRoad>true</MoveFriendlyWoodsAsRoad>
+		</Row>
+		<Row> 
+			<ID>10</ID> 
+			<Type>TRAIT_CAPITAL_BUILDINGS_CHEAPER</Type> 
+			<Description>TXT_KEY_TRAIT_CAPITAL_BUILDINGS_CHEAPER</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_CAPITAL_BUILDINGS_CHEAPER_SHORT</ShortDescription> 
+			<CapitalBuildingModifier>25</CapitalBuildingModifier> 
+		</Row>
+		<Row> 
+			<ID>11</ID> 
+			<Type>TRAIT_RIVER_EXPANSION</Type> 
+			<Description>TXT_KEY_TRAIT_RIVER_EXPANSION</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_RIVER_EXPANSION_SHORT</ShortDescription> 
+			<PlotBuyCostModifier>-50</PlotBuyCostModifier> 
+			<!-- Trait_FreePromotionUnitCombats -->
+		</Row>
+		<Row> 
+			<ID>12</ID> 
+			<Type>TRAIT_CULTURE_FROM_KILLS</Type> 
+			<Description>TXT_KEY_TRAIT_CULTURE_FROM_KILLS</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_CULTURE_FROM_KILLS_SHORT</ShortDescription> 
+			<CultureFromKills>100</CultureFromKills> 
+		</Row>
+		<Row> 
+			<ID>13</ID> 
+			<Type>TRAIT_ENHANCED_CULTURE</Type> 
+			<Description>TXT_KEY_TRAIT_ENHANCED_CULTURE</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_ENHANCED_CULTURE_SHORT</ShortDescription> 
+			<CapitalThemingBonusModifier>100</CapitalThemingBonusModifier> 
+			<!-- Trait_CapitalYieldChange -->
+		</Row>
+		<Row> 
+			<ID>14</ID> 
+			<Type>TRAIT_LAND_TRADE_GOLD</Type> 
+			<Description>TXT_KEY_TRAIT_LAND_TRADE_GOLD2</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_LAND_TRADE_GOLD2_SHORT</ShortDescription> 
+			<!-- Trait_BuildingClassYieldChanges -->
+			<!-- Trait_ResourceQuantityModifiers -->
+		</Row>
+		<Row> 
+			<ID>15</ID> 
+			<Type>TRAIT_WONDER_BUILDER</Type> 
+			<Description>TXT_KEY_TRAIT_WONDER_BUILDER</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_WONDER_BUILDER_SHORT</ShortDescription> 
+			<WonderProductionModifier>15</WonderProductionModifier> 
+		</Row>
+		<Row> 
+			<ID>16</ID> 
+			<Type>TRAIT_AMPHIB_WARLORD</Type> 
+			<Description>TXT_KEY_TRAIT_AMPHIB_WARLORD</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_AMPHIB_WARLORD_SHORT</ShortDescription> 
+			<PlunderModifier>200</PlunderModifier>  
+			<FasterAlongRiver>true</FasterAlongRiver> 
+			<!-- Trait_FreePromotionUnitCombats -->
+		</Row>
+		<Row> 
+			<ID>17</ID> 
+			<Type>TRAIT_ENHANCED_GOLDEN_AGES</Type> 
+			<Description>TXT_KEY_TRAIT_ENHANCED_GOLDEN_AGES</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_ENHANCED_GOLDEN_AGES_SHORT</ShortDescription> 
+			<GoldenAgeDurationModifier>50</GoldenAgeDurationModifier> 
+			<GoldenAgeMoveChange>1</GoldenAgeMoveChange> 
+		</Row>
+		<Row> 
+			<ID>18</ID> 
+			<Type>TRAIT_TERROR</Type> 
+			<Description>TXT_KEY_TRAIT_TERROR</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_TERROR_SHORT</ShortDescription>  
+			<CityStateCombatModifier>30</CityStateCombatModifier> 
+			<!-- Trait_MovesChangeUnitCombats -->
+			<!-- Has code in Lua\Civilizations\Lekmod_mongolia.lua -->
+		</Row>
+		<Row> 
+			<ID>19</ID> 
+			<Type>TRAIT_SEVEN_CITIES</Type> 
+			<Description>TXT_KEY_TRAIT_SEVEN_CITIES</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_SEVEN_CITIES_SHORT</ShortDescription> 
+			<NaturalWonderFirstFinderGold>100</NaturalWonderFirstFinderGold> 
+			<NaturalWonderSubsequentFinderGold>100</NaturalWonderSubsequentFinderGold> 
+			<NaturalWonderYieldModifier>100</NaturalWonderYieldModifier> 
+			<NaturalWonderHappinessModifier>100</NaturalWonderHappinessModifier> 
+		</Row>
+		<Row> 
+			<ID>20</ID> 
+			<Type>TRAIT_GREAT_ANDEAN_ROAD</Type> 
+			<Description>TXT_KEY_TRAIT_GREAT_ANDEAN_ROAD</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_GREAT_ANDEAN_ROAD_SHORT</ShortDescription> 
+			<FasterInHills>true</FasterInHills>
+			<ImprovementMaintenanceModifier>-50</ImprovementMaintenanceModifier> 
+			<NoHillsImprovementMaintenance>true</NoHillsImprovementMaintenance> 
+		</Row>
+		<Row> 
+			<ID>21</ID> 
+			<Type>TRAIT_WAYFINDING</Type> 
+			<Description>TXT_KEY_TRAIT_WAYFINDING</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_WAYFINDING_SHORT</ShortDescription>
+			<ExtraEmbarkMoves>1</ExtraEmbarkMoves> 
+			<NearbyImprovementCombatBonus>10</NearbyImprovementCombatBonus> 
+			<NearbyImprovementBonusRange>2</NearbyImprovementBonusRange>
+			<EmbarkedAllWater>true</EmbarkedAllWater> 
+			<CombatBonusImprovement>IMPROVEMENT_MOAI</CombatBonusImprovement>
+			<!-- Trait_FreePromotionUnitCombats -->
+			<!-- Has Bugfix in Lua\Civilizations\Lekmod_polynesia.lua-->
+		</Row>
+		<Row> 
+			<ID>22</ID> 
+			<Type>TRAIT_VIKING_FURY</Type> 
+			<Description>TXT_KEY_TRAIT_VIKING_FURY</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_VIKING_FURY_SHORT</ShortDescription>
+			<ExtraEmbarkMoves>1</ExtraEmbarkMoves>
+			<EmbarkedToLandFlatCost>true</EmbarkedToLandFlatCost>
+			<CiviliansEmbarkOneMove>true</CiviliansEmbarkOneMove>
+			<!-- Trait_ResourceYieldChanges -->
+		</Row>
+		<Row> 
+			<ID>23</ID> 
+			<Type>TRAIT_SCHOLARS_JADE_HALL</Type> 
+			<Description>TXT_KEY_TRAIT_SCHOLARS_JADE_HALL</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_SCHOLARS_JADE_HALL_SHORT</ShortDescription>
+			<!-- Trait_SpecialistYieldChanges -->
+			<!-- Trait_ImprovementYieldChanges -->
+			<!-- Trait_BuildingClassYieldChanges --> 
+		</Row>
+		<Row> 
+			<ID>24</ID> 
+			<Type>TRAIT_INGENIOUS</Type> 
+			<Description>TXT_KEY_TRAIT_INGENIOUS</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_INGENIOUS_SHORT</ShortDescription>
+			<GreatScientistRateModifier>25</GreatScientistRateModifier> 
+			<FreeUnit>UNITCLASS_SCIENTIST</FreeUnit> 
+			<FreeUnitPrereqTech>TECH_PHILOSOPHY</FreeUnitPrereqTech> 
+		</Row>
+		<Row> 
+			<ID>25</ID> 
+			<Type>TRAIT_FAITH_FROM_NATURE</Type> 
+			<Description>TXT_KEY_TRAIT_FAITH_FROM_NATURE</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_FAITH_FROM_NATURE_SHORT</ShortDescription>
+			<FaithFromUnimprovedForest>true</FaithFromUnimprovedForest>
+		</Row>
+		<Row> 
+			<ID>26</ID> 
+			<Type>TRAIT_EXTRA_BELIEF</Type> 
+			<Description>TXT_KEY_TRAIT_EXTRA_BELIEF</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_EXTRA_BELIEF_SHORT</ShortDescription> 
+            <BonusReligiousBelief>true</BonusReligiousBelief> 
+		</Row>
+		<Row> 
+			<ID>27</ID> 
+			<Type>TRAIT_DIPLOMACY_GREAT_PEOPLE</Type> 
+			<Description>TXT_KEY_TRAIT_DIPLOMACY_GREAT_PEOPLE</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_DIPLOMACY_GREAT_PEOPLE_SHORT</ShortDescription> 
+			<GreatPeopleRateModifier>20</GreatPeopleRateModifier> 
+			<GreatPersonGiftInfluence>100</GreatPersonGiftInfluence> 
+			<!-- NOTE: GreatPersonGiftInfluence gives 2x the gold of defined amount -->
+		</Row>
+		<Row> 
+			<ID>28</ID> 
+			<Type>TRAIT_RAZE_AND_HORSES</Type> 
+			<Description>TXT_KEY_TRAIT_RAZE_AND_HORSES</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_RAZE_AND_HORSES_SHORT</ShortDescription>
+			<RazeSpeedModifier>100</RazeSpeedModifier>
+			<!-- Trait_ImprovementYieldChanges -->
+		</Row>
+		<Row> 
+			<ID>29</ID> 
+			<Type>TRAIT_ANNEX_CITY_STATE</Type> 
+			<Description>TXT_KEY_TRAIT_ANNEX_CITY_STATE</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_ANNEX_CITY_STATE_SHORT</ShortDescription>
+			<AbleToAnnexCityStates>true</AbleToAnnexCityStates>
+		</Row>
+		<Row> 
+			<ID>30</ID> 
+			<Type>TRAIT_PHOENICIAN_HERITAGE</Type> 
+			<Description>TXT_KEY_TRAIT_PHOENICIAN_HERITAGE</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_PHOENICIAN_HERITAGE_SHORT</ShortDescription>
+			<CrossesMountainsAfterGreatGeneral>true</CrossesMountainsAfterGreatGeneral> 
+			<FreeBuilding>BUILDING_HARBOR</FreeBuilding> 
+			<!-- NOTE: CrossesMountainsAfterGreatGeneral no longer needs a Great General, and gives the mountian crossing instantly. -->
+		</Row>
+		<Row> 
+			<ID>31</ID> 
+			<Type>TRAIT_LUXURY_RETENTION</Type> 
+			<Description>TXT_KEY_TRAIT_LUXURY_RETENTION</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_LUXURY_RETENTION_SHORT</ShortDescription>
+			<ExtraHappinessPerLuxury>1</ExtraHappinessPerLuxury> 
+			<!-- Trait_ResourceClassYieldChange -->
+		</Row>
+		<Row> 
+			<ID>32</ID> 
+			<Type>TRAIT_LONG_COUNT</Type> 
+			<Description>TXT_KEY_TRAIT_LONG_COUNT</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_LONG_COUNT_SHORT</ShortDescription>
+			<MayaCalendarBonuses>true</MayaCalendarBonuses> 
+			<PrereqTech>TECH_THEOLOGY</PrereqTech> 
+		</Row>
+		<Row> 
+			<ID>33</ID> 
+			<Type>TRAIT_ETHIOPIA</Type> 
+			<Description>TXT_KEY_TRAIT_ETHIOPIA</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_ETHIOPIA_SHORT</ShortDescription>
+			<CombatBonusVsLargerCiv>20</CombatBonusVsLargerCiv>
+		</Row>
+		<Row> 
+			<ID>34</ID> 
+			<Type>TRAIT_SUPER_CITY_STATE</Type> 
+			<Description>TXT_KEY_TRAIT_SUPER_CITY_STATE</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_SUPER_CITY_STATE_SHORT</ShortDescription>
+			<NumTradeRoutesModifier>100</NumTradeRoutesModifier>
+			<NoAnnexing>true</NoAnnexing> 
+			<FreeUnit>UNITCLASS_MERCHANT</FreeUnit> 
+			<FreeUnitPrereqTech>TECH_OPTICS</FreeUnitPrereqTech> 
+			<!-- Trait_NoTrain -->
+			<!-- NOTE: This is BNW Venice, not LekVenice -->
+		</Row>
+		<Row> 
+			<ID>35</ID> 
+			<Type>TRAIT_BUFFALO_HORNS</Type> 
+			<Description>TXT_KEY_TRAIT_BUFFALO_HORNS</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_BUFFALO_HORNS_SHORT</ShortDescription> 
+			<LevelExperienceModifier>-25</LevelExperienceModifier>
+			<!-- Trait_MaintenanceModifierUnitCombats -->
+		</Row>
+		<Row> 
+			<ID>36</ID> 
+			<Type>TRAIT_SOLIDARITY</Type> 
+			<Description>TXT_KEY_TRAIT_SOLIDARITY</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_SOLIDARITY_SHORT</ShortDescription>
+			<PolicyCostModifier>-10</PolicyCostModifier>
+		</Row>
+		<Row> 
+			<ID>37</ID> 
+			<Type>TRAIT_CARNIVAL</Type> 
+			<Description>TXT_KEY_TRAIT_CARNIVAL</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_CARNIVAL_SHORT</ShortDescription>
+			<GoldenAgeGreatArtistRateModifier>100</GoldenAgeGreatArtistRateModifier> 
+			<GoldenAgeGreatMusicianRateModifier>100</GoldenAgeGreatMusicianRateModifier> 
+			<GoldenAgeGreatWriterRateModifier>100</GoldenAgeGreatWriterRateModifier> 
+			<!-- Trait_YieldFromKills -->
+			<!-- Trait_GoldenAgeYieldModifiers -->
+		</Row>
+		<Row> 
+			<ID>38</ID> 
+			<Type>TRAIT_SPICE</Type> 
+			<Description>TXT_KEY_TRAIT_SPICE</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_SPICE_SHORT</ShortDescription>
+		</Row>
+		<Row> 
+			<ID>39</ID> 
+			<Type>TRAIT_EXTRA_TRADE</Type> 
+			<Description>TXT_KEY_TRAIT_EXTRA_TRADE</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_EXTRA_TRADE_SHORT</ShortDescription>
+			<TradeRouteResourceModifier>100</TradeRouteResourceModifier>
+		</Row>
+		<Row> 
+			<ID>40</ID> 
+			<Type>TRAIT_GREAT_EXPANSE</Type> 
+			<Description>TXT_KEY_TRAIT_GREAT_EXPANSE</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_GREAT_EXPANSE_SHORT</ShortDescription>
+			<ExtraFoundedCityTerritoryClaimRange>4</ExtraFoundedCityTerritoryClaimRange>
+			<!-- Trait_FreePromotionUnitCombats -->
+		</Row>
+		<Row> 
+			<ID>41</ID> 
+			<Type>TRAIT_GATEWAY_AFRICA</Type> 
+			<Description>TXT_KEY_TRAIT_GATEWAY_AFRICA</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_GATEWAY_AFRICA_SHORT</ShortDescription>
+			<!-- Trait_YieldChangesPerTradePartner -->
+			<!-- Trait_YieldChangesIncomingTradeRoute -->
+		</Row>
+		<Row> 
+			<ID>42</ID> 
+			<Type>TRAIT_JUSTICE_OF_SALADIN</Type> 
+			<Description>TXT_KEY_TRAIT_JUSTICE_OF_SALADIN</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_JUSTICE_OF_SALADIN_SHORT</ShortDescription>
+			<WorkerSpeedModifier>25</WorkerSpeedModifier>
+			<FreeBuildingOnConquest>BUILDING_BURIAL_TOMB</FreeBuildingOnConquest> 
+		</Row>
+		<Row> 
+			<ID>43</ID> 
+			<Type>TRAIT_BELGIUM</Type> 
+			<Description>TXT_KEY_TRAIT_BELGIUM</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_BELGIUM_SHORT</ShortDescription>
+			<!-- Trait_ResourceClassYieldChange -->
+			<!-- Trait_ImprovementYieldChanges -->
+		</Row>
+		<Row> 
+			<ID>44</ID> 
+			<Type>TRAIT_BOERS</Type> 
+			<Description>TXT_KEY_TRAIT_BOERS</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_BOERS_SHORT</ShortDescription>
+			<!-- NOTE: This civ's trait is held in Civilization Specific tables, not Trait specific tables. -->
+			<!-- Improvement_AdjacencyYieldCivilization -->
+		</Row>
+		<Row> 
+			<ID>45</ID> 
+			<Type>TRAIT_ONSLAUGHT</Type> 
+			<Description>TXT_KEY_TRAIT_ONSLAUGHT</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_ONSLAUGHT_SHORT</ShortDescription>
+			<!-- Trait_BuildingClassYieldChanges -->
+			<!-- Trait_SpecialistYieldChanges -->
+		</Row>
+		<Row> 
+			<ID>46</ID> 
+			<Type>TRAIT_RINASCIMENTO</Type> 
+			<Description>TXT_KEY_TRAIT_RINASCIMENTO</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_RINASCIMENTO_SHORT</ShortDescription>
+			<!-- Trait_SpecialistYieldChanges -->
+			<!-- Has Code in Lua\Civilizations\Lekmod_italy.lua -->
+		</Row>
+		<Row> 
+			<ID>47</ID> 
+			<Type>TRAIT_ARMENIA</Type> 
+			<Description>TXT_KEY_TRAIT_ARMENIA</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_ARMENIA_SHORT</ShortDescription>
+			<!-- Trait_FeatureYieldChanges -->
+		</Row>
+		<Row> 
+			<ID>48</ID> 
+			<Type>TRAIT_ULUG</Type> 
+			<Description>TXT_KEY_TRAIT_ULUG</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_ULUG_SHORT</ShortDescription>
+			<!-- Trait is Currently a Dummy Building "BUILDING_ULUG" -->
+		</Row>
+		<Row> 
+			<ID>49</ID> 
+			<Type>TRAIT_WIRR</Type> 
+			<Description>TXT_KEY_TRAIT_WIRR</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_WIRR_SHORT</ShortDescription>
+			<FreeBuilding>BUILDING_WIRR</FreeBuilding> 
+			<!-- Trait_FreePromotionUnitCombats -->
+			<!-- NOTE: The Promotion does not Apply to Helicopters, Fighters or Bombers pre v34 -->
+			<!-- Uses dummy building "BUILDING_WIRR" -->
+		</Row>
+		<Row> 
+			<ID>50</ID> 
+			<Type>TRAIT_PRAIRIE</Type> 
+			<Description>TXT_KEY_TRAIT_PRAIRIE</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_PRAIRIE_SHORT</ShortDescription>
+			<!-- Trait_FreePromotionUnitCombats -->
+			<!-- NOTE: Does not effect Naval or Air Units, Mounted Ranged or Paradroppers pre v34 post Does not effect NAVALMELEE, SUBMARINE or CARRIER -->
+		</Row>
+		<Row> 
+			<ID>51</ID> 
+			<Type>TRAIT_CRADLE_OF_CIVILIZATION</Type> 
+			<Description>TXT_KEY_TRAIT_CRADLE_OF_CIVILIZATION</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_CRADLE_OF_CIVILIZATION_SHORT</ShortDescription>
+			 <!-- Former Effect -->
+			<PrereqTech>TECH_DRAMA</PrereqTech> 
+		</Row>
+		<Row> 
+			<ID>52</ID> 
+			<Type>TRAIT_TAMGIAO</Type> 
+			<Description>TXT_KEY_TRAIT_TAMGIAO</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_TAMGIAO_SHORT</ShortDescription>
+			<!-- Trait_FeatureYieldChanges --> 
+			<!-- Trait_FreePromotions NOTE: This may do nothing. -->
+			<!-- Trait_FreePromotionUnitCombats NOTE: This does not apply to CARRIER, BOMBER, FIGHTER, or HELICOPTER pre v34 Does not effect NAVALMELEE, CARRIER, or SUBMARINE-->
+		</Row>
+		<Row> 
+			<ID>53</ID> 
+			<Type>TRAIT_MASTERS_OF_IRON</Type> 
+			<Description>TXT_KEY_TRAIT_MASTERS_OF_IRON_DESC</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_MASTERS_OF_IRON_SHORT</ShortDescription>
+			<!-- Trait_ImprovementYieldChanges -->
+			<!-- NOTE: This civ's trait is held in Civilization Specific tables, not Trait specific tables. -->
+			<!-- Improvement_AdjacencyYieldCivilization -->
+			<!-- Civilization_FreeTechs -->
+		</Row>
+		<Row> 
+			<ID>54</ID> 
+			<Type>TRAIT_BALTIC</Type> 
+			<Description>TXT_KEY_TRAIT_BALTIC</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_BALTIC_SHORT</ShortDescription>
+			<FirstProphetCostMod>-50</FirstProphetCostMod>
+			<!-- Trait_BanUnitMissions -->
+		</Row>
+		<Row> 
+			<ID>55</ID> 
+			<Type>TRAIT_ANGKOR</Type> 
+			<Description>TXT_KEY_TRAIT_ANGKOR</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_ANGKOR_SHORT</ShortDescription>
+			<!-- Civilization_FreeBuildingClasses -->
+		</Row>
+		<Row> 
+			<ID>56</ID> 
+			<Type>TRAIT_VENEZ</Type> 
+			<Description>TXT_KEY_TRAIT_VENEZ</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_VENEZ_SHORT</ShortDescription>
+			<FreeUnit>UNITCLASS_CARGO_SHIP</FreeUnit>
+			<FreeUnitPrereqTech>TECH_COMPASS</FreeUnitPrereqTech>
+			<SeaTradeRoutesArePlunderImmune>true</SeaTradeRoutesArePlunderImmune>
+			<!-- Has code in Lua\Civilizations\Lekmod_venice.lua -->
+		</Row>
+		<Row> 
+			<ID>57</ID> 
+			<Type>TRAIT_BRUNEI</Type> 
+			<Description>TXT_KEY_TRAIT_BRUNEI</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_BRUNEI_SHORT</ShortDescription>
+			<NavalUnitMaintenanceModifier>-33</NavalUnitMaintenanceModifier> 
+			<!-- Trait_UnitCombatWorkRateChange -->
+			<!-- Trait_FreePromotionUnitCombats -->
+		</Row>
+		<Row> 
+			<ID>58</ID> 
+			<Type>TRAIT_HOLY_ROMAN_EMPIRE</Type> 
+			<Description>TXT_KEY_TRAIT_HOLY_ROMAN_EMPIRE</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_HOLY_ROMAN_EMPIRE_SHORT</ShortDescription>
+			<!-- Trait_ImprovementYieldChanges -->
+			<!-- Trait_RouteMovementChanges -->
+		</Row>
+		<Row> 
+			<ID>59</ID> 
+			<Type>TRAIT_AUSTRALIA</Type> 
+			<Description>TXT_KEY_TRAIT_AUSTRALIA</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_AUSTRALIA_SHORT</ShortDescription>
+			<NaturalWonderFirstFinderFaith>10</NaturalWonderFirstFinderFaith> <!-- TODO: Incremental for faith, add +10 for each other find, so if 10, it's 10 > 20 > 30 > 40 etc -->
+			<NaturalWonderSubsequentFinderFaith>10</NaturalWonderSubsequentFinderFaith> 
+			<!-- Trait_YieldChangesNaturalWonder -->
+		</Row>
+		<Row> 
+			<ID>60</ID> 
+			<Type>TRAIT_VERSZ</Type> 
+			<Description>TXT_KEY_TRAIT_VERSZ</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_VERSZ_SHORT</ShortDescription>
+			<!-- Trait_BuildingClassYieldChanges -->
+		</Row>
+		<Row> 
+			<ID>61</ID> 
+			<Type>TRAIT_RUS</Type> 
+			<Description>TXT_KEY_TRAIT_RUS</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_RUS_SHORT</ShortDescription>
+			<CityConnectionTradeRouteChange>2</CityConnectionTradeRouteChange> 
+			<!-- Food part of the Trait is a Dummy Building "BUILDING_UKRAINE_TRAIT" -->
+		</Row>
+		<Row> 
+			<ID>62</ID> 
+			<Type>TRAIT_GOTHS</Type> 
+			<Description>TXT_KEY_TRAIT_GOTHS</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_GOTHS_SHORT</ShortDescription>
+			<!-- Trait_FreePromotionUnitCombats -->
+		</Row>
+		<Row> 
+			<ID>63</ID> 
+			<Type>TRAIT_TIBET</Type> 
+			<Description>TXT_KEY_TRAIT_TIBET</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_TIBET_SHORT</ShortDescription>
+			<YieldSettleUnit>UNIT_DALAILAMA</YieldSettleUnit>
+			<PrereqTech>TECH_DRAMA</PrereqTech>
+			<!-- Trait_CityEraYieldChange -->
+			<!-- Trait_CapitalEraYieldChange -->
+		</Row>
+		<Row> 
+			<ID>64</ID> 
+			<Type>TRAIT_FURTRADE</Type> 
+			<Description>TXT_KEY_TRAIT_FURTRADE</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_FURTRADE_SHORT</ShortDescription>
+			<!-- Trait_FeatureYieldChanges -->
+			<!-- Trait_ImprovementYieldChanges -->
+		</Row>
+		<Row> 
+			<ID>65</ID> 
+			<Type>TRAIT_HEART</Type> 
+			<Description>TXT_KEY_TRAIT_HEART</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_HEART_SHORT</ShortDescription>
+			<PlotCultureCostModifier>-33</PlotCultureCostModifier>
+		</Row>
+		<Row> 
+			<ID>66</ID> 
+			<Type>TRAIT_MACEDON</Type> 
+			<Description>TXT_KEY_TRAIT_MACEDON</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_MACEDON_SHORT</ShortDescription>
+			<!-- Trait_BuildingClassYieldChanges -->
+			<!-- Trait_BuildingClassHappinessChanges -->
+		</Row>
+		<Row> 
+			<ID>67</ID> 
+			<Type>TRAIT_EIGHT_BANNERS</Type> 
+			<Description>TXT_KEY_TRAIT_EIGHT_BANNERS</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_EIGHT_BANNERS_SHORT</ShortDescription> 
+			<!-- Trait_MaintenanceModifierUnitCombats -->
+			<!-- Trait_FreePromotionUnitCombats -->
+		</Row>
+		<Row> 
+			<ID>68</ID> 
+			<Type>TRAIT_MALAGASY</Type> 
+			<Description>TXT_KEY_TRAIT_MALAGASY</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_MALAGASY_SHORT</ShortDescription> 
+			<FaithCostModifier>-25</FaithCostModifier>
+			<!-- Trait_ImprovementYieldChanges -->
+			<!-- Trait uses a Civilization Specific Table: Improvement_AdjacencyYieldCivilization -->
+		</Row>
+		<Row> 
+			<ID>69</ID> 
+			<Type>TRAIT_BURMA</Type> 
+			<Description>TXT_KEY_TRAIT_BURMA</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_BURMA_SHORT</ShortDescription> 
+			<GlobalHappinessPerCity>1</GlobalHappinessPerCity>
+		</Row>
+		<Row> 
+			<ID>70</ID> 
+			<Type>TRAIT_MEXICO</Type> 
+			<Description>TXT_KEY_TRAIT_MEXICO</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_MEXICO_SHORT</ShortDescription> 
+			<AfraidMinorPerTurnInfluence>600</AfraidMinorPerTurnInfluence>
+			<FreeUnit>UNITCLASS_WORKER</FreeUnit> 
+			<FreeUnitPrereqTech>TECH_POTTERY</FreeUnitPrereqTech> 
+			<!-- Has code in Lua\Civilizations\Lekmod_mexico.lua-->
+		</Row>
+		<Row> 
+			<ID>71</ID> 
+			<Type>TRAIT_HORDE</Type> 
+			<Description>TXT_KEY_TRAIT_HORDE</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_HORDE_SHORT</ShortDescription> 
+			<MinorBullyModifier>50</MinorBullyModifier>
+			<UnhappinessModifierForPuppetedCities>-33</UnhappinessModifierForPuppetedCities>
+			<!-- Trait_PuppetYieldModifiers -->
+			
+		</Row>
+		<Row> 
+			<ID>72</ID> 
+			<Type>TRAIT_HOLYLAND</Type> 
+			<Description>TXT_KEY_TRAIT_HOLYLAND</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_HOLYLAND_SHORT</ShortDescription> 
+			<!-- Trait_ResourceClassYieldChange -->
+		</Row>
+		<Row> 
+			<ID>73</ID> 
+			<Type>TRAIT_NORDIC_BOUNTY</Type> 
+			<Description>TXT_KEY_TRAIT_NORDIC_BOUNTY</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_NORDIC_BOUNTY_SHORT</ShortDescription> 
+			<!-- Trait_ResourceYieldChanges -->
+			<!-- Trait_TerrainYieldChanges -->
+		</Row>
+		<Row> 
+			<ID>74</ID> 
+			<Type>TRAIT_PRUSSIA</Type> 
+			<Description>TXT_KEY_TRAIT_PRUSSIA</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_PRUSSIA_SHORT</ShortDescription> 
+			<!-- Trait_TradeConnectionYieldModifier -->
+			<!-- Trait_FreePromotionUnitCombats NOTE: Does not effect Helicopters.  -->
+		</Row>
+		<Row> 
+			<ID>75</ID> 
+			<Type>TRAIT_VATICAN</Type> 
+			<Description>TXT_KEY_TRAIT_VATICAN</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_VATICAN_SHORT</ShortDescription> 
+			<!-- Trait_ImprovementYieldChanges -->
+			<!-- Has code in Lua\Civilziations\Lekmod_vatican.lua -->
+		</Row>
+		<Row> 
+			<ID>76</ID> 
+			<Type>TRAIT_SIEGE</Type> 
+			<Description>TXT_KEY_TRAIT_SIEGE</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_SIEGE_SHORT</ShortDescription> 
+			<FreeUnit>UNITCLASS_WRITER</FreeUnit> 
+			<FreeUnitPrereqTech>TECH_PHILOSOPHY</FreeUnitPrereqTech> 
+			<!-- Trait_MovesChangeUnitCombats -->
+		</Row>
+		<Row> 
+			<ID>77</ID> 
+			<Type>TRAIT_TA_SETI</Type> 
+			<Description>TXT_KEY_TRAIT_TA_SETI</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_TA_SETI_SHORT</ShortDescription> 
+			<!-- Civilization_FreeUnits -->
+		</Row>
+		<Row> 
+			<ID>78</ID> 
+			<Type>TRAIT_FINLAND</Type> 
+			<Description>TXT_KEY_TRAIT_FINLAND</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_FINLAND_SHORT</ShortDescription> 
+			<!-- Trait_FeatureYieldChanges -->
+			<!-- Trait_FreePromotionUnitCombats NOTE: UNITCOMBAT_RECON had the Wrong Promotion pre v34 -->
+		</Row>
+		<Row> 
+			<ID>79</ID> 
+			<Type>TRAIT_AKKAD</Type>
+			<Description>TXT_KEY_TRAIT_AKKAD</Description>
+			<ShortDescription>TXT_KEY_TRAIT_AKKAD_SHORT</ShortDescription>
+			<FreeBuildingOnConquest>BUILDING_UA_AKKAD</FreeBuildingOnConquest>
+			<GreatGeneralSiegeBonus>15</GreatGeneralSiegeBonus>
+		</Row>
+		<Row> 
+			<ID>80</ID> 
+			<Type>TRAIT_PROMISED_LAND</Type>
+			<Description>TXT_KEY_TRAIT_PROMISED_LAND</Description>
+			<ShortDescription>TXT_KEY_TRAIT_PROMISED_LAND_SHORT</ShortDescription>
+			<!-- Trait_ImprovementYieldChanges -->
+		</Row>
+		<Row> 
+			<ID>81</ID> 
+			<Type>TRAIT_ARGENTINA</Type>
+			<Description>TXT_KEY_TRAIT_ARGENTINA</Description>
+			<ShortDescription>TXT_KEY_TRAIT_ARGENTINA_SHORT</ShortDescription>
+			<!-- Trait_NoBuildImprovement -->
+		</Row>
+		<Row> 
+			<ID>82</ID> 
+			<Type>TRAIT_MC_NIHIL_SINE_DEO</Type>
+			<Description>TXT_KEY_TRAIT_MC_NIHIL_SINE_DEO</Description>
+			<ShortDescription>TXT_KEY_TRAIT_MC_NIHIL_SINE_DEO_SHORT</ShortDescription>
+			<!-- Trait_FreePromotionUnitCombats -->
+			<!-- Trait_GoldenAgeYieldModifiers -->
+			<!-- Has code in Lua\Civilization\Lekmod_romania.lua -->
+		</Row>
+		<Row> 
+			<ID>83</ID> 
+			<Type>TRAIT_GAULS</Type>
+			<Description>TXT_KEY_TRAIT_GAULS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_GAULS_SHORT</ShortDescription>
+			<FreeCapitalBuilding>BUILDING_MURUS_GALLICUS</FreeCapitalBuilding>
+			<CapitalFreeBuildingPrereqTech>TECH_MINING</CapitalFreeBuildingPrereqTech>
+		</Row>
+		<Row> 
+			<ID>84</ID> 
+			<Type>TRAIT_LEADER_HIRAM</Type>
+			<Description>TXT_KEY_TRAIT_LEADER_HIRAM</Description>
+			<ShortDescription>TXT_KEY_TRAIT_LEADER_HIRAM_SHORT</ShortDescription>
+			<FreeUnit>UNITCLASS_TRIREME</FreeUnit> 
+			<FreeUnitPrereqTech>TECH_SAILING</FreeUnitPrereqTech> 
+			<!-- Has code in Lua\Civilizations\Lekmod_phoenicia.lua -->
+		</Row>
+		<Row> 
+			<ID>85</ID> 
+			<Type>TRAIT_US_WALES</Type>
+			<Description>TXT_KEY_TRAIT_US_WALES</Description>
+			<ShortDescription>TXT_KEY_TRAIT_US_WALES_SHORT</ShortDescription>
+			<!-- Uses a Dummy Building "BUILDING_WALES_TRAIT" -->
+			<!-- Trait_FreePromotionUnitCombats NOTE: Includes UNITCOMBAT_ARCHAEOLOGIST for some reason pre v34 -->
+		</Row>
+		<Row> 
+			<ID>86</ID> 
+			<Type>TRAIT_LAST_OF_THE_FREE</Type>
+			<Description>TXT_KEY_TRAIT_LAST_OF_THE_FREE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_LAST_OF_THE_FREE_SHORT</ShortDescription>
+			<!-- Uses a dummy building "BUILDINGCLASS_SCOTLAND_UA" in Civilization_FreeBuildingClasses -->
+			<!-- Trait_BuildingClassYieldChanges -->
+		</Row>
+		<Row> 
+			<ID>87</ID> 
+			<Type>TRAIT_GAELIC</Type>
+			<Description>TXT_KEY_TRAIT_GAELIC</Description>
+			<ShortDescription>TXT_KEY_TRAIT_GAELIC_SHORT</ShortDescription>
+			<!-- Trait_BuildingClassProductionModifiers -->
+			<!-- Trait_BuildingClassHappinessChanges -->
+		</Row>
+		<Row> 
+			<ID>88</ID> 
+			<Type>TRAIT_WESTERNIZATION</Type>
+			<Description>TXT_KEY_TRAIT_WESTERNIZATION</Description>
+			<ShortDescription>TXT_KEY_TRAIT_WESTERNIZATION_SHORT</ShortDescription>
+			<!-- Trait_GreatWorkYieldChanges -->
+			<!-- Trait_BuildingClassYieldChanges-->
+		</Row>
+		<Row> 
+			<ID>89</ID> 
+			<Type>TRAIT_MERCHANTS</Type>
+			<Description>TXT_KEY_TRAIT_MERCHANTS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_MERCHANTS_SHORT</ShortDescription>
+			<!-- Trait_TradeConnectionYieldChange -->
+			<!-- Uses a dummy building "BUILDING_KILWA_TRAIT"-->
+		</Row>
+		<Row> 
+			<ID>90</ID> 
+			<Type>TRAIT_AKSUM</Type>
+			<Description>TXT_KEY_TRAIT_AKSUM</Description>
+			<ShortDescription>TXT_KEY_TRAIT_AKSUM_SHORT</ShortDescription>
+			<ForeignRelgionPressureModifier>-100</ForeignRelgionPressureModifier>
+			<!-- Has code in Lua\Civilizations\Lekmod_aksum.lua-->
+		</Row>
+		<Row> 
+			<ID>91</ID> 
+			<Type>TRAIT_GREAT_ZIMBABWE</Type>
+			<Description>TXT_KEY_TRAIT_GREAT_ZIMBABWE</Description>
+			<ShortDescription>TXT_KEY_GREAT_ZIMBABWE_SHORT</ShortDescription>
+			<!-- Uses a dummy building "BUILDINGCLASS_ZIMBABWE_TRAIT" NOTE: Missing the Production % for UNITCOMBAT_PARADROPPER -->
+		</Row>
+		<Row> 
+			<ID>92</ID> 
+			<Type>TRAIT_WHERE_SHE_GOES</Type>
+			<Description>TXT_KEY_TRAIT_WHERE_SHE_GOES</Description>
+			<ShortDescription>TXT_KEY_TRAIT_WHERE_SHE_GOES_SHORT</ShortDescription>
+			<!-- Has code in Lua\Civilizations\Lekmod_newzealand.lua -->
+		</Row>
+		<Row> 
+			<ID>93</ID> 
+			<Type>TRAIT_MANA</Type>
+			<Description>TXT_KEY_TRAIT_MANA</Description>
+			<ShortDescription>TXT_KEY_TRAIT_MANA_SHORT</ShortDescription>
+			<!-- Has code in Lua\Civilizations\Lekmod_maori.lua -->
+		</Row>
+		<Row> 
+			<ID>94</ID> 
+			<Type>TRAIT_ISLANDS</Type>
+			<Description>TXT_KEY_TRAIT_ISLANDS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_ISLANDS_SHORT</ShortDescription>
+			<MinorFriendshipMinimum>5</MinorFriendshipMinimum>
+			<!-- Has code in Lua\Civilizations\Lekmod_tonga.lua -->
+		</Row>
+		<Row> 
+			<ID>95</ID> 
+			<Type>TRAIT_BY_REASON</Type>
+			<Description>TXT_KEY_TRAIT_BY_REASON</Description>
+			<ShortDescription>TXT_KEY_TRAIT_BY_REASON_SHORT</ShortDescription>
+			<FreeUnit>UNITCLASS_GREAT_ADMIRAL</FreeUnit> 
+			<FreeUnitPrereqTech>TECH_COMPASS</FreeUnitPrereqTech>
+			<!-- Trait_BuildCompleteTileClaimRange -->
+			<!-- Trait_FreePromotionUnitCombats -->
+		</Row>
+		<Row> 
+			<ID>96</ID> 
+			<Type>TRAIT_BELZU</Type>
+			<Description>TXT_KEY_TRAIT_BELZU</Description>
+			<ShortDescription>TXT_KEY_TRAIT_BELZU_SHORT</ShortDescription>
+			<!-- Has code in Lua\Civilizations\Lekmod_bolivia.lua -->
+			<!-- Uses some Dummy Buildings "BUILDING_BOLIVIA_TRAIT_PRODUCTION" and "BUILDING_BOLIVIA_TRAIT_FOOD" -->
+		</Row>
+		<Row> 
+			<ID>97</ID> 
+			<Type>TRAIT_UC_BATISTA</Type>
+			<Description>TXT_KEY_TRAIT_CL_UC_REVOLUTION</Description>
+			<ShortDescription>TXT_KEY_TRAIT_CL_UC_REVOLUTION_SHORT</ShortDescription>
+			<IdeologyPressureUnhappinessModifier>-50</IdeologyPressureUnhappinessModifier>
+			<!-- Has code in Lua\Civilizations\Lekmod_cuba.lua -->
+			<!-- Uses several Dummy Buildings "BUILDING_CUBA_TRAIT_UB2" and "POLICY_DUMMY_CUBA" and "BUILDING_CUBA_TRAIT_UB3" -->
+		</Row>
+		<Row> 
+			<ID>98</ID> 
+			<Type>TRAIT_MC_CHAIN_OF_THE_EARTH</Type>
+			<Description>TXT_KEY_TRAIT_MC_CHAIN_OF_THE_EARTH</Description>
+			<ShortDescription>TXT_KEY_TRAIT_MC_CHAIN_OF_THE_EARTH_SHORT</ShortDescription>
+			<FreeBuildingOnConquest>BUILDING_SEAPORT</FreeBuildingOnConquest>
+			<!-- Trait_FreePromotionUnitCombats -->
+			<!-- Has Nontrait related code in Lua\Civilizations\Lekmod_oman.lua -->
+		</Row>
+		<Row> 
+			<ID>99</ID> 
+			<Type>TRAIT_YALLAH_HABIBI</Type>
+			<Description>TXT_KEY_TRAIT_YALLAH_HABIBI</Description>
+			<ShortDescription>TXT_KEY_TRAIT_YALLAH_HABIBI_SHORT</ShortDescription>
+			<!-- Has code in in Lua\Civilizations\Lekmod_uae.lua -->
+		</Row>
+		<Row> 
+			<ID>100</ID> 
+			<Type>TRAIT_MOOR</Type>
+			<Description>TXT_KEY_TRAIT_MOOR</Description>
+			<ShortDescription>TXT_KEY_TRAIT_MOOR_SHORT</ShortDescription>
+			<!-- Uses a Dummy Building "BUILDING_MOORS_TRAIT2" -->
+			<!-- Has code in Lua\Civilizations\Lekmod_moors.lua -->
+		</Row>
+		<Row> 
+			<ID>101</ID> 
+			<Type>TRAIT_FOOD_FOR_TOUGHT</Type>
+			<Description>TXT_KEY_TRAIT_FOOD_FOR_TOUGHT</Description>
+			<ShortDescription>TXT_KEY_TRAIT_FOOD_FOR_TOUGHT_SHORT</ShortDescription>
+			<PrereqTech>TECH_MATHEMATICS</PrereqTech>
+			<ObsoleteTech>TECH_CIVIL_SERVICE</ObsoleteTech>
+			<!-- Trait_ImprovementYieldChanges -->
+			<!-- Has Code in Lua\Civilizations\Lekmod_nabatea.lua -->
+		</Row>
+		<Row> 
+			<ID>102</ID> 
+			<Type>TRAIT_GOOD_FIGHT</Type>
+			<Description>TXT_KEY_TRAIT_GOOD_FIGHT</Description>
+			<ShortDescription>TXT_KEY_TRAIT_GOOD_FIGHT_SHORT</ShortDescription>
+			<FriendlyLandsCitizenMoveChange>2</FriendlyLandsCitizenMoveChange>
+			<!-- Uses a Dummy Building "BUILDING_PHILIPPINES_TRAIT" and a Dummy Promotion "PROMOTION_GOOD_FIGHT" -->
+			<!-- Has code in Lua\Civilizations\Lekmod_philippines.lua -->
+		</Row>
+		<Row> 
+			<ID>103</ID> 
+			<Type>TRAIT_INSCRIPTIONS</Type>
+			<Description>TXT_KEY_TRAIT_INSCRIPTIONS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_INSCRIPTIONS_SHORT</ShortDescription>
+            <!-- Trait_FreePromotionUnitCombats NOTE: Does not Effect HELICOPTER, FIGHTER or BOMBER -->
+		</Row>
+		<Row> 
+			<ID>104</ID> 
+			<Type>TRAIT_UNHAPPY_ELITE</Type>
+			<Description>TXT_KEY_TRAIT_UNHAPPY_ELITE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_UNHAPPY_ELITE_SHORT</ShortDescription>
+            <HalfMoreSpecialistUnhappiness>true</HalfMoreSpecialistUnhappiness>
+            <!-- Trait_SpecialistYieldChanges -->
+			<!-- NOTE: Does not effect SPECIALIST_CITIZEN -->
+		</Row>
+		<Row> 
+			<ID>105</ID> 
+			<Type>TRAIT_INDEPENDENCE</Type>
+			<Description>TXT_KEY_TRAIT_INDEPENDENCE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_INDEPENDENCE_SHORT</ShortDescription>
+			<!-- Trait_ImprovementYieldChanges -->
+			<!-- Has a Dummy Building to give the Chemistry effects "BUILDING_COLOMBIA_TRAIT" -->
+		</Row>
+		<Row> 
+			<ID>106</ID> 
+			<Type>TRAIT_ECCLESIASTICAL_ARCHITECTURE</Type> 
+			<Description>TXT_KEY_TRAIT_ECCLESIASTICAL_ARCHITECTURE_DESC</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_ECCLESIASTICAL_ARCHITECTURE_SHORT_DESC</ShortDescription>
+			<!-- Trait_BuildingCostOverride -->
+			<!-- Trait_BuildingClassYieldChanges -->
+			<!-- Has Nontrait related code in Lua\Civilizations\Lekmod_georgia.lua -->
+		</Row>
+		<Row> 
+			<ID>107</ID> 
+			<Type>TRAIT_PEARL_OF_THE_DESERT</Type> 
+			<Description>TXT_KEY_TRAIT_PEARL_OF_THE_DESERT_DESC</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_PEARL_OF_THE_DESERT_SHORT_DESC</ShortDescription> 
+			<!-- Trait_BuildingClassRequiredTerrainRemoval -->
+			<!-- Has Code in Lua\Civilizations\Lekmod_palmyra.lua -->
+		</Row>
+		<Row>
+			<ID>108</ID> 
+			<Type>TRAIT_SWISS_BANKS</Type> 
+			<Description>TXT_KEY_TRAIT_SWISS_BANKS_DESC</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_SWISS_BANKS_SHORT_DESC</ShortDescription> 
+			<!-- Trait_SpecialistYieldChanges -->
+			<!-- Has Nontrait related code in Lua\Civilizations\Lekmod_switzerland.lua -->
+		</Row>
+		<Row> 
+			<ID>109</ID> 
+			<Type>TRAIT_NONALIGNED</Type> 
+			<Description>TXT_KEY_TRAIT_NONALIGNED_DESC</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_NONALIGNED_SHORT_DESC</ShortDescription> 
+			<!-- Uses several Dummy Buildings -->
+			<!-- Has Code in Lua\Civilizations\Lekmod_yugoslavia.lua -->
+		</Row>
+		<Row>
+			<ID>110</ID> 
+			<Type>TRAIT_CZECHIA</Type> 
+			<Description>TXT_KEY_TRAIT_CZECHIA_DESC</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_CZECHIA_SHORT_DESC</ShortDescription> 
+			<SelfReligiousPressureModifier>100</SelfReligiousPressureModifier>
+			<ReligionEnhanceReformation>true</ReligionEnhanceReformation>
+		</Row>
+		<Row>
+			<ID>111</ID> 
+			<Type>TRAIT_MUGHALS</Type> 
+			<Description>TXT_KEY_TRAIT_MUGHALS_DESC</Description>
+			<ShortDescription>TXT_KEY_TRAIT_MUGHALS_SHORT_DESC</ShortDescription>
+			<!-- WorldWonderYieldChanges -->
+			<!-- Has code in Lua\Civilizations\lekmod_mughals.lua -->
+		</Row>
+		<Row>
+			<ID>112</ID>  
+			<Type>TRAIT_TUNISIA</Type> 
+			<Description>TXT_KEY_TRAIT_TUNISIA_DESC</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_TUNISIA_SHORT_DESC</ShortDescription> 
+			<!-- Trait_TradeConnectionYieldModifier -->
+			<!-- Trait_FreePromotionUnitCombats -->
+		</Row>
+		<Row>
+			<ID>113</ID>  
+			<Type>TRAIT_MALI</Type> 
+			<Description>TXT_KEY_TRAIT_MALI_DESC</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_MALI_SHORT_DESC</ShortDescription> 
+			<!-- Trait_BuildingClassYieldChanges -->
+			<!-- Trait_BuildingClassHappinesChanges -->
+			<!-- Trait_GoldenAgeYieldThresholdBonus -->
+		</Row>
+		<Row>
+			<ID>114</ID>  
+			<Type>TRAIT_BUGANDA</Type> 
+			<Description>TXT_KEY_TRAIT_BUGANDA_DESC</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_BUGANDA_SHORT_DESC</ShortDescription> 
+			<EmbarkedUnitsFullStrength>true</EmbarkedUnitsFullStrength>
+			<!-- Trait_FreePromotionUnitCombats -->
+			<!-- Trait_EmbarkedAllowedMissions -->
+		</Row>
+	</Traits>
+</GameData>

@@ -93,6 +93,9 @@ jobs:
 
           # Create ZIP with release-named top-level folder
           mkdir -p "$RUNNER_TEMP/$ARCHIVE_NAME"
+          if [[ "$FOLDER" == "NovaMod" ]]; then
+            python3 OverrideSource/apply_overrides.xml
+          fi
           cp -a "$FOLDER/." "$RUNNER_TEMP/$ARCHIVE_NAME/"
 
           (cd "$RUNNER_TEMP" && zip -qr "$ZIP" "$ARCHIVE_NAME")
