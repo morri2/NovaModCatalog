@@ -2,14 +2,18 @@
 
 
 
-## Supply Limit and Unit limitaion
-2.0x cost for Units
+## Supply Limit and Unit limitaion 
+~~2.0x cost for Units (Done via Speed)~~
 2.5x cost for Gunpowder???
 4.0x cost for Ships
 
-Supply Limit = 4 + 1 * Cities + Pop / 4
+~~Supply Limit = 4 + 1 * Cities + Pop / 4~~
 
 Why? Less unit spam.
+
+PROBLEM: 
+- Workers, Great People and FAITH UNITS are counted (big debuff especially for religion players)
+    - Making Faith units better could help, but best would be a ~3 civilian unit excemption.
 
 ## Strat Resources
 Make most units cost strat resources, make the units that do better.
@@ -40,13 +44,14 @@ Missile: (cost x4), R4
 Destroyer (cost x4)
 Submarine (cost x4), R2, Less damage from range? (Destroyers can wipe them, but Battleships cant punish too easily).
 
+Also, maybe make naval units unable to take cities, needing to escort civilian units to actually take (if landing in city from sea is ok to cap)
 
-### Hardwood as strat resource
+#### Hardwood as strat resource
 
 For ships (privateers + galleas + ship of the line)
-For Siege (Trebuchet + catapults) Which could then be stronger. 
+Also For Siege (Trebuchet + catapults) Which could then be stronger. 
 
-#### Crazy idea!
+##### Crazy idea!
 Make siege weapons have range 3!
 Probably a bad idea, as artillery would be less cool.
 
@@ -73,5 +78,6 @@ Maybe better city range?
 Maybe better city vision?
 
 ## Earlier railroads!
+Never used :(
 
 
