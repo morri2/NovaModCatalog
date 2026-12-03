@@ -15947,14 +15947,7 @@
 		</Row>
 	</Civilization_CityNames>
 
-	<Table name="Civilization_DisableTechs">
-		<Column name="CivilizationType" type="text"  />
-		<Column name="TechType" type="text"  />
-	</Table> 
-	<Civilization_DisableTechs>
-		<Delete />
-
-	</Civilization_DisableTechs> 
+ 
 
 	<Table name="Civilization_FreeBuildingClasses">
 		<Column name="CivilizationType" type="text"  />
@@ -23287,33 +23280,7 @@
 		</Row>
 	</Civilization_Start_Along_River> 
 
-	<Table name="Civilization_Start_Place_First_Along_Ocean">
-		<Column name="CivilizationType" type="text"  />
-		<Column name="PlaceFirst" type="boolean"  default="false"/>
-	</Table> 
-	<Civilization_Start_Place_First_Along_Ocean>
-		<Delete />
-		<!-- use this table for applying the mixed bias to civilizations -->
-		
-		<!-- v26: currently disabled
-		<Row> 
-			<CivilizationType>CIVILIZATION_SPAIN</CivilizationType> 
-			<PlaceFirst>true</PlaceFirst> 
-		</Row>
-		<Row> 
-			<CivilizationType>CIVILIZATION_GREECE</CivilizationType> 
-			<PlaceFirst>true</PlaceFirst> 
-		</Row>
-		<Row> 
-			<CivilizationType>CIVILIZATION_BYZANTIUM</CivilizationType> 
-			<PlaceFirst>true</PlaceFirst> 
-		</Row>
-		<Row> 
-			<CivilizationType>CIVILIZATION_JERUSALEM</CivilizationType> 
-			<PlaceFirst>true</PlaceFirst> 
-		</Row>
-		-->
-	</Civilization_Start_Place_First_Along_Ocean> 
+ 
 
 	<Table name="Civilization_Start_Region_Avoid">
 		<Column name="CivilizationType" type="text"  />

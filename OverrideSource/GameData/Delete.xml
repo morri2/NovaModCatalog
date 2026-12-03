@@ -1,0 +1,746 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Table name="AnimationCategories">
+		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text"  unique="true" notnull="true" />
+		<Column name="DefaultTo" type="text"  />
+		<Column name="BaseID" type="integer"  default="-1"/>
+	</Table> 
+	<AnimationCategories>
+		<Delete />
+
+	</AnimationCategories>
+
+	<Table name="AnimationPath_Entries">
+		<Column name="AnimationPathType" type="text"  />
+		<Column name="Category" type="text"  />
+		<Column name="Operator" type="text"  />
+		<Column name="Parameter" type="float"  default="0"/>
+	</Table> 
+	<AnimationPath_Entries>
+		<Delete />
+
+	</AnimationPath_Entries>
+
+	<Audio_3DSounds>
+		<Delete />
+
+	</Audio_3DSounds>
+
+	<Audio_SoundScapeElementScripts>
+		<Delete />
+
+	</Audio_SoundScapeElementScripts>
+
+	<Audio_SoundScapeElements>
+		<Delete />
+
+	</Audio_SoundScapeElements>
+
+	<Audio_SoundScapes>
+		<Delete />
+
+	</Audio_SoundScapes>
+
+	<Table name="BuildingClass_VictoryThresholds">
+		<Column name="BuildingClassType" type="text"  reference="BuildingClasses(Type)" />
+		<Column name="VictoryType" type="text"  reference="Victories(Type)" />
+		<Column name="Threshold" type="integer"  />
+	</Table> 
+	<BuildingClass_VictoryThresholds>
+		<Delete />
+
+	</BuildingClass_VictoryThresholds>
+
+	<Table name="Building_AreaYieldModifiers">
+		<Column name="BuildingType" type="text"  reference="Buildings(Type)" />
+		<Column name="YieldType" type="text"  reference="Yields(Type)" />
+		<Column name="Yield" type="integer" notnull="true" />
+	</Table> 
+	<Building_AreaYieldModifiers>
+		<Delete />
+
+	</Building_AreaYieldModifiers>
+
+	<Table name="Building_FreeSpecialistCounts">
+		<Column name="BuildingType" type="text"  />
+		<Column name="SpecialistType" type="text"  />
+		<Column name="Count" type="integer"  />
+	</Table> 
+	<Building_FreeSpecialistCounts>
+		<Delete />
+
+	</Building_FreeSpecialistCounts>
+
+	<Table name="Building_LockedBuildingClasses">
+		<Column name="BuildingType" type="text"  />
+		<Column name="BuildingClassType" type="text" reference="BuildingClasses(Type)" />
+	</Table> 
+	<Building_LockedBuildingClasses>
+		<Delete />
+
+	</Building_LockedBuildingClasses>
+
+	<Table name="Building_ResourceCultureChanges">
+		<Column name="BuildingType" type="text"  />
+		<Column name="ResourceType" type="text"  />
+		<Column name="CultureChange" type="integer"  />
+	</Table> 
+	<Building_ResourceCultureChanges>
+		<Delete />
+		<!-- DO NOT USE, USE Building_LocalResourceYieldChanges -->
+	</Building_ResourceCultureChanges>
+
+	<Table name="Building_ResourceFaithChanges">
+		<Column name="BuildingType" type="text"  />
+		<Column name="ResourceType" type="text"  />
+		<Column name="FaithChange" type="integer"  />
+	</Table> 
+	<Building_ResourceFaithChanges>
+		<Delete />
+		<!-- DO NOT USE, USE Building_LocalResourceYieldChanges -->
+	</Building_ResourceFaithChanges>
+
+	<Table name="Building_LocalResourceYieldChanges">
+		<Column name="BuildingType" type="text" reference="Buildings(Type)" />
+		<Column name="ResourceType" type="text" reference="Resources(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" notnull="true" />
+	</Table> 
+	<!-- NOTE: Will give yield for each of a resource in a stack, so 6 Iron node is 6 TIMES THE YIELD -->
+	<Building_LocalResourceYieldChanges>
+		<Delete />
+
+	</Building_LocalResourceYieldChanges>
+
+	<Table name="Building_ResourceYieldModifiers">
+		<Column name="BuildingType" type="text"  />
+		<Column name="ResourceType" type="text"  />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  />
+	</Table> 
+	<Building_ResourceYieldModifiers>
+		<Delete />
+
+	</Building_ResourceYieldModifiers>
+
+	<Table name="Building_TechAndPrereqs">
+		<Column name="BuildingType" type="text" reference="Buildings(Type)" />
+		<Column name="TechType" type="text" reference="Technologies(Type)" />
+	</Table> 
+	<Building_TechAndPrereqs>
+		<Delete />
+
+	</Building_TechAndPrereqs>
+
+	<Table name="Building_EraEnhancedYieldChanges">
+		<Column name="BuildingType" type="text" reference="Buildings(Type)" />
+		<Column name="EraType" type="text" reference="Eras(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  />
+	</Table> 
+	<Building_EraEnhancedYieldChanges>
+		<Delete />
+	</Building_EraEnhancedYieldChanges>
+
+	<Table name="Civilization_DisableTechs">
+		<Column name="CivilizationType" type="text"  />
+		<Column name="TechType" type="text"  />
+	</Table> 
+	<Civilization_DisableTechs>
+		<Delete />
+
+	</Civilization_DisableTechs>
+
+	<Table name="Civilization_Start_Place_First_Along_Ocean">
+		<Column name="CivilizationType" type="text"  />
+		<Column name="PlaceFirst" type="boolean"  default="false"/>
+	</Table> 
+	<Civilization_Start_Place_First_Along_Ocean>
+		<Delete />
+		<!-- use this table for applying the mixed bias to civilizations -->
+		
+		<!-- v26: currently disabled
+		<Row> 
+			<CivilizationType>CIVILIZATION_SPAIN</CivilizationType> 
+			<PlaceFirst>true</PlaceFirst> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_GREECE</CivilizationType> 
+			<PlaceFirst>true</PlaceFirst> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_BYZANTIUM</CivilizationType> 
+			<PlaceFirst>true</PlaceFirst> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_JERUSALEM</CivilizationType> 
+			<PlaceFirst>true</PlaceFirst> 
+		</Row>
+		-->
+	</Civilization_Start_Place_First_Along_Ocean>
+
+	<Table name="DenialInfos">
+		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text"  unique="true" notnull="true" />
+		<Column name="Description" type="text"  />
+	</Table> 
+	<DenialInfos>
+		<Delete />
+
+	</DenialInfos>
+
+	<Table name="SpecialistFlavors">
+		<Column name="SpecialistType" type="text"  />
+		<Column name="FlavorType" type="text"  />
+		<Column name="Flavor" type="integer"  />
+	</Table> 
+	<SpecialistFlavors>
+		<Delete />
+
+	</SpecialistFlavors>
+
+	<Table name="HandicapInfo_FreeTechs">
+		<Column name="HandicapType" type="text"  />
+		<Column name="TechType" type="text"  />
+	</Table> 
+	<HandicapInfo_FreeTechs>
+		<Delete />
+
+	</HandicapInfo_FreeTechs>
+
+	<Table name="SmallAwards">
+		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text"  unique="true" notnull="true" />
+		<Column name="Description" type="text"  />
+		<Column name="Civilopedia" type="text"  />
+		<Column name="Notification" type="text"  />
+		<Column name="TeamNotification" type="text"  />
+		<Column name="NumVictoryPoints" type="integer"  default="0"/>
+		<Column name="NumCities" type="integer"  default="0"/>
+		<Column name="CityPopulation" type="integer"  default="0"/>
+	</Table> 
+	<SmallAwards>
+		<Delete />
+
+	</SmallAwards>
+
+	<Table name="Build_TechTimeChanges">
+		<Column name="BuildType" type="text" reference="Builds(Type)" />
+		<Column name="TechType" type="text" reference="Technologies(Type)" />
+		<Column name="TimeChange" type="integer"  default="0"/>
+	</Table> 
+	<Build_TechTimeChanges>
+		<Delete />
+
+	</Build_TechTimeChanges>
+
+	<Table name="Improvement_EraYieldChanges">
+		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
+		<Column name="EraType" type="text" reference="Eras(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" />
+	</Table> 
+	<Improvement_EraYieldChanges>
+		<Delete /> 
+	</Improvement_EraYieldChanges>
+
+	<Table name="Improvement_CoastalLandYields">
+		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  default="0"/>
+	</Table> 
+	<Improvement_CoastalLandYields>
+		<Delete />
+
+	</Improvement_CoastalLandYields>
+
+	<Table name="Improvement_Flavors">
+		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
+		<Column name="FlavorType" type="text"  />
+		<Column name="Flavor" type="integer"  notnull="true" />
+	</Table> 
+	<Improvement_Flavors>
+		<Delete />
+
+	</Improvement_Flavors>
+
+	<Table name="Improvement_FreshWaterYields">
+		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  default="0"/>
+	</Table> 
+	<Improvement_FreshWaterYields>
+		<Delete />
+
+	</Improvement_FreshWaterYields>
+
+	<Table name="Improvement_HillsYields">
+		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  default="0"/>
+	</Table> 
+	<Improvement_HillsYields>
+		<Delete />
+	</Improvement_HillsYields>
+
+	<Table name="Improvement_PrereqNatureYields">
+		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  default="0"/>
+	</Table> 
+	<Improvement_PrereqNatureYields>
+		<Delete />
+
+	</Improvement_PrereqNatureYields>
+
+	<Table name="Improvement_RouteYieldChanges">
+		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
+		<Column name="RouteType" type="text" reference="Routes(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  />
+	</Table> 
+	<Improvement_RouteYieldChanges>
+		<Delete />
+
+	</Improvement_RouteYieldChanges>
+
+	<Table name="Route_ResourceQuantityRequirements">
+		<Column name="RouteType" type="text"  />
+		<Column name="ResourceType" type="text"  />
+		<Column name="Cost" type="integer"  notnull="true" />
+	</Table> 
+	<Route_ResourceQuantityRequirements>
+		<Delete />
+
+	</Route_ResourceQuantityRequirements>
+
+	<Table name="Policy_FeatureYieldChanges">
+		<Column name="PolicyType" type="text" reference="Policies(Type)" />
+		<Column name="FeatureType" type="text" reference="Features(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="YieldChange" type="integer" />
+		<Column name="Unimproved" type="boolean" default="false" />
+		<Column name="NoResource" type="boolean" default="false" />
+	</Table>
+	<Policy_FeatureYieldChanges>
+		<Delete />
+
+	</Policy_FeatureYieldChanges>
+
+	<Table name="PolicyBranch_Disables">
+		<Column name="PolicyBranchType" type="text"  />
+		<Column name="PolicyBranchDisable" type="text"  />
+	</Table> 
+	<PolicyBranch_Disables>
+		<Delete />
+
+	</PolicyBranch_Disables>
+
+	<Table name="Policy_YieldFromKills">
+		<Column name="PolicyType" type="text" reference="Policies(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" />
+		<Column name="Max" type="integer" />
+	</Table>
+	<Policy_YieldFromKills>
+		<Delete />
+		<!-- NOTE: the <Yield> field is a % of the killed unit combat str, this table is Capped to 30 max per yield per kill -->
+		
+	</Policy_YieldFromKills>
+
+	<Table name="Policy_ResourceClassYieldChanges">
+		<Column name="PolicyType" type="text" reference="Policies(Type)" />
+		<Column name="ResourceClassType" type="text"  />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="YieldChange" type="integer"  />
+	</Table> 
+	<!-- NOTE: Iron and Horses are RESOURCECLASS_RUSH and all the other Strategics are RESOURCECLASS_MODERN, Artifacts and Hidden Artifacts are excluded from this. -->
+	<Policy_ResourceClassYieldChanges>
+		<Delete />
+		
+	</Policy_ResourceClassYieldChanges>
+
+	<Table name="Policy_BuildingClassCultureChanges">
+		<Column name="PolicyType" type="text"  />
+		<Column name="BuildingClassType" type="text" reference="BuildingClasses(Type)" />
+		<Column name="CultureChange" type="integer"  />
+	</Table> 
+	<Policy_BuildingClassCultureChanges>
+		<Delete />
+		<!-- Do Not Use this. -->
+	</Policy_BuildingClassCultureChanges>
+
+	<Table name="Policy_CapitalYieldModifiers">
+		<Column name="PolicyType" type="text" reference="Policies(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  notnull="true" />
+	</Table> 
+	<Policy_CapitalYieldModifiers>
+		<Delete />
+
+	</Policy_CapitalYieldModifiers>
+
+	<Table name="Policy_CoastalCityYieldChanges">
+		<Column name="PolicyType" type="text" reference="Policies(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  notnull="true" />
+	</Table> 
+	<Policy_CoastalCityYieldChanges>
+		<Delete />
+	</Policy_CoastalCityYieldChanges>
+
+	<Table name="Policy_Disables">
+		<Column name="PolicyType" type="text"  />
+		<Column name="PolicyDisable" type="text"  />
+	</Table> 
+	<Policy_Disables>
+		<Delete />
+
+	</Policy_Disables>
+
+	<Table name="Policy_FreeItems">
+		<Column name="PolicyType" type="text"  />
+		<Column name="SetType" type="text"  notnull="true" />
+		<Column name="MinItems" type="integer"  default="1"/>
+		<Column name="MaxItems" type="integer"  default="1"/>
+	</Table> 
+	<Policy_FreeItems>
+		<Delete />
+
+	</Policy_FreeItems>
+
+	<Table name="Policy_PrereqORPolicies">
+		<Column name="PolicyType" type="text"  />
+		<Column name="PrereqPolicy" type="text"  />
+	</Table> 
+	<Policy_PrereqORPolicies>
+		<Delete />
+
+	</Policy_PrereqORPolicies>
+
+	<Table name="Policy_UnitCombatFreeExperiences">
+		<Column name="PolicyType" type="text"  />
+		<Column name="UnitCombatType" type="text" reference="UnitCombatInfos(Type)"/>
+		<Column name="FreeExperience" type="integer"  />
+	</Table> 
+	<Policy_UnitCombatFreeExperiences>
+		<Delete />
+
+	</Policy_UnitCombatFreeExperiences>
+
+	<Table name="Policy_ValidSpecialists">
+		<Column name="PolicyType" type="text"  />
+		<Column name="SpecialistType" type="text"  />
+	</Table> 
+	<Policy_ValidSpecialists>
+		<Delete />
+
+	</Policy_ValidSpecialists>
+
+	<Table name="Policy_YieldModifiers">
+		<Column name="PolicyType" type="text"  />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  notnull="true" />
+	</Table> 
+	<Policy_YieldModifiers>
+		<Delete />
+
+	</Policy_YieldModifiers>
+
+	<Table name="Project_ResourceQuantityRequirements">
+		<Column name="ProjectType" type="text" reference="Projects(Type)"  />
+		<Column name="ResourceType" type="text"  reference="Resources(Type)" />
+		<Column name="Quantity" type="integer"  notnull="true" />
+	</Table> 
+	<Project_ResourceQuantityRequirements>
+		<Delete />
+
+	</Project_ResourceQuantityRequirements>
+
+	<Table name="VictoryPointAwards">
+		<Column name="VictoryType" type="text" reference="Victories(Type)" />
+		<Column name="VictoryPoints" type="integer"  notnull="true" />
+	</Table> 
+	<VictoryPointAwards>
+		<Delete />
+
+	</VictoryPointAwards>
+
+	<Table name="Belief_IncomingTradeConnectionYieldChanges">
+		<Column name="BeliefType" type="text" reference="Beliefs(Type)"/>
+		<Column name="TradeConnectionType" type="text" reference="TradeConnections(Type)"/>
+		<Column name="DomainType" type="text" reference="Domains(Type)"/>
+		<Column name="YieldType" type="text" reference="Yields(Type)"/>
+		<Column name="YieldTimes100" type="integer" default="0"/>
+	</Table>
+	<Belief_IncomingTradeConnectionYieldChanges>
+		<Delete />
+	</Belief_IncomingTradeConnectionYieldChanges>
+
+	<Table name="Belief_PlayerYieldModifier">
+		<Column name="BeliefType" type="text" reference="Beliefs(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="PlayerYieldModifier" type="integer" default="0" />
+	</Table> 
+	<!-- Functions like Golden Age culture, on the player post city modifiers and the like. -->
+	<Belief_PlayerYieldModifier>
+		<Delete />
+
+	</Belief_PlayerYieldModifier>
+
+	<Table name="Belief_ResourceHappiness">
+		<Column name="BeliefType" type="text" reference="Beliefs(Type)" />
+		<Column name="ResourceType" type="text"  />
+		<Column name="HappinessChange" type="integer"  default="0"/>
+	</Table> 
+	<Belief_ResourceHappiness>
+		<Delete />
+
+	</Belief_ResourceHappiness>
+
+	<Table name="Belief_ResourceQuantityModifiers">
+		<Column name="BeliefType" type="text" reference="Beliefs(Type)" />
+		<Column name="ResourceType" type="text"  />
+		<Column name="ResourceQuantityModifier" type="integer"  default="0"/>
+	</Table> 
+	<Belief_ResourceQuantityModifiers>
+		<Delete />
+
+	</Belief_ResourceQuantityModifiers>
+
+	<Table name="Belief_YieldModifierNaturalWonder">
+		<Column name="BeliefType" type="text" reference="Beliefs(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  default="0"/>
+	</Table> 
+	<Belief_YieldModifierNaturalWonder>
+		<Delete />
+
+	</Belief_YieldModifierNaturalWonder>
+
+	<Table name="Resource_BuildingProductionCostModifiersLocal">
+		<Column name="ResourceType" type="text" reference="Resources(Type)"/>
+		<Column name="RequiredEra" type="text" reference="Eras(Type)"/>
+		<Column name="ObsoleteEra" type="text" reference="Eras(Type)"/>
+		<Column name="CostModifier" type="integer" default="0"/>
+	</Table>
+	<Resource_BuildingProductionCostModifiersLocal>
+		<Delete />
+	</Resource_BuildingProductionCostModifiersLocal>
+
+	<Table name="Technology_DomainExtraMoves">
+		<Column name="TechType" type="text"  />
+		<Column name="DomainType" type="text"  />
+		<Column name="Moves" type="integer"  />
+	</Table> 
+	<Technology_DomainExtraMoves>
+		<Delete />
+
+	</Technology_DomainExtraMoves>
+
+	<Table name="Technology_FreePromotions">
+		<Column name="TechType" type="text"  />
+		<Column name="PromotionType" type="text"  />
+	</Table> 
+	<Technology_FreePromotions>
+		<Delete />
+
+	</Technology_FreePromotions>
+
+	<Table name="Technology_ORPrereqTechs">
+		<Column name="TechType" type="text"  />
+		<Column name="PrereqTech" type="text"  />
+	</Table> 
+	<Technology_ORPrereqTechs>
+		<Delete />
+
+	</Technology_ORPrereqTechs>
+
+	<Table name="Feature_MountainYieldChanges">
+		<Column name="FeatureType" type="text"  />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  default="0"/>
+	</Table> 
+	<Feature_MountainYieldChanges>
+		<Delete />
+	</Feature_MountainYieldChanges>
+
+	<Table name="Feature_HillsYieldChanges">
+		<Column name="FeatureType" type="text"  />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  />
+	</Table> 
+	<Feature_HillsYieldChanges>
+		<Delete />
+
+	</Feature_HillsYieldChanges>
+
+	<Table name="Feature_RiverYieldChanges">
+		<Column name="FeatureType" type="text"  />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  />
+	</Table> 
+	<Feature_RiverYieldChanges>
+		<Delete />
+
+	</Feature_RiverYieldChanges>
+
+	<Table name="Terrain_RiverYieldChanges">
+		<Column name="TerrainType" type="text"  />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer"  default="0"/>
+	</Table> 
+	<Terrain_RiverYieldChanges>
+		<Delete />
+
+	</Terrain_RiverYieldChanges>
+
+	<Table name="Trait_CityTechYieldChange">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="TechType" type="text" reference="Technologies(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="YieldChange" type="integer" />
+	</Table> 
+	<Trait_CityTechYieldChange>
+		<Delete />
+	</Trait_CityTechYieldChange>
+
+	<Table name="Trait_CapitalTechYieldChange">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="TechType" type="text" reference="Technologies(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="YieldChange" type="integer" />
+	</Table> 
+	<Trait_CapitalTechYieldChange>
+		<Delete />
+		<!-- France -->
+		<!-- v34.13 change
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<TechType>TECH_ACOUSTICS</TechType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>15</YieldChange>
+		</Row>
+		-->
+	</Trait_CapitalTechYieldChange>
+
+	<Table name="Trait_FreeResourceFirstXCities">
+		<Column name="TraitType" type="text"  />
+		<Column name="ResourceType" type="text"  />
+		<Column name="ResourceQuantity" type="integer"  />
+		<Column name="NumCities" type="integer"  />
+	</Table> 
+	<Trait_FreeResourceFirstXCities>
+		<Delete />
+
+	</Trait_FreeResourceFirstXCities>
+
+	<Table name="Trait_Terrains">
+		<Column name="TraitType" type="text"  />
+		<Column name="TerrainType" type="text"  />
+		<Column name="StrategicResourceQuantityModifier" type="integer"  default="0"/>
+	</Table> 
+	<!-- NOTE: This table gives a % more of a Strategic Resource, if it is on a specific kind of terrain -->
+	<Trait_Terrains>
+		<Delete />
+
+	</Trait_Terrains>
+
+	<Table name="Trait_YieldChanges">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" default="0" />
+	</Table> 
+	<!-- NOTE: This table is City Yield Changes, just named dumbly -->
+	<Trait_YieldChanges>
+		<Delete />
+	</Trait_YieldChanges>
+
+	<Table name="Trait_ExtraYieldThresholds">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" default="0" />
+	</Table> 
+	<Trait_ExtraYieldThresholds>
+		<Delete />
+
+	</Trait_ExtraYieldThresholds>
+
+	<Table name="Trait_YieldModifiers">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" default="0" />
+	</Table> 
+	<!-- Not really sure. Unused however -->
+	<Trait_YieldModifiers>
+		<Delete />
+
+	</Trait_YieldModifiers>
+
+	<Table name="SpecialUnit_ProductionTraits">
+		<Column name="SpecialUnitType" type="text"  />
+		<Column name="TraitType" type="text"  />
+		<Column name="Trait" type="integer"  />
+	</Table> 
+	<SpecialUnit_ProductionTraits>
+		<Delete />
+
+	</SpecialUnit_ProductionTraits>
+
+	<Table name="Unit_Buildings">
+		<Column name="UnitType" type="text" reference="Units(Type)" />
+		<Column name="BuildingType" type="text" reference="Buildings(Type)" />
+	</Table> 
+	<Unit_Buildings>
+		<Delete />
+		<!-- Defunct? -->
+	</Unit_Buildings>
+
+	<Table name="Unit_GreatPersons">
+		<Column name="UnitType" type="text" reference="Units(Type)" />
+		<Column name="GreatPersonType" type="text"  />
+	</Table> 
+	<Unit_GreatPersons>
+		<Delete />
+		<!-- Defunct -->
+	</Unit_GreatPersons>
+
+	<Table name="Unit_NotAITypes">
+		<Column name="UnitType" type="text" reference="Units(Type)" />
+		<Column name="UnitAIType" type="text" reference="UnitAIInfos(Type)" />
+	</Table> 
+	<Unit_NotAITypes>
+		<Delete />
+
+	</Unit_NotAITypes>
+
+	<Table name="Unit_ProductionModifierBuildings">
+		<Column name="UnitType" type="text" reference="Units(Type)" />
+		<Column name="BuildingType" type="text" reference="Buildings(Type)" />
+		<Column name="ProductionModifier" type="integer"  />
+	</Table> 
+	<Unit_ProductionModifierBuildings>
+		<Delete />
+
+	</Unit_ProductionModifierBuildings>
+
+	<Table name="Unit_ProductionTraits">
+		<Column name="UnitType" type="text" reference="Units(Type)" />
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="Trait" type="integer"  />
+	</Table> 
+	<Unit_ProductionTraits>
+		<Delete />
+
+	</Unit_ProductionTraits>
+
+	<Table name="Unit_TechTypes">
+		<Column name="UnitType" type="text" reference="Units(Type)" />
+		<Column name="TechType" type="text" reference="Technologies(Type)" />
+	</Table> 
+	<Unit_TechTypes>
+		<Delete />
+
+	</Unit_TechTypes>
+</GameData>

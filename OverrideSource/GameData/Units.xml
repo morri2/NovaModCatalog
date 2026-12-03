@@ -3265,15 +3265,7 @@
 		</Row>
 	</SpecialUnit_CarrierUnitAI> 
 
-	<Table name="SpecialUnit_ProductionTraits">
-		<Column name="SpecialUnitType" type="text"  />
-		<Column name="TraitType" type="text"  />
-		<Column name="Trait" type="integer"  />
-	</Table> 
-	<SpecialUnit_ProductionTraits>
-		<Delete />
-
-	</SpecialUnit_ProductionTraits> 
+ 
 
 	<Table name="SpecialUnits">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -6892,14 +6884,7 @@
 		</Row>
 	</Unit_BuildingClassRequireds> 
 
-	<Table name="Unit_Buildings">
-		<Column name="UnitType" type="text" reference="Units(Type)" />
-		<Column name="BuildingType" type="text" reference="Buildings(Type)" />
-	</Table> 
-	<Unit_Buildings>
-		<Delete />
-		<!-- Defunct? -->
-	</Unit_Buildings> 
+ 
 
 	<Table name="Unit_Builds">
 		<Column name="UnitType" type="text" reference="Units(Type)" />
@@ -12832,43 +12817,13 @@
 		</Row>
 	</Unit_FreePromotions> 
 
-	<Table name="Unit_GreatPersons">
-		<Column name="UnitType" type="text" reference="Units(Type)" />
-		<Column name="GreatPersonType" type="text"  />
-	</Table> 
-	<Unit_GreatPersons>
-		<Delete />
-		<!-- Defunct -->
-	</Unit_GreatPersons> 
+ 
 
-	<Table name="Unit_NotAITypes">
-		<Column name="UnitType" type="text" reference="Units(Type)" />
-		<Column name="UnitAIType" type="text" reference="UnitAIInfos(Type)" />
-	</Table> 
-	<Unit_NotAITypes>
-		<Delete />
+ 
 
-	</Unit_NotAITypes> 
+ 
 
-	<Table name="Unit_ProductionModifierBuildings">
-		<Column name="UnitType" type="text" reference="Units(Type)" />
-		<Column name="BuildingType" type="text" reference="Buildings(Type)" />
-		<Column name="ProductionModifier" type="integer"  />
-	</Table> 
-	<Unit_ProductionModifierBuildings>
-		<Delete />
-
-	</Unit_ProductionModifierBuildings> 
-
-	<Table name="Unit_ProductionTraits">
-		<Column name="UnitType" type="text" reference="Units(Type)" />
-		<Column name="TraitType" type="text" reference="Traits(Type)" />
-		<Column name="Trait" type="integer"  />
-	</Table> 
-	<Unit_ProductionTraits>
-		<Delete />
-
-	</Unit_ProductionTraits> 
+ 
 
 	<Table name="Unit_ResourceQuantityRequirements">
 		<Column name="UnitType" type="text" reference="Units(Type)" />
@@ -13142,14 +13097,7 @@
 		</Row>
 	</Unit_ResourceQuantityRequirements> 
 
-	<Table name="Unit_TechTypes">
-		<Column name="UnitType" type="text" reference="Units(Type)" />
-		<Column name="TechType" type="text" reference="Technologies(Type)" />
-	</Table> 
-	<Unit_TechTypes>
-		<Delete />
-
-	</Unit_TechTypes> 
+ 
 
 	<Table name="Unit_UniqueNames">
 		<Column name="UnitType" type="text" reference="Units(Type)" />

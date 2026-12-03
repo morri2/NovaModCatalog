@@ -1,27 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData> 
 
-	<Table name="AnimationCategories">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" notnull="true" />
-		<Column name="DefaultTo" type="text"  />
-		<Column name="BaseID" type="integer"  default="-1"/>
-	</Table> 
-	<AnimationCategories>
-		<Delete />
+ 
 
-	</AnimationCategories> 
-
-	<Table name="AnimationPath_Entries">
-		<Column name="AnimationPathType" type="text"  />
-		<Column name="Category" type="text"  />
-		<Column name="Operator" type="text"  />
-		<Column name="Parameter" type="float"  default="0"/>
-	</Table> 
-	<AnimationPath_Entries>
-		<Delete />
-
-	</AnimationPath_Entries> 
+ 
 
 	<Table name="AnimationPaths">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />

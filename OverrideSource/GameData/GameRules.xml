@@ -8326,14 +8326,7 @@
 		</Row>
 	</HandicapInfo_AIFreeTechs> 
 
-	<Table name="HandicapInfo_FreeTechs">
-		<Column name="HandicapType" type="text"  />
-		<Column name="TechType" type="text"  />
-	</Table> 
-	<HandicapInfo_FreeTechs>
-		<Delete />
-
-	</HandicapInfo_FreeTechs> 
+ 
 	<Table name="HandicapInfo_Goodies">
 		<Column name="HandicapType" type="text"  />
 		<Column name="GoodyType" type="text"  />
@@ -10859,21 +10852,7 @@
 		</Row>
 	</Seasons> 
 
-	<Table name="SmallAwards">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" notnull="true" />
-		<Column name="Description" type="text"  />
-		<Column name="Civilopedia" type="text"  />
-		<Column name="Notification" type="text"  />
-		<Column name="TeamNotification" type="text"  />
-		<Column name="NumVictoryPoints" type="integer"  default="0"/>
-		<Column name="NumCities" type="integer"  default="0"/>
-		<Column name="CityPopulation" type="integer"  default="0"/>
-	</Table> 
-	<SmallAwards>
-		<Delete />
-
-	</SmallAwards> 
+ 
 
 
 	<Table name="TurnTimers">

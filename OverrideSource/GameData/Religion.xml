@@ -25,16 +25,7 @@
 		</Row>
 	</Belief_TradeConnectionOriginYieldChanges>
 
-	<Table name="Belief_IncomingTradeConnectionYieldChanges">
-		<Column name="BeliefType" type="text" reference="Beliefs(Type)"/>
-		<Column name="TradeConnectionType" type="text" reference="TradeConnections(Type)"/>
-		<Column name="DomainType" type="text" reference="Domains(Type)"/>
-		<Column name="YieldType" type="text" reference="Yields(Type)"/>
-		<Column name="YieldTimes100" type="integer" default="0"/>
-	</Table>
-	<Belief_IncomingTradeConnectionYieldChanges>
-		<Delete />
-	</Belief_IncomingTradeConnectionYieldChanges>
+
 
 	<Table name="Belief_YieldChangePerFollowingCity">
 		<Column name="BeliefType" type="text" reference="Beliefs(Type)" />
@@ -67,16 +58,7 @@
 		</Row>
 	</Belief_YieldChangePerFollowingCity>
 
-	<Table name="Belief_PlayerYieldModifier">
-		<Column name="BeliefType" type="text" reference="Beliefs(Type)" />
-		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="PlayerYieldModifier" type="integer" default="0" />
-	</Table> 
-	<!-- Functions like Golden Age culture, on the player post city modifiers and the like. -->
-	<Belief_PlayerYieldModifier>
-		<Delete />
 
-	</Belief_PlayerYieldModifier>
 
 	<Table name="Beliefs_BuildingPurchaseFaithGold">
 		<Column name="BeliefType" type="text" reference="Beliefs(Type)" />
@@ -1618,25 +1600,9 @@
 		</Row>
 	</Belief_MaxYieldModifierPerFollower> 
 
-	<Table name="Belief_ResourceHappiness">
-		<Column name="BeliefType" type="text" reference="Beliefs(Type)" />
-		<Column name="ResourceType" type="text"  />
-		<Column name="HappinessChange" type="integer"  default="0"/>
-	</Table> 
-	<Belief_ResourceHappiness>
-		<Delete />
+ 
 
-	</Belief_ResourceHappiness> 
-
-	<Table name="Belief_ResourceQuantityModifiers">
-		<Column name="BeliefType" type="text" reference="Beliefs(Type)" />
-		<Column name="ResourceType" type="text"  />
-		<Column name="ResourceQuantityModifier" type="integer"  default="0"/>
-	</Table> 
-	<Belief_ResourceQuantityModifiers>
-		<Delete />
-
-	</Belief_ResourceQuantityModifiers> 
+ 
 
 	<Table name="Belief_ResourceYieldChanges">
 		<Column name="BeliefType" type="text" reference="Beliefs(Type)" />
@@ -2345,15 +2311,7 @@
 		</Row>
 	</Belief_YieldChangeWorldWonder> 
 -->
-	<Table name="Belief_YieldModifierNaturalWonder">
-		<Column name="BeliefType" type="text" reference="Beliefs(Type)" />
-		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  default="0"/>
-	</Table> 
-	<Belief_YieldModifierNaturalWonder>
-		<Delete />
-
-	</Belief_YieldModifierNaturalWonder> 
+ 
 
 	<Table name="Beliefs">
 		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />

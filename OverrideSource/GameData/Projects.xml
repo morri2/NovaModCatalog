@@ -67,15 +67,7 @@
 		</Row>
 	</Project_Prereqs> 
 
-	<Table name="Project_ResourceQuantityRequirements">
-		<Column name="ProjectType" type="text" reference="Projects(Type)"  />
-		<Column name="ResourceType" type="text"  reference="Resources(Type)" />
-		<Column name="Quantity" type="integer"  notnull="true" />
-	</Table> 
-	<Project_ResourceQuantityRequirements>
-		<Delete />
-
-	</Project_ResourceQuantityRequirements> 
+ 
 
 	<Table name="Project_VictoryThresholds">
 		<Column name="ProjectType" type="text" reference="Projects(Type)" />
@@ -330,12 +322,5 @@
 		</Row>
 	</Victories> 
 
-	<Table name="VictoryPointAwards">
-		<Column name="VictoryType" type="text" reference="Victories(Type)" />
-		<Column name="VictoryPoints" type="integer"  notnull="true" />
-	</Table> 
-	<VictoryPointAwards>
-		<Delete />
 
-	</VictoryPointAwards>
 </GameData>

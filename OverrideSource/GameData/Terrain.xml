@@ -30,14 +30,7 @@
 		</Row>
 	</Terrain_MountainYieldChanges>
 
-	<Table name="Feature_MountainYieldChanges">
-		<Column name="FeatureType" type="text"  />
-		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  default="0"/>
-	</Table> 
-	<Feature_MountainYieldChanges>
-		<Delete />
-	</Feature_MountainYieldChanges> 
+ 
 
 	<Table name="Climates">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -199,25 +192,9 @@
 		</Row>
 	</FakeFeatures> 
 
-	<Table name="Feature_HillsYieldChanges">
-		<Column name="FeatureType" type="text"  />
-		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  />
-	</Table> 
-	<Feature_HillsYieldChanges>
-		<Delete />
+ 
 
-	</Feature_HillsYieldChanges> 
-
-	<Table name="Feature_RiverYieldChanges">
-		<Column name="FeatureType" type="text"  />
-		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  />
-	</Table> 
-	<Feature_RiverYieldChanges>
-		<Delete />
-
-	</Feature_RiverYieldChanges> 
+ 
 
 	<Table name="Feature_TerrainBooleans">
 		<Column name="FeatureType" type="text"  />
@@ -1556,15 +1533,7 @@
 		</Row>
 	</Terrain_HillsYieldChanges> 
 
-	<Table name="Terrain_RiverYieldChanges">
-		<Column name="TerrainType" type="text"  />
-		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  default="0"/>
-	</Table> 
-	<Terrain_RiverYieldChanges>
-		<Delete />
-
-	</Terrain_RiverYieldChanges> 
+ 
 
 	<Table name="Terrain_Yields">
 		<Column name="TerrainType" type="text"  />

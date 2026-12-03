@@ -785,15 +785,7 @@
 		</Row>
 	</Trait_CityEraYieldChange>
 
-	<Table name="Trait_CityTechYieldChange">
-		<Column name="TraitType" type="text" reference="Traits(Type)" />
-		<Column name="TechType" type="text" reference="Technologies(Type)" />
-		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="YieldChange" type="integer" />
-	</Table> 
-	<Trait_CityTechYieldChange>
-		<Delete />
-	</Trait_CityTechYieldChange>
+
 
 	<Table name="Trait_CityYieldChange">
 		<Column name="TraitType" type="text" reference="Traits(Type)" />
@@ -1079,24 +1071,7 @@
 		</Row>
 	</Trait_CapitalEraYieldChange>
 
-	<Table name="Trait_CapitalTechYieldChange">
-		<Column name="TraitType" type="text" reference="Traits(Type)" />
-		<Column name="TechType" type="text" reference="Technologies(Type)" />
-		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="YieldChange" type="integer" />
-	</Table> 
-	<Trait_CapitalTechYieldChange>
-		<Delete />
-		<!-- France -->
-		<!-- v34.13 change
-		<Row>
-			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
-			<TechType>TECH_ACOUSTICS</TechType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>15</YieldChange>
-		</Row>
-		-->
-	</Trait_CapitalTechYieldChange>
+
 
 	<Table name="Trait_CapitalYieldChange">
 		<Column name="TraitType" type="text" reference="Traits(Type)" />
@@ -2230,16 +2205,7 @@
 		</Row>
 	</Trait_FreePromotions> 
 
-	<Table name="Trait_FreeResourceFirstXCities">
-		<Column name="TraitType" type="text"  />
-		<Column name="ResourceType" type="text"  />
-		<Column name="ResourceQuantity" type="integer"  />
-		<Column name="NumCities" type="integer"  />
-	</Table> 
-	<Trait_FreeResourceFirstXCities>
-		<Delete />
-
-	</Trait_FreeResourceFirstXCities> 
+ 
 
 	<Table name="Trait_ImprovementYieldChanges">
 		<Column name="TraitType" type="text" reference="Traits(Type)" />
@@ -2874,16 +2840,7 @@
 		</Row>
 	</Trait_AnySpecificSpecialistYieldChanges>
 
-	<Table name="Trait_Terrains">
-		<Column name="TraitType" type="text"  />
-		<Column name="TerrainType" type="text"  />
-		<Column name="StrategicResourceQuantityModifier" type="integer"  default="0"/>
-	</Table> 
-	<!-- NOTE: This table gives a % more of a Strategic Resource, if it is on a specific kind of terrain -->
-	<Trait_Terrains>
-		<Delete />
-
-	</Trait_Terrains> 
+ 
 
 	<Table name="Trait_FeatureYieldChanges">
 		<Column name="TraitType" type="text"  />
@@ -3163,25 +3120,9 @@
 		</Row>
 	</Trait_FeatureYieldChanges> 
 
-	<Table name="Trait_YieldChanges">
-		<Column name="TraitType" type="text" reference="Traits(Type)" />
-		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer" default="0" />
-	</Table> 
-	<!-- NOTE: This table is City Yield Changes, just named dumbly -->
-	<Trait_YieldChanges>
-		<Delete />
-	</Trait_YieldChanges> 
+ 
 
-	<Table name="Trait_ExtraYieldThresholds">
-		<Column name="TraitType" type="text" reference="Traits(Type)" />
-		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer" default="0" />
-	</Table> 
-	<Trait_ExtraYieldThresholds>
-		<Delete />
-
-	</Trait_ExtraYieldThresholds> 
+ 
 
 	<Table name="Trait_YieldChangesIncomingTradeRoute">
 		<Column name="TraitType" type="text" reference="Traits(Type)" />
@@ -3214,16 +3155,7 @@
 		 </Row>
 	</Trait_YieldChangesNaturalWonder> 
 
-	<Table name="Trait_YieldModifiers">
-		<Column name="TraitType" type="text" reference="Traits(Type)" />
-		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer" default="0" />
-	</Table> 
-	<!-- Not really sure. Unused however -->
-	<Trait_YieldModifiers>
-		<Delete />
-
-	</Trait_YieldModifiers> 
+ 
 
     <Table name="Trait_BuildingCostOverride">
 		<Column name="TraitType" type="text" reference="Traits(Type)" />

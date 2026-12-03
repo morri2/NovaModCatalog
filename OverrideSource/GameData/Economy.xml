@@ -356,15 +356,7 @@
 		</Row>
 	</Processes> 
 
-	<Table name="SpecialistFlavors">
-		<Column name="SpecialistType" type="text"  />
-		<Column name="FlavorType" type="text"  />
-		<Column name="Flavor" type="integer"  />
-	</Table> 
-	<SpecialistFlavors>
-		<Delete />
-
-	</SpecialistFlavors> 
+ 
 
 	<Table name="SpecialistYields">
 		<Column name="SpecialistType" type="text"  />

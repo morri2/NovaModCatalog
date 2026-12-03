@@ -604,15 +604,7 @@
 		</Row>
 	</BuildFeatures> 
 
-	<Table name="Build_TechTimeChanges">
-		<Column name="BuildType" type="text" reference="Builds(Type)" />
-		<Column name="TechType" type="text" reference="Technologies(Type)" />
-		<Column name="TimeChange" type="integer"  default="0"/>
-	</Table> 
-	<Build_TechTimeChanges>
-		<Delete />
-
-	</Build_TechTimeChanges> 
+ 
 	<Table name="Builds">
 		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
 		<Column name="Type" type="text" unique="true" notnull="true" />
@@ -1713,15 +1705,7 @@
 	</Row>
 	</Builds> 
 
-	<Table name="Improvement_EraYieldChanges">
-		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
-		<Column name="EraType" type="text" reference="Eras(Type)" />
-		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer" />
-	</Table> 
-	<Improvement_EraYieldChanges>
-		<Delete /> 
-	</Improvement_EraYieldChanges>
+
 
 	<Table name ="Improvement_AdjacencyYieldCivilization">
 		<Column name="ImprovementType" type="text" reference="Improvements(Type)" default="NULL" />
@@ -1850,54 +1834,15 @@
 		</Row>
 	</Improvement_AdjacentMountainYieldChanges> 
 
-	<Table name="Improvement_CoastalLandYields">
-		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
-		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  default="0"/>
-	</Table> 
-	<Improvement_CoastalLandYields>
-		<Delete />
+ 
 
-	</Improvement_CoastalLandYields> 
+ 
 
-	<Table name="Improvement_Flavors">
-		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
-		<Column name="FlavorType" type="text"  />
-		<Column name="Flavor" type="integer"  notnull="true" />
-	</Table> 
-	<Improvement_Flavors>
-		<Delete />
+ 
 
-	</Improvement_Flavors> 
+ 
 
-	<Table name="Improvement_FreshWaterYields">
-		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
-		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  default="0"/>
-	</Table> 
-	<Improvement_FreshWaterYields>
-		<Delete />
-
-	</Improvement_FreshWaterYields> 
-
-	<Table name="Improvement_HillsYields">
-		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
-		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  default="0"/>
-	</Table> 
-	<Improvement_HillsYields>
-		<Delete />
-	</Improvement_HillsYields> 
-
-	<Table name="Improvement_PrereqNatureYields">
-		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
-		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  default="0"/>
-	</Table> 
-	<Improvement_PrereqNatureYields>
-		<Delete />
-
-	</Improvement_PrereqNatureYields> 
+ 
 
 	<Table name="Improvement_ResourceType_Yields">
 		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
@@ -3035,16 +2980,7 @@
 		</Row>
 	</Improvement_RiverSideYields> 
 
-	<Table name="Improvement_RouteYieldChanges">
-		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
-		<Column name="RouteType" type="text" reference="Routes(Type)" />
-		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  />
-	</Table> 
-	<Improvement_RouteYieldChanges>
-		<Delete />
-
-	</Improvement_RouteYieldChanges> 
+ 
 
 	<Table name="Improvement_TechFreshWaterYieldChanges">
 		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
@@ -4990,15 +4926,7 @@
 		</Row>
 	</Improvements> 
 
-	<Table name="Route_ResourceQuantityRequirements">
-		<Column name="RouteType" type="text"  />
-		<Column name="ResourceType" type="text"  />
-		<Column name="Cost" type="integer"  notnull="true" />
-	</Table> 
-	<Route_ResourceQuantityRequirements>
-		<Delete />
-
-	</Route_ResourceQuantityRequirements> 
+ 
 
 	<Table name="Route_TechMovementChanges">
 		<Column name="RouteType" type="text"  />

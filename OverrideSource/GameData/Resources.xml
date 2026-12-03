@@ -758,15 +758,7 @@
 	</Row>
 	</Resource_UnitCombatProductionCostModifiersLocal>
 
-	<Table name="Resource_BuildingProductionCostModifiersLocal">
-		<Column name="ResourceType" type="text" reference="Resources(Type)"/>
-		<Column name="RequiredEra" type="text" reference="Eras(Type)"/>
-		<Column name="ObsoleteEra" type="text" reference="Eras(Type)"/>
-		<Column name="CostModifier" type="integer" default="0"/>
-	</Table>
-	<Resource_BuildingProductionCostModifiersLocal>
-		<Delete />
-	</Resource_BuildingProductionCostModifiersLocal> 
+ 
 
 	<Table name="ResourceClasses">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />

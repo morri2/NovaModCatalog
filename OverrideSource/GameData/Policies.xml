@@ -195,18 +195,7 @@
 	
 	</Policy_TerrainYieldChanges>
 
-	<Table name="Policy_FeatureYieldChanges">
-		<Column name="PolicyType" type="text" reference="Policies(Type)" />
-		<Column name="FeatureType" type="text" reference="Features(Type)" />
-		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="YieldChange" type="integer" />
-		<Column name="Unimproved" type="boolean" default="false" />
-		<Column name="NoResource" type="boolean" default="false" />
-	</Table>
-	<Policy_FeatureYieldChanges>
-		<Delete />
-
-	</Policy_FeatureYieldChanges> 
+ 
 
 	<Table name="Policies">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -2082,38 +2071,11 @@
 		</Row>
 	</PolicyBranchTypes> 
 
-	<Table name="PolicyBranch_Disables">
-		<Column name="PolicyBranchType" type="text"  />
-		<Column name="PolicyBranchDisable" type="text"  />
-	</Table> 
-	<PolicyBranch_Disables>
-		<Delete />
+ 
 
-	</PolicyBranch_Disables> 
 
-	<Table name="Policy_YieldFromKills">
-		<Column name="PolicyType" type="text" reference="Policies(Type)" />
-		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer" />
-		<Column name="Max" type="integer" />
-	</Table>
-	<Policy_YieldFromKills>
-		<Delete />
-		<!-- NOTE: the <Yield> field is a % of the killed unit combat str, this table is Capped to 30 max per yield per kill -->
-		
-	</Policy_YieldFromKills>
 
-	<Table name="Policy_ResourceClassYieldChanges">
-		<Column name="PolicyType" type="text" reference="Policies(Type)" />
-		<Column name="ResourceClassType" type="text"  />
-		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="YieldChange" type="integer"  />
-	</Table> 
-	<!-- NOTE: Iron and Horses are RESOURCECLASS_RUSH and all the other Strategics are RESOURCECLASS_MODERN, Artifacts and Hidden Artifacts are excluded from this. -->
-	<Policy_ResourceClassYieldChanges>
-		<Delete />
-		
-	</Policy_ResourceClassYieldChanges>
+
 	
 	<Table name="Policy_ResourceYieldChanges">
 		<Column name="PolicyType" type="text" reference="Policies(Type)" />
@@ -2321,15 +2283,7 @@
 		</Row>
 	</Policy_CityStateRelationshipYieldBonus>
 	
-	<Table name="Policy_BuildingClassCultureChanges">
-		<Column name="PolicyType" type="text"  />
-		<Column name="BuildingClassType" type="text" reference="BuildingClasses(Type)" />
-		<Column name="CultureChange" type="integer"  />
-	</Table> 
-	<Policy_BuildingClassCultureChanges>
-		<Delete />
-		<!-- Do Not Use this. -->
-	</Policy_BuildingClassCultureChanges> 
+ 
 
 	<Table name="Policy_BuildingClassHappiness">
 		<Column name="PolicyType" type="text"  />
@@ -3421,15 +3375,7 @@
 		</Row>
 	</Policy_CapitalYieldChanges> 
 
-	<Table name="Policy_CapitalYieldModifiers">
-		<Column name="PolicyType" type="text" reference="Policies(Type)" />
-		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  notnull="true" />
-	</Table> 
-	<Policy_CapitalYieldModifiers>
-		<Delete />
-
-	</Policy_CapitalYieldModifiers> 
+ 
 
 	<Table name="Policy_CapitalYieldPerPopChanges">
 		<Column name="PolicyType" type="text" reference="Policies(Type)" />
@@ -3516,23 +3462,9 @@
 		</Row>
 	</Policy_CityYieldChanges> 
 
-	<Table name="Policy_CoastalCityYieldChanges">
-		<Column name="PolicyType" type="text" reference="Policies(Type)" />
-		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  notnull="true" />
-	</Table> 
-	<Policy_CoastalCityYieldChanges>
-		<Delete />
-	</Policy_CoastalCityYieldChanges> 
+ 
 
-	<Table name="Policy_Disables">
-		<Column name="PolicyType" type="text"  />
-		<Column name="PolicyDisable" type="text"  />
-	</Table> 
-	<Policy_Disables>
-		<Delete />
-
-	</Policy_Disables> 
+ 
 
 	<Table name="Policy_Flavors">
 		<Column name="PolicyType" type="text" reference="Policies(Type)" />
@@ -4444,16 +4376,7 @@
 		</Row>
 	</Policy_Flavors> 
 
-	<Table name="Policy_FreeItems">
-		<Column name="PolicyType" type="text"  />
-		<Column name="SetType" type="text"  notnull="true" />
-		<Column name="MinItems" type="integer"  default="1"/>
-		<Column name="MaxItems" type="integer"  default="1"/>
-	</Table> 
-	<Policy_FreeItems>
-		<Delete />
-
-	</Policy_FreeItems> 
+ 
 
 	<Table name="Policy_FreePromotionUnitCombats">
 		<Column name="PolicyType" type="text"  />
@@ -4941,14 +4864,7 @@
 		
 	</Policy_ImprovementYieldChanges> 
 
-	<Table name="Policy_PrereqORPolicies">
-		<Column name="PolicyType" type="text"  />
-		<Column name="PrereqPolicy" type="text"  />
-	</Table> 
-	<Policy_PrereqORPolicies>
-		<Delete />
-
-	</Policy_PrereqORPolicies> 
+ 
 
 	<Table name="Policy_PrereqPolicies">
 		<Column name="PolicyType" type="text"  />
@@ -5127,15 +5043,7 @@
 
 	</Policy_TourismOnUnitCreation> 
 
-	<Table name="Policy_UnitCombatFreeExperiences">
-		<Column name="PolicyType" type="text"  />
-		<Column name="UnitCombatType" type="text" reference="UnitCombatInfos(Type)"/>
-		<Column name="FreeExperience" type="integer"  />
-	</Table> 
-	<Policy_UnitCombatFreeExperiences>
-		<Delete />
-
-	</Policy_UnitCombatFreeExperiences> 
+ 
 
 	<Table name="Policy_UnitCombatProductionModifiers">
 		<Column name="PolicyType" type="text"  />
@@ -5173,22 +5081,7 @@
 		
 	</Policy_UnitCombatProductionModifiers> 
 
-	<Table name="Policy_ValidSpecialists">
-		<Column name="PolicyType" type="text"  />
-		<Column name="SpecialistType" type="text"  />
-	</Table> 
-	<Policy_ValidSpecialists>
-		<Delete />
+ 
 
-	</Policy_ValidSpecialists> 
 
-	<Table name="Policy_YieldModifiers">
-		<Column name="PolicyType" type="text"  />
-		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  notnull="true" />
-	</Table> 
-	<Policy_YieldModifiers>
-		<Delete />
-
-	</Policy_YieldModifiers>
 </GameData>

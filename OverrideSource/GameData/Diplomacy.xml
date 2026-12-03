@@ -350,15 +350,7 @@
 		</Row>
 	</Contacts> 
 
-	<Table name="DenialInfos">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" notnull="true" />
-		<Column name="Description" type="text"  />
-	</Table> 
-	<DenialInfos>
-		<Delete />
-
-	</DenialInfos> 
+ 
 
 	<Table name="Diplomacy_Responses">
 		<Column name="LeaderType" type="string"  />

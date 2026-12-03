@@ -334,10 +334,7 @@
 		</Row>
 	</Audio_2DSounds> 
 
-	<Audio_3DSounds>
-		<Delete />
-
-	</Audio_3DSounds> 
+ 
 
 	<Audio_ScriptTypes>
 		<Delete />
@@ -381,20 +378,11 @@
 		</Row>
 	</Audio_SoundLoadTypes> 
 
-	<Audio_SoundScapeElementScripts>
-		<Delete />
+ 
 
-	</Audio_SoundScapeElementScripts> 
+ 
 
-	<Audio_SoundScapeElements>
-		<Delete />
-
-	</Audio_SoundScapeElements> 
-
-	<Audio_SoundScapes>
-		<Delete />
-
-	</Audio_SoundScapes> 
+ 
 
 	<Audio_SoundTypes>
 		<Delete />

@@ -2722,15 +2722,7 @@
 		-->
 	</Technologies> 
 
-	<Table name="Technology_DomainExtraMoves">
-		<Column name="TechType" type="text"  />
-		<Column name="DomainType" type="text"  />
-		<Column name="Moves" type="integer"  />
-	</Table> 
-	<Technology_DomainExtraMoves>
-		<Delete />
-
-	</Technology_DomainExtraMoves> 
+ 
 
 	<Table name="Technology_Flavors">
 		<Column name="TechType" type="text"  />
@@ -3972,23 +3964,9 @@
 		</Row>
 	</Technology_Flavors> 
 
-	<Table name="Technology_FreePromotions">
-		<Column name="TechType" type="text"  />
-		<Column name="PromotionType" type="text"  />
-	</Table> 
-	<Technology_FreePromotions>
-		<Delete />
+ 
 
-	</Technology_FreePromotions> 
-
-	<Table name="Technology_ORPrereqTechs">
-		<Column name="TechType" type="text"  />
-		<Column name="PrereqTech" type="text"  />
-	</Table> 
-	<Technology_ORPrereqTechs>
-		<Delete />
-
-	</Technology_ORPrereqTechs> 
+ 
 
 	<Table name="Technology_PrereqTechs">
 		<Column name="TechType" type="text"  />
