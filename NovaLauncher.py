@@ -1,4 +1,5 @@
 import json
+from http.client import HTTPException
 import os
 import re
 import shutil
@@ -140,8 +141,8 @@ def get_options(
     local = SCRIPT_DIR / f"Nova{kind}"
 
     if local.is_dir():
-        options.append((
-            ("* " if local.name in installed else "") + "dev",
+        options.insert(0, (
+            ("* " if installed.intersection({local.name, f"{local.name}_DEV"}) else "") + "dev",
             ("local", local)
         ))
 
@@ -213,6 +214,7 @@ def install(kind: Kind, choice: Choice, game_dir: Path) -> None:
     destination.mkdir(parents=True, exist_ok=True)
     match choice:
         case ("local", source):
+            target = destination / f"{source.name}_DEV"
             with tempfile.TemporaryDirectory(dir=destination) as staging:
                 pack = Path(staging) / source.name
                 shutil.copytree(source, pack)
@@ -220,11 +222,11 @@ def install(kind: Kind, choice: Choice, game_dir: Path) -> None:
                     from runpy import run_path
 
                     print("Building gameplay and localization XML...")
-                    builder = run_path(str(SCRIPT_DIR / "OverrideSource" / "apply_overrides.xml"))
+                    builder = run_path(str(SCRIPT_DIR / "OverrideSource" / "apply_overrides.py"))
                     builder["build_mod_xml"](pack / "Override")
                 clear_installation(kind, destination, staging=Path(staging))
-                pack.rename(destination / source.name)
-            print(f"Installed {kind}: {destination / source.name}")
+                pack.rename(target)
+            print(f"Installed {kind}: {target}")
 
         case ("release", name, url):
             print(f"\nDownloading {name}...")
@@ -256,7 +258,7 @@ def get_releases(repo: str) -> dict[Kind, list[Release]]:
         url, headers={"User-Agent": "ModSync"}
     )
 
-    with urllib.request.urlopen(request) as response:
+    with urllib.request.urlopen(request, timeout=8) as response:
         data: Any = json.load(response)
 
     if not isinstance(data, list):
@@ -313,10 +315,15 @@ def get_releases(repo: str) -> dict[Kind, list[Release]]:
 
 def main() -> None:
     game_dir, repo, launch = load_config()
-    releases = get_releases(repo)
+    title = "Select a mod"
+    try:
+        releases = get_releases(repo)
+    except (OSError, HTTPException, ValueError):
+        releases = {"Map": [], "Mod": []}
+        title += " (GitHub releases unavailable)"
 
     mod = choose(
-        "Select a mod",
+        title,
         get_options("Mod", releases, game_dir)
     )
 
@@ -357,6 +364,4 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as error:
-        print(f"\nError: {error}")
-
-    input("\nPress Enter to close...")
+        sys.exit(f"\nError: {error}")
