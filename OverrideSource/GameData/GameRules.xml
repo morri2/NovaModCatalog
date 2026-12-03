@@ -7804,7 +7804,7 @@
 			<Type>GAMESPEED_MARATHON</Type> 
 			<Description>TXT_KEY_GAMESPEED_MARATHON</Description> 
 			<Help>TXT_KEY_GAMESPEED_MARATHON_HELP</Help> 
-			<DealDuration>90</DealDuration> 
+			<DealDuration>30</DealDuration> 
 			<GrowthPercent>300</GrowthPercent> 
 			<TrainPercent>300</TrainPercent> 
 			<ConstructPercent>300</ConstructPercent> 
@@ -7842,7 +7842,7 @@
 			<Type>GAMESPEED_EPIC</Type> 
 			<Description>TXT_KEY_GAMESPEED_EPIC</Description> 
 			<Help>TXT_KEY_GAMESPEED_EPIC_HELP</Help> 
-			<DealDuration>45</DealDuration> 
+			<DealDuration>30</DealDuration> 
 			<GrowthPercent>150</GrowthPercent> 
 			<TrainPercent>150</TrainPercent> 
 			<ConstructPercent>150</ConstructPercent> 
@@ -7918,9 +7918,9 @@
 			<Type>GAMESPEED_QUICK</Type> 
 			<Description>TXT_KEY_GAMESPEED_QUICK</Description> 
 			<Help>TXT_KEY_GAMESPEED_QUICK_HELP</Help> 
-			<DealDuration>25</DealDuration> 
+			<DealDuration>30</DealDuration> 
 			<GrowthPercent>67</GrowthPercent> 
-			<TrainPercent>67</TrainPercent> 
+			<TrainPercent>100</TrainPercent> 
 			<ConstructPercent>67</ConstructPercent> 
 			<CreatePercent>67</CreatePercent> 
 			<ResearchPercent>67</ResearchPercent> 
@@ -7931,7 +7931,7 @@
 			<GreatPeoplePercent>67</GreatPeoplePercent> 
 			<CulturePercent>67</CulturePercent> 
 			<FaithPercent>67</FaithPercent> 
-			<BarbPercent>67</BarbPercent> 
+			<BarbPercent>100</BarbPercent> 
 			<FeatureProductionPercent>67</FeatureProductionPercent> 
 			<UnitDiscoverPercent>67</UnitDiscoverPercent> 
 			<UnitHurryPercent>67</UnitHurryPercent> 
@@ -7956,9 +7956,9 @@
 			<Type>GAMESPEED_ONLINE</Type> 
 			<Description>TXT_KEY_GAMESPEED_ONLINE</Description> 
 			<Help>TXT_KEY_GAMESPEED_ONLINE_HELP</Help> 
-			<DealDuration>20</DealDuration> 
+			<DealDuration>30</DealDuration> 
 			<GrowthPercent>50</GrowthPercent> 
-			<TrainPercent>50</TrainPercent> 
+			<TrainPercent>100</TrainPercent> 
 			<ConstructPercent>50</ConstructPercent> 
 			<CreatePercent>50</CreatePercent> 
 			<ResearchPercent>67</ResearchPercent> 
@@ -7969,7 +7969,7 @@
 			<GreatPeoplePercent>50</GreatPeoplePercent> 
 			<CulturePercent>50</CulturePercent> 
 			<FaithPercent>50</FaithPercent> 
-			<BarbPercent>50</BarbPercent> 
+			<BarbPercent>100</BarbPercent> 
 			<FeatureProductionPercent>50</FeatureProductionPercent> 
 			<UnitDiscoverPercent>50</UnitDiscoverPercent> 
 			<UnitHurryPercent>50</UnitHurryPercent> 
