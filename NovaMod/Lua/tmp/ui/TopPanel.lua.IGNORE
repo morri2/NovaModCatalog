@@ -2,6 +2,14 @@
 -- TopPanel.lua
 -------------------------------
 
+local supplyContext = ContextPtr:LoadNewContext("UnitSupplyTopPanel");
+local supplyInstance = {};
+supplyContext:BuildInstanceForControl("UnitSupply", supplyInstance, Controls.TopPanelInfoStack);
+Controls.ResourceString:ChangeParent(supplyContext);
+Controls.ResourceString:ChangeParent(Controls.TopPanelInfoStack);
+local supplyButton = supplyInstance.Button;
+supplyButton:SetToolTipString("Unit Supply Limit");
+
 function UpdateData()
 
 	local iPlayerID = Game.GetActivePlayer();
@@ -227,7 +235,12 @@ function UpdateData()
 				end
 			end
 			
+			local supplyText = string.format("[ICON_MISSION_ALERT] %d/%d",
+			    pPlayer:GetNumUnits(), pPlayer:GetNumUnitsSupplied());
+			supplyButton:SetText(supplyText .. "   ");
 			Controls.ResourceString:SetText(strResourceText);
+			Controls.TopPanelInfoStack:CalculateSize();
+			Controls.TopPanelInfoStack:ReprocessAnchoring();
 			
 		-- No Cities, so hide science
 		else
@@ -349,6 +362,9 @@ function OnGoldClicked()
 
 end
 Controls.GoldPerTurn:RegisterCallback( Mouse.eLClick, OnGoldClicked );
+supplyButton:RegisterCallback(Mouse.eLClick, function()
+	Events.SerialEventGameMessagePopup({ Type = ButtonPopupTypes.BUTTONPOPUP_MILITARY_OVERVIEW });
+end);
 
 -------------------------------------------------
 -------------------------------------------------
@@ -1126,13 +1142,8 @@ function ResourcesTipHandler( control )
 		end
 	end
 	
-	print(strText);
-	if(strText ~= "") then
-		tipControlTable.TopPanelMouseover:SetHide(false);
-		tipControlTable.TooltipLabel:SetText( strText );
-	else
-		tipControlTable.TopPanelMouseover:SetHide(true);
-	end
+	tipControlTable.TopPanelMouseover:SetHide(strText == "");
+	tipControlTable.TooltipLabel:SetText(strText);
     
     -- Autosize tooltip
     tipControlTable.TopPanelMouseover:DoAutoSize();

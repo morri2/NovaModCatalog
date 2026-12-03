@@ -229,6 +229,7 @@ IF NOT EXIST "%euifolder%\Improvements\YieldIconManager.lua" (
 REM --------------------------------------------------------------------------------------------------
 IF NOT EXIST "%euifolder%\TopPanel\TopPanel.lua" (
   copy /y "%patchfolder%\Lua\tmp\ui\TopPanel.lua.ignore" "%patchfolder%\Lua\UI\TopPanel.lua" > nul
+  copy /y "%patchfolder%\Lua\tmp\ui\UnitSupplyTopPanel.xml.ignore" "%patchfolder%\Lua\UI\UnitSupplyTopPanel.xml" > nul
 ) ELSE (
   copy /y "%patchfolder%\Lua\tmp\eui\TopPanel.lua.ignore" "%patchfolder%\Lua\UI\TopPanel.lua" > nul
   copy /y "%patchfolder%\Lua\tmp\eui\TopPanel.xml.ignore" "%patchfolder%\Lua\UI\TopPanel.xml" > nul

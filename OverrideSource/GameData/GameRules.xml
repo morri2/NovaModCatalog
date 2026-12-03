@@ -8771,9 +8771,9 @@
 			<ExtraHappinessPerLuxury>1</ExtraHappinessPerLuxury> 
 			<NumCitiesUnhappinessMod>40</NumCitiesUnhappinessMod> 
 			<PopulationUnhappinessMod>40</PopulationUnhappinessMod> 
-			<ProductionFreeUnits>99999</ProductionFreeUnits> 
-			<ProductionFreeUnitsPerCity>3</ProductionFreeUnitsPerCity> 
-			<ProductionFreeUnitsPopulationPercent>50</ProductionFreeUnitsPopulationPercent> 
+			<ProductionFreeUnits>4</ProductionFreeUnits> 
+			<ProductionFreeUnitsPerCity>1</ProductionFreeUnitsPerCity> 
+			<ProductionFreeUnitsPopulationPercent>25</ProductionFreeUnitsPopulationPercent> 
 			<RouteCostPercent>34</RouteCostPercent> 
 			<UnitCostPercent>50</UnitCostPercent> 
 			<BuildingCostPercent>50</BuildingCostPercent> 
@@ -8819,9 +8819,9 @@
 			<ExtraHappinessPerLuxury>1</ExtraHappinessPerLuxury> 
 			<NumCitiesUnhappinessMod>60</NumCitiesUnhappinessMod> 
 			<PopulationUnhappinessMod>60</PopulationUnhappinessMod> 
-			<ProductionFreeUnits>99999</ProductionFreeUnits> 
-			<ProductionFreeUnitsPerCity>3</ProductionFreeUnitsPerCity> 
-			<ProductionFreeUnitsPopulationPercent>50</ProductionFreeUnitsPopulationPercent> 
+			<ProductionFreeUnits>4</ProductionFreeUnits> 
+			<ProductionFreeUnitsPerCity>1</ProductionFreeUnitsPerCity> 
+			<ProductionFreeUnitsPopulationPercent>25</ProductionFreeUnitsPopulationPercent> 
 			<RouteCostPercent>50</RouteCostPercent> 
 			<UnitCostPercent>67</UnitCostPercent> 
 			<BuildingCostPercent>67</BuildingCostPercent> 
@@ -8867,9 +8867,9 @@
 			<HappinessDefault>12</HappinessDefault> 
 			<NumCitiesUnhappinessMod>75</NumCitiesUnhappinessMod> 
 			<PopulationUnhappinessMod>75</PopulationUnhappinessMod> 
-			<ProductionFreeUnits>99999</ProductionFreeUnits> 
-			<ProductionFreeUnitsPerCity>2</ProductionFreeUnitsPerCity> 
-			<ProductionFreeUnitsPopulationPercent>50</ProductionFreeUnitsPopulationPercent> 
+			<ProductionFreeUnits>4</ProductionFreeUnits> 
+			<ProductionFreeUnitsPerCity>1</ProductionFreeUnitsPerCity> 
+			<ProductionFreeUnitsPopulationPercent>25</ProductionFreeUnitsPopulationPercent> 
 			<RouteCostPercent>75</RouteCostPercent> 
 			<UnitCostPercent>85</UnitCostPercent> 
 			<BuildingCostPercent>85</BuildingCostPercent> 
@@ -8915,9 +8915,9 @@
 			<HappinessDefault>9</HappinessDefault> 
 			<NumCitiesUnhappinessMod>100</NumCitiesUnhappinessMod> 
 			<PopulationUnhappinessMod>100</PopulationUnhappinessMod> 
-			<ProductionFreeUnits>99999</ProductionFreeUnits> 
-			<ProductionFreeUnitsPerCity>2</ProductionFreeUnitsPerCity> 
-			<ProductionFreeUnitsPopulationPercent>50</ProductionFreeUnitsPopulationPercent> 
+			<ProductionFreeUnits>4</ProductionFreeUnits> 
+			<ProductionFreeUnitsPerCity>1</ProductionFreeUnitsPerCity> 
+			<ProductionFreeUnitsPopulationPercent>25</ProductionFreeUnitsPopulationPercent> 
 			<RouteCostPercent>100</RouteCostPercent> 
 			<UnitCostPercent>100</UnitCostPercent> 
 			<BuildingCostPercent>100</BuildingCostPercent> 
@@ -8961,9 +8961,9 @@
 			<HappinessDefault>9</HappinessDefault> 
 			<NumCitiesUnhappinessMod>100</NumCitiesUnhappinessMod> 
 			<PopulationUnhappinessMod>100</PopulationUnhappinessMod> 
-			<ProductionFreeUnits>99999</ProductionFreeUnits> 
-			<ProductionFreeUnitsPerCity>2</ProductionFreeUnitsPerCity> 
-			<ProductionFreeUnitsPopulationPercent>50</ProductionFreeUnitsPopulationPercent> 
+			<ProductionFreeUnits>4</ProductionFreeUnits> 
+			<ProductionFreeUnitsPerCity>1</ProductionFreeUnitsPerCity> 
+			<ProductionFreeUnitsPopulationPercent>25</ProductionFreeUnitsPopulationPercent> 
 			<RouteCostPercent>100</RouteCostPercent> 
 			<UnitCostPercent>100</UnitCostPercent> 
 			<BuildingCostPercent>100</BuildingCostPercent> 
@@ -9011,9 +9011,9 @@
 			<HappinessDefault>9</HappinessDefault> 
 			<NumCitiesUnhappinessMod>100</NumCitiesUnhappinessMod> 
 			<PopulationUnhappinessMod>100</PopulationUnhappinessMod> 
-			<ProductionFreeUnits>99999</ProductionFreeUnits> 
-			<ProductionFreeUnitsPerCity>2</ProductionFreeUnitsPerCity> 
-			<ProductionFreeUnitsPopulationPercent>50</ProductionFreeUnitsPopulationPercent> 
+			<ProductionFreeUnits>4</ProductionFreeUnits> 
+			<ProductionFreeUnitsPerCity>1</ProductionFreeUnitsPerCity> 
+			<ProductionFreeUnitsPopulationPercent>25</ProductionFreeUnitsPopulationPercent> 
 			<RouteCostPercent>100</RouteCostPercent> 
 			<UnitCostPercent>100</UnitCostPercent> 
 			<BuildingCostPercent>100</BuildingCostPercent> 
@@ -9063,9 +9063,9 @@
 			<HappinessDefault>9</HappinessDefault> 
 			<NumCitiesUnhappinessMod>100</NumCitiesUnhappinessMod> 
 			<PopulationUnhappinessMod>100</PopulationUnhappinessMod> 
-			<ProductionFreeUnits>99999</ProductionFreeUnits> 
-			<ProductionFreeUnitsPerCity>2</ProductionFreeUnitsPerCity> 
-			<ProductionFreeUnitsPopulationPercent>50</ProductionFreeUnitsPopulationPercent> 
+			<ProductionFreeUnits>4</ProductionFreeUnits> 
+			<ProductionFreeUnitsPerCity>1</ProductionFreeUnitsPerCity> 
+			<ProductionFreeUnitsPopulationPercent>25</ProductionFreeUnitsPopulationPercent> 
 			<RouteCostPercent>100</RouteCostPercent> 
 			<UnitCostPercent>100</UnitCostPercent> 
 			<BuildingCostPercent>100</BuildingCostPercent> 
@@ -9116,9 +9116,9 @@
 			<HappinessDefault>9</HappinessDefault> 
 			<NumCitiesUnhappinessMod>100</NumCitiesUnhappinessMod> 
 			<PopulationUnhappinessMod>100</PopulationUnhappinessMod> 
-			<ProductionFreeUnits>99999</ProductionFreeUnits> 
-			<ProductionFreeUnitsPerCity>2</ProductionFreeUnitsPerCity> 
-			<ProductionFreeUnitsPopulationPercent>50</ProductionFreeUnitsPopulationPercent> 
+			<ProductionFreeUnits>4</ProductionFreeUnits> 
+			<ProductionFreeUnitsPerCity>1</ProductionFreeUnitsPerCity> 
+			<ProductionFreeUnitsPopulationPercent>25</ProductionFreeUnitsPopulationPercent> 
 			<RouteCostPercent>100</RouteCostPercent> 
 			<UnitCostPercent>100</UnitCostPercent> 
 			<BuildingCostPercent>100</BuildingCostPercent> 
@@ -9169,9 +9169,9 @@
 			<HappinessDefault>15</HappinessDefault> 
 			<NumCitiesUnhappinessMod>90</NumCitiesUnhappinessMod> 
 			<PopulationUnhappinessMod>90</PopulationUnhappinessMod> 
-			<ProductionFreeUnits>99999</ProductionFreeUnits> 
-			<ProductionFreeUnitsPerCity>3</ProductionFreeUnitsPerCity> 
-			<ProductionFreeUnitsPopulationPercent>50</ProductionFreeUnitsPopulationPercent> 
+			<ProductionFreeUnits>4</ProductionFreeUnits> 
+			<ProductionFreeUnitsPerCity>1</ProductionFreeUnitsPerCity> 
+			<ProductionFreeUnitsPopulationPercent>25</ProductionFreeUnitsPopulationPercent> 
 			<RouteCostPercent>50</RouteCostPercent> 
 			<UnitCostPercent>75</UnitCostPercent> 
 			<BuildingCostPercent>75</BuildingCostPercent> 
