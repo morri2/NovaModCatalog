@@ -1993,14 +1993,6 @@
 			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
-		<!--
-		<Row> 
-			<ImprovementType>IMPROVEMENT_CAMP</ImprovementType> 
-			<ResourceType>RESOURCE_TRUFFLES</ResourceType> 
-			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		-->
 		<Row> 
 			<ImprovementType>IMPROVEMENT_FISHING_BOATS</ImprovementType> 
 			<ResourceType>RESOURCE_CRAB</ResourceType> 
@@ -2013,28 +2005,12 @@
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
-		<!--
-		<Row> 
-			<ImprovementType>IMPROVEMENT_PLANTATION</ImprovementType> 
-			<ResourceType>RESOURCE_CITRUS</ResourceType> 
-			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		-->
 		<Row> 
 			<ImprovementType>IMPROVEMENT_CAMP</ImprovementType> 
 			<ResourceType>RESOURCE_BISON</ResourceType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
-		<!--
-		<Row> 
-			<ImprovementType>IMPROVEMENT_PLANTATION</ImprovementType> 
-			<ResourceType>RESOURCE_COCOA</ResourceType> 
-			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		-->
 		<Row> 
 			<ImprovementType>IMPROVEMENT_CAMP</ImprovementType> 
 			<ResourceType>RESOURCE_FUR</ResourceType> 
@@ -2162,14 +2138,6 @@
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
-		<!--
-		<Row> 
-			<ImprovementType>IMPROVEMENT_PLANTATION</ImprovementType> 
-			<ResourceType>RESOURCE_TEA</ResourceType> 
-			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		-->
 		<Row> 
 			<ImprovementType>IMPROVEMENT_PLANTATION</ImprovementType> 
 			<ResourceType>RESOURCE_TOBACCO</ResourceType> 
@@ -2190,14 +2158,6 @@
 			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
-		<!--
-		<Row> 
-			<ImprovementType>IMPROVEMENT_PLANTATION</ImprovementType> 
-			<ResourceType>RESOURCE_PERFUME</ResourceType> 
-			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		-->
 		<Row> 
 			<ImprovementType>IMPROVEMENT_PLANTATION</ImprovementType> 
 			<ResourceType>RESOURCE_PERFUME</ResourceType> 
@@ -2222,52 +2182,12 @@
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
-		<!--
-		<Row> 
-			<ImprovementType>IMPROVEMENT_MINE</ImprovementType> 
-			<ResourceType>RESOURCE_GOLD</ResourceType> 
-			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<ImprovementType>IMPROVEMENT_MINE</ImprovementType> 
-			<ResourceType>RESOURCE_SILVER</ResourceType> 
-			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<ImprovementType>IMPROVEMENT_MINE</ImprovementType> 
-			<ResourceType>RESOURCE_COPPER</ResourceType> 
-			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		-->
 		<Row> 
 			<ImprovementType>IMPROVEMENT_MINE</ImprovementType> 
 			<ResourceType>RESOURCE_GEMS</ResourceType> 
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
-		<!--
-		<Row> 
-			<ImprovementType>IMPROVEMENT_MINE</ImprovementType> 
-			<ResourceType>RESOURCE_JADE</ResourceType> 
-			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<ImprovementType>IMPROVEMENT_MINE</ImprovementType> 
-			<ResourceType>RESOURCE_AMBER</ResourceType> 
-			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<ImprovementType>IMPROVEMENT_MINE</ImprovementType> 
-			<ResourceType>RESOURCE_LAPIS</ResourceType> 
-			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		-->
 		<Row> 
 			<ImprovementType>IMPROVEMENT_QUARRY</ImprovementType> 
 			<ResourceType>RESOURCE_OBSIDIAN</ResourceType> 
@@ -3048,14 +2968,6 @@
 			<YieldType>YIELD_TOURISM</YieldType> 
 			<Yield>2</Yield> 
 		</Row>
-		<!-- v22 lumber mills
-		<Row> 
-			<ImprovementType>IMPROVEMENT_LUMBERMILL</ImprovementType> 
-			<TechType>TECH_SCIENTIFIC_THEORY</TechType> 
-			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		-->
 		<Row> 
 			<ImprovementType>IMPROVEMENT_LUMBERMILL</ImprovementType> 
 			<TechType>TECH_STEEL</TechType> 
@@ -3068,7 +2980,6 @@
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
-		<!-- -->
 		<Row> 
 			<ImprovementType>IMPROVEMENT_TRADING_POST</ImprovementType> 
 			<TechType>TECH_ECONOMICS</TechType> 

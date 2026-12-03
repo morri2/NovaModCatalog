@@ -1227,7 +1227,6 @@
 	</Table> 
 	<Trait_FreePromotionUnitCombats>
 		<Delete />
-		<!-- Buganda -->
 		<Row> 
 			<TraitType>TRAIT_BUGANDA</TraitType> 
 			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 

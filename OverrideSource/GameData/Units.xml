@@ -5082,8 +5082,6 @@
 			<SelectionSound>AS2D_SELECT_FRIGATE</SelectionSound> 
 			<FirstSelectionSound>AS2D_BIRTH_FRIGATE</FirstSelectionSound> 
 		</Row>
-		<!-- Mali -->
-		<!-- Buganda -->
 		<Row> 
 			<UnitType>UNIT_BUGANDA_EXPEDITIONARY_FORCE</UnitType> 
 			<SelectionSound>AS2D_SELECT_INFANTRY</SelectionSound> 
@@ -6855,8 +6853,6 @@
 			<UnitType>UNIT_BURMA_SETTLER</UnitType> 
 			<UnitAIType>UNITAI_SETTLE</UnitAIType> 
 		</Row>
-		<!-- Mali -->
-		<!-- Buganda -->
 		<Row> 
 			<UnitType>UNIT_BUGANDA_EXPEDITIONARY_FORCE</UnitType> 
 			<UnitAIType>UNITAI_ATTACK</UnitAIType> 
@@ -7066,7 +7062,6 @@
 			<UnitType>UNIT_WORKER</UnitType> 
 			<BuildType>BUILD_TIBET</BuildType> 
 		</Row>
-		<!-- Buganda -->
 		<Row> 
 			<UnitType>UNIT_WORKER</UnitType> 
 			<BuildType>BUILD_BUGANDA_LAKE</BuildType> 
@@ -7409,7 +7404,6 @@
 			<UnitType>UNIT_AUSTRALIA_WORKER</UnitType> 
 			<BuildType>BUILD_TIBET</BuildType> 
 		</Row>
-		<!-- Buganda -->
 		<Row> 
 			<UnitType>UNIT_AUSTRALIA_WORKER</UnitType> 
 			<BuildType>BUILD_BUGANDA_LAKE</BuildType> 
@@ -8112,8 +8106,6 @@
 			<UnitType>UNIT_TUNISIA_PRIVATEER</UnitType> 
 			<UnitClassType>UNITCLASS_DESTROYER</UnitClassType> 
 		</Row>
-		<!-- Mali -->
-		<!-- Buganda -->
 		<Row> 
 			<UnitType>UNIT_BUGANDA_EXPEDITIONARY_FORCE</UnitType> 
 			<UnitClassType>UNITCLASS_MARINE</UnitClassType> 
@@ -12789,7 +12781,6 @@
 			<UnitType>UNIT_TUNISIA_PRIVATEER</UnitType> 
 			<PromotionType>PROMOTION_CITY_MOVEMENT_PENALTY</PromotionType> 
 		</Row>
-		<!-- Mali -->
 		<Row> 
 			<UnitType>UNIT_MALI_COMPOSITE_BOWMAN</UnitType> 
 			<PromotionType>PROMOTION_ONLY_DEFENSIVE</PromotionType> 
@@ -12802,7 +12793,6 @@
 			<UnitType>UNIT_MALI_COMPOSITE_BOWMAN</UnitType> 
 			<PromotionType>PROMOTION_NO_FORTIFY_VS_RANGED</PromotionType> 
 		</Row>
-		<!-- Buganda -->
 		<Row> 
 			<UnitType>UNIT_BUGANDA_EXPEDITIONARY_FORCE</UnitType> 
 			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 

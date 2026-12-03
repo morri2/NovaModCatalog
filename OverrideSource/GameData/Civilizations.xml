@@ -15775,7 +15775,6 @@
 			<CivilizationType>CIVILIZATION_TUNISIA</CivilizationType> 
 			<CityName>TXT_KEY_CITY_NAME_TUNISIA_20</CityName> 
 		</Row>
-		<!-- Mali -->
 		<Row> 
 			<CivilizationType>CIVILIZATION_MALI</CivilizationType> 
 			<CityName>TXT_KEY_CITY_NAME_MALI_CAPITAL</CityName> 
@@ -15860,7 +15859,6 @@
 			<CivilizationType>CIVILIZATION_MALI</CivilizationType> 
 			<CityName>TXT_KEY_CITY_NAME_MALI_20</CityName> 
 		</Row>
-		<!-- Buganda -->
 		<Row> 
 			<CivilizationType>CIVILIZATION_BUGANDA</CivilizationType> 
 			<CityName>TXT_KEY_CITY_NAME_BUGANDA_CAPITAL</CityName> 
@@ -23063,7 +23061,6 @@
 			<CivilizationType>CIVILIZATION_TUNISIA</CivilizationType> 
 			<SpyName>TXT_KEY_SPY_NAME_TUNISIA_9</SpyName> 
 		</Row>
-		<!-- Mali -->
 		<Row> 
 			<CivilizationType>CIVILIZATION_MALI</CivilizationType> 
 			<SpyName>TXT_KEY_SPY_NAME_MALI_0</SpyName> 
@@ -23104,7 +23101,6 @@
 			<CivilizationType>CIVILIZATION_MALI</CivilizationType> 
 			<SpyName>TXT_KEY_SPY_NAME_MALI_9</SpyName> 
 		</Row>
-		<!-- Buganda -->
 		<Row> 
 			<CivilizationType>CIVILIZATION_BUGANDA</CivilizationType> 
 			<SpyName>TXT_KEY_SPY_NAME_BUGANDA_0</SpyName> 

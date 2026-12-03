@@ -7411,7 +7411,6 @@
 			<TileType>Unit</TileType> 
 			<Asset>sv_RedGuard.dds</Asset> 
 		</Row>
-		<!-- -->
 		<Row> 
 			<StrategicViewType>ART_DEF_FEATURE_ICE</StrategicViewType> 
 			<TileType>Feature</TileType> 
@@ -9175,7 +9174,6 @@
 			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_FINNISH_SISSI</UnitMemberInfoType> 
 			<NumMembers>8</NumMembers> 
 		</Row>
-		<!-- -->
 		<Row> 
 			<UnitInfoType>ART_DEF_UNIT_ANTI_AIRCRAFT_GUN</UnitInfoType> 
 			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_ANTIAIRCRAFTGUN</UnitMemberInfoType> 
@@ -10972,7 +10970,6 @@
 			<DamageStates>1</DamageStates> 
 			<Formation>UnFormed</Formation> 
 		</Row>
-		<!-- -->
 		<Row> 
 			<Type>ART_DEF_UNIT_ANTI_AIRCRAFT_GUN</Type> 
 			<DamageStates>1</DamageStates> 
@@ -12203,7 +12200,6 @@
 			<WeaponTypeTag>BULLET</WeaponTypeTag> 
 			<WeaponTypeSoundOverrideTag>BULLET</WeaponTypeSoundOverrideTag> 
 		</Row>
-		<!-- -->
 		<Row> 
 			<UnitMemberType>ART_DEF_UNIT_MEMBER_ANTIAIRCRAFTGUN</UnitMemberType> 
 			<Index>0</Index> 
@@ -15029,7 +15025,6 @@
 			<HasRefaceAfterCombat>0</HasRefaceAfterCombat> 
 			<HasIndependentWeaponFacing>1</HasIndependentWeaponFacing> 
 		</Row>
-		<!--  -->
 		<Row> 
 			<UnitMemberType>ART_DEF_UNIT_MEMBER_UC_KUVA</UnitMemberType> 
 			<EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk AttackCharge</EnableActions> 
@@ -15061,7 +15056,6 @@
 			<HasRefaceAfterCombat>1</HasRefaceAfterCombat> 
 			<ReformBeforeCombat>1</ReformBeforeCombat> 
 		</Row>
-		<!-- -->
 		<Row> 
 			<UnitMemberType>ART_DEF_UNIT_MEMBER_ANTIAIRCRAFTGUN</UnitMemberType> 
 			<EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady</EnableActions> 
@@ -17813,7 +17807,6 @@
 			<MaterialTypeTag>CLOTH</MaterialTypeTag> 
 			<MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag> 
 		</Row>
-		<!-- -->
 		<Row> 
 			<Type>ART_DEF_UNIT_MEMBER_ANTIAIRCRAFTGUN</Type> 
 			<Scale>0.11999999731779</Scale> 
@@ -40839,7 +40832,6 @@
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
-		<!-- -->
 		<Row> 
 			<Atlas>LEK_COLOR_ATLAS</Atlas> 
 			<IconSize>45</IconSize> 

@@ -130,7 +130,6 @@
 	<Defines>
 		<Delete />
 
-		<!-- v34 -->
 		<Row>
 			<Name>POLICY_YIELD_CAP</Name>
 			<Value>30</Value>
@@ -8334,27 +8333,12 @@
 	<HandicapInfo_Goodies>
 		<Delete />
 
-<!--
-		<Row> 
-			<HandicapType>HANDICAP_SETTLER</HandicapType> 
-			<GoodyType>GOODY_POPULATION</GoodyType> 
-		</Row>
--->
+
 		<Row> 
 			<HandicapType>HANDICAP_SETTLER</HandicapType> 
 			<GoodyType>GOODY_CULTURE</GoodyType> 
 		</Row>
-<!--
-		<Row> 
-			<HandicapType>HANDICAP_SETTLER</HandicapType> 
-			<GoodyType>GOODY_PANTHEON_FAITH</GoodyType> 
-		</Row>
 
-		<Row> 
-			<HandicapType>HANDICAP_SETTLER</HandicapType> 
-			<GoodyType>GOODY_PROPHET_FAITH</GoodyType> 
-		</Row>
--->
 		<Row> 
 			<HandicapType>HANDICAP_SETTLER</HandicapType> 
 			<GoodyType>GOODY_GOLD</GoodyType> 
@@ -8379,29 +8363,14 @@
 			<HandicapType>HANDICAP_SETTLER</HandicapType> 
 			<GoodyType>GOODY_SETTLER</GoodyType> 
 		</Row>
-<!--
-		<Row> 
-			<HandicapType>HANDICAP_CHIEFTAIN</HandicapType> 
-			<GoodyType>GOODY_POPULATION</GoodyType> 
-		</Row>
--->
+
 		<Row> 
 			<HandicapType>HANDICAP_CHIEFTAIN</HandicapType> 
 			<GoodyType>GOODY_CULTURE</GoodyType> 
-		</Row>
-<!--
-		<Row> 
-			<HandicapType>HANDICAP_CHIEFTAIN</HandicapType> 
-			<GoodyType>GOODY_PANTHEON_FAITH</GoodyType> 
 		</Row>
 
 		<Row> 
 			<HandicapType>HANDICAP_CHIEFTAIN</HandicapType> 
-			<GoodyType>GOODY_PROPHET_FAITH</GoodyType> 
-		</Row>
--->
-		<Row> 
-			<HandicapType>HANDICAP_CHIEFTAIN</HandicapType> 
 			<GoodyType>GOODY_GOLD</GoodyType> 
 		</Row>
 		<Row> 
@@ -8416,26 +8385,12 @@
 			<HandicapType>HANDICAP_CHIEFTAIN</HandicapType> 
 			<GoodyType>GOODY_UPGRADE_UNIT</GoodyType> 
 		</Row>
-<!--
-		<Row> 
-			<HandicapType>HANDICAP_WARLORD</HandicapType> 
-			<GoodyType>GOODY_POPULATION</GoodyType> 
-		</Row>
--->
+
 		<Row> 
 			<HandicapType>HANDICAP_WARLORD</HandicapType> 
 			<GoodyType>GOODY_CULTURE</GoodyType> 
 		</Row>
-<!--
-		<Row> 
-			<HandicapType>HANDICAP_WARLORD</HandicapType> 
-			<GoodyType>GOODY_PANTHEON_FAITH</GoodyType> 
-		</Row>
-		<Row> 
-			<HandicapType>HANDICAP_WARLORD</HandicapType> 
-			<GoodyType>GOODY_PROPHET_FAITH</GoodyType> 
-		</Row>
--->
+
 		<Row> 
 			<HandicapType>HANDICAP_WARLORD</HandicapType> 
 			<GoodyType>GOODY_GOLD</GoodyType> 
@@ -8452,26 +8407,12 @@
 			<HandicapType>HANDICAP_WARLORD</HandicapType> 
 			<GoodyType>GOODY_UPGRADE_UNIT</GoodyType> 
 		</Row>
-<!--
-		<Row> 
-			<HandicapType>HANDICAP_PRINCE</HandicapType> 
-			<GoodyType>GOODY_POPULATION</GoodyType> 
-		</Row>
--->
+
 		<Row> 
 			<HandicapType>HANDICAP_PRINCE</HandicapType> 
 			<GoodyType>GOODY_CULTURE</GoodyType> 
 		</Row>
-<!--
-		<Row> 
-			<HandicapType>HANDICAP_PRINCE</HandicapType> 
-			<GoodyType>GOODY_PANTHEON_FAITH</GoodyType> 
-		</Row>
-		<Row> 
-			<HandicapType>HANDICAP_PRINCE</HandicapType> 
-			<GoodyType>GOODY_PROPHET_FAITH</GoodyType> 
-		</Row>
--->
+
 		<Row> 
 			<HandicapType>HANDICAP_PRINCE</HandicapType> 
 			<GoodyType>GOODY_GOLD</GoodyType> 
@@ -8488,26 +8429,12 @@
 			<HandicapType>HANDICAP_PRINCE</HandicapType> 
 			<GoodyType>GOODY_UPGRADE_UNIT</GoodyType> 
 		</Row>
-<!--
-		<Row> 
-			<HandicapType>HANDICAP_KING</HandicapType> 
-			<GoodyType>GOODY_POPULATION</GoodyType> 
-		</Row>
--->
+
 		<Row> 
 			<HandicapType>HANDICAP_KING</HandicapType> 
 			<GoodyType>GOODY_CULTURE</GoodyType> 
 		</Row>
-<!--
-		<Row> 
-			<HandicapType>HANDICAP_KING</HandicapType> 
-			<GoodyType>GOODY_PANTHEON_FAITH</GoodyType> 
-		</Row>
-		<Row> 
-			<HandicapType>HANDICAP_KING</HandicapType> 
-			<GoodyType>GOODY_PROPHET_FAITH</GoodyType> 
-		</Row>
--->
+
 		<Row> 
 			<HandicapType>HANDICAP_KING</HandicapType> 
 			<GoodyType>GOODY_GOLD</GoodyType> 
@@ -8523,28 +8450,13 @@
 		<Row> 
 			<HandicapType>HANDICAP_KING</HandicapType> 
 			<GoodyType>GOODY_UPGRADE_UNIT</GoodyType> 
-		</Row>
-<!--
-		<Row> 
-			<HandicapType>HANDICAP_EMPEROR</HandicapType> 
-			<GoodyType>GOODY_POPULATION</GoodyType> 
-		</Row>
--->
-		<Row> 
-			<HandicapType>HANDICAP_EMPEROR</HandicapType> 
-			<GoodyType>GOODY_CULTURE</GoodyType> 
-		</Row>
-<!--
-		<Row> 
-			<HandicapType>HANDICAP_EMPEROR</HandicapType> 
-			<GoodyType>GOODY_PANTHEON_FAITH</GoodyType> 
 		</Row>
 
 		<Row> 
 			<HandicapType>HANDICAP_EMPEROR</HandicapType> 
-			<GoodyType>GOODY_PROPHET_FAITH</GoodyType> 
+			<GoodyType>GOODY_CULTURE</GoodyType> 
 		</Row>
--->
+
 		<Row> 
 			<HandicapType>HANDICAP_EMPEROR</HandicapType> 
 			<GoodyType>GOODY_GOLD</GoodyType> 
@@ -8561,26 +8473,12 @@
 			<HandicapType>HANDICAP_EMPEROR</HandicapType> 
 			<GoodyType>GOODY_UPGRADE_UNIT</GoodyType> 
 		</Row>
-<!--
-		<Row> 
-			<HandicapType>HANDICAP_IMMORTAL</HandicapType> 
-			<GoodyType>GOODY_POPULATION</GoodyType> 
-		</Row>
--->
+
 		<Row> 
 			<HandicapType>HANDICAP_IMMORTAL</HandicapType> 
 			<GoodyType>GOODY_CULTURE</GoodyType> 
 		</Row>
-<!--
-		<Row> 
-			<HandicapType>HANDICAP_IMMORTAL</HandicapType> 
-			<GoodyType>GOODY_PANTHEON_FAITH</GoodyType> 
-		</Row>
-		<Row> 
-			<HandicapType>HANDICAP_IMMORTAL</HandicapType> 
-			<GoodyType>GOODY_PROPHET_FAITH</GoodyType> 
-		</Row>
--->
+
 		<Row> 
 			<HandicapType>HANDICAP_IMMORTAL</HandicapType> 
 			<GoodyType>GOODY_GOLD</GoodyType> 
@@ -8597,26 +8495,12 @@
 			<HandicapType>HANDICAP_IMMORTAL</HandicapType> 
 			<GoodyType>GOODY_UPGRADE_UNIT</GoodyType> 
 		</Row>
-<!--
-		<Row> 
-			<HandicapType>HANDICAP_DEITY</HandicapType> 
-			<GoodyType>GOODY_POPULATION</GoodyType> 
-		</Row>
--->
+
 		<Row> 
 			<HandicapType>HANDICAP_DEITY</HandicapType> 
 			<GoodyType>GOODY_CULTURE</GoodyType> 
 		</Row>
-<!--
-		<Row> 
-			<HandicapType>HANDICAP_DEITY</HandicapType> 
-			<GoodyType>GOODY_PANTHEON_FAITH</GoodyType> 
-		</Row>
-		<Row> 
-			<HandicapType>HANDICAP_DEITY</HandicapType> 
-			<GoodyType>GOODY_PROPHET_FAITH</GoodyType> 
-		</Row>
--->
+
 		<Row> 
 			<HandicapType>HANDICAP_DEITY</HandicapType> 
 			<GoodyType>GOODY_GOLD</GoodyType> 
@@ -8632,28 +8516,13 @@
 		<Row> 
 			<HandicapType>HANDICAP_DEITY</HandicapType> 
 			<GoodyType>GOODY_UPGRADE_UNIT</GoodyType> 
-		</Row>
-<!--
-		<Row> 
-			<HandicapType>HANDICAP_AI_DEFAULT</HandicapType> 
-			<GoodyType>GOODY_POPULATION</GoodyType> 
-		</Row>
--->
-		<Row> 
-			<HandicapType>HANDICAP_AI_DEFAULT</HandicapType> 
-			<GoodyType>GOODY_CULTURE</GoodyType> 
-		</Row>
-<!--
-		<Row> 
-			<HandicapType>HANDICAP_AI_DEFAULT</HandicapType> 
-			<GoodyType>GOODY_PANTHEON_FAITH</GoodyType> 
 		</Row>
 
 		<Row> 
 			<HandicapType>HANDICAP_AI_DEFAULT</HandicapType> 
-			<GoodyType>GOODY_PROPHET_FAITH</GoodyType> 
+			<GoodyType>GOODY_CULTURE</GoodyType> 
 		</Row>
--->
+
 		<Row> 
 			<HandicapType>HANDICAP_AI_DEFAULT</HandicapType> 
 			<GoodyType>GOODY_GOLD</GoodyType> 
@@ -8781,44 +8650,7 @@
 			<HandicapType>HANDICAP_DEITY</HandicapType> 
 			<GoodyType>GOODY_TILE_GROW</GoodyType> 
 		</Row>
-<!--
-		<Row> 
-			<HandicapType>HANDICAP_AI_DEFAULT</HandicapType> 
-			<GoodyType>GOODY_IMPROVEMENT</GoodyType> 
-		</Row>
-		<Row> 
-			<HandicapType>HANDICAP_SETTLER</HandicapType> 
-			<GoodyType>GOODY_IMPROVEMENT</GoodyType> 
-		</Row>
-		<Row> 
-			<HandicapType>HANDICAP_CHIEFTAIN</HandicapType> 
-			<GoodyType>GOODY_IMPROVEMENT</GoodyType> 
-		</Row>
-		<Row> 
-			<HandicapType>HANDICAP_WARLORD</HandicapType> 
-			<GoodyType>GOODY_IMPROVEMENT</GoodyType> 
-		</Row>
-		<Row> 
-			<HandicapType>HANDICAP_PRINCE</HandicapType> 
-			<GoodyType>GOODY_IMPROVEMENT</GoodyType> 
-		</Row>
-		<Row> 
-			<HandicapType>HANDICAP_KING</HandicapType> 
-			<GoodyType>GOODY_IMPROVEMENT</GoodyType> 
-		</Row>
-		<Row> 
-			<HandicapType>HANDICAP_EMPEROR</HandicapType> 
-			<GoodyType>GOODY_IMPROVEMENT</GoodyType> 
-		</Row>
-		<Row> 
-			<HandicapType>HANDICAP_IMMORTAL</HandicapType> 
-			<GoodyType>GOODY_IMPROVEMENT</GoodyType> 
-		</Row>
-		<Row> 
-			<HandicapType>HANDICAP_DEITY</HandicapType> 
-			<GoodyType>GOODY_IMPROVEMENT</GoodyType> 
-		</Row>
--->
+
 		<Row> 
 			<HandicapType>HANDICAP_AI_DEFAULT</HandicapType> 
 			<GoodyType>GOODY_EXPERIENCE_MOVE</GoodyType> 

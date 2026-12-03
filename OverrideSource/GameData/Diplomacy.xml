@@ -43,9 +43,7 @@
 		<Column name="IgnoreBulliedForGoldQuest" type="boolean" default="false"/>
 	</Table>
 	
-	<!-- ============================================================ -->
 	
-	<!-- ============================================================ -->
 	<Minor_Civ_Personalities>
 		<Row>
 			<Type>MINOR_CIV_PERSONALITY_FRIENDLY</Type>

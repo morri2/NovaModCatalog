@@ -21733,7 +21733,6 @@
 			<FlavorType>FLAVOR_AIRLIFT</FlavorType>
 			<Flavor>5</Flavor>
 		</Row>
-		<!-- Mali -->
 		<Row>
 			<LeaderType>LEADER_MALI</LeaderType>
 			<FlavorType>FLAVOR_OFFENSE</FlavorType>
@@ -21924,7 +21923,6 @@
 			<FlavorType>FLAVOR_AIRLIFT</FlavorType>
 			<Flavor>5</Flavor>
 		</Row>
-		<!-- Buganda -->
 		<Row>
 			<LeaderType>LEADER_BUGANDA</LeaderType>
 			<FlavorType>FLAVOR_OFFENSE</FlavorType>
@@ -26077,7 +26075,6 @@
 			<MajorCivApproachType>MAJOR_CIV_APPROACH_NEUTRAL</MajorCivApproachType>
 			<Bias>8</Bias>
 		</Row>
-		<!-- Mali -->
 		<Row>
 			<LeaderType>LEADER_MALI</LeaderType>
 			<MajorCivApproachType>MAJOR_CIV_APPROACH_WAR</MajorCivApproachType>
@@ -26113,7 +26110,6 @@
 			<MajorCivApproachType>MAJOR_CIV_APPROACH_NEUTRAL</MajorCivApproachType>
 			<Bias>8</Bias>
 		</Row>
-		<!-- Buganda -->
 		<Row>
 			<LeaderType>LEADER_BUGANDA</LeaderType>
 			<MajorCivApproachType>MAJOR_CIV_APPROACH_WAR</MajorCivApproachType>
@@ -28961,7 +28957,6 @@
 			<MinorCivApproachType>MINOR_CIV_APPROACH_BULLY</MinorCivApproachType>
 			<Bias>5</Bias>
 		</Row>
-		<!-- Mali -->
 		<Row>
 			<LeaderType>LEADER_MALI</LeaderType>
 			<MinorCivApproachType>MINOR_CIV_APPROACH_IGNORE</MinorCivApproachType>
@@ -28987,7 +28982,6 @@
 			<MinorCivApproachType>MINOR_CIV_APPROACH_BULLY</MinorCivApproachType>
 			<Bias>5</Bias>
 		</Row>
-		<!-- Buganda -->
 		<Row>
 			<LeaderType>LEADER_BUGANDA</LeaderType>
 			<MinorCivApproachType>MINOR_CIV_APPROACH_IGNORE</MinorCivApproachType>
