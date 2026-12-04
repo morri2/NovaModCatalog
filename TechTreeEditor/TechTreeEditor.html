@@ -1,0 +1,452 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>NovaMod Tech Tree Editor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;background:#f7f8f6;color:#193732;font:14px system-ui}
+header,section{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 16px;border-bottom:1px solid #c1cfce}header{background:#e8efeb}section{background:white}
+main{flex:1;overflow:auto}svg{display:block;user-select:none}svg [data-tech]{cursor:grab;touch-action:none}
+button,select,input[type=number],.folder-picker{background:white;border:1px solid #aebfb7;border-radius:4px;padding:5px 8px}button,summary,.folder-picker{cursor:pointer}
+.folder-picker,.menu{position:relative}.folder-picker input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.folder-picker:focus-within{outline:2px solid #176d65}
+.menu>div{position:absolute;z-index:2;background:white;min-width:175px;padding:8px;box-shadow:0 3px 12px #0002}.menu label,.menu button{display:block;white-space:nowrap;margin:3px}.child{padding-left:20px}
+#diffBody{width:360px;max-height:45vh;overflow:auto}#diffBody div{padding:3px}#parents button{margin-left:4px}#techCost{width:7em}
+#dragLabel{position:fixed;z-index:3;pointer-events:none;background:#173c38;color:white;border-radius:4px;padding:5px 8px}
+</style>
+<header>
+ <b>Tech tree</b><label class="folder-picker">Open XML folder<input id="xmlFolder" type="file" webkitdirectory></label>
+ <button id="projectSave">Save project</button><button id="projectLoad">Load project</button><input id="file" type="file" accept=".json" hidden>
+ <label><input id="compare" type="checkbox"> XML baseline</label><label>Zoom <input id="zoom" type="range" min="20" max="140" value="65"></label>
+ <details class="menu"><summary id="diffTitle">Changes</summary><div id="diffBody"></div></details>
+ <details class="menu"><summary>More</summary><div><button id="save">Export SVG</button><button id="xml">Export tech rules XML</button><button id="unlockXml">Export unlock changes</button><button id="reset">Reset project</button></div></details>
+ <span id="status" role="status">Open the OverrideSource folder to load the technology tree.</span>
+</header>
+<section>
+ <label>Technology <select id="tech"></select></label><button id="add" aria-pressed="false">Add prerequisite</button>
+ <label>Cost <input id="techCost" type="number" min="0" step="1" required></label>
+ <details id="filters" class="menu"><summary>Unlock filters</summary><div><label><input id="showAll" type="checkbox" checked> Show unlocks</label><div id="kinds"></div></div></details>
+ <span id="parents"></span>
+</section>
+<span id="dragLabel" hidden></span><main>
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif">
+ <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#506b70"/></marker></defs>
+ <g id="tierGrid"></g><text x="30" y="39" font-size="29"></text><g id="edges"></g><g id="cards"></g><g id="relations" pointer-events="none"></g>
+</svg></main>
+<script src="TechTreeEditorResources.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const svg=document.querySelector('svg');
+const tell=text=>{$('status').textContent=text};
+const pretty=id=>(id||'').replace(/^[^_]*_/,'').toLowerCase().replaceAll('_',' ');
+const field=(row,key)=>row.querySelector(':scope > '+key)?.textContent.trim();
+const validCost=cost=>Number.isSafeInteger(cost)&&cost>=0;
+const colX=tier=>30+350*tier;
+const techFields={GridX:'tier',GridY:'row',Cost:'cost'};
+const unlockFields={Units:'PrereqTech',Buildings:'PrereqTech',Builds:'PrereqTech',Resources:'TechReveal',Projects:'TechPrereq',Processes:'TechPrereq'};
+const yieldTables={Improvement_TechYieldChanges:'',Improvement_TechFreshWaterYieldChanges:' (fresh water)',Improvement_TechNoFreshWaterYieldChanges:' (no fresh water)'};
+const types={Units:'Unit',Buildings:'Building',Builds:'Improvement',Resources:'Strat',Processes:'Process',Projects:'Project'};
+const pastel={Unit:'#fbe8ef',Building:'#fff5cd',Wonder:'#efe6fb',Improvement:'#e3f2fc',Yield:'#e4f4e3'};
+const filters=[
+ ['Unit','Units'],['unique','Unique units','Unit'],['obsolete','Obsolescence lines','Unit'],
+ ['Building','Buildings'],['uniqueBuildings','Unique buildings','Building'],['Wonder','Wonders'],
+ ['Improvement','Improvements'],['Strat','Strategic resources'],['Resource','Other resources'],
+ ['Process','Processes'],['Project','Projects'],['Yield','Yields']
+];
+let baseline,tree,moved,ids=[],tierCosts,maxTier,rowCount,storage,preview=false,picking=false;
+let y=new Map(),boxes=[],original={},names={},originalHost={};
+const anchors=new Map();
+function element(tag,attributes={},text){
+ const node=document.createElementNS(svg.namespaceURI,tag);
+ for(const [key,value] of Object.entries(attributes))node.setAttribute(key,value);
+ if(text!==undefined)node.textContent=text;
+ return node;
+}
+for(const [id,title,parent] of filters){
+ const label=document.createElement('label'),input=document.createElement('input');
+ input.type='checkbox';input.id=id;input.checked=!parent;
+ if(parent)label.className='child';
+ label.append(input,' '+title);$('kinds').append(label);
+}
+const checked=id=>$(id).checked;
+function syncFilters(){
+ for(const [id,,parent] of filters){
+   const enabled=!parent||checked(parent)||(id==='uniqueBuildings'&&checked('Wonder'));
+   $(id).disabled=!checked('showAll')||!enabled;
+ }
+}
+async function readFolder(files){
+ const required=['Technologies','Technology_PrereqTechs',...Object.keys(unlockFields)];
+ const needed=new Set([...required,'Language_en_US','UnitClasses','BuildingClasses','Civilization_UnitClassOverrides','Civilization_BuildingClassOverrides',...Object.keys(yieldTables)]);
+ const tables=new Map(),documents=new Map(),xml=files.filter(f=>/\.xml$/i.test(f.name));
+ const source=xml.filter(f=>f.webkitRelativePath?.split('/').some(part=>part.toLowerCase()==='overridesource'));
+ for(const file of source.length?source:xml){
+   const doc=new DOMParser().parseFromString(await file.text(),'application/xml');
+   if(doc.querySelector('parsererror'))throw Error('Invalid XML in '+(file.webkitRelativePath||file.name));
+   for(const table of doc.documentElement.children){
+     if(!needed.has(table.tagName))continue;
+     if(!tables.has(table.tagName))tables.set(table.tagName,[]);
+     tables.get(table.tagName).push(table);
+     if(table.tagName==='Technologies'||table.tagName==='Technology_PrereqTechs')documents.set(doc,file.name);
+   }
+ }
+ for(const name of required)if(!tables.has(name))throw Error('Missing table '+name+'. Choose OverrideSource.');
+ const rows=name=>(tables.get(name)||[]).flatMap(table=>Array.from(table.children).filter(r=>r.tagName==='Row'||r.tagName==='Replace'));
+ const translations=new Map(rows('Language_en_US').map(r=>[r.getAttribute('Tag'),field(r,'Text')]));
+ const nameOf=r=>(translations.get(field(r,'Description'))||pretty(field(r,'Type')))
+   .replace(/\[(?:COLOR_[^\]]+|ENDCOLOR|LINK=[^\]]+|[\\/]LINK)\]/g,'').trim();
+ const techs={},labels={},eras={};
+ for(const r of rows('Technologies')){
+   const id=field(r,'Type'),tier=Number(field(r,'GridX')??0),row=Number(field(r,'GridY')??0),cost=Number(field(r,'Cost')??0);
+   if(!validCost(tier)||!validCost(row)||!validCost(cost))throw Error('Invalid position or cost for '+id+'.');
+   techs[id]={tier,row,requires:[],cost};labels[id]=nameOf(r);eras[id]=field(r,'Era');
+ }
+ if(!Object.keys(techs).length)throw Error('No technology rows found.');
+ for(const r of rows('Technology_PrereqTechs')){
+   const id=field(r,'TechType'),parent=field(r,'PrereqTech');
+   if(!techs[id]||!techs[parent])throw Error('Unknown technology in prerequisite '+id+' / '+parent);
+   techs[id].requires.push(parent);
+ }
+ const items={},obsolete={},parents={},uniqueBuildings={};
+ for(const [table,column] of Object.entries(unlockFields))for(const r of rows(table)){
+   const id=field(r,'Type'),host=field(r,column),end=field(r,'ObsoleteTech');
+   if(!techs[host])continue;
+   items[id]={name:nameOf(r),host,table,column};
+   if(table==='Units'&&techs[end])obsolete[id]=end;
+ }
+ const defaults=new Map(rows('UnitClasses').map(r=>[field(r,'Type'),field(r,'DefaultUnit')]));
+ for(const r of rows('Civilization_UnitClassOverrides')){
+   const id=field(r,'UnitType'),parent=defaults.get(field(r,'UnitClassType'));
+   if(id&&parent&&id!==parent)parents[id]=parent;
+ }
+ for(const r of rows('Civilization_BuildingClassOverrides')){
+   const id=field(r,'BuildingType');if(id)uniqueBuildings[id]=field(r,'CivilizationType');
+ }
+ const limited=new Set(rows('BuildingClasses').filter(r=>['MaxGlobalInstances','MaxTeamInstances','MaxPlayerInstances'].some(k=>Number(field(r,k))===1)).map(r=>field(r,'Type')));
+ const wonders=new Set(rows('Buildings').filter(r=>limited.has(field(r,'BuildingClass'))).map(r=>field(r,'Type')));
+ const strategic=new Set(rows('Resources').filter(r=>['RESOURCECLASS_RUSH','RESOURCECLASS_MODERN'].includes(field(r,'ResourceClassType'))&&field(r,'Type')!=='RESOURCE_ARTIFACTS').map(r=>field(r,'Type')));
+ const yields=Object.entries(yieldTables).flatMap(([table,suffix])=>rows(table).map(r=>['TechType','ImprovementType','YieldType','Yield'].map(k=>field(r,k)).concat(suffix)));
+ return {techs,labels,eras,documents,items,obsolete,parents,uniqueBuildings,wonders,strategic,yields};
+}
+function medianCosts(techs){
+ const groups=new Map();
+ for(const {tier,cost} of Object.values(techs)){
+   if(!groups.has(tier))groups.set(tier,[]);
+   groups.get(tier).push(cost);
+ }
+ return new Map([...groups].map(([tier,costs])=>{
+   costs.sort((a,b)=>a-b);
+   return [tier,Math.round((costs[Math.floor((costs.length-1)/2)]+costs[Math.floor(costs.length/2)])/2)];
+ }));
+}
+function validateProject(project){
+ if(project?.version!==1||!project.tree||!project.unlocks)throw Error('Unsupported project.');
+ const visiting=new Set(),done=new Set(),occupied=new Set();
+ function visit(id){
+   if(done.has(id))return;
+   if(visiting.has(id))throw Error('Prerequisite cycle.');
+   visiting.add(id);
+   const v=project.tree[id];
+   if(!v||!validCost(v.tier)||v.tier>maxTier||!validCost(v.row)||v.row>=rowCount||!Array.isArray(v.requires)||!v.requires.every(k=>Object.hasOwn(original,k)))throw Error('Invalid technology.');
+   if(!Object.hasOwn(v,'cost'))v.cost=v.tier===original[id].tier?original[id].cost:(tierCosts.get(v.tier)??original[id].cost);
+   if(!validCost(v.cost))throw Error('Invalid research cost for '+names[id]+'.');
+   const cell=v.tier+','+v.row;if(occupied.has(cell))throw Error('Overlapping technologies.');occupied.add(cell);
+   v.requires.forEach(visit);visiting.delete(id);done.add(id);
+ }
+ ids.forEach(visit);
+ for(const [key,host] of Object.entries(project.unlocks))if(!Object.hasOwn(baseline.items,key)||!Object.hasOwn(original,host))throw Error('Unknown unlock.');
+}
+const projectData=()=>({version:1,tree,unlocks:moved});
+function save(){
+ try{localStorage.setItem(storage,JSON.stringify(projectData()));tell('Changes saved in this browser.')}
+ catch{tell('Save a project file to keep your changes.')}
+ draw();
+}
+$('xmlFolder').onchange=async e=>{
+ try{
+   if(!e.target.files.length)return;
+   tell('Reading XML files...');
+   const data=await readFolder([...e.target.files]);
+   if(ids.length&&!confirm('Open this XML baseline? Your current draft is saved in this browser.'))return;
+   baseline=data;original=data.techs;names=data.labels;ids=Object.keys(original);tierCosts=medianCosts(original);
+   maxTier=Math.max(...ids.map(id=>original[id].tier));rowCount=1+Math.max(...ids.map(id=>original[id].row));
+   originalHost=Object.fromEntries(Object.entries(data.items).map(([id,item])=>[id,item.host]));
+   storage='nova-xml-draft-'+JSON.stringify(original,(key,value)=>key==='cost'?undefined:value)+JSON.stringify(originalHost);
+   tree=structuredClone(original);moved={};let message='Loaded XML.';
+   try{
+     const prior=localStorage.getItem(storage);
+     if(prior){
+       const draft=JSON.parse(prior);
+       const project=draft.version===1?draft:{version:1,tree:draft,unlocks:JSON.parse(localStorage.getItem(storage+'-unlocks')||'{}')};
+       validateProject(project);tree=project.tree;moved=project.unlocks;
+     }
+   }catch{message='Loaded XML. The saved browser draft could not be restored.'}
+   preview=picking=$('compare').checked=false;
+   $('tech').replaceChildren(...ids.slice().sort((a,b)=>names[a].localeCompare(names[b])).map(id=>new Option(names[id],id)));
+   document.querySelectorAll('button,input,select').forEach(el=>el.disabled=false);syncFilters();draw();tell(message);
+ }catch(error){tell(error.message)}finally{e.target.value=''}
+};
+function category(key){
+ if(baseline.wonders.has(key))return 'Wonder';
+ const {table}=baseline.items[key];
+ return table==='Resources'&&!baseline.strategic.has(key)?'Resource':types[table];
+}
+function unlockLabel(key){
+ const civ=baseline.uniqueBuildings[key];
+ return category(key)+': '+baseline.items[key].name+(civ?' ('+pretty(civ)+')':'');
+}
+function visibleItems(id,hosts){
+ if(!checked('showAll'))return [];
+ const root=k=>hosts[baseline.parents[k]]===id?baseline.parents[k]:k;
+ const keys=Object.keys(hosts).filter(k=>hosts[k]===id&&checked(category(k))&&
+   (checked('unique')||!baseline.parents[k])&&(checked('uniqueBuildings')||!baseline.uniqueBuildings[k]));
+ keys.sort((a,b)=>category(a).localeCompare(category(b))||baseline.items[root(a)].name.localeCompare(baseline.items[root(b)].name)||
+   root(a).localeCompare(root(b))||Number(root(a)!==a)-Number(root(b)!==b)||unlockLabel(a).localeCompare(unlockLabel(b)));
+ const groups=new Map();
+ for(const key of keys){
+   const label=unlockLabel(key);
+   if(!groups.has(label))groups.set(label,[]);
+   groups.get(label).push(key);
+ }
+ return [...groups.values()];
+}
+function updateLabels(){
+ const changes=new Set();
+ for(const id of ids){
+   const before=original[id],after=tree[id];
+   if(before.tier!==after.tier||before.row!==after.row)changes.add(names[id]+' / position '+before.tier+'/'+before.row+' to '+after.tier+'/'+after.row);
+   if(before.cost!==after.cost)changes.add(names[id]+' / cost '+before.cost+' to '+after.cost);
+   for(const k of after.requires.filter(k=>!before.requires.includes(k)))changes.add(names[id]+' requires '+names[k]);
+   for(const k of before.requires.filter(k=>!after.requires.includes(k)))changes.add(names[id]+' removed prerequisite '+names[k]);
+ }
+ for(const [k,to] of Object.entries(moved))if(originalHost[k]!==to)changes.add(baseline.items[k].name+' / '+names[originalHost[k]]+' to '+names[to]);
+ $('diffTitle').textContent='Changes ('+changes.size+')';
+ $('diffBody').replaceChildren(...[...changes].map(value=>Object.assign(document.createElement('div'),{textContent:value})));
+ const item=(preview?original:tree)[$('tech').value];
+ $('techCost').value=item.cost;
+ $('parents').replaceChildren(document.createTextNode(item.requires.length?'Requires':'Requires none'));
+ for(const id of item.requires){
+   const b=document.createElement('button');b.textContent=names[id]+' ×';b.disabled=preview;b.title='Remove prerequisite';
+   b.onclick=()=>{item.requires=item.requires.filter(k=>k!==id);save()};$('parents').append(b);
+ }
+ $('add').textContent=picking?'Cancel adding prerequisite':'Add prerequisite';
+ $('add').setAttribute('aria-pressed',String(picking));
+ for(const id of ['add','techCost','reset','xml','unlockXml','projectSave'])$(id).disabled=preview;
+}
+function draw(){
+ if(!baseline)return;
+ const active=preview?original:tree,hosts=preview?originalHost:{...originalHost,...moved};
+ const cards=new Map(ids.map(id=>[id,{items:visibleItems(id,hosts),effects:checked('showAll')&&checked('Yield')?baseline.yields.filter(row=>row[0]===id):[]}]));
+ let height=120;y=new Map();
+ for(let row=0;row<rowCount;row++){
+   y.set(row,height);
+   height+=80+23*Math.max(0,...ids.filter(id=>active[id].row===row).map(id=>cards.get(id).items.length+cards.get(id).effects.length));
+ }
+ const width=350*(maxTier+1)+30;
+ svg.setAttribute('viewBox','0 0 '+width+' '+height);svg.setAttribute('width',width);svg.setAttribute('height',height);zoom();
+ const grid=$('tierGrid');grid.replaceChildren();
+ svg.querySelector(':scope > text').textContent=preview?'XML baseline technology tree':'NovaMod technology tree';
+ const firstTier=new Map();
+ for(const id of ids){
+   const era=baseline.eras[id];firstTier.set(era,Math.min(firstTier.get(era)??Infinity,original[id].tier));
+ }
+ for(let tier=0;tier<=maxTier;tier++){
+   const x=colX(tier),era=[...firstTier].find(([,value])=>value===tier)?.[0];
+   grid.append(element('line',{x1:x-16,x2:x-16,y1:era?62:91,y2:height,stroke:era?'#417172':'#c1cfce'}));
+   if(era)grid.append(element('text',{x,y:83,fill:'#12635e'},pretty(era)));
+   grid.append(element('text',{x,y:107,fill:'#426266','font-size':14},'Tier '+tier+(tierCosts.has(tier)?' / Cost '+tierCosts.get(tier):'')));
+ }
+ for(const top of y.values())grid.append(element('line',{x1:14,x2:width,y1:top-6,y2:top-6,stroke:'#dce4e2','stroke-dasharray':'4 6'}));
+ const edges=$('edges'),layer=$('cards'),relations=$('relations');
+ edges.replaceChildren();layer.replaceChildren();relations.replaceChildren();anchors.clear();
+ boxes=ids.map(id=>{
+   const node=active[id],base=original[id],{items,effects}=cards.get(id);
+   const changed=node.tier!==base.tier||node.row!==base.row||node.cost!==base.cost||node.requires.length!==base.requires.length||node.requires.some(k=>!base.requires.includes(k));
+   const g=element('g',{'data-tech':id,transform:'translate('+colX(node.tier)+' '+y.get(node.row)+')'});
+   g.style.cursor=picking?'crosshair':'grab';
+   g.append(element('title',{},names[id]+' / Cost '+node.cost+' / Requires '+(node.requires.map(k=>names[k]).join(', ')||'none')),
+     element('rect',{width:302,height:46+23*(items.length+effects.length),rx:6,fill:'white',stroke:id===$('tech').value?'#c45309':'#547c79'}));
+   const portrait=typeof portraits==='undefined'?null:portraits[id];
+   if(portrait)g.append(element('image',{x:8,y:8,width:32,height:32,href:portrait}));
+   g.append(element('text',{x:48,y:28,'font-size':17,fill:changed?'#a42222':'#193732'},names[id]));
+   if(node.cost!==tierCosts.get(node.tier))g.append(element('text',{'class':'cost-override',x:290,y:15,'text-anchor':'end','font-size':13,fill:'#193732'},node.cost));
+   items.forEach((keys,i)=>{
+     const [key]=keys,inset=baseline.parents[key]?24:10,top=41+i*23;
+     const row=element('g',{'data-item':key});
+     row.append(element('rect',{x:inset,y:top,width:290-inset,height:21,rx:3,fill:pastel[category(key)]||'#ecf2ee'}),
+       element('text',{x:inset+5,y:top+15,'font-size':14,fill:keys.some(k=>hosts[k]!==originalHost[k])?'#a42222':'#193732'},unlockLabel(key)));
+     for(const k of keys)anchors.set(k,{id,left:inset,cy:top+11});
+     bindUnlock(row,keys,id,hosts);g.append(row);
+   });
+   effects.map(([,imp,type,value,suffix])=>'Yield: '+pretty(imp)+' '+(Number(value)>0?'+':'')+value+' '+pretty(type)+suffix).sort().forEach((label,i)=>{
+     const top=41+23*(items.length+i);
+     g.append(element('rect',{x:10,y:top,width:280,height:21,rx:3,fill:pastel.Yield}),element('text',{x:15,y:top+15,'font-size':13},label));
+   });
+   layer.append(g);bindCard(g,id);
+   for(const parent of node.requires){
+     const from=active[parent],dir=node.tier>=from.tier?1:-1;
+     const x=colX(from.tier)+(dir===1?302:0),end=colX(node.tier)+(dir===1?-2:304);
+     const a=y.get(from.row)+25,b=y.get(node.row)+25,t=x+dir*22,r=Math.min(8,Math.abs(b-a)/2),v=Math.sign(b-a);
+     const d=a===b?'M'+x+' '+a+' H'+end:['M',x,a,'H',t-dir*r,'Q',t,a,t,a+v*r,'V',b-v*r,'Q',t,b,t+dir*r,b,'H',end].join(' ');
+     edges.append(element('path',{d,fill:'none',stroke:'#779092','marker-end':'url(#arrow)'}));
+   }
+   return g;
+ });
+ function connect(key,to,target,dashed){
+   const start=anchors.get(key);if(!start||!to)return;
+   relations.append(element('line',{x1:colX(active[start.id].tier)+290,y1:y.get(active[start.id].row)+start.cy,
+     x2:colX(active[to].tier)+(target?.left??0),y2:y.get(active[to].row)+(target?.cy??25),
+     stroke:dashed?'#728887':'#a45c47','stroke-width':1.4,opacity:.7,'stroke-dasharray':dashed?'3 4':'none'}));
+ }
+ if(checked('unique'))for(const [child,parent] of Object.entries(baseline.parents)){
+   const target=anchors.get(parent);if(target&&anchors.get(child)?.id!==target.id)connect(child,target.id,target,true);
+ }
+ if(checked('obsolete'))for(const [key,to] of Object.entries(baseline.obsolete))connect(key,to,null,false);
+ updateLabels();
+}
+function depends(id,target,seen=new Set()){
+ if(id===target)return true;
+ if(seen.has(id))return false;
+ seen.add(id);return tree[id].requires.some(parent=>depends(parent,target,seen));
+}
+function moveTech(id,tier,row){
+ if(!validCost(tier)||tier>maxTier||!y.has(row)){tell('Choose a valid grid position.');return false}
+ const occupied=ids.find(k=>k!==id&&tree[k].tier===tier&&tree[k].row===row);
+ if(occupied){tell('Position occupied by '+names[occupied]+'.');return false}
+ Object.assign(tree[id],{tier,row,cost:tierCosts.get(tier)??tree[id].cost});save();return true;
+}
+const point=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+function bindCard(g,id){
+ let drag;
+ g.onpointerdown=e=>{
+   if(e.button!==0||drag)return;
+   if(picking){
+     const target=$('tech').value;
+     if(id===target||depends(id,target))return tell('That prerequisite would create a cycle.');
+     if(tree[target].requires.includes(id))return tell(names[id]+' is already a prerequisite.');
+     tree[target].requires.push(id);picking=false;save();return;
+   }
+   $('tech').value=id;
+   if(preview){draw();return}
+   for(const box of boxes)box.querySelector('rect').setAttribute('stroke',box===g?'#c45309':'#547c79');
+   updateLabels();drag=point(e);g.setPointerCapture(e.pointerId);
+ };
+ function target(e){
+   const pos=point(e),node=tree[id],desired=y.get(node.row)+pos.y-drag.y;
+   const row=[...y.keys()].reduce((a,b)=>Math.abs(y.get(a)-desired)<Math.abs(y.get(b)-desired)?a:b);
+   return [node.tier+Math.round((pos.x-drag.x)/350),row];
+ }
+ g.onpointermove=e=>{
+   if(!drag)return;
+   const [tier,row]=target(e);
+   if(tier>=0&&tier<=maxTier)g.setAttribute('transform','translate('+colX(tier)+' '+y.get(row)+')');
+ };
+ g.onpointerup=e=>{
+   if(!drag)return;
+   const [tier,row]=target(e);drag=null;
+   if((tier===tree[id].tier&&row===tree[id].row)||!moveTech(id,tier,row))draw();
+ };
+ g.onlostpointercapture=()=>{if(drag){drag=null;draw()}};
+}
+function bindUnlock(group,keys,id,hosts){
+ if(preview)return;
+ const name=baseline.items[keys[0]].name,label=$('dragLabel'),main=document.querySelector('main');
+ group.onpointerdown=e=>{
+   if(picking||e.button!==0)return;
+   e.stopPropagation();group.setPointerCapture(e.pointerId);tell('Drop '+name+' on its new technology.');
+   group.onpointermove=move=>{
+     label.hidden=false;label.textContent=name;label.style.left=(move.clientX+12)+'px';label.style.top=(move.clientY+12)+'px';
+     const area=main.getBoundingClientRect();
+     main.scrollBy(move.clientX>area.right-45?30:move.clientX<area.left+45?-30:0,move.clientY>area.bottom-35?20:move.clientY<area.top+35?-20:0);
+   };
+   group.onlostpointercapture=()=>{label.hidden=true;group.onpointermove=null};
+   group.onpointerup=up=>{
+     label.hidden=true;group.onpointermove=null;
+     const dest=document.elementFromPoint(up.clientX,up.clientY)?.closest('[data-tech]')?.dataset.tech;
+     if(!dest||dest===id)return;
+     for(const [child,parent] of Object.entries(baseline.parents)){
+       if(keys.includes(parent)&&originalHost[child]===originalHost[parent]&&hosts[child]===id)moved[child]=dest;
+     }
+     for(const key of keys)moved[key]=dest;
+     save();tell(name+' now unlocks at '+names[dest]+'.');
+   };
+ };
+}
+function zoom(){svg.style.width=svg.viewBox.baseVal.width*$('zoom').value/100+'px';svg.style.height='auto'}
+$('zoom').oninput=zoom;
+$('filters').onchange=()=>{syncFilters();draw()};
+$('compare').onchange=e=>{preview=e.target.checked;picking=false;draw()};
+$('tech').onchange=()=>{picking=false;draw()};
+$('techCost').onchange=e=>{
+ const id=$('tech').value,cost=e.target.valueAsNumber;
+ if(!validCost(cost)){tell('Enter a nonnegative whole research cost.');e.target.value=tree[id].cost;return}
+ tree[id].cost=cost;save();
+};
+$('add').onclick=()=>{
+ picking=!picking;draw();
+ tell(picking?'Click the technology that '+names[$('tech').value]+' should require.':'Prerequisite selection cancelled.');
+};
+document.addEventListener('keydown',e=>{if(picking&&e.key==='Escape')$('add').click()});
+$('reset').onclick=()=>{if(confirm('Reset all project edits?')){picking=false;tree=structuredClone(original);moved={};save()}};
+function download(name,data,type){
+ const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');
+ a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$('projectSave').onclick=()=>download('NovaMod.tech-tree.json',JSON.stringify(projectData(),null,2),'application/json');
+$('projectLoad').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ try{
+   if(!e.target.files.length)return;
+   const file=e.target.files[0],project=JSON.parse(await file.text());validateProject(project);
+   tree=project.tree;moved=project.unlocks;preview=picking=$('compare').checked=false;save();tell('Loaded '+file.name);
+ }catch(error){tell('Load failed: '+error.message)}finally{e.target.value=''}
+};
+const xmlDoc=()=>document.implementation.createDocument(null,'GameData');
+function section(doc,name){
+ let table=doc.documentElement.querySelector(name);
+ if(!table){table=doc.createElement(name);doc.documentElement.append(table)}
+ return table;
+}
+function appendXml(parent,tag,attributes={}){
+ const node=parent.ownerDocument.createElement(tag);parent.append(node);
+ for(const [key,value] of Object.entries(attributes))node.setAttribute(key,value);
+ return node;
+}
+function appendUpdate(table,id,values){
+ const update=appendXml(table,'Update');appendXml(update,'Where',{Type:id});appendXml(update,'Set',values);
+}
+function downloadXml(name,doc){download(name,new XMLSerializer().serializeToString(doc),'application/xml')}
+$('unlockXml').onclick=()=>{
+ const doc=xmlDoc();
+ for(const [key,host] of Object.entries(moved)){
+   const item=baseline.items[key];
+   if(host!==item.host)appendUpdate(section(doc,item.table),key,{[item.column]:host});
+ }
+ downloadXml('Z_TechUnlocks.xml',doc);
+};
+$('xml').onclick=()=>{
+ const single=baseline.documents.size===1;
+ const [source,name]=[...baseline.documents][0];
+ const doc=single?source.cloneNode(true):xmlDoc();
+ const techs=section(doc,'Technologies'),edges=section(doc,'Technology_PrereqTechs');
+ const rows=new Map([...techs.querySelectorAll('Row')].map(r=>[field(r,'Type'),r]));
+ if(single)for(const r of edges.querySelectorAll('Row')){
+   if(!tree[field(r,'TechType')].requires.includes(field(r,'PrereqTech')))r.remove();
+ }
+ for(const id of ids){
+   const node=tree[id],base=original[id];
+   const changed=Object.fromEntries(Object.entries(techFields).filter(([,key])=>node[key]!==base[key]).map(([col,key])=>[col,node[key]]));
+   if(single){
+     const row=rows.get(id);
+     for(const [col,value] of Object.entries(changed))(row.querySelector(col)||appendXml(row,col)).textContent=value;
+   }else if(Object.keys(changed).length)appendUpdate(techs,id,changed);
+   if(!single)for(const parent of base.requires.filter(k=>!node.requires.includes(k)))appendXml(edges,'Delete',{TechType:id,PrereqTech:parent});
+   for(const parent of node.requires.filter(k=>!base.requires.includes(k))){
+     const row=appendXml(edges,'Row');appendXml(row,'TechType').textContent=id;appendXml(row,'PrereqTech').textContent=parent;
+   }
+ }
+ downloadXml(single?name:'Z_TechRules.xml',doc);
+};
+$('save').onclick=()=>{
+ const copy=svg.cloneNode(true);copy.removeAttribute('style');
+ download('NovaMod edited tech tree.svg',new XMLSerializer().serializeToString(copy),'image/svg+xml');
+};
+document.querySelectorAll('button,input,select').forEach(el=>el.disabled=el.id!=='xmlFolder');
+</script>
