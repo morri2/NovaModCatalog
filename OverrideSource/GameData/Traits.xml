@@ -1120,6 +1120,7 @@
         <Column name="ResourceClassRequired" type="text" reference="ResourceClasses(Type)" />
     </Table>
 	<Trait_BuildImprovementBuildTimeOverride>
+		<Delete />
 		<Row>
             <TraitType>TRAIT_STRATEGIC_RICHES</TraitType>
             <BuildType>BUILD_MINE</BuildType>

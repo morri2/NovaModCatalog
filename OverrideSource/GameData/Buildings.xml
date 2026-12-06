@@ -647,6 +647,7 @@
     </Table>
 
 	<Building_SameLandMassYieldChanges>
+		<Delete />
 		<Row>
 			<BuildingType>BUILDING_TOWER_OF_BELEM</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
@@ -666,6 +667,7 @@
     </Table>
 
 	<Building_DifferentLandMassYieldChanges>
+		<Delete />
         <Row>
             <BuildingType>BUILDING_TOWER_OF_BELEM</BuildingType>
             <YieldType>YIELD_GOLDEN_AGE_POINTS</YieldType>
@@ -682,6 +684,7 @@
 	</Table>
 
 	<Building_UnitCombatProductionCostModifiers>
+		<Delete />
 		<Row>
 			<BuildingType>BUILDING_ARSENAL_OF_VENICE</BuildingType>
 			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType>
@@ -713,6 +716,7 @@
 	</Table>
 
 	<Building_UnitCombatExtraProduction>
+		<Delete />
 		<Row>
 			<BuildingType>BUILDING_ARSENAL_OF_VENICE</BuildingType>
 			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType>
@@ -885,6 +889,7 @@
 	</Table>
 	
 	<Global_Dummy_Buildings>
+		<Delete />
 		
 		<Row> 
 			<BuildingType>BUILDING_MONGOL_TRAIT</BuildingType>
@@ -1075,6 +1080,7 @@
 		<Column name="Yield" type="integer"/>
 	</Table>
 	<Building_ImprovementYieldChangesGlobal>
+		<Delete />
 	
 	<Row>
 		<BuildingType>BUILDING_BOLIVIA_TRAIT_FOOD</BuildingType>
@@ -1106,6 +1112,7 @@
 		<Column name="Yield" type="integer"/>
 	</Table>
 	<Building_ResourceYieldChangesGlobal>
+		<Delete />
 	
 	<Row>
 		<BuildingType>BUILDING_UKRAINE_TRAIT</BuildingType>

@@ -8,6 +8,7 @@
 		<Column name="PolicyType" type="text" reference="Policies(Type)"/>
 	</Table>
 	<Civilization_Dummy_Policies>
+		<Delete />
 		<Row>
 			<Type>CIVILIZATION_VIETNAM</Type>
 			<PolicyType>POLICY_DUMMY_VIETNAM</PolicyType>
@@ -16917,6 +16918,7 @@
 	</Table> 
 
 	<Civilization_FreePolicies>
+		<Delete />
 		
 	</Civilization_FreePolicies>
 	

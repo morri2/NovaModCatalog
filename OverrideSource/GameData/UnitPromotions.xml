@@ -10,6 +10,7 @@
 		<Column name="OnlyOnce" type="boolean" default="false"/>
   	</Table>
 	<UnitPromotions_YieldsFromFollowerConversion>
+		<Delete />
 		<Row>
 			<PromotionType>PROMOTION_CONVERSION_PAYOUT</PromotionType>
 			<Yield>YIELD_FAITH</Yield>

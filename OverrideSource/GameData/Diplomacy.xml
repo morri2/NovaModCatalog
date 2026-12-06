@@ -45,6 +45,7 @@
 	
 	
 	<Minor_Civ_Personalities>
+		<Delete />
 		<Row>
 			<Type>MINOR_CIV_PERSONALITY_FRIENDLY</Type>
 			<Description>TXT_KEY_CITY_STATE_PERSONALITY_FRIENDLY</Description>
@@ -139,6 +140,7 @@
 	</Table>
 	
 	<Minor_Civ_Personality_QuestWeights>
+		<Delete />
 		<!-- Friendly -->
 		<Row>
 			<PersonalityType>MINOR_CIV_PERSONALITY_FRIENDLY</PersonalityType>
@@ -235,6 +237,7 @@
 		<Column name="Flavor" type="integer" default="0"/>
 	</Table>
 	<Minor_Civ_Personality_Flavors>
+		<Delete />
 		<Row>
 			<PersonalityType>MINOR_CIV_PERSONALITY_FRIENDLY</PersonalityType>
 			<FlavorType>FLAVOR_CITY_DEFENSE</FlavorType>
@@ -4618,6 +4621,7 @@
 		<Column name="Description" type="text" />
 	</Table> 
 	<MPProposals>
+		<Delete />
 		<Row> 
 			<ID>0</ID> 
 			<Type>MP_PROPOSAL_IRR</Type> 

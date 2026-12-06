@@ -9,6 +9,7 @@
 		<Column name="IdeologyRequired" type="boolean" default="false"/>
 	</Table>
 	<Tourism_InfluenceCombatMod>
+		<Delete />
 		<Row>
 			<ID>0</ID>
 			<MinInfluencePercent>10</MinInfluencePercent>

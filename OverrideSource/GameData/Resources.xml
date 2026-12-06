@@ -653,6 +653,7 @@
 		<Column name="CostModifier" type="integer" default="0"/>
 	</Table>
 	<Resource_UnitCombatProductionCostModifiersLocal>
+		<Delete />
 	
 	<Row>
 		<ResourceType>RESOURCE_RUBBER</ResourceType>
