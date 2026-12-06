@@ -6306,14 +6306,6 @@
 			<UnitAIType>UNITAI_PIRATE_SEA</UnitAIType> 
 		</Row>
 		<Row> 
-			<UnitType>UNIT_INQUISITOR</UnitType> 
-			<UnitAIType>UNITAI_INQUISITOR</UnitAIType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_GREAT_ADMIRAL</UnitType> 
-			<UnitAIType>UNITAI_ADMIRAL</UnitAIType> 
-		</Row>
-		<Row> 
 			<UnitType>UNIT_ETHIOPIAN_MEHAL_SEFARI</UnitType> 
 			<UnitAIType>UNITAI_ATTACK</UnitAIType> 
 		</Row>
@@ -7821,10 +7813,6 @@
 		<Row> 
 			<UnitType>UNIT_WWI_BOMBER</UnitType> 
 			<UnitClassType>UNITCLASS_BOMBER</UnitClassType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WWI_TANK</UnitType> 
-			<UnitClassType>UNITCLASS_TANK</UnitClassType> 
 		</Row>
 		<Row> 
 			<UnitType>UNIT_MACHINE_GUN</UnitType> 
@@ -9833,11 +9821,6 @@
 		<Row> 
 			<UnitType>UNIT_CARGO_SHIP</UnitType> 
 			<FlavorType>FLAVOR_GOLD</FlavorType> 
-			<Flavor>20</Flavor> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_VENEZ_CARGO_SHIP</UnitType> 
-			<FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType> 
 			<Flavor>20</Flavor> 
 		</Row>
 		<Row> 
@@ -12199,10 +12182,6 @@
 			<PromotionType>PROMOTION_CITY_PENALTY</PromotionType> 
 		</Row>
 		<Row> 
-			<UnitType>UNIT_PIKEMAN</UnitType> 
-			<PromotionType>PROMOTION_ANTI_MOUNTED_I</PromotionType> 
-		</Row>
-		<Row> 
 			<UnitType>UNIT_PESTININKAS</UnitType> 
 			<PromotionType>PROMOTION_ANTI_MOUNTED_I</PromotionType> 
 		</Row>
@@ -12481,10 +12460,6 @@
 		<Row> 
 			<UnitType>UNIT_NUBIAN_BOW</UnitType> 
 			<PromotionType>PROMOTION_NO_FORTIFY_VS_RANGED</PromotionType> 
-		</Row>
-		<Row>
-			<UnitType>UNIT_COLORADO</UnitType>
-			<PromotionType>PROMOTION_ANTI_TANK_WEAK</PromotionType>
 		</Row>
 		<!-- Finland Sissi -->
 		<Row>

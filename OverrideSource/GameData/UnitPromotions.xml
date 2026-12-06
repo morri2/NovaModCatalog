@@ -5136,14 +5136,6 @@
 		</Row>
 		<Row> 
 			<PromotionType>PROMOTION_FAST_GENERAL</PromotionType> 
-			<UnitType>UNIT_GREAT_GENERAL</UnitType> 
-		</Row>
-		<Row> 
-			<PromotionType>PROMOTION_FAST_GENERAL</PromotionType> 
-			<UnitType>UNIT_GREAT_ADMIRAL</UnitType> 
-		</Row>
-		<Row> 
-			<PromotionType>PROMOTION_FAST_GENERAL</PromotionType> 
 			<UnitType>UNIT_WORKER</UnitType> 
 		</Row>
 		<Row> 
@@ -7202,10 +7194,6 @@
 			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType> 
 		</Row>
 		<Row> 
-			<PromotionType>PROMOTION_STATUE_ZEUS</PromotionType> 
-			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
-		</Row>
-		<Row> 
 			<PromotionType>PROMOTION_ALTITUDE_TRAINING</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
 		</Row>
@@ -7279,14 +7267,6 @@
 		</Row>
 		<Row> 
 			<PromotionType>PROMOTION_ADJACENT_BONUS</PromotionType> 
-			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
-		</Row>
-		<Row> 
-			<PromotionType>PROMOTION_HIMEJI_CASTLE</PromotionType> 
-			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
-		</Row>
-		<Row> 
-			<PromotionType>PROMOTION_NATIONALISM</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
 		</Row>
 		<Row> 
@@ -7520,24 +7500,12 @@
 			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
 		</Row>
 		<Row> 
-			<PromotionType>PROMOTION_STATUE_ZEUS</PromotionType> 
-			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
-		</Row>
-		<Row> 
 			<PromotionType>PROMOTION_ADJACENT_BONUS</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
-		</Row>
-		<Row> 
-			<PromotionType>PROMOTION_ADJACENT_BONUS</PromotionType> 
-			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
 		</Row>
 		<Row> 
 			<PromotionType>PROMOTION_ADJACENT_BONUS</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
-		</Row>
-		<Row> 
-			<PromotionType>PROMOTION_ADJACENT_BONUS</PromotionType> 
-			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
 		</Row>
 		<Row> 
 			<PromotionType>PROMOTION_NAVIGATION_SCHOOL</PromotionType> 

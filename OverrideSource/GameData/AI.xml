@@ -2598,11 +2598,6 @@
 			<Yield>50</Yield> 
 		</Row>
 		<Row> 
-			<AIGrandStrategyType>AIGRANDSTRATEGY_CULTURE</AIGrandStrategyType> 
-			<YieldType>YIELD_SCIENCE</YieldType> 
-			<Yield>50</Yield> 
-		</Row>
-		<Row> 
 			<AIGrandStrategyType>AIGRANDSTRATEGY_SPACESHIP</AIGrandStrategyType> 
 			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>50</Yield> 

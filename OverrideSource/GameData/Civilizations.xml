@@ -2554,10 +2554,6 @@
 		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_GREECE</CivilizationType> 
-			<CityName>TXT_KEY_CITY_NAME_SICYON</CityName> 
-		</Row>
-		<Row> 
-			<CivilizationType>CIVILIZATION_GREECE</CivilizationType> 
 			<CityName>TXT_KEY_CITY_NAME_SMYRNA</CityName> 
 		</Row>
 		<Row> 
@@ -2771,10 +2767,6 @@
 		<Row> 
 			<CivilizationType>CIVILIZATION_IROQUOIS</CivilizationType> 
 			<CityName>TXT_KEY_IROQ_CITY_NAME_LAKE_SIMCOE</CityName> 
-		</Row>
-		<Row> 
-			<CivilizationType>CIVILIZATION_IROQUOIS</CivilizationType> 
-			<CityName>TXT_KEY_IROQ_CITY_NAME_GRAND_RIVER</CityName> 
 		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_IROQUOIS</CivilizationType> 
@@ -3147,10 +3139,6 @@
 		<Row> 
 			<CivilizationType>CIVILIZATION_OTTOMAN</CivilizationType> 
 			<CityName>TXT_KEY_CITY_NAME_BITLIS</CityName> 
-		</Row>
-		<Row> 
-			<CivilizationType>CIVILIZATION_OTTOMAN</CivilizationType> 
-			<CityName>TXT_KEY_CITY_NAME_MARMARIS</CityName> 
 		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_PERSIA</CivilizationType> 
@@ -4190,10 +4178,6 @@
 		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_MINOR</CivilizationType> 
-			<CityName>TXT_KEY_CITY_NAME_HARAPPAN</CityName> 
-		</Row>
-		<Row> 
-			<CivilizationType>CIVILIZATION_MINOR</CivilizationType> 
 			<CityName>TXT_KEY_CITY_NAME_NUBIAN</CityName> 
 		</Row>
 		<Row> 
@@ -4447,10 +4431,6 @@
 		<Row> 
 			<CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType> 
 			<CityName>TXT_KEY_CITY_NAME_PARTHIAN</CityName> 
-		</Row>
-		<Row> 
-			<CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType> 
-			<CityName>TXT_KEY_CITY_NAME_HARAPPAN</CityName> 
 		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType> 
@@ -6879,10 +6859,6 @@
 		<Row> 
 			<CivilizationType>CIVILIZATION_INDONESIA</CivilizationType> 
 			<CityName>TXT_KEY_CITY_NAME_PADANG</CityName> 
-		</Row>
-		<Row> 
-			<CivilizationType>CIVILIZATION_INDONESIA</CivilizationType> 
-			<CityName>TXT_KEY_CITY_NAME_SAMARINDA</CityName> 
 		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_INDONESIA</CivilizationType> 
@@ -12690,10 +12666,6 @@
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_WALES</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_US_WALES_21</CityName>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_WALES</CivilizationType>
 			<CityName>TXT_KEY_CITY_NAME_US_WALES_22</CityName>
 		</Row>
 		<Row>
@@ -12915,10 +12887,6 @@
 		<Row>
 			<CivilizationType>CIVILIZATION_IRELAND</CivilizationType>
 			<CityName>TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_20</CityName>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_IRELAND</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_21</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_IRELAND</CivilizationType>
@@ -14493,10 +14461,6 @@
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_UAE</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_UAE_21</CityName>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_UAE</CivilizationType>
 			<CityName>TXT_KEY_CITY_NAME_UAE_22</CityName>
 		</Row>
 		<Row>
@@ -14597,10 +14561,6 @@
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_MOORS</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_CIVILIZATION_MOORS_21</CityName>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_MOORS</CivilizationType>
 			<CityName>TXT_KEY_CITY_NAME_CIVILIZATION_MOORS_22</CityName>
 		</Row>
 		<Row>
@@ -14694,10 +14654,6 @@
 		<Row>
 			<CivilizationType>CIVILIZATION_NABATEA</CivilizationType>
 			<CityName>TXT_KEY_CITY_NAME_CIVILIZATION_NABATEA_20</CityName>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_NABATEA</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_CIVILIZATION_NABATEA_21</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_NABATEA</CivilizationType>
@@ -23340,10 +23296,6 @@
 		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_NUBIA</CivilizationType> 
-			<RegionType>REGION_WETLANDS</RegionType> 
-		</Row>
-		<Row> 
-			<CivilizationType>CIVILIZATION_ARABIA</CivilizationType> 
 			<RegionType>REGION_WETLANDS</RegionType> 
 		</Row>
 		<Row> 

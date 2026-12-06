@@ -984,11 +984,6 @@
 		</Row>
 		<Row> 
 			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_GREETING_DENOUNCED_FRIEND_OF_AI</ResponseType> 
-			<Response>TXT_KEY_GENERIC_GREETING_DENOUNCED_FRIEND_OF_AI%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
 			<ResponseType>RESPONSE_GREETING_DENOUNCED_ENEMY_OF_AI</ResponseType> 
 			<Response>TXT_KEY_GENERIC_GREETING_DENOUNCED_ENEMY_OF_AI%</Response> 
 		</Row>
@@ -3078,21 +3073,6 @@
 			<Response>TXT_KEY_LEADER_SHAKA_GREETING_HOSTILE_HELLO%</Response> 
 		</Row>
 		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_SAME_POLICIES_FREEDOM</ResponseType> 
-			<Response>TXT_KEY_GENERIC_SAME_POLICIES_FREEDOM%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_SAME_POLICIES_ORDER</ResponseType> 
-			<Response>TXT_KEY_GENERIC_SAME_POLICIES_ORDER%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_SAME_POLICIES_AUTOCRACY</ResponseType> 
-			<Response>TXT_KEY_GENERIC_SAME_POLICIES_AUTOCRACY%</Response> 
-		</Row>
-		<Row> 
 			<LeaderType>LEADER_AHMAD_ALMANSUR</LeaderType> 
 			<ResponseType>RESPONSE_HOSTILE_AGGRESSIVE_MILITARY_WARNING</ResponseType> 
 			<Response>TXT_KEY_AHMAD_ALMANSUR_HOSTILE_AGGRESSIVE_MILITARY_WARNING%</Response> 
@@ -3138,11 +3118,6 @@
 			<Response>TXT_KEY_SHAKA_HOSTILE_AGGRESSIVE_MILITARY_WARNING%</Response> 
 		</Row>
 		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_BULLIED_PROTECTED_CITY_STATE</ResponseType> 
-			<Response>TXT_KEY_BULLIED_PROTECTED_CITY_STATE%</Response> 
-		</Row>
-		<Row> 
 			<LeaderType>LEADER_AHMAD_ALMANSUR</LeaderType> 
 			<ResponseType>RESPONSE_EXPANSION_SERIOUS_WARNING</ResponseType> 
 			<Response>TXT_KEY_AHMAD_ALMANSUR_EXPANSION_SERIOUS_WARNING%</Response> 
@@ -3186,16 +3161,6 @@
 			<LeaderType>LEADER_SHAKA</LeaderType> 
 			<ResponseType>RESPONSE_EXPANSION_SERIOUS_WARNING</ResponseType> 
 			<Response>TXT_KEY_SHAKA_EXPANSION_SERIOUS_WARNING%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_HOSTILE_WE_BULLIED_YOUR_MINOR</ResponseType> 
-			<Response>TXT_KEY_HOSTILE_WE_BULLIED_YOUR_MINOR%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_WE_BULLIED_YOUR_MINOR</ResponseType> 
-			<Response>TXT_KEY_WE_BULLIED_YOUR_MINOR%</Response> 
 		</Row>
 		<Row> 
 			<LeaderType>LEADER_AHMAD_ALMANSUR</LeaderType> 
@@ -3288,16 +3253,6 @@
 			<Response>TXT_KEY_LEADER_SHAKA_LUXURY_TRADE%</Response> 
 		</Row>
 		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_EMBASSY_EXCHANGE</ResponseType> 
-			<Response>TXT_KEY_GENERIC_EMBASSY_EXCHANGE%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_EMBASSY_OFFER</ResponseType> 
-			<Response>TXT_KEY_GENERIC_EMBASSY_OFFER%</Response> 
-		</Row>
-		<Row> 
 			<LeaderType>LEADER_AHMAD_ALMANSUR</LeaderType> 
 			<ResponseType>RESPONSE_OPEN_BORDERS_EXCHANGE</ResponseType> 
 			<Response>TXT_KEY_LEADER_AHMAD_ALMANSUR_OPEN_BORDERS_EXCHANGE%</Response> 
@@ -3341,166 +3296,6 @@
 			<LeaderType>LEADER_SHAKA</LeaderType> 
 			<ResponseType>RESPONSE_OPEN_BORDERS_EXCHANGE</ResponseType> 
 			<Response>TXT_KEY_LEADER_SHAKA_OPEN_BORDERS_EXCHANGE%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_RENEW_DEAL</ResponseType> 
-			<Response>TXT_KEY_GENERIC_RENEW_DEAL%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_WANT_MORE_RENEW_DEAL</ResponseType> 
-			<Response>TXT_KEY_GENERIC_WANT_MORE_RENEW_DEAL%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_HOSTILE_WE_BULLIED_MINOR_BAD</ResponseType> 
-			<Response>TXT_KEY_GENERIC_HOSTILE_WE_BULLIED_MINOR_BAD%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_HOSTILE_WE_BULLIED_MINOR_GOOD</ResponseType> 
-			<Response>TXT_KEY_GENERIC_HOSTILE_WE_BULLIED_MINOR_GOOD%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_WE_BULLIED_MINOR_BAD</ResponseType> 
-			<Response>TXT_KEY_GENERIC_WE_BULLIED_MINOR_BAD%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_WE_BULLIED_MINOR_GOOD</ResponseType> 
-			<Response>TXT_KEY_GENERIC_HUMAN_RESPONSE_PLEASED%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_HUMAN_BULLIED_MINOR_BAD</ResponseType> 
-			<Response>TXT_KEY_GENERIC_HUMAN_RESPONSE_BAD%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_HUMAN_BULLIED_MINOR_GOOD</ResponseType> 
-			<Response>TXT_KEY_GENERIC_HUMAN_BULLIED_MINOR_GOOD%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_GREETING_WILL_ACCEPT_SURRENDER</ResponseType> 
-			<Response>TXT_KEY_GENERIC_GREETING_WILL_ACCEPT_SURRENDER%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_CAUGHT_YOUR_SPY</ResponseType> 
-			<Response>TXT_KEY_GENERIC_CAUGHT_YOUR_SPY%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_KILLED_YOUR_SPY</ResponseType> 
-			<Response>TXT_KEY_GENERIC_KILLED_YOUR_SPY%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_KILLED_MY_SPY</ResponseType> 
-			<Response>TXT_KEY_GENERIC_KILLED_MY_SPY%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_CONFRONT_YOU_KILLED_MY_SPY</ResponseType> 
-			<Response>TXT_KEY_GENERIC_CONFRONT_YOU_KILLED_MY_SPY%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_SUSPECT_YOU_OF_SPYING</ResponseType> 
-			<Response>TXT_KEY_GENERIC_KILLED_MY_SPY%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_HUMAN_CAUGHT_YOUR_SPY_GOOD</ResponseType> 
-			<Response>TXT_KEY_GENERIC_HUMAN_CAUGHT_YOUR_SPY_GOOD%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_HUMAN_CAUGHT_YOUR_SPY_BAD</ResponseType> 
-			<Response>TXT_KEY_GENERIC_HUMAN_CAUGHT_YOUR_SPY_BAD%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_STOP_SPYING_YES</ResponseType> 
-			<Response>TXT_KEY_GENERIC_RESPONSE_STOP_SPYING_YES%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_STOP_SPYING_NO</ResponseType> 
-			<Response>TXT_KEY_GENERIC_RESPONSE_STOP_SPYING_NO%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_WARNED_ABOUT_INTRIGUE</ResponseType> 
-			<Response>TXT_KEY_GENERIC_RESPONSE_WARNED_ABOUT_INTRIGUE%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_SHARE_INTRIGUE_DECEPTION</ResponseType> 
-			<Response>TXT_KEY_GENERIC_RESPONSE_SHARE_INTRIGUE_DECEPTION%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_SHARE_INTRIGUE_ARMY_SNEAK_ATTACK_KNOWN_CITY</ResponseType> 
-			<Response>TXT_KEY_GENERIC_RESPONSE_SHARE_INTRIGUE_ARMY_SNEAK_ATTACK_KNOWN_CITY%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_SHARE_INTRIGUE_ARMY_SNEAK_ATTACK_UNKNOWN_CITY</ResponseType> 
-			<Response>TXT_KEY_GENERIC_RESPONSE_SHARE_INTRIGUE_ARMY_SNEAK_ATTACK_UNKNOWN_CITY%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_SHARE_INTRIGUE_AMPHIBIOUS_SNEAK_ATTACK_KNOWN_CITY</ResponseType> 
-			<Response>TXT_KEY_GENERIC_RESPONSE_SHARE_INTRIGUE_AMPHIBIOUS_SNEAK_ATTACK_KNOWN_CITY%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_SHARE_INTRIGUE_AMPHIBIOUS_SNEAK_ATTACK_UNKNOWN_CITY</ResponseType> 
-			<Response>TXT_KEY_GENERIC_RESPONSE_SHARE_INTRIGUE_AMPHIBIOUS_SNEAK_ATTACK_UNKNOWN_CITY%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_HUMAN_KILLED_MY_SPY_UNFORGIVEN</ResponseType> 
-			<Response>TXT_KEY_GENERIC_RESPONSE_HUMAN_KILLED_MY_SPY_UNFORGIVEN%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_HUMAN_KILLED_MY_SPY_FORGIVEN</ResponseType> 
-			<Response>TXT_KEY_GENERIC_RESPONSE_HUMAN_KILLED_MY_SPY_FORGIVEN%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_STOP_CONVERSIONS</ResponseType> 
-			<Response>TXT_KEY_GENERIC_STOP_CONVERSIONS%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_HUMAN_STOP_CONVERSIONS_GOOD</ResponseType> 
-			<Response>TXT_KEY_GENERIC_HUMAN_STOP_CONVERSIONS_GOOD%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_HUMAN_STOP_CONVERSIONS_BAD</ResponseType> 
-			<Response>TXT_KEY_GENERIC_HUMAN_STOP_CONVERSIONS_BAD%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_TRADE_CANT_MATCH_OFFER</ResponseType> 
-			<Response>TXT_KEY_GENERIC_TRADE_CANT_MATCH_OFFER%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_HUMAN_STOP_CONVERSIONS_AGREE</ResponseType> 
-			<Response>TXT_KEY_GENERIC_RESPONSE_HUMAN_STOP_CONVERSIONS_AGREE%</Response> 
-		</Row>
-		<Row> 
-			<LeaderType>GENERIC</LeaderType> 
-			<ResponseType>RESPONSE_HUMAN_STOP_CONVERSIONS_DISAGREE</ResponseType> 
-			<Response>TXT_KEY_GENERIC_RESPONSE_HUMAN_STOP_CONVERSIONS_DISAGREE%</Response> 
 		</Row>
 		<Row> 
 			<LeaderType>GENERIC</LeaderType> 

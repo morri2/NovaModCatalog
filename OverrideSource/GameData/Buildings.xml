@@ -7533,15 +7533,6 @@
 			<AIPriority>4</AIPriority> 
 		</Row>
 		<Row> 
-			<BuildingType>BUILDING_MYSORE_PALACE</BuildingType> 
-			<Description>TXT_KEY_THEMING_BONUS_HERMITAGE</Description> 
-			<Bonus>3</Bonus> 
-			<UniqueEras>1</UniqueEras> 
-			<MustBeArt>1</MustBeArt> 
-			<RequiresUniquePlayers>0</RequiresUniquePlayers> 
-			<AIPriority>4</AIPriority> 
-		</Row>
-		<Row> 
 			<BuildingType>BUILDING_OXFORD_UNIVERSITY</BuildingType> 
 			<Description>TXT_KEY_THEMING_BONUS_OXFORD_UNIVERSITY</Description> 
 			<Bonus>2</Bonus> 
