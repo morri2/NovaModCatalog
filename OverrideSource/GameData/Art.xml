@@ -6,9 +6,9 @@
  
 
 	<Table name="AnimationPaths">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" />
-		<Column name="MissionPath" type="boolean"  default="false"/>
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text" unique="true" />
+		<Column name="MissionPath" type="boolean" default="false" />
 	</Table> 
 	<AnimationPaths>
 		<Delete />
@@ -20122,8 +20122,8 @@
 	</ArtDefine_UnitMemberInfos> 
 
 	<Table name="ArtStyleTypes">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" notnull="true" />
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text" unique="true" notnull="true" />
 	</Table> 
 	<ArtStyleTypes>
 		<Delete />
@@ -20159,12 +20159,12 @@
 	</ArtStyleTypes> 
 
 	<Table name="Colors">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" notnull="true" />
-		<Column name="Red" type="float"  default="1.0"/>
-		<Column name="Green" type="float"  default="1.0"/>
-		<Column name="Blue" type="float"  default="1.0"/>
-		<Column name="Alpha" type="float"  default="1.0"/>
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text" unique="true" notnull="true" />
+		<Column name="Red" type="float" default="1.0" />
+		<Column name="Green" type="float" default="1.0" />
+		<Column name="Blue" type="float" default="1.0" />
+		<Column name="Alpha" type="float" default="1.0" />
 	</Table> 
 	<Colors>
 		<Delete />
@@ -23131,8 +23131,8 @@
 	</Colors> 
 
 	<Table name="EntityEvent_AnimationPaths">
-		<Column name="EntityEventType" type="text"  />
-		<Column name="AnimationPathType" type="text"  />
+		<Column name="EntityEventType" type="text" />
+		<Column name="AnimationPathType" type="text" />
 	</Table> 
 	<EntityEvent_AnimationPaths>
 		<Delete />
@@ -23248,9 +23248,9 @@
 	</EntityEvent_AnimationPaths> 
 
 	<Table name="EntityEvents">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" />
-		<Column name="UpdateFormation" type="boolean"  default="false"/>
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text" unique="true" />
+		<Column name="UpdateFormation" type="boolean" default="false" />
 	</Table> 
 	<EntityEvents>
 		<Delete />
@@ -23425,9 +23425,9 @@
 	</EntityEvents> 
 
 	<Table name="IconFontMapping">
-		<Column name="IconName" type="text"  primarykey="true" />
-		<Column name="IconMapping" type="integer"  />
-		<Column name="IconFontTexture" type="text"  default="ICON_FONT_TEXTURE_DEFAULT"/>
+		<Column name="IconName" type="text" primarykey="true" />
+		<Column name="IconMapping" type="integer" />
+		<Column name="IconFontTexture" type="text" default="ICON_FONT_TEXTURE_DEFAULT" />
 	</Table> 
 	<IconFontMapping>
 		<Delete />
@@ -27824,8 +27824,8 @@
 	</IconFontMapping> 
 
 	<Table name="IconFontTextures">
-		<Column name="IconFontTexture" type="text"  primarykey="true" />
-		<Column name="IconFontTextureFile" type="text"  />
+		<Column name="IconFontTexture" type="text" primarykey="true" />
+		<Column name="IconFontTextureFile" type="text" />
 	</Table> 
 	<IconFontTextures>
 		<Delete />
@@ -28126,15 +28126,155 @@
 	</IconFontTextures> 
 
 	<Table name="IconTextureAtlases">
-		<Column name="Atlas" type="text"  notnull="true" />
-		<Column name="IconSize" type="integer"  notnull="true" />
-		<Column name="Filename" type="text"  notnull="true" />
-		<Column name="IconsPerRow" type="text"  notnull="true" />
-		<Column name="IconsPerColumn" type="text"  notnull="true" />
+		<Column name="Atlas" type="text" notnull="true" />
+		<Column name="IconSize" type="integer" notnull="true" />
+		<Column name="Filename" type="text" notnull="true" />
+		<Column name="IconsPerRow" type="text" notnull="true" />
+		<Column name="IconsPerColumn" type="text" notnull="true" />
 	</Table> 
 	<IconTextureAtlases>
 		<Delete />
 
+		<Row>
+			<Atlas>ATLAS_NOVA_PROMOTIONS_WHITE</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>ATLAS_NOVA_PROMOTIONS_WHITE_256.dds</Filename>
+			<IconsPerRow>8</IconsPerRow>
+			<IconsPerColumn>16</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ATLAS_NOVA_PROMOTIONS_WHITE</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>ATLAS_NOVA_PROMOTIONS_WHITE_64.dds</Filename>
+			<IconsPerRow>8</IconsPerRow>
+			<IconsPerColumn>16</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ATLAS_NOVA_PROMOTIONS_WHITE</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>ATLAS_NOVA_PROMOTIONS_WHITE_45.dds</Filename>
+			<IconsPerRow>8</IconsPerRow>
+			<IconsPerColumn>16</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ATLAS_NOVA_PROMOTIONS_WHITE</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>ATLAS_NOVA_PROMOTIONS_WHITE_32.dds</Filename>
+			<IconsPerRow>8</IconsPerRow>
+			<IconsPerColumn>16</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ATLAS_NOVA_PROMOTIONS_BLUE</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>ATLAS_NOVA_PROMOTIONS_BLUE_256.dds</Filename>
+			<IconsPerRow>8</IconsPerRow>
+			<IconsPerColumn>16</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ATLAS_NOVA_PROMOTIONS_BLUE</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>ATLAS_NOVA_PROMOTIONS_BLUE_64.dds</Filename>
+			<IconsPerRow>8</IconsPerRow>
+			<IconsPerColumn>16</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ATLAS_NOVA_PROMOTIONS_BLUE</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>ATLAS_NOVA_PROMOTIONS_BLUE_45.dds</Filename>
+			<IconsPerRow>8</IconsPerRow>
+			<IconsPerColumn>16</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ATLAS_NOVA_PROMOTIONS_BLUE</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>ATLAS_NOVA_PROMOTIONS_BLUE_32.dds</Filename>
+			<IconsPerRow>8</IconsPerRow>
+			<IconsPerColumn>16</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ATLAS_NOVA_PROMOTIONS_RED</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>ATLAS_NOVA_PROMOTIONS_RED_256.dds</Filename>
+			<IconsPerRow>8</IconsPerRow>
+			<IconsPerColumn>16</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ATLAS_NOVA_PROMOTIONS_RED</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>ATLAS_NOVA_PROMOTIONS_RED_64.dds</Filename>
+			<IconsPerRow>8</IconsPerRow>
+			<IconsPerColumn>16</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ATLAS_NOVA_PROMOTIONS_RED</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>ATLAS_NOVA_PROMOTIONS_RED_45.dds</Filename>
+			<IconsPerRow>8</IconsPerRow>
+			<IconsPerColumn>16</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ATLAS_NOVA_PROMOTIONS_RED</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>ATLAS_NOVA_PROMOTIONS_RED_32.dds</Filename>
+			<IconsPerRow>8</IconsPerRow>
+			<IconsPerColumn>16</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ATLAS_NOVA_PROMOTIONS_PURPLE</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>ATLAS_NOVA_PROMOTIONS_PURPLE_256.dds</Filename>
+			<IconsPerRow>8</IconsPerRow>
+			<IconsPerColumn>16</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ATLAS_NOVA_PROMOTIONS_PURPLE</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>ATLAS_NOVA_PROMOTIONS_PURPLE_64.dds</Filename>
+			<IconsPerRow>8</IconsPerRow>
+			<IconsPerColumn>16</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ATLAS_NOVA_PROMOTIONS_PURPLE</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>ATLAS_NOVA_PROMOTIONS_PURPLE_45.dds</Filename>
+			<IconsPerRow>8</IconsPerRow>
+			<IconsPerColumn>16</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ATLAS_NOVA_PROMOTIONS_PURPLE</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>ATLAS_NOVA_PROMOTIONS_PURPLE_32.dds</Filename>
+			<IconsPerRow>8</IconsPerRow>
+			<IconsPerColumn>16</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ATLAS_NOVA_PROMOTIONS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>ATLAS_NOVA_PROMOTIONS_256.dds</Filename>
+			<IconsPerRow>8</IconsPerRow>
+			<IconsPerColumn>16</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ATLAS_NOVA_PROMOTIONS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>ATLAS_NOVA_PROMOTIONS_64.dds</Filename>
+			<IconsPerRow>8</IconsPerRow>
+			<IconsPerColumn>16</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ATLAS_NOVA_PROMOTIONS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>ATLAS_NOVA_PROMOTIONS_45.dds</Filename>
+			<IconsPerRow>8</IconsPerRow>
+			<IconsPerColumn>16</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ATLAS_NOVA_PROMOTIONS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>ATLAS_NOVA_PROMOTIONS_32.dds</Filename>
+			<IconsPerRow>8</IconsPerRow>
+			<IconsPerColumn>16</IconsPerColumn>
+		</Row>
 		<Row> 
 			<Atlas>LEKMOD_BUILDING_ATLAS</Atlas> 
 			<IconSize>45</IconSize> 
@@ -44134,11 +44274,11 @@
 	</IconTextureAtlases> 
 
 	<Table name="PlayerColors">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" notnull="true" />
-		<Column name="PrimaryColor" type="text"  notnull="true" />
-		<Column name="SecondaryColor" type="text"  notnull="true" />
-		<Column name="TextColor" type="text"  notnull="true" />
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text" unique="true" notnull="true" />
+		<Column name="PrimaryColor" type="text" notnull="true" />
+		<Column name="SecondaryColor" type="text" notnull="true" />
+		<Column name="TextColor" type="text" notnull="true" />
 	</Table> 
 	<PlayerColors>
 		<Delete />
