@@ -317,7 +317,7 @@ def main() -> None:
     game_dir, repo, launch = load_config()
     title = "Select a mod"
     try:
-        releases = get_releases(repo)
+        releases: dict[Kind, list[Release]] = get_releases(repo)
     except (OSError, HTTPException, ValueError):
         releases = {"Map": [], "Mod": []}
         title += " (GitHub releases unavailable)"

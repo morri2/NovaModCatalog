@@ -17,7 +17,7 @@ def merge_gameplay(source):
     for path in paths:
         document = minidom.parse(str(path))
         block = document.documentElement
-        if block.tagName != "GameData":
+        if block is None or block.tagName != "GameData":
             raise ValueError(f"Expected GameData in {path}")
         for node in list(document.childNodes):
             if node.nodeType == Node.COMMENT_NODE:

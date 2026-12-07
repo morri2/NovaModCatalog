@@ -1,0 +1,674 @@
+"""Edit NovaMod's technology tree. Run with python Tools/tech_tree_editor.py."""
+
+import json
+import re
+import tkinter as tk
+from functools import lru_cache
+from tkinter import messagebox, ttk
+from xml.etree.ElementTree import ParseError
+
+from PIL import Image, ImageTk
+
+from mod_util.mod_art import IconAssets
+from mod_util.mod_xml import ModXml, OVERRIDE_SOURCE
+from mod_util.icon_picker import IconPicker
+
+
+LINKS = {"Required": "Technology_PrereqTechs", "Alternative": "Technology_ORPrereqTechs"}
+CELL_W, CELL_H = 438, 112
+CARD_W, CARD_H = 366, 84
+ZOOM_STEP = 0.15
+PAGE_SIZE = 6
+YIELD_TABLES = {"Improvement_TechYieldChanges": "",
+                "Improvement_TechFreshWaterYieldChanges": " (fresh water)",
+                "Improvement_TechNoFreshWaterYieldChanges": " (no fresh water)"}
+UNLOCKS = {"Units": "PrereqTech", "Buildings": "PrereqTech", "Builds": "PrereqTech",
+           "Resources": "TechReveal", "Projects": "TechPrereq", "Processes": "TechPrereq",
+           "UnitPromotions": "TechPrereq", **dict.fromkeys(YIELD_TABLES, "TechType")}
+MARGIN = 22
+TREE_TOP = 58
+ERA_STARTS = ((0, "ERA_ANCIENT"), (3, "ERA_CLASSICAL"), (5, "ERA_MEDIEVAL"),
+              (7, "ERA_RENAISSANCE"), (9, "ERA_INDUSTRIAL"), (11, "ERA_MODERN"),
+              (13, "ERA_POSTMODERN"), (15, "ERA_FUTURE"))
+
+
+def era_at(column):
+    return next(era for start, era in reversed(ERA_STARTS) if column >= start)
+
+
+class TechTreeEditor:
+    def __init__(self, window, mod, assets):
+        self.window, self.mod, self.assets = window, mod, assets
+        self.key = tk.StringVar(window)
+        self.picking_prereq = False
+        self.target = tk.StringVar(window)
+        self.status = tk.StringVar(window, "Drag a card to move a technology. Drag an unlock icon onto another card to reassign it.")
+        self.drag = None
+        self.unlock_drag = None
+        self.pages = {}
+        self.saved_positions = {}
+        self.show_civ = tk.BooleanVar(window, False)
+        self.show_yields = tk.BooleanVar(window, True)
+        self.civ_specific = {}
+        self.zoom = 1.0 - 2 * ZOOM_STEP
+        window.title("NovaMod Tech Tree Editor")
+        window.geometry("1250x760")
+        window.minsize(850, 580)
+        bar = ttk.Frame(window, padding=8)
+        bar.pack(fill="x")
+        ttk.Label(bar, text="Technology").pack(side="left")
+        self.picker = ttk.Combobox(bar, textvariable=self.key, width=32)
+        self.picker.pack(side="left", padx=6)
+        self.picker.bind("<<ComboboxSelected>>", self.locate)
+        self.picker.bind("<Return>", self.locate)
+        for label, command in (("New", lambda: self.properties(new=True)), ("Save XML", self.save),
+                               ("Discard", self.discard), ("Zoom −", lambda: self.scale(-ZOOM_STEP)),
+                               ("Zoom +", lambda: self.scale(ZOOM_STEP))):
+            ttk.Button(bar, text=label, command=command).pack(side="left", padx=2)
+        filters = ttk.Frame(window, padding=(8, 0, 8, 5))
+        filters.pack(fill="x")
+        for table, classes, overrides, kind in (
+            ("Units", "UnitClasses", "Civilization_UnitClassOverrides", "Unit"),
+            ("Buildings", "BuildingClasses", "Civilization_BuildingClassOverrides", "Building"),
+        ):
+            defaults = {row.field("Type"): row.field("Default"+kind)
+                        for row in mod.rows(classes)} if classes in mod.tables else {}
+            self.civ_specific[table] = set()
+            # Some legacy replacements (e.g. the Zero) have no active civ override.
+            class_column = "Class" if table == "Units" else "BuildingClass"
+            if table in mod.tables:
+                for row in mod.rows(table):
+                    default = defaults.get(row.field(class_column))
+                    if default and row.field("Type") != default:
+                        self.civ_specific[table].add(row.field("Type"))
+            if overrides in mod.tables:
+                for row in mod.rows(overrides):
+                    replacement = row.field(kind+"Type")
+                    if replacement and replacement != defaults.get(row.field(kind+"ClassType")):
+                        self.civ_specific[table].add(replacement)
+        for text, variable in (("Show civ-specific", self.show_civ),
+                               ("Show improvement yields", self.show_yields)):
+            ttk.Checkbutton(filters, text=text, variable=variable,
+                            command=lambda: self.select(self.selected)).pack(side="left", padx=4)
+        panes = ttk.Panedwindow(window, orient="horizontal")
+        panes.pack(fill="both", expand=True)
+        graph = ttk.Frame(panes)
+        panes.add(graph, weight=4)
+        graph.columnconfigure(0, weight=1)
+        graph.rowconfigure(0, weight=1)
+        self.canvas = tk.Canvas(graph, background="#152733", highlightthickness=0)
+        self.canvas.grid(sticky="nsew")
+        horizontal = ttk.Scrollbar(graph, orient="horizontal", command=self.canvas.xview)
+        vertical = ttk.Scrollbar(graph, orient="vertical", command=self.canvas.yview)
+        horizontal.grid(row=1, column=0, sticky="ew")
+        vertical.grid(row=0, column=1, sticky="ns")
+        self.canvas.configure(xscrollcommand=horizontal.set, yscrollcommand=vertical.set)
+        self.canvas.bind("<ButtonPress-1>", self.press)
+        self.canvas.bind("<B1-Motion>", self.motion)
+        self.canvas.bind("<ButtonRelease-1>", self.release)
+        self.canvas.tag_bind("unlock", "<Enter>", self.describe_unlock)
+        self.canvas.bind("<MouseWheel>", lambda e: self.canvas.yview_scroll(-int(e.delta / 120), "units"))
+        self.canvas.bind("<Shift-MouseWheel>", lambda e: self.canvas.xview_scroll(-int(e.delta / 120), "units"))
+
+        panel = ttk.Frame(panes, padding=10)
+        panes.add(panel, weight=1)
+        self.title = ttk.Label(panel, compound="left", wraplength=310)
+        self.title.pack(anchor="w", pady=5)
+        actions = ttk.Frame(panel)
+        actions.pack(fill="x")
+        ttk.Button(actions, text="Edit technology", command=self.properties).pack(side="left")
+        ttk.Button(actions, text="Delete", command=self.delete).pack(side="left", padx=4)
+        ttk.Label(panel, text="Prerequisites").pack(anchor="w", pady=(14, 2))
+        self.parents = tk.Listbox(panel, height=5, exportselection=False)
+        self.parents.pack(fill="x")
+        linkbar = ttk.Frame(panel)
+        linkbar.pack(fill="x")
+        self.pick_button = ttk.Button(linkbar, text="Add prerequisite", command=self.toggle_prerequisite)
+        self.pick_button.pack(side="left")
+        ttk.Button(linkbar, text="Remove", command=self.remove_link).pack(side="left")
+        self.reference_heading = tk.StringVar(window)
+        ttk.Label(panel, textvariable=self.reference_heading).pack(anchor="w", pady=(14, 2))
+        self.refs = ttk.Treeview(panel, columns=("value",), selectmode="browse", height=7)
+        for col, title, width in (("#0", "Reference / field", 165), ("value", "Row / value", 155)):
+            self.refs.heading(col, text=title)
+            self.refs.column(col, width=width)
+        self.refs.pack(fill="both", expand=True)
+        ttk.Label(panel, text="Move selected reference to").pack(anchor="w", pady=(6, 0))
+        self.target_picker = ttk.Combobox(panel, textvariable=self.target, state="readonly")
+        self.target_picker.pack(fill="x")
+        ttk.Button(panel, text="Move reference", command=self.move_ref).pack(anchor="e", pady=3)
+        ttk.Label(window, textvariable=self.status, padding=5).pack(fill="x")
+        self.selected = ""
+        self.reload()
+        window.protocol("WM_DELETE_WINDOW", self.close)
+        window.bind("<Control-s>", lambda _: self.save())
+        window.bind("<Escape>", lambda _: self.toggle_prerequisite() if self.picking_prereq else None)
+
+    def reload(self):
+        self.era_names = {r.field("Type"): self.mod.display_name(r) for r in self.mod.rows("Eras")}
+        self.card_image.cache_clear()
+        self.improvements = {r.field("Type"): r for r in self.mod.rows("Improvements")} if "Improvements" in self.mod.tables else {}
+        self.unique_improvements = {key for key, row in self.improvements.items()
+                                    if row.field("CivilizationType") or row.field("SpecificCivRequired").lower() in ("true", "1")}
+        self.techs = {r.field("Type"): r for r in self.mod.rows("Technologies")}
+        self.names = {k: self.mod.display_name(r) for k, r in self.techs.items()}
+        for key in self.techs:
+            self.saved_positions.setdefault(key, self.position(key))
+        keys = sorted(self.techs, key=self.names.__getitem__)
+        self.picker.configure(values=keys)
+        self.select(self.selected if self.selected in self.techs else next(iter(self.techs), ""))
+
+    def position(self, key):
+        row = self.techs[key]
+        return int(row.field("GridX", "0")), int(row.field("GridY", "0"))
+
+    @lru_cache(maxsize=128)
+    def portrait(self, region):
+        return ImageTk.PhotoImage(self.assets.load_icon(region), master=self.window)
+
+    @lru_cache(maxsize=2048)
+    def card_image(self, row, pixels, is_tech):
+        sizes = (64, 45, 80) if is_tech else (32, 45, 64, 80)
+        try:
+            for size in sizes:
+                region = self.mod.resolve_icon(row, size)
+                if region:
+                    image = self.assets.load_icon(region)
+                    return ImageTk.PhotoImage(image.resize((pixels, pixels), Image.Resampling.LANCZOS),
+                                              master=self.window)
+        except (OSError, ValueError, NotImplementedError):
+            pass
+        return None
+
+    def select(self, key):
+        if self.picking_prereq:
+            self.toggle_prerequisite()
+        self.selected = key
+        self.key.set(key)
+        self.parents.delete(0, "end")
+        self.refs.delete(*self.refs.get_children())
+        self.links = []
+        self.references = []
+        choices = sorted(self.techs.keys() - {key})
+        self.target_picker.configure(values=choices)
+        self.target.set("")
+        self.reference_heading.set("References and unlocks (0)")
+        self.draw()
+        self.title.configure(text="No technology selected", image="")
+        if not key:
+            return
+        row = self.techs[key]
+        image = None
+        try:
+            region = self.mod.resolve_icon(row, 64)
+            if region:
+                image = self.portrait(region)
+        except (ValueError, OSError, NotImplementedError) as error:
+            self.status.set(f"Portrait unavailable: {error}")
+        self.title.configure(text=f"{self.names[key]}\n{row.field('Era')}  ·  Cost {row.field('Cost', '0')}",
+                             image=image or "")
+        for kind, table in LINKS.items():
+            for link in self.mod.rows(table, TechType=key):
+                self.links.append(link)
+                self.parents.insert("end", f"{kind}: {self.names.get(link.field('PrereqTech'), link.field('PrereqTech'))}")
+        for ref in self.mod.find_all_references(key):
+            if ref.table in LINKS.values() or (ref.table, ref.column) == ("Technologies", "Type"):
+                continue
+            index = len(self.references)
+            self.references.append(ref)
+            if not self.visible_row(ref.row):
+                continue
+            label = ref.row.field("Type") or ref.row.field("Tag") or ", ".join(
+                c.text.strip() for c in ref.row.element if isinstance(c.tag, str) and c.tag != ref.column and c.text)
+            item = self.refs.insert("", "end", iid=str(index), text=f"{ref.table}.{ref.column}", values=(label,))
+            for name, value in self.mod.non_default_fields(ref.row):
+                self.refs.insert(item, "end", text=name, values=(value,))
+        visible = len(self.refs.get_children())
+        total = len(self.references)
+        count = str(total) if visible == total else f"{visible} of {total}"
+        self.reference_heading.set(f"References and unlocks ({count})")
+
+    def visible_row(self, row):
+        if row.table in YIELD_TABLES and not self.show_yields.get():
+            return False
+        return self.show_civ.get() or not (
+            row.field("Type") in self.civ_specific.get(row.table, ())
+            or row.field("CivilizationType") or row.field("SpecificCivRequired").lower() in ("true", "1")
+            or row.field("ImprovementType") in self.unique_improvements
+        )
+
+    def draw(self):
+        c, z = self.canvas, self.zoom
+        c.delete("all")
+        self.card_images = []
+        self.icon_items = {}
+        unlocks = {key: {} for key in self.techs}
+        for table, column in UNLOCKS.items():
+            if table in YIELD_TABLES and not self.show_yields.get():
+                continue
+            if table in self.mod.tables:
+                for row in self.mod.rows(table):
+                    if not self.visible_row(row):
+                        continue
+                    host = row.field(column)
+                    if host in unlocks:
+                        name = self.mod.display_name(row)
+                        portrait = row.field("PortraitIndex") or row.field("IconIndex")
+                        identity = (table, name or row.field("Type"), row.field("IconAtlas"), portrait)
+                        if table in YIELD_TABLES:
+                            identity = (table, row.field("ImprovementType"), row.field("YieldType"), row.field("Yield"))
+                        unlocks[host].setdefault(identity, []).append(row)
+        positions = {}
+        for key in self.techs:
+            x, y = self.position(key)
+            positions[key] = ((MARGIN + x * CELL_W) * z, (TREE_TOP + y * CELL_H) * z)
+        bottom = max((y for _, y in positions.values()), default=0) + CELL_H*z
+        for start, era in ERA_STARTS:
+            left = start * CELL_W * z
+            c.create_line(left+2*z, 0, left+2*z, bottom, fill="#647b83", dash=(5, 4))
+            c.create_text(left+MARGIN*z, 22*z, anchor="w", text=self.era_names.get(era, era[4:].title()),
+                          fill="#e7c68e", font=("TkDefaultFont", max(9, round(15*z)), "bold"))
+        for kind, table in LINKS.items():
+            for row in self.mod.rows(table):
+                start, end = row.field("PrereqTech"), row.field("TechType")
+                if start not in positions or end not in positions:
+                    continue
+                x, y = positions[start]
+                u, v = positions[end]
+                x += CARD_W*z
+                y += CARD_H*z/2
+                v += CARD_H*z/2
+                mid = (x + u)/2
+                radius = min(30*z, abs(mid-x), abs(v-y)/2)
+                dx = radius if u >= x else -radius
+                dy = radius if v >= y else -radius
+                c.create_line([(x, y), (mid-dx, y), (mid-dx, y), (mid, y), (mid, y+dy), (mid, y+dy),
+                               (mid, v-dy), (mid, v-dy), (mid, v), (mid+dx, v), (mid+dx, v), (u, v)],
+                              arrow="last", smooth=True, width=2*z,
+                              fill="#f3c477" if self.selected in (start, end) else "#8296a0",
+                              dash=(4, 3) if kind == "Alternative" else ())
+        for key, (x, y) in positions.items():
+            tags = ("card", key)
+            active = key == self.selected
+            moved = self.position(key) != self.saved_positions[key]
+            fill = "#284c55" if active else "#223943"
+            if moved:
+                fill = "#51465e" if active else "#40394e"
+            c.create_rectangle(x, y, x+CARD_W*z, y+CARD_H*z, fill=fill,
+                               outline="#f2c27b" if active else "#889992", width=2 if active else 1, tags=tags)
+            art = self.card_image(self.techs[key], round(80*z), True)
+            if art:
+                self.card_images.append(art)
+                c.create_image(x+42*z, y+CARD_H*z/2, image=art, tags=tags)
+            c.create_text(x+85*z, y+15*z, anchor="w", text=self.names[key], width=175*z,
+                          font=("TkDefaultFont", max(7, round(10*z)), "bold"), fill="#f5edda", tags=tags)
+            c.create_text(x+(CARD_W-7)*z, y+8*z, anchor="ne", text=self.techs[key].field("Cost", "0"),
+                          font=("TkDefaultFont", max(7, round(9*z))), fill="#f4cb84", tags=(*tags, "cost"))
+            items = list(unlocks[key].values())
+            pages = max(1, (len(items)+PAGE_SIZE-1)//PAGE_SIZE)
+            page = self.pages.get(key, 0) % pages
+            for i, rows in enumerate(items[page*PAGE_SIZE:(page+1)*PAGE_SIZE]):
+                row = rows[0]
+                ix, iy = x+(109+46*i)*z, y+53*z
+                code = f"unlock{len(self.icon_items)}"
+                self.icon_items[code] = (key, rows)
+                icon_tags = (*tags, "unlock", code)
+                is_yield = row.table in YIELD_TABLES
+                art_row = self.improvements.get(row.field("ImprovementType")) if is_yield else row
+                icon = self.card_image(art_row, round(46*z), False) if art_row else None
+                if icon:
+                    self.card_images.append(icon)
+                    c.create_image(ix, iy, image=icon, tags=icon_tags)
+                else:
+                    c.create_text(ix, iy, text=self.unlock_name(row)[:2], fill="white", tags=icon_tags)
+                if is_yield:
+                    c.create_rectangle(ix-16*z, iy+3*z, ix+16*z, iy+16*z, fill="#345638", outline="", tags=icon_tags)
+                    c.create_text(ix, iy+10*z, text=f"{int(row.field('Yield')):+d}",
+                                  font=("TkDefaultFont", max(6, round(8*z))), fill="white", tags=icon_tags)
+            if pages > 1:
+                c.create_text(x+277*z, y+15*z, text=f"{page+1}/{pages}", fill="#f4cb84",
+                              font=("TkDefaultFont", max(7,round(8*z))), tags=(*tags,"page"))
+        bounds = c.bbox("all") or (0, 0, 0, 0)
+        width = bounds[2]+CELL_W*z
+        height = bounds[3]+CELL_H*z
+        c.configure(scrollregion=(0, 0, width, height))
+
+    def locate(self, _=None):
+        term = self.key.get().strip().casefold()
+        matches = [k for k in self.techs if term in (k.casefold(), self.names[k].casefold())]
+        if not matches and term:
+            matches = [k for k in self.techs if term in k.casefold() or term in self.names[k].casefold()]
+        if not matches:
+            self.status.set("No matching technology.")
+            return
+        key = matches[0]
+        self.select(key)
+        self.scroll_to(key)
+
+    def scroll_to(self, key):
+        x, y = self.position(key)
+        _, _, w, h = map(float, self.canvas.cget("scrollregion").split())
+        self.canvas.xview_moveto(max(0, (x*CELL_W*self.zoom - 30)/w))
+        self.canvas.yview_moveto(max(0, (y*CELL_H*self.zoom - 30)/h))
+
+    def scale(self, delta):
+        self.zoom = min(1.6, max(0.45, self.zoom + delta))
+        self.draw()
+
+    def press(self, event):
+        tags = self.canvas.gettags("current")
+        if "card" in tags:
+            key = tags[tags.index("card")+1]
+            if self.picking_prereq:
+                self.toggle_prerequisite()
+                self.add_link(key)
+                return
+            if "page" in tags:
+                self.pages[key] = self.pages.get(key, 0)+1
+                self.draw()
+                return
+            if "unlock" in tags:
+                code = tags[tags.index("unlock")+1]
+                self.unlock_drag = self.icon_items[code]
+                rows = self.unlock_drag[1]
+                self.status.set(f"Moving {self.unlock_name(rows[0])} ({len(rows)} selected unlock rows).")
+                self.canvas.configure(cursor="hand2")
+                return
+            self.select(key)
+            self.drag = (key, self.canvas.canvasx(event.x), self.canvas.canvasy(event.y))
+
+    def unlock_name(self, row):
+        if row.table in YIELD_TABLES:
+            key = row.field("ImprovementType")
+            name = self.mod.display_name(self.improvements[key]) if key in self.improvements else key
+            yield_name = row.field("YieldType").removeprefix("YIELD_").replace("_", " ").title()
+            return f"{name}: {int(row.field('Yield')):+d} {yield_name}{YIELD_TABLES[row.table]}"
+        return self.mod.display_name(row)
+
+    def describe_unlock(self, _event):
+        tags = self.canvas.gettags("current")
+        if "unlock" in tags and not self.unlock_drag:
+            _, rows = self.icon_items[tags[tags.index("unlock")+1]]
+            identifiers = ", ".join(row.field("Type") for row in rows if row.field("Type"))
+            self.status.set(" · ".join(filter(None, (self.unlock_name(rows[0]), identifiers, "Drag to move."))))
+
+    def motion(self, event):
+        if self.unlock_drag:
+            c = self.canvas
+            for pos, limit, scroll in ((event.x,c.winfo_width(),c.xview_scroll),
+                                       (event.y,c.winfo_height(),c.yview_scroll)):
+                if pos < 18 or pos > limit-18:
+                    scroll(-1 if pos < 18 else 1, "units")
+            c.delete("draglabel")
+            c.create_text(c.canvasx(event.x)+10,c.canvasy(event.y)-14, anchor="sw",
+                          text=self.unlock_name(self.unlock_drag[1][0]), fill="#ffe59e", tags="draglabel")
+            return
+        if self.drag:
+            key, x, y = self.drag
+            nx, ny = self.canvas.canvasx(event.x), self.canvas.canvasy(event.y)
+            left, top, *_ = self.canvas.coords(self.canvas.find_withtag(key)[0])
+            gx, gy = self.position(key)
+            self.canvas.move(key, (MARGIN+gx*CELL_W)*self.zoom+nx-x-left,
+                             (TREE_TOP+gy*CELL_H)*self.zoom+ny-y-top)
+
+    def release(self, event):
+        if self.unlock_drag:
+            source, rows = self.unlock_drag
+            self.unlock_drag = None
+            c = self.canvas
+            c.configure(cursor="")
+            c.delete("draglabel")
+            x, y = c.canvasx(event.x), c.canvasy(event.y)
+            for item in reversed(c.find_overlapping(x,y,x,y)):
+                tags = c.gettags(item)
+                if "card" in tags:
+                    target = tags[tags.index("card")+1]
+                    if target != source:
+                        for row in rows:
+                            self.mod.set_fields(row, **{UNLOCKS[row.table]: target})
+                        self.select(target)
+                        self.changed(f"Moved {self.unlock_name(rows[0])} to {self.names[target]}")
+                        return
+                    break
+            self.status.set("Unlock stayed on its original technology.")
+            return
+        if not self.drag:
+            return
+        key, x, y = self.drag
+        self.drag = None
+        gx, gy = self.position(key)
+        gx += round((self.canvas.canvasx(event.x)-x)/(CELL_W*self.zoom))
+        gy += round((self.canvas.canvasy(event.y)-y)/(CELL_H*self.zoom))
+        if (gx, gy) != self.position(key):
+            if self.free_cell(key, gx, gy):
+                removed = self.move_tech(key, gx, gy)
+                self.select(key)
+                self.changed(f"Moved {self.names[key]} · {removed} prerequisites removed")
+                return
+            else:
+                self.status.set("Choose an empty grid cell with nonnegative coordinates.")
+        self.draw()
+
+    def free_cell(self, key, x, y):
+        return min(x, y) >= 0 and all(self.position(k) != (x, y) for k in self.techs if k != key)
+
+    def move_tech(self, key, x, y):
+        self.mod.set_fields(self.techs[key], GridX=str(x), GridY=str(y), Era=era_at(x))
+        removed = 0
+        for table in LINKS.values():
+            for link in list(self.mod.rows(table)):
+                parent, child = link.field("PrereqTech"), link.field("TechType")
+                if key in (parent, child) and self.position(parent)[0] >= self.position(child)[0]:
+                    self.mod.remove_row(link)
+                    removed += 1
+        return removed
+
+    def changed(self, action):
+        self.window.title("NovaMod Tech Tree Editor *")
+        self.status.set(f"{action}. Changes are in memory until saved.")
+
+    def properties(self, new=False):
+        if not new and not self.selected:
+            return
+        row = None if new else self.techs[self.selected]
+        dialog = tk.Toplevel(self.window)
+        dialog.title("New technology" if new else "Edit technology")
+        dialog.transient(self.window)
+        body = ttk.Frame(dialog, padding=12)
+        body.pack()
+        defaults = {"Type":"TECH_", "Description":"", "Cost":"0", "GridX":"0", "GridY":"0",
+                    "IconAtlas":"TECH_ATLAS_1", "PortraitIndex":"0"}
+        if new:
+            defaults["GridX"] = str(1 + max((self.position(k)[0] for k in self.techs), default=-1))
+        values = {}
+        icon_fields = []
+        for i, (field, default) in enumerate(defaults.items()):
+            # Existing optional fields stay absent unless edited.
+            value = row.field(field, "0" if field in ("Cost","GridX","GridY") else "") if row else default
+            values[field] = tk.StringVar(dialog, value)
+            ttk.Label(body, text="Description (text key)" if field=="Description" else field).grid(row=i,column=0,sticky="w")
+            control = ttk.Entry(body, textvariable=values[field], width=40)
+            if field=="Type" and row:
+                control.configure(state="readonly")
+            control.grid(row=i,column=1,sticky="ew",pady=2)
+            if field in ("IconAtlas", "PortraitIndex"):
+                icon_fields.append(control)
+        initial = {f:v.get() for f,v in values.items()}
+        picker = None
+
+        def set_icon(atlas: str, index: int) -> None:
+            values["IconAtlas"].set(atlas)
+            values["PortraitIndex"].set(str(index))
+
+        def choose_icon():
+            nonlocal picker
+            if picker is not None and picker.winfo_exists():
+                picker.lift()
+                return
+            try:
+                index = int(values["PortraitIndex"].get())
+            except ValueError:
+                index = 0
+            dialog.grab_release()
+            picker = IconPicker(dialog, self.mod, self.assets, set_icon,
+                                initial_atlas=values["IconAtlas"].get().strip(),
+                                initial_index=index,
+                                required_sizes=(64,),
+                                drop_targets=dict.fromkeys(icon_fields, set_icon))
+
+            def restore_grab(event):
+                if event.widget is picker and dialog.winfo_exists():
+                    dialog.after_idle(lambda: dialog.grab_set() if dialog.winfo_exists() else None)
+
+            picker.bind("<Destroy>", restore_grab, add=True)
+
+        def apply():
+            data = {f:v.get().strip() for f,v in values.items()}
+            key = data["Type"]
+            try:
+                if new and (not re.fullmatch(r"TECH_[A-Z0-9_]+", key) or key in self.techs):
+                    raise ValueError("Enter a unique TECH_ identifier.")
+                x, y = int(data["GridX"]), int(data["GridY"])
+                if not self.free_cell(key,x,y):
+                    raise ValueError("Choose an empty grid cell with nonnegative coordinates.")
+                if int(data["Cost"]) < 0 or (data["PortraitIndex"] and int(data["PortraitIndex"]) < -1):
+                    raise ValueError("Check the cost and portrait index.")
+            except ValueError as error:
+                messagebox.showerror("Technology properties", str(error), parent=dialog)
+                return
+            if not new and data == initial:
+                dialog.destroy()
+                return
+            if new:
+                data["Era"] = era_at(x)
+                self.mod.add_row("Technologies", **{k:v for k,v in data.items() if v})
+            else:
+                if (x, y) != self.position(key):
+                    self.move_tech(key, x, y)
+                self.mod.set_fields(row, **{k:v for k,v in data.items() if v != initial[k]})
+            dialog.destroy()
+            self.selected = key
+            self.reload()
+            self.scroll_to(key)
+            self.changed(f"Updated {self.names[key]}")
+        ttk.Button(body, text="Choose icon…", command=choose_icon).grid(
+            row=len(values), column=1, sticky="w", pady=4
+        )
+        ttk.Button(body, text="Apply", command=apply).grid(row=len(values), column=1,sticky="e",pady=4)
+        dialog.grab_set()
+
+    def toggle_prerequisite(self):
+        if not self.selected and not self.picking_prereq:
+            return
+        self.picking_prereq = not self.picking_prereq
+        self.pick_button.configure(text="Cancel" if self.picking_prereq else "Add prerequisite")
+        self.canvas.configure(cursor="crosshair" if self.picking_prereq else "")
+        self.status.set(f"Click the required prerequisite for {self.names[self.selected]}."
+                        if self.picking_prereq else "Prerequisite selection ended.")
+
+    def add_link(self, parent):
+        key = self.selected
+        if self.position(parent)[0] >= self.position(key)[0]:
+            self.status.set("Choose a prerequisite from an earlier column.")
+            return
+        graph = {k:set() for k in self.techs}
+        for table in LINKS.values():
+            for row in self.mod.rows(table):
+                graph.setdefault(row.field("TechType"),set()).add(row.field("PrereqTech"))
+        if parent in graph[key]:
+            self.status.set("That prerequisite already exists.")
+            return
+        pending, seen = [parent], set()
+        while pending:
+            current = pending.pop()
+            if current == key:
+                self.status.set("That prerequisite would create a cycle.")
+                return
+            if current not in seen:
+                seen.add(current)
+                pending.extend(graph.get(current, ()))
+        self.mod.add_row(LINKS["Required"], TechType=key, PrereqTech=parent)
+        self.select(key)
+        self.changed("Added prerequisite")
+
+    def remove_link(self):
+        choice = self.parents.curselection()
+        if choice:
+            self.mod.remove_row(self.links[choice[0]])
+            self.select(self.selected)
+            self.changed("Removed prerequisite")
+
+    def move_ref(self):
+        choice = self.refs.selection()
+        target = self.target.get()
+        if not choice or target not in self.techs:
+            self.status.set("Select a reference and its destination technology.")
+            return
+        item = self.refs.parent(choice[0]) or choice[0]
+        ref = self.references[int(item)]
+        self.mod.set_fields(ref.row, **{ref.column:target})
+        self.select(self.selected)
+        self.changed("Moved reference")
+
+    def delete(self):
+        key = self.selected
+        if not key:
+            return
+        if self.references:
+            messagebox.showinfo("Technology in use", "Move all references before deleting this technology. Enable both filters to see hidden references.",parent=self.window)
+            return
+        if not messagebox.askyesno("Delete technology", f"Remove {key} and all its prerequisite links?",parent=self.window):
+            return
+        for table in LINKS.values():
+            for row in list(self.mod.rows(table)):
+                if key in (row.field("TechType"),row.field("PrereqTech")):
+                    self.mod.remove_row(row)
+        self.mod.remove_row(self.techs[key])
+        self.reload()
+        self.changed(f"Deleted {key}")
+
+    def save(self):
+        try:
+            self.mod.save()
+        except (OSError,ValueError,ParseError) as error:
+            messagebox.showerror("Could not save XML", str(error),parent=self.window)
+            return False
+        self.window.title("NovaMod Tech Tree Editor")
+        self.status.set("Source XML saved.")
+        self.saved_positions = {key: self.position(key) for key in self.techs}
+        self.draw()
+        return True
+
+    def discard(self):
+        if self.mod.has_changed() and messagebox.askyesno("Discard edits","Restore the last saved technology tree?",parent=self.window):
+            self.mod.discard_changes()
+            self.saved_positions.clear()
+            self.reload()
+            self.window.title("NovaMod Tech Tree Editor")
+            self.status.set("Edits discarded.")
+
+    def close(self):
+        if self.mod.has_changed():
+            answer = messagebox.askyesnocancel("Unsaved edits","Save XML changes before closing?",parent=self.window)
+            if answer is None or (answer and not self.save()):
+                return
+        self.window.destroy()
+
+
+def main():
+    window = tk.Tk()
+    try:
+        try:
+            config = json.loads((OVERRIDE_SOURCE.parent/".NovaLauncher_config.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            config = {}
+        TechTreeEditor(window, ModXml(), IconAssets(config.get("game_dir")))
+    except (OSError, KeyError, ValueError, ParseError) as error:
+        messagebox.showerror("Could not open technology tree",str(error),parent=window)
+        window.destroy()
+        return
+    window.mainloop()
+
+
+if __name__ == "__main__":
+    main()
