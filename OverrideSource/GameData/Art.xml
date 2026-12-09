@@ -28136,142 +28136,142 @@
 		<Delete />
 
 		<Row>
-			<Atlas>ATLAS_NOVA_PROMOTIONS_WHITE</Atlas>
+			<Atlas>NOVA_PROMOTIONS_ATLAS</Atlas>
 			<IconSize>256</IconSize>
-			<Filename>ATLAS_NOVA_PROMOTIONS_WHITE_256.dds</Filename>
+			<Filename>NOVA_PROMOTIONS_256_ATLAS.dds</Filename>
 			<IconsPerRow>8</IconsPerRow>
 			<IconsPerColumn>16</IconsPerColumn>
 		</Row>
 		<Row>
-			<Atlas>ATLAS_NOVA_PROMOTIONS_WHITE</Atlas>
+			<Atlas>NOVA_PROMOTIONS_ATLAS</Atlas>
 			<IconSize>64</IconSize>
-			<Filename>ATLAS_NOVA_PROMOTIONS_WHITE_64.dds</Filename>
+			<Filename>NOVA_PROMOTIONS_64_ATLAS.dds</Filename>
 			<IconsPerRow>8</IconsPerRow>
 			<IconsPerColumn>16</IconsPerColumn>
 		</Row>
 		<Row>
-			<Atlas>ATLAS_NOVA_PROMOTIONS_WHITE</Atlas>
+			<Atlas>NOVA_PROMOTIONS_ATLAS</Atlas>
 			<IconSize>45</IconSize>
-			<Filename>ATLAS_NOVA_PROMOTIONS_WHITE_45.dds</Filename>
+			<Filename>NOVA_PROMOTIONS_45_ATLAS.dds</Filename>
 			<IconsPerRow>8</IconsPerRow>
 			<IconsPerColumn>16</IconsPerColumn>
 		</Row>
 		<Row>
-			<Atlas>ATLAS_NOVA_PROMOTIONS_WHITE</Atlas>
+			<Atlas>NOVA_PROMOTIONS_ATLAS</Atlas>
 			<IconSize>32</IconSize>
-			<Filename>ATLAS_NOVA_PROMOTIONS_WHITE_32.dds</Filename>
+			<Filename>NOVA_PROMOTIONS_32_ATLAS.dds</Filename>
 			<IconsPerRow>8</IconsPerRow>
 			<IconsPerColumn>16</IconsPerColumn>
 		</Row>
 		<Row>
-			<Atlas>ATLAS_NOVA_PROMOTIONS_BLUE</Atlas>
+			<Atlas>NOVA_PROMOTIONS_BLUE_ATLAS</Atlas>
 			<IconSize>256</IconSize>
-			<Filename>ATLAS_NOVA_PROMOTIONS_BLUE_256.dds</Filename>
+			<Filename>NOVA_PROMOTIONS_BLUE_256_ATLAS.dds</Filename>
 			<IconsPerRow>8</IconsPerRow>
 			<IconsPerColumn>16</IconsPerColumn>
 		</Row>
 		<Row>
-			<Atlas>ATLAS_NOVA_PROMOTIONS_BLUE</Atlas>
+			<Atlas>NOVA_PROMOTIONS_BLUE_ATLAS</Atlas>
 			<IconSize>64</IconSize>
-			<Filename>ATLAS_NOVA_PROMOTIONS_BLUE_64.dds</Filename>
+			<Filename>NOVA_PROMOTIONS_BLUE_64_ATLAS.dds</Filename>
 			<IconsPerRow>8</IconsPerRow>
 			<IconsPerColumn>16</IconsPerColumn>
 		</Row>
 		<Row>
-			<Atlas>ATLAS_NOVA_PROMOTIONS_BLUE</Atlas>
+			<Atlas>NOVA_PROMOTIONS_BLUE_ATLAS</Atlas>
 			<IconSize>45</IconSize>
-			<Filename>ATLAS_NOVA_PROMOTIONS_BLUE_45.dds</Filename>
+			<Filename>NOVA_PROMOTIONS_BLUE_45_ATLAS.dds</Filename>
 			<IconsPerRow>8</IconsPerRow>
 			<IconsPerColumn>16</IconsPerColumn>
 		</Row>
 		<Row>
-			<Atlas>ATLAS_NOVA_PROMOTIONS_BLUE</Atlas>
+			<Atlas>NOVA_PROMOTIONS_BLUE_ATLAS</Atlas>
 			<IconSize>32</IconSize>
-			<Filename>ATLAS_NOVA_PROMOTIONS_BLUE_32.dds</Filename>
+			<Filename>NOVA_PROMOTIONS_BLUE_32_ATLAS.dds</Filename>
 			<IconsPerRow>8</IconsPerRow>
 			<IconsPerColumn>16</IconsPerColumn>
 		</Row>
 		<Row>
-			<Atlas>ATLAS_NOVA_PROMOTIONS_RED</Atlas>
+			<Atlas>NOVA_PROMOTIONS_RED_ATLAS</Atlas>
 			<IconSize>256</IconSize>
-			<Filename>ATLAS_NOVA_PROMOTIONS_RED_256.dds</Filename>
+			<Filename>NOVA_PROMOTIONS_RED_256_ATLAS.dds</Filename>
 			<IconsPerRow>8</IconsPerRow>
 			<IconsPerColumn>16</IconsPerColumn>
 		</Row>
 		<Row>
-			<Atlas>ATLAS_NOVA_PROMOTIONS_RED</Atlas>
+			<Atlas>NOVA_PROMOTIONS_RED_ATLAS</Atlas>
 			<IconSize>64</IconSize>
-			<Filename>ATLAS_NOVA_PROMOTIONS_RED_64.dds</Filename>
+			<Filename>NOVA_PROMOTIONS_RED_64_ATLAS.dds</Filename>
 			<IconsPerRow>8</IconsPerRow>
 			<IconsPerColumn>16</IconsPerColumn>
 		</Row>
 		<Row>
-			<Atlas>ATLAS_NOVA_PROMOTIONS_RED</Atlas>
+			<Atlas>NOVA_PROMOTIONS_RED_ATLAS</Atlas>
 			<IconSize>45</IconSize>
-			<Filename>ATLAS_NOVA_PROMOTIONS_RED_45.dds</Filename>
+			<Filename>NOVA_PROMOTIONS_RED_45_ATLAS.dds</Filename>
 			<IconsPerRow>8</IconsPerRow>
 			<IconsPerColumn>16</IconsPerColumn>
 		</Row>
 		<Row>
-			<Atlas>ATLAS_NOVA_PROMOTIONS_RED</Atlas>
+			<Atlas>NOVA_PROMOTIONS_RED_ATLAS</Atlas>
 			<IconSize>32</IconSize>
-			<Filename>ATLAS_NOVA_PROMOTIONS_RED_32.dds</Filename>
+			<Filename>NOVA_PROMOTIONS_RED_32_ATLAS.dds</Filename>
 			<IconsPerRow>8</IconsPerRow>
 			<IconsPerColumn>16</IconsPerColumn>
 		</Row>
 		<Row>
-			<Atlas>ATLAS_NOVA_PROMOTIONS_PURPLE</Atlas>
+			<Atlas>NOVA_PROMOTIONS_PURPLE_ATLAS</Atlas>
 			<IconSize>256</IconSize>
-			<Filename>ATLAS_NOVA_PROMOTIONS_PURPLE_256.dds</Filename>
+			<Filename>NOVA_PROMOTIONS_PURPLE_256_ATLAS.dds</Filename>
 			<IconsPerRow>8</IconsPerRow>
 			<IconsPerColumn>16</IconsPerColumn>
 		</Row>
 		<Row>
-			<Atlas>ATLAS_NOVA_PROMOTIONS_PURPLE</Atlas>
+			<Atlas>NOVA_PROMOTIONS_PURPLE_ATLAS</Atlas>
 			<IconSize>64</IconSize>
-			<Filename>ATLAS_NOVA_PROMOTIONS_PURPLE_64.dds</Filename>
+			<Filename>NOVA_PROMOTIONS_PURPLE_64_ATLAS.dds</Filename>
 			<IconsPerRow>8</IconsPerRow>
 			<IconsPerColumn>16</IconsPerColumn>
 		</Row>
 		<Row>
-			<Atlas>ATLAS_NOVA_PROMOTIONS_PURPLE</Atlas>
+			<Atlas>NOVA_PROMOTIONS_PURPLE_ATLAS</Atlas>
 			<IconSize>45</IconSize>
-			<Filename>ATLAS_NOVA_PROMOTIONS_PURPLE_45.dds</Filename>
+			<Filename>NOVA_PROMOTIONS_PURPLE_45_ATLAS.dds</Filename>
 			<IconsPerRow>8</IconsPerRow>
 			<IconsPerColumn>16</IconsPerColumn>
 		</Row>
 		<Row>
-			<Atlas>ATLAS_NOVA_PROMOTIONS_PURPLE</Atlas>
+			<Atlas>NOVA_PROMOTIONS_PURPLE_ATLAS</Atlas>
 			<IconSize>32</IconSize>
-			<Filename>ATLAS_NOVA_PROMOTIONS_PURPLE_32.dds</Filename>
+			<Filename>NOVA_PROMOTIONS_PURPLE_32_ATLAS.dds</Filename>
 			<IconsPerRow>8</IconsPerRow>
 			<IconsPerColumn>16</IconsPerColumn>
 		</Row>
 		<Row>
-			<Atlas>ATLAS_NOVA_PROMOTIONS</Atlas>
+			<Atlas>NOVA_PROMOTIONS_WHITE_ATLAS</Atlas>
 			<IconSize>256</IconSize>
-			<Filename>ATLAS_NOVA_PROMOTIONS_256.dds</Filename>
+			<Filename>NOVA_PROMOTIONS_WHITE_256_ATLAS.dds</Filename>
 			<IconsPerRow>8</IconsPerRow>
 			<IconsPerColumn>16</IconsPerColumn>
 		</Row>
 		<Row>
-			<Atlas>ATLAS_NOVA_PROMOTIONS</Atlas>
+			<Atlas>NOVA_PROMOTIONS_WHITE_ATLAS</Atlas>
 			<IconSize>64</IconSize>
-			<Filename>ATLAS_NOVA_PROMOTIONS_64.dds</Filename>
+			<Filename>NOVA_PROMOTIONS_WHITE_64_ATLAS.dds</Filename>
 			<IconsPerRow>8</IconsPerRow>
 			<IconsPerColumn>16</IconsPerColumn>
 		</Row>
 		<Row>
-			<Atlas>ATLAS_NOVA_PROMOTIONS</Atlas>
+			<Atlas>NOVA_PROMOTIONS_WHITE_ATLAS</Atlas>
 			<IconSize>45</IconSize>
-			<Filename>ATLAS_NOVA_PROMOTIONS_45.dds</Filename>
+			<Filename>NOVA_PROMOTIONS_WHITE_45_ATLAS.dds</Filename>
 			<IconsPerRow>8</IconsPerRow>
 			<IconsPerColumn>16</IconsPerColumn>
 		</Row>
 		<Row>
-			<Atlas>ATLAS_NOVA_PROMOTIONS</Atlas>
+			<Atlas>NOVA_PROMOTIONS_WHITE_ATLAS</Atlas>
 			<IconSize>32</IconSize>
-			<Filename>ATLAS_NOVA_PROMOTIONS_32.dds</Filename>
+			<Filename>NOVA_PROMOTIONS_WHITE_32_ATLAS.dds</Filename>
 			<IconsPerRow>8</IconsPerRow>
 			<IconsPerColumn>16</IconsPerColumn>
 		</Row>

@@ -3,11 +3,11 @@
 
 
 	<Table name="UnitPromotions_YieldsFromFollowerConversion">
-		<Column name="PromotionType" type="text" reference="UnitPromotions(Type)"/>
-		<Column name="Yield" type="text" reference="Yields(Type)"/>
-		<Column name="Amount" type="integer" default="0"/>
-		<Column name="OnlyMajority" type="boolean" default="false"/>
-		<Column name="OnlyOnce" type="boolean" default="false"/>
+		<Column name="PromotionType" type="text" reference="UnitPromotions(Type)" />
+		<Column name="Yield" type="text" reference="Yields(Type)" />
+		<Column name="Amount" type="integer" default="0" />
+		<Column name="OnlyMajority" type="boolean" default="false" />
+		<Column name="OnlyOnce" type="boolean" default="false" />
   	</Table>
 	<UnitPromotions_YieldsFromFollowerConversion>
 		<Delete />
@@ -63,152 +63,152 @@
  	</UnitPromotions_YieldsFromFollowerConversion> 
 
 	<Table name="UnitPromotions">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" notnull="true" />
-		<Column name="Description" type="text"  />
-		<Column name="Help" type="text"  />
-		<Column name="DisabledHelp" type="text"  />
-		<Column name="Button" type="text"  />
-		<Column name="PortraitIndex" type="integer"  default="9"/>
-		<Column name="IconAtlas" type="text"  default="ABILITY_ATLAS"/>
-		<Column name="HotKey" type="text"  />
-		<Column name="HotKeyAlt" type="text"  />
-		<Column name="HotKeyPriority" type="integer"  default="0"/>
-		<Column name="HotKeyPriorityAlt" type="integer"  default="0"/>
-		<Column name="OrderPriority" type="integer"  default="0"/>
-		<Column name="AltDown" type="boolean"  default="false"/>
-		<Column name="AltDownAlt" type="boolean"  default="false"/>
-		<Column name="ShiftDown" type="boolean"  default="false"/>
-		<Column name="ShiftDownAlt" type="boolean"  default="false"/>
-		<Column name="CtrlDown" type="boolean"  default="false"/>
-		<Column name="CtrlDownAlt" type="boolean"  default="false"/>
-		<Column name="Sound" type="text"  />
-		<Column name="CannotBeChosen" type="boolean"  default="false"/>
-		<Column name="LostWithUpgrade" type="boolean"  default="false"/>
-		<Column name="NotWithUpgrade" type="boolean"  default="false"/>
-		<Column name="InstaHeal" type="boolean"  default="false"/>
-		<Column name="Leader" type="boolean"  default="false"/>
-		<Column name="Blitz" type="boolean"  default="false"/>
-		<Column name="Amphib" type="boolean"  default="false"/>
-		<Column name="River" type="boolean"  default="false"/>
-		<Column name="EnemyRoute" type="boolean"  default="false"/>
-		<Column name="RivalTerritory" type="boolean"  default="false"/>
-		<Column name="MustSetUpToRangedAttack" type="boolean"  default="false"/>
-		<Column name="RangedSupportFire" type="boolean"  default="false"/>
-		<Column name="CanMoveAfterAttacking" type="boolean"  default="false"/>
-		<Column name="AlwaysHeal" type="boolean"  default="false"/>
-		<Column name="HealOutsideFriendly" type="boolean"  default="false"/>
-		<Column name="HillsDoubleMove" type="boolean"  default="false"/>
-		<Column name="RoughTerrainEndsTurn" type="boolean"  default="false"/>
-		<Column name="IgnoreTerrainCost" type="boolean"  default="false"/>
-		<Column name="HoveringUnit" type="boolean"  default="false"/>
-		<Column name="FlatMovementCost" type="boolean"  default="false"/>
-		<Column name="CanMoveImpassable" type="boolean"  default="false"/>
-		<Column name="NoCapture" type="boolean"  default="false"/>
-		<Column name="OnlyDefensive" type="boolean"  default="false"/>
-		<Column name="NoDefensiveBonus" type="boolean"  default="false"/>
-		<Column name="NukeImmune" type="boolean"  default="false"/>
-		<Column name="HiddenNationality" type="boolean"  default="false"/>
-		<Column name="AlwaysHostile" type="boolean"  default="false"/>
-		<Column name="NoRevealMap" type="boolean"  default="false"/>
-		<Column name="Recon" type="boolean"  default="false"/>
-		<Column name="CanMoveAllTerrain" type="boolean"  default="false"/>
-		<Column name="FreePillageMoves" type="boolean"  default="false"/>
-		<Column name="AirSweepCapable" type="boolean"  default="false"/>
-		<Column name="AllowsEmbarkation" type="boolean"  default="false"/>
-		<Column name="EmbarkedAllWater" type="boolean"  default="false"/>
-		<Column name="HealIfDestroyExcludesBarbarians" type="boolean"  default="false"/>
-		<Column name="RangeAttackIgnoreLOS" type="boolean"  default="false"/>
-		<Column name="CityAttackOnly" type="boolean"  default="false"/>
-		<Column name="CaptureDefeatedEnemy" type="boolean"  default="false"/>
-		<Column name="HealOnPillage" type="boolean"  default="false"/>
-		<Column name="IgnoreGreatGeneralBenefit" type="boolean"  default="false"/>
-		<Column name="IgnoreZOC" type="boolean"  default="false"/>
-		<Column name="HasPostCombatPromotions" type="boolean"  default="false"/>
-		<Column name="PostCombatPromotionsExclusive" type="boolean"  default="false"/>
-		<Column name="RangedAttackModifier" type="integer"  default="0"/>
-		<Column name="InterceptionCombatModifier" type="integer"  default="0"/>
-		<Column name="InterceptionDefenseDamageModifier" type="integer"  default="0"/>
-		<Column name="AirSweepCombatModifier" type="integer"  default="0"/>
-		<Column name="ExtraAttacks" type="integer"  default="0"/>
-		<Column name="ExtraNavalMovement" type="integer"  default="0"/>
-		<Column name="VisibilityChange" type="integer"  default="0"/>
-		<Column name="MovesChange" type="integer"  default="0"/>
-		<Column name="MoveDiscountChange" type="integer"  default="0"/>
-		<Column name="RangeChange" type="integer"  default="0"/>
-		<Column name="InterceptChanceChange" type="integer"  default="0"/>
-		<Column name="NumInterceptionChange" type="integer"  default="0"/>
-		<Column name="EvasionChange" type="integer"  default="0"/>
-		<Column name="CargoChange" type="integer"  default="0"/>
-		<Column name="EnemyHealChange" type="integer"  default="0"/>
-		<Column name="NeutralHealChange" type="integer"  default="0"/>
-		<Column name="FriendlyHealChange" type="integer"  default="0"/>
-		<Column name="SameTileHealChange" type="integer"  default="0"/>
-		<Column name="AdjacentTileHealChange" type="integer"  default="0"/>
-		<Column name="EnemyDamageChance" type="integer"  default="0"/>
-		<Column name="NeutralDamageChance" type="integer"  default="0"/>
-		<Column name="EnemyDamage" type="integer"  default="0"/>
-		<Column name="NeutralDamage" type="integer"  default="0"/>
-		<Column name="CombatPercent" type="integer"  default="0"/>
-		<Column name="CityAttack" type="integer"  default="0"/>
-		<Column name="CityMovementPenalty" type="integer"  default="0"/>
-		<Column name="CityDefense" type="integer"  default="0"/>
-		<Column name="RangedDefenseMod" type="integer"  default="0"/>
-		<Column name="HillsAttack" type="integer"  default="0"/>
-		<Column name="HillsDefense" type="integer"  default="0"/>
-		<Column name="OpenAttack" type="integer"  default="0"/>
-		<Column name="OpenRangedAttackMod" type="integer"  default="0"/>
-		<Column name="OpenDefense" type="integer"  default="0"/>
-		<Column name="RoughAttack" type="integer"  default="0"/>
-		<Column name="RoughRangedAttackMod" type="integer"  default="0"/>
-		<Column name="RoughDefense" type="integer"  default="0"/>
-		<Column name="AttackFortifiedMod" type="integer"  default="0"/>
-		<Column name="AttackWoundedMod" type="integer"  default="0"/>
-		<Column name="FlankAttackModifier" type="integer"  default="0"/>
-		<Column name="NearbyEnemyCombatMod" type="integer"  default="0"/>
-		<Column name="NearbyEnemyCombatRange" type="integer"  default="0"/>
-		<Column name="UpgradeDiscount" type="integer"  default="0"/>
-		<Column name="ExperiencePercent" type="integer"  default="0"/>
-		<Column name="AdjacentMod" type="integer"  default="0"/>
-		<Column name="AttackMod" type="integer"  default="0"/>
-		<Column name="DefenseMod" type="integer"  default="0"/>
-		<Column name="DropRange" type="integer"  default="0"/>
-		<Column name="GreatGeneral" type="boolean"  default="false"/>
-		<Column name="GreatAdmiral" type="boolean"  default="false"/>
-		<Column name="GreatGeneralModifier" type="integer"  default="0"/>
-		<Column name="GreatGeneralReceivesMovement" type="boolean"  default="false"/>
-		<Column name="GreatGeneralCombatModifier" type="integer"  default="0"/>
-		<Column name="FriendlyLandsModifier" type="integer"  default="0"/>
-		<Column name="FriendlyLandsAttackModifier" type="integer"  default="0"/>
-		<Column name="OutsideFriendlyLandsModifier" type="integer"  default="0"/>
-		<Column name="HPHealedIfDestroyEnemy" type="integer"  default="0"/>
-		<Column name="ExtraWithdrawal" type="integer"  default="0"/>
-		<Column name="EmbarkExtraVisibility" type="integer"  default="0"/>
-		<Column name="EmbarkDefenseModifier" type="integer"  default="0"/>
-		<Column name="CapitalDefenseModifier" type="integer"  default="0"/>
-		<Column name="CapitalDefenseFalloff" type="integer"  default="0"/>
-		<Column name="CityAttackPlunderModifier" type="integer"  default="0"/>
-		<Column name="ReligiousStrengthLossRivalTerritory" type="integer"  default="0"/>
-		<Column name="TradeMissionInfluenceModifier" type="integer"  default="0"/>
-		<Column name="TradeMissionGoldModifier" type="integer"  default="0"/>
-		<Column name="GoldenAgeValueFromKills" type="integer"  default="0"/>
-		<Column name="Sapper" type="boolean"  default="false"/>
-		<Column name="HeavyCharge" type="boolean"  default="false"/>
-		<Column name="LayerAnimationPath" type="text"  default="NULL"/>
-		<Column name="TechPrereq" type="text"  default="NULL"/>
-		<Column name="Invisible" type="text"  default="NULL"/>
-		<Column name="SeeInvisible" type="text"  default="NULL"/>
-		<Column name="PediaType" type="text"  />
-		<Column name="PediaEntry" type="text"  />
-		<Column name="GreatGeneralOnOrAdjacentConfersMovement" type="INTEGER"  default="0"/>
-		<Column name="EmbarkedUnitReceivesMovement" type="BOOLEAN"  default="false"/>
-		<Column name="LandUnitReceivesMovement" type="BOOLEAN"  default="false"/>
-		<Column name="HeavyChargeDownhill" type="INTEGER"  default="0"/>
-		<Column name="GiveDomain" type="TEXT"  default="NULL" reference="Domains(Type)"/>
-		<Column name="CombatDifferentIdeology" type="INTEGER" default="0"/>
-		<Column name="PillageChange" type="INTEGER" default="0"/>
-		<Column name="PillageXPChange" type="INTEGER" default="0"/>
-		<Column name="PillageHealChange" type="INTEGER" default="0"/>
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text" unique="true" notnull="true" />
+		<Column name="Description" type="text" />
+		<Column name="Help" type="text" />
+		<Column name="DisabledHelp" type="text" />
+		<Column name="Button" type="text" />
+		<Column name="PortraitIndex" type="integer" default="9" />
+		<Column name="IconAtlas" type="text" default="ABILITY_ATLAS" />
+		<Column name="HotKey" type="text" />
+		<Column name="HotKeyAlt" type="text" />
+		<Column name="HotKeyPriority" type="integer" default="0" />
+		<Column name="HotKeyPriorityAlt" type="integer" default="0" />
+		<Column name="OrderPriority" type="integer" default="0" />
+		<Column name="AltDown" type="boolean" default="false" />
+		<Column name="AltDownAlt" type="boolean" default="false" />
+		<Column name="ShiftDown" type="boolean" default="false" />
+		<Column name="ShiftDownAlt" type="boolean" default="false" />
+		<Column name="CtrlDown" type="boolean" default="false" />
+		<Column name="CtrlDownAlt" type="boolean" default="false" />
+		<Column name="Sound" type="text" />
+		<Column name="CannotBeChosen" type="boolean" default="false" />
+		<Column name="LostWithUpgrade" type="boolean" default="false" />
+		<Column name="NotWithUpgrade" type="boolean" default="false" />
+		<Column name="InstaHeal" type="boolean" default="false" />
+		<Column name="Leader" type="boolean" default="false" />
+		<Column name="Blitz" type="boolean" default="false" />
+		<Column name="Amphib" type="boolean" default="false" />
+		<Column name="River" type="boolean" default="false" />
+		<Column name="EnemyRoute" type="boolean" default="false" />
+		<Column name="RivalTerritory" type="boolean" default="false" />
+		<Column name="MustSetUpToRangedAttack" type="boolean" default="false" />
+		<Column name="RangedSupportFire" type="boolean" default="false" />
+		<Column name="CanMoveAfterAttacking" type="boolean" default="false" />
+		<Column name="AlwaysHeal" type="boolean" default="false" />
+		<Column name="HealOutsideFriendly" type="boolean" default="false" />
+		<Column name="HillsDoubleMove" type="boolean" default="false" />
+		<Column name="RoughTerrainEndsTurn" type="boolean" default="false" />
+		<Column name="IgnoreTerrainCost" type="boolean" default="false" />
+		<Column name="HoveringUnit" type="boolean" default="false" />
+		<Column name="FlatMovementCost" type="boolean" default="false" />
+		<Column name="CanMoveImpassable" type="boolean" default="false" />
+		<Column name="NoCapture" type="boolean" default="false" />
+		<Column name="OnlyDefensive" type="boolean" default="false" />
+		<Column name="NoDefensiveBonus" type="boolean" default="false" />
+		<Column name="NukeImmune" type="boolean" default="false" />
+		<Column name="HiddenNationality" type="boolean" default="false" />
+		<Column name="AlwaysHostile" type="boolean" default="false" />
+		<Column name="NoRevealMap" type="boolean" default="false" />
+		<Column name="Recon" type="boolean" default="false" />
+		<Column name="CanMoveAllTerrain" type="boolean" default="false" />
+		<Column name="FreePillageMoves" type="boolean" default="false" />
+		<Column name="AirSweepCapable" type="boolean" default="false" />
+		<Column name="AllowsEmbarkation" type="boolean" default="false" />
+		<Column name="EmbarkedAllWater" type="boolean" default="false" />
+		<Column name="HealIfDestroyExcludesBarbarians" type="boolean" default="false" />
+		<Column name="RangeAttackIgnoreLOS" type="boolean" default="false" />
+		<Column name="CityAttackOnly" type="boolean" default="false" />
+		<Column name="CaptureDefeatedEnemy" type="boolean" default="false" />
+		<Column name="HealOnPillage" type="boolean" default="false" />
+		<Column name="IgnoreGreatGeneralBenefit" type="boolean" default="false" />
+		<Column name="IgnoreZOC" type="boolean" default="false" />
+		<Column name="HasPostCombatPromotions" type="boolean" default="false" />
+		<Column name="PostCombatPromotionsExclusive" type="boolean" default="false" />
+		<Column name="RangedAttackModifier" type="integer" default="0" />
+		<Column name="InterceptionCombatModifier" type="integer" default="0" />
+		<Column name="InterceptionDefenseDamageModifier" type="integer" default="0" />
+		<Column name="AirSweepCombatModifier" type="integer" default="0" />
+		<Column name="ExtraAttacks" type="integer" default="0" />
+		<Column name="ExtraNavalMovement" type="integer" default="0" />
+		<Column name="VisibilityChange" type="integer" default="0" />
+		<Column name="MovesChange" type="integer" default="0" />
+		<Column name="MoveDiscountChange" type="integer" default="0" />
+		<Column name="RangeChange" type="integer" default="0" />
+		<Column name="InterceptChanceChange" type="integer" default="0" />
+		<Column name="NumInterceptionChange" type="integer" default="0" />
+		<Column name="EvasionChange" type="integer" default="0" />
+		<Column name="CargoChange" type="integer" default="0" />
+		<Column name="EnemyHealChange" type="integer" default="0" />
+		<Column name="NeutralHealChange" type="integer" default="0" />
+		<Column name="FriendlyHealChange" type="integer" default="0" />
+		<Column name="SameTileHealChange" type="integer" default="0" />
+		<Column name="AdjacentTileHealChange" type="integer" default="0" />
+		<Column name="EnemyDamageChance" type="integer" default="0" />
+		<Column name="NeutralDamageChance" type="integer" default="0" />
+		<Column name="EnemyDamage" type="integer" default="0" />
+		<Column name="NeutralDamage" type="integer" default="0" />
+		<Column name="CombatPercent" type="integer" default="0" />
+		<Column name="CityAttack" type="integer" default="0" />
+		<Column name="CityMovementPenalty" type="integer" default="0" />
+		<Column name="CityDefense" type="integer" default="0" />
+		<Column name="RangedDefenseMod" type="integer" default="0" />
+		<Column name="HillsAttack" type="integer" default="0" />
+		<Column name="HillsDefense" type="integer" default="0" />
+		<Column name="OpenAttack" type="integer" default="0" />
+		<Column name="OpenRangedAttackMod" type="integer" default="0" />
+		<Column name="OpenDefense" type="integer" default="0" />
+		<Column name="RoughAttack" type="integer" default="0" />
+		<Column name="RoughRangedAttackMod" type="integer" default="0" />
+		<Column name="RoughDefense" type="integer" default="0" />
+		<Column name="AttackFortifiedMod" type="integer" default="0" />
+		<Column name="AttackWoundedMod" type="integer" default="0" />
+		<Column name="FlankAttackModifier" type="integer" default="0" />
+		<Column name="NearbyEnemyCombatMod" type="integer" default="0" />
+		<Column name="NearbyEnemyCombatRange" type="integer" default="0" />
+		<Column name="UpgradeDiscount" type="integer" default="0" />
+		<Column name="ExperiencePercent" type="integer" default="0" />
+		<Column name="AdjacentMod" type="integer" default="0" />
+		<Column name="AttackMod" type="integer" default="0" />
+		<Column name="DefenseMod" type="integer" default="0" />
+		<Column name="DropRange" type="integer" default="0" />
+		<Column name="GreatGeneral" type="boolean" default="false" />
+		<Column name="GreatAdmiral" type="boolean" default="false" />
+		<Column name="GreatGeneralModifier" type="integer" default="0" />
+		<Column name="GreatGeneralReceivesMovement" type="boolean" default="false" />
+		<Column name="GreatGeneralCombatModifier" type="integer" default="0" />
+		<Column name="FriendlyLandsModifier" type="integer" default="0" />
+		<Column name="FriendlyLandsAttackModifier" type="integer" default="0" />
+		<Column name="OutsideFriendlyLandsModifier" type="integer" default="0" />
+		<Column name="HPHealedIfDestroyEnemy" type="integer" default="0" />
+		<Column name="ExtraWithdrawal" type="integer" default="0" />
+		<Column name="EmbarkExtraVisibility" type="integer" default="0" />
+		<Column name="EmbarkDefenseModifier" type="integer" default="0" />
+		<Column name="CapitalDefenseModifier" type="integer" default="0" />
+		<Column name="CapitalDefenseFalloff" type="integer" default="0" />
+		<Column name="CityAttackPlunderModifier" type="integer" default="0" />
+		<Column name="ReligiousStrengthLossRivalTerritory" type="integer" default="0" />
+		<Column name="TradeMissionInfluenceModifier" type="integer" default="0" />
+		<Column name="TradeMissionGoldModifier" type="integer" default="0" />
+		<Column name="GoldenAgeValueFromKills" type="integer" default="0" />
+		<Column name="Sapper" type="boolean" default="false" />
+		<Column name="HeavyCharge" type="boolean" default="false" />
+		<Column name="LayerAnimationPath" type="text" default="NULL" />
+		<Column name="TechPrereq" type="text" default="NULL" />
+		<Column name="Invisible" type="text" default="NULL" />
+		<Column name="SeeInvisible" type="text" default="NULL" />
+		<Column name="PediaType" type="text" />
+		<Column name="PediaEntry" type="text" />
+		<Column name="GreatGeneralOnOrAdjacentConfersMovement" type="INTEGER" default="0" />
+		<Column name="EmbarkedUnitReceivesMovement" type="BOOLEAN" default="false" />
+		<Column name="LandUnitReceivesMovement" type="BOOLEAN" default="false" />
+		<Column name="HeavyChargeDownhill" type="INTEGER" default="0" />
+		<Column name="GiveDomain" type="TEXT" default="NULL" reference="Domains(Type)" />
+		<Column name="CombatDifferentIdeology" type="INTEGER" default="0" />
+		<Column name="PillageChange" type="INTEGER" default="0" />
+		<Column name="PillageXPChange" type="INTEGER" default="0" />
+		<Column name="PillageHealChange" type="INTEGER" default="0" />
 		<Column name="NearbyWaterCombatModifier" type="INTEGER" default="0" />
 		<Column name="AttackExtraMoves" type="INTEGER" default="0" />
 		<Column name="KillRefreshMove" type="boolean" default="false" />
@@ -1334,13 +1334,13 @@
 			<Type>PROMOTION_HIMEJI_CASTLE</Type> 
 			<Description>TXT_KEY_PROMOTION_HIMEJI_CASTLE</Description> 
 			<Help>TXT_KEY_PROMOTION_HIMEJI_CASTLE_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>94</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<CannotBeChosen>true</CannotBeChosen> 
 			<FriendlyLandsModifier>15</FriendlyLandsModifier> 
 			<PediaType>PEDIA_SHARED</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_HIMEJI_CASTLE</PediaEntry> 
-		</Row>
+		<IconAtlas>NOVA_PROMOTIONS_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>88</ID> 
 			<Type>PROMOTION_NAVAL_TRADITION</Type> 
@@ -1361,7 +1361,7 @@
 			<Description>TXT_KEY_PROMOTION_GREAT_LIGHTHOUSE</Description> 
 			<Help>TXT_KEY_PROMOTION_GREAT_LIGHTHOUSE_HELP</Help> 
 			<PortraitIndex>33</PortraitIndex> 
-			<IconAtlas>PROMOTION_ATLAS</IconAtlas> 
+			<IconAtlas>NOVA_PROMOTIONS_PURPLE_ATLAS</IconAtlas> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<CannotBeChosen>true</CannotBeChosen> 
 			<VisibilityChange>1</VisibilityChange> 
@@ -1374,25 +1374,25 @@
 			<Type>PROMOTION_NATIONALISM</Type> 
 			<Description>TXT_KEY_PROMOTION_NATIONALISM</Description> 
 			<Help>TXT_KEY_PROMOTION_NATIONALISM_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>94</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<CannotBeChosen>true</CannotBeChosen> 
 			<FriendlyLandsModifier>10</FriendlyLandsModifier> 
 			<PediaType>PEDIA_SHARED</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_NATIONALISM</PediaEntry> 
-		</Row>
+		<IconAtlas>NOVA_PROMOTIONS_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>91</ID> 
 			<Type>PROMOTION_FAST_GENERAL</Type> 
 			<Description>TXT_KEY_PROMOTION_FAST_GENERAL</Description> 
 			<Help>TXT_KEY_PROMOTION_FAST_GENERAL_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>33</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<CannotBeChosen>true</CannotBeChosen> 
 			<MovesChange>1</MovesChange> 
 			<PediaType>PEDIA_SHARED</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_FAST_GENERAL</PediaEntry> 
-		</Row>
+		<IconAtlas>ABILITY_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>92</ID> 
 			<Type>PROMOTION_FAST_ADMIRAL</Type> 
@@ -1410,8 +1410,8 @@
 			<Type>PROMOTION_EMBARKATION</Type> 
 			<Description>TXT_KEY_PROMOTION_EMBARKATION</Description> 
 			<Help>TXT_KEY_PROMOTION_EMBARKATION_HELP</Help> 
-			<PortraitIndex>22</PortraitIndex> 
-			<IconAtlas>PROMOTION_ATLAS</IconAtlas> 
+			<PortraitIndex>95</PortraitIndex> 
+			<IconAtlas>NOVA_PROMOTIONS_ATLAS</IconAtlas> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<CannotBeChosen>true</CannotBeChosen> 
 			<AllowsEmbarkation>true</AllowsEmbarkation> 
@@ -1453,56 +1453,56 @@
 			<Type>PROMOTION_EXTRA_MOVES_I</Type> 
 			<Description>TXT_KEY_PROMOTION_XTRA_MOVES_I</Description> 
 			<Help>TXT_KEY_PROMOTION_XTRA_MOVES_I_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>33</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<MovesChange>1</MovesChange> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_XTRA_MOVES_I</PediaEntry> 
-		</Row>
+		<IconAtlas>ABILITY_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>97</ID> 
 			<Type>PROMOTION_EXTRA_SIGHT_I</Type> 
 			<Description>TXT_KEY_PROMOTION_XTRA_SIGHT_I</Description> 
 			<Help>TXT_KEY_PROMOTION_XTRA_SIGHT_I_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>100</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<VisibilityChange>1</VisibilityChange> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_XTRA_SIGHT_I</PediaEntry> 
-		</Row>
+		<IconAtlas>NOVA_PROMOTIONS_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>98</ID> 
 			<Type>PROMOTION_EXTRA_SIGHT_II</Type> 
 			<Description>TXT_KEY_PROMOTION_XTRA_SIGHT_II</Description> 
 			<Help>TXT_KEY_PROMOTION_XTRA_SIGHT_II_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>100</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<VisibilityChange>2</VisibilityChange> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_XTRA_SIGHT_II</PediaEntry> 
-		</Row>
+		<IconAtlas>NOVA_PROMOTIONS_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>99</ID> 
 			<Type>PROMOTION_EXTRA_SIGHT_III</Type> 
 			<Description>TXT_KEY_PROMOTION_XTRA_SIGHT_III</Description> 
 			<Help>TXT_KEY_PROMOTION_XTRA_SIGHT_III_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>100</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<VisibilityChange>3</VisibilityChange> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_XTRA_SIGHT_III</PediaEntry> 
-		</Row>
+		<IconAtlas>NOVA_PROMOTIONS_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>100</ID> 
 			<Type>PROMOTION_EXTRA_SIGHT_IV</Type> 
 			<Description>TXT_KEY_PROMOTION_XTRA_SIGHT_IV</Description> 
 			<Help>TXT_KEY_PROMOTION_XTRA_SIGHT_IV_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>100</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<VisibilityChange>4</VisibilityChange> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_XTRA_SIGHT_IV</PediaEntry> 
-		</Row>
+		<IconAtlas>NOVA_PROMOTIONS_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>101</ID> 
 			<Type>PROMOTION_SIGHT_PENALTY</Type> 
@@ -1530,97 +1530,97 @@
 			<Type>PROMOTION_ANTI_MOUNTED_I</Type> 
 			<Description>TXT_KEY_PROMOTION_ANTI_MOUNTED_I</Description> 
 			<Help>TXT_KEY_PROMOTION_ANTI_MOUNTED_I_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>24</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<LostWithUpgrade>true</LostWithUpgrade> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_ANTI_MOUNTED_I</PediaEntry> 
-		</Row>
+		<IconAtlas>ABILITY_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>104</ID> 
 			<Type>PROMOTION_ANTI_MOUNTED_II</Type> 
 			<Description>TXT_KEY_PROMOTION_ANTI_MOUNTED_II</Description> 
 			<Help>TXT_KEY_PROMOTION_ANTI_MOUNTED_II_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>25</PortraitIndex> 
 			<HotKey>KB_C</HotKey>			
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<LostWithUpgrade>true</LostWithUpgrade> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_ANTI_MOUNTED_II</PediaEntry> 
-		</Row>
+		<IconAtlas>ABILITY_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>105</ID> 
 			<Type>PROMOTION_CITY_SIEGE</Type> 
 			<Description>TXT_KEY_PROMOTION_CITY_SIEGE</Description> 
 			<Help>TXT_KEY_PROMOTION_CITY_SIEGE_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>42</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<LostWithUpgrade>true</LostWithUpgrade> 
 			<CityAttack>200</CityAttack> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_CITY_SIEGE</PediaEntry> 
-		</Row>
+		<IconAtlas>ABILITY_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>106</ID> 
 			<Type>PROMOTION_CITY_ASSAULT</Type> 
 			<Description>TXT_KEY_PROMOTION_CITY_ASSUALT</Description> 
 			<Help>TXT_KEY_PROMOTION_CITY_ASSUALT_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>42</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<LostWithUpgrade>true</LostWithUpgrade> 
 			<CityAttack>300</CityAttack> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_CITY_ASSUALT</PediaEntry> 
-		</Row>
+		<IconAtlas>ABILITY_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>107</ID> 
 			<Type>PROMOTION_DEFENSE_PENALTY</Type> 
 			<Description>TXT_KEY_PROMOTION_DEFENSE_PENALTY</Description> 
 			<Help>TXT_KEY_PROMOTION_DEFENSE_PENALTY</Help> 
-			<PortraitIndex>57</PortraitIndex> 
+			<PortraitIndex>14</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<LostWithUpgrade>true</LostWithUpgrade> 
 			<DefenseMod>-33</DefenseMod> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_DEFENSE_PENALTY</PediaEntry> 
-		</Row>
+		<IconAtlas>NOVA_PROMOTIONS_RED_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>108</ID> 
 			<Type>PROMOTION_MOUNTED_PENALTY</Type> 
 			<Description>TXT_KEY_PROMOTION_MOUNTED_PENALTY</Description> 
 			<Help>TXT_KEY_PROMOTION_MOUNTED_PENALTY</Help> 
-			<PortraitIndex>57</PortraitIndex> 
+			<PortraitIndex>24</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<LostWithUpgrade>true</LostWithUpgrade> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_MOUNTED_PENALTY</PediaEntry> 
-		</Row>
+		<IconAtlas>NOVA_PROMOTIONS_RED_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>109</ID> 
 			<Type>PROMOTION_CITY_PENALTY</Type> 
 			<Description>TXT_KEY_PROMOTION_CITY_PENALTY</Description> 
 			<Help>TXT_KEY_PROMOTION_CITY_PENALTY_HELP</Help> 
-			<PortraitIndex>57</PortraitIndex> 
+			<PortraitIndex>41</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<CannotBeChosen>true</CannotBeChosen> 
 			<LostWithUpgrade>true</LostWithUpgrade> 
 			<CityAttack>-33</CityAttack> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_CITY_PENALTY</PediaEntry> 
-		</Row>
+		<IconAtlas>NOVA_PROMOTIONS_RED_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>110</ID> 
 			<Type>PROMOTION_SMALL_CITY_PENALTY</Type> 
 			<Description>TXT_KEY_SMALL_PROMOTION_CITY_PENALTY</Description> 
 			<Help>TXT_KEY_SMALL_PROMOTION_CITY_PENALTY_HELP</Help> 
-			<PortraitIndex>57</PortraitIndex> 
+			<PortraitIndex>40</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<CannotBeChosen>true</CannotBeChosen> 
 			<LostWithUpgrade>true</LostWithUpgrade> 
 			<CityAttack>-25</CityAttack> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_SMALL_PROMOTION_CITY_PENALTY</PediaEntry> 
-		</Row>
+		<IconAtlas>NOVA_PROMOTIONS_RED_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>111</ID> 
 			<Type>PROMOTION_INTERCEPTION_I</Type> 
@@ -1682,12 +1682,12 @@
 			<Type>PROMOTION_WEAK_RANGED</Type> 
 			<Description>TXT_KEY_PROMOTION_WEAK_RANGED</Description> 
 			<Help>TXT_KEY_PROMOTION_WEAK_RANGED_HELP</Help> 
-			<PortraitIndex>57</PortraitIndex> 
+			<PortraitIndex>10</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<RangedAttackModifier>-50</RangedAttackModifier> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_WEAK_RANGED</PediaEntry> 
-		</Row>
+		<IconAtlas>NOVA_PROMOTIONS_RED_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>117</ID> 
 			<Type>PROMOTION_ANTI_AIR</Type> 
@@ -1753,11 +1753,11 @@
 			<Type>PROMOTION_ANTI_TANK</Type> 
 			<Description>TXT_KEY_PROMOTION_ANTI_TANK</Description> 
 			<Help>TXT_KEY_PROMOTION_ANTI_TANK_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>25</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_ANTI_TANK</PediaEntry> 
-		</Row>
+		<IconAtlas>ABILITY_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>124</ID> 
 			<Type>PROMOTION_EVASION_I</Type> 
@@ -1785,17 +1785,17 @@
 			<Type>PROMOTION_NAVAL_PENALTY</Type> 
 			<Description>TXT_KEY_PROMOTION_NAVAL_PENALTY</Description> 
 			<Help>TXT_KEY_PROMOTION_NAVAL_PENALTY</Help> 
-			<PortraitIndex>57</PortraitIndex> 
+			<PortraitIndex>5</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_NAVAL_PENALTY</PediaEntry> 
-		</Row>
+		<IconAtlas>NOVA_PROMOTIONS_RED_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>127</ID> 
 			<Type>PROMOTION_HEAVY_PAYLOAD</Type> 
 			<Description>TXT_KEY_PROMOTION_HEAVY_PAYLOAD</Description> 
 			<Help>TXT_KEY_PROMOTION_HEAVY_PAYLOAD</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>40</PortraitIndex> 
 			<IconAtlas>PROMOTION_ATLAS</IconAtlas> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<CityAttack>50</CityAttack> 
@@ -1807,7 +1807,7 @@
 			<Type>PROMOTION_FIRE_SUPPORT</Type> 
 			<Description>TXT_KEY_PROMOTION_FIRE_SUPPORT</Description> 
 			<Help>TXT_KEY_PROMOTION_FIRE_SUPPORT</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>40</PortraitIndex> 
 			<IconAtlas>PROMOTION_ATLAS</IconAtlas> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<CityAttack>33</CityAttack> 
@@ -1819,8 +1819,8 @@
 			<Type>PROMOTION_SILENT_HUNTER</Type> 
 			<Description>TXT_KEY_PROMOTION_SILENT_HUNTER</Description> 
 			<Help>TXT_KEY_PROMOTION_SILENT_HUNTER</Help> 
-			<PortraitIndex>59</PortraitIndex> 
-			<IconAtlas>PROMOTION_ATLAS</IconAtlas> 
+			<PortraitIndex>104</PortraitIndex> 
+			<IconAtlas>NOVA_PROMOTIONS_ATLAS</IconAtlas> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<AttackMod>75</AttackMod> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
@@ -1896,13 +1896,13 @@
 			<Type>PROMOTION_ROUGH_TERRAIN_ENDS_TURN</Type> 
 			<Description>TXT_KEY_PROMOTION_ROUGH_TERRAIN_ENDS</Description> 
 			<Help>TXT_KEY_PROMOTION_ROUGH_TERRAIN_ENDS_HELP</Help> 
-			<PortraitIndex>57</PortraitIndex> 
+			<PortraitIndex>64</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<LostWithUpgrade>true</LostWithUpgrade> 
 			<RoughTerrainEndsTurn>true</RoughTerrainEndsTurn> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_ROUGH_TERRAIN_ENDS</PediaEntry> 
-		</Row>
+		<IconAtlas>NOVA_PROMOTIONS_RED_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>137</ID> 
 			<Type>PROMOTION_OCEAN_IMPASSABLE_UNTIL_ASTRONOMY</Type> 
@@ -1944,34 +1944,34 @@
 			<Type>PROMOTION_INVISIBLE_SUBMARINE</Type> 
 			<Description>TXT_KEY_PROMOTION_INVISIBLE_SUBMARINE</Description> 
 			<Help>TXT_KEY_PROMOTION_INVISIBLE_SUBMARINE</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>100</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<Invisible>INVISIBLE_SUBMARINE</Invisible> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_INVISIBLE_SUBMARINE</PediaEntry> 
-		</Row>
+		<IconAtlas>NOVA_PROMOTIONS_WHITE_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>141</ID> 
 			<Type>PROMOTION_SEE_INVISIBLE_SUBMARINE</Type> 
 			<Description>TXT_KEY_PROMOTION_SEE_INVISIBLE_SUBMARINE</Description> 
 			<Help>TXT_KEY_PROMOTION_SEE_INVISIBLE_SUBMARINE</Help> 
-			<PortraitIndex>58</PortraitIndex> 
+			<PortraitIndex>100</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_SEE_INVISIBLE_SUBMARINE</PediaEntry> 
-		</Row>
+		<IconAtlas>NOVA_PROMOTIONS_BLUE_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>142</ID> 
 			<Type>PROMOTION_IGNORE_TERRAIN_COST</Type> 
 			<Description>TXT_KEY_PROMOTION_IGNORE_TERRAIN_COST</Description> 
 			<Help>TXT_KEY_PROMOTION_IGNORE_TERRAIN_COST</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>33</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<IgnoreTerrainCost>true</IgnoreTerrainCost> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_IGNORE_TERRAIN_COST</PediaEntry> 
-		</Row>
+		<IconAtlas>NOVA_PROMOTIONS_WHITE_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>143</ID> 
 			<Type>PROMOTION_HOVERING_UNIT</Type> 
@@ -1989,12 +1989,12 @@
 			<Type>PROMOTION_FLAT_MOVEMENT_COST</Type> 
 			<Description>TXT_KEY_PROMOTION_FLAT_MOVEMENT_COST</Description> 
 			<Help>TXT_KEY_PROMOTION_FLAT_MOVEMENT_COST</Help> 
-			<PortraitIndex>58</PortraitIndex> 
+			<PortraitIndex>33</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<FlatMovementCost>true</FlatMovementCost> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_FLAT_MOVEMENT_COST</PediaEntry> 
-		</Row>
+		<IconAtlas>NOVA_PROMOTIONS_WHITE_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>145</ID> 
 			<Type>PROMOTION_CAN_MOVE_IMPASSABLE</Type> 
@@ -2034,13 +2034,13 @@
 			<Type>PROMOTION_NO_DEFENSIVE_BONUSES</Type> 
 			<Description>TXT_KEY_PROMOTION_NO_DEFENSIVE_BONUSES</Description> 
 			<Help>TXT_KEY_PROMOTION_NO_DEFENSIVE_BONUSES</Help> 
-			<PortraitIndex>57</PortraitIndex> 
+			<PortraitIndex>90</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<LostWithUpgrade>true</LostWithUpgrade> 
 			<NoDefensiveBonus>true</NoDefensiveBonus> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_NO_DEFENSIVE_BONUSES</PediaEntry> 
-		</Row>
+		<IconAtlas>NOVA_PROMOTIONS_RED_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>149</ID> 
 			<Type>PROMOTION_PARADROP</Type> 
@@ -2057,13 +2057,13 @@
 			<Type>PROMOTION_MUST_SET_UP</Type> 
 			<Description>TXT_KEY_PROMOTION_MUST_SET_UP</Description> 
 			<Help>TXT_KEY_PROMOTION_MUST_SET_UP</Help> 
-			<PortraitIndex>57</PortraitIndex> 
+			<PortraitIndex>36</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<LostWithUpgrade>true</LostWithUpgrade> 
 			<MustSetUpToRangedAttack>true</MustSetUpToRangedAttack> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_MUST_SET_UP</PediaEntry> 
-		</Row>
+		<IconAtlas>NOVA_PROMOTIONS_RED_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>151</ID> 
 			<Type>PROMOTION_RANGED_SUPPORT_FIRE</Type> 
@@ -2103,35 +2103,35 @@
 			<Type>PROMOTION_SECOND_ATTACK</Type> 
 			<Description>TXT_KEY_PROMOTION_SECOND_ATTACK</Description> 
 			<Help>TXT_KEY_PROMOTION_SECOND_ATTACK</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>30</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<CanMoveAfterAttacking>true</CanMoveAfterAttacking> 
 			<ExtraAttacks>1</ExtraAttacks> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_SECOND_ATTACK</PediaEntry> 
-		</Row>
+		<IconAtlas>ABILITY_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>155</ID> 
 			<Type>PROMOTION_OCEAN_MOVEMENT</Type> 
 			<Description>TXT_KEY_PROMOTION_OCEAN_MOVEMENT</Description> 
 			<Help>TXT_KEY_PROMOTION_OCEAN_MOVEMENT_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>33</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<ExtraNavalMovement>2</ExtraNavalMovement> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_OCEAN_MOVEMENT</PediaEntry> 
-		</Row>
+		<IconAtlas>ABILITY_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>156</ID> 
 			<Type>PROMOTION_GREAT_GENERAL</Type> 
 			<Description>TXT_KEY_PROMOTION_GREAT_GENERAL</Description> 
 			<Help>TXT_KEY_PROMOTION_GREAT_GENERAL_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>16</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<GreatGeneral>true</GreatGeneral> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_GREAT_GENERAL</PediaEntry> 
-		</Row>
+		<IconAtlas>ABILITY_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>157</ID> 
 			<Type>PROMOTION_SPAWN_GENERALS_I</Type> 
@@ -2193,32 +2193,32 @@
 			<Type>PROMOTION_ATTACK_BONUS</Type> 
 			<Description>TXT_KEY_PROMOTION_ATTACK_BONUS</Description> 
 			<Help>TXT_KEY_PROMOTION_ATTACK_BONUS</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>104</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<AttackMod>25</AttackMod> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_ATTACK_BONUS</PediaEntry> 
-		</Row>
+		<IconAtlas>NOVA_PROMOTIONS_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>163</ID> 
 			<Type>PROMOTION_MOHAWK</Type> 
 			<Description>TXT_KEY_PROMOTION_MOHAWK</Description> 
 			<Help>TXT_KEY_PROMOTION_MOHAWK_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>90</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_MOHAWK</PediaEntry> 
-		</Row>
+		<IconAtlas>NOVA_PROMOTIONS_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>164</ID> 
 			<Type>PROMOTION_JAGUAR</Type> 
 			<Description>TXT_KEY_PROMOTION_JAGUAR</Description> 
 			<Help>TXT_KEY_PROMOTION_JAGUAR_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>90</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_JAGUAR</PediaEntry> 
-		</Row>
+		<IconAtlas>NOVA_PROMOTIONS_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>165</ID> 
 			<Type>PROMOTION_FOREIGN_LANDS</Type> 
@@ -2349,13 +2349,13 @@
 			<Type>PROMOTION_FLANK_ATTACK_BONUS</Type> 
 			<Description>TXT_KEY_PROMOTION_FLANK_ATTACK_BONUS</Description> 
 			<Help>TXT_KEY_PROMOTION_FLANK_ATTACK_BONUS_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>97</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<CannotBeChosen>true</CannotBeChosen> 
 			<FlankAttackModifier>50</FlankAttackModifier> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_FLANK_ATTACK_BONUS</PediaEntry> 
-		</Row>
+		<IconAtlas>NOVA_PROMOTIONS_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>189</ID> 
 			<Type>PROMOTION_DEFEND_NEAR_CAPITAL</Type> 
@@ -2425,13 +2425,13 @@
 			<Type>PROMOTION_WAR_CANOES</Type> 
 			<Description>TXT_KEY_PROMOTION_WAR_CANOES</Description> 
 			<Help>TXT_KEY_PROMOTION_WAR_CANOES_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>22</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<CannotBeChosen>true</CannotBeChosen> 
 			<EmbarkDefenseModifier>100</EmbarkDefenseModifier> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_WAR_CANOES</PediaEntry> 
-		</Row>
+		<IconAtlas>ABILITY_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>195</ID> 
 			<Type>PROMOTION_PRIZE_SHIPS</Type> 
@@ -2448,12 +2448,12 @@
 			<Type>PROMOTION_GREAT_ADMIRAL</Type> 
 			<Description>TXT_KEY_PROMOTION_GREAT_ADMIRAL</Description> 
 			<Help>TXT_KEY_PROMOTION_GREAT_ADMIRAL_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>16</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<GreatAdmiral>true</GreatAdmiral> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_GREAT_ADMIRAL</PediaEntry> 
-		</Row>
+		<IconAtlas>ABILITY_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>197</ID> 
 			<Type>PROMOTION_UNWELCOME_EVANGELIST</Type> 
@@ -2566,13 +2566,13 @@
 			<Type>PROMOTION_CITY_SIEGE_II</Type> 
 			<Description>TXT_KEY_PROMOTION_CITY_SIEGE_II</Description> 
 			<Help>TXT_KEY_PROMOTION_CITY_SIEGE_II_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>41</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<LostWithUpgrade>true</LostWithUpgrade> 
 			<CityAttack>100</CityAttack> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_CITY_SIEGE_II</PediaEntry> 
-		</Row>
+		<IconAtlas>ABILITY_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>206</ID> 
 			<Type>PROMOTION_SAPPER</Type> 
@@ -2946,13 +2946,13 @@
 			<Type>PROMOTION_WAY_OF_THE_WARRIOR</Type> 
 			<Description>TXT_KEY_PROMOTION_WAY_OF_THE_WARRIOR</Description> 
 			<Help>TXT_KEY_PROMOTION_WAY_OF_THE_WARRIOR_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>16</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<CannotBeChosen>true</CannotBeChosen> 
 			<CombatPercent>10</CombatPercent> 
 			<PediaType>PEDIA_SHARED</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_WAY_OF_THE_WARRIOR</PediaEntry> 
-		</Row>
+		<IconAtlas>ABILITY_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>235</ID> 
 			<Type>PROMOTION_ELITE_FORCES</Type> 
@@ -3037,8 +3037,8 @@
 			<Type>PROMOTION_EMBARKATIO</Type> 
 			<Description>TXT_KEY_PROMOTION_EMBARKATION</Description> 
 			<Help>TXT_KEY_PROMOTION_EMBARKATION_HELP</Help> 
-			<PortraitIndex>22</PortraitIndex> 
-			<IconAtlas>PROMOTION_ATLAS</IconAtlas> 
+			<PortraitIndex>95</PortraitIndex> 
+			<IconAtlas>NOVA_PROMOTIONS_ATLAS</IconAtlas> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<CannotBeChosen>true</CannotBeChosen> 
 			<AllowsEmbarkation>true</AllowsEmbarkation> 
@@ -3087,13 +3087,13 @@
 			<Type>PROMOTION_WEED_OFFICER</Type> 
 			<Description>TXT_KEY_PROMOTION_WEED_OFFICER</Description> 
 			<Help>TXT_KEY_PROMOTION_RECRUITMENT_OFFICER_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>6</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<CannotBeChosen>true</CannotBeChosen> 
 			<CaptureDefeatedEnemy>true</CaptureDefeatedEnemy> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_RECRUITMENT_OFFICER</PediaEntry> 
-		</Row>
+		<IconAtlas>KRIS_SWORDSMAN_PROMOTION_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>246</ID> 
 			<Type>PROMOTION_SAMPY</Type> 
@@ -3556,8 +3556,8 @@
 			<NukeImmune>true</NukeImmune> 
 			<PediaType>PEDIA_SHARED</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_UNIT_TURKISH_GWI</PediaEntry>
-			<PortraitIndex>59</PortraitIndex>
-		</Row>
+			<PortraitIndex>3</PortraitIndex>
+		<IconAtlas>ABILITY_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>285</ID> 
 			<Type>PROMOTION_ATTACK_AWAY_CAPITAL</Type>
@@ -3644,8 +3644,8 @@
 			<CannotBeChosen>true</CannotBeChosen> 
 			<PediaType>PEDIA_SHARED</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_VIETNAM_HELP</PediaEntry>
-			<PortraitIndex>59</PortraitIndex>
-		</Row>
+			<PortraitIndex>93</PortraitIndex>
+		<IconAtlas>NOVA_PROMOTIONS_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>292</ID> 
 			<Type>PROMOTION_VIETNAM_CIVILIAN</Type>
@@ -3655,8 +3655,8 @@
 			<CannotBeChosen>true</CannotBeChosen> 
 			<PediaType>PEDIA_SHARED</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_VIETNAM_HELP</PediaEntry>
-			<PortraitIndex>59</PortraitIndex>
-		</Row>
+			<PortraitIndex>93</PortraitIndex>
+		<IconAtlas>NOVA_PROMOTIONS_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>293</ID> 
 			<Type>PROMOTION_STRONGER_VS_DAMAGED_ROMANIA</Type> 
@@ -3701,32 +3701,32 @@
 			<Type>PROMOTION_ANTI_TANK_WEAK</Type> 
 			<Description>TXT_KEY_PROMOTION_ANTI_TANK_WEAK</Description> 
 			<Help>TXT_KEY_PROMOTION_ANTI_TANK_WEAK_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>25</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_ANTI_TANK</PediaEntry> 
-		</Row>
+		<IconAtlas>ABILITY_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>297</ID> 
 			<Type>PROMOTION_ANTI_TANK_WEAKEST</Type> 
 			<Description>TXT_KEY_PROMOTION_ANTI_TANK_WEAKEST</Description> 
 			<Help>TXT_KEY_PROMOTION_ANTI_TANK_WEAKEST_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>24</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_ANTI_TANK</PediaEntry> 
-		</Row>
+		<IconAtlas>ABILITY_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>298</ID> 
 			<Type>PROMOTION_ANTI_MOUNTED_WEAK</Type> 
 			<Description>TXT_KEY_PROMOTION_ANTI_MOUNTED_WEAK</Description> 
 			<Help>TXT_KEY_PROMOTION_ANTI_MOUNTED_WEAK_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>24</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<LostWithUpgrade>true</LostWithUpgrade> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_ANTI_MOUNTED_WEAK</PediaEntry> 
-		</Row>
+		<IconAtlas>ABILITY_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>299</ID> 
 			<Type>PROMOTION_OMAN</Type> 
@@ -3756,12 +3756,12 @@
 			<Type>PROMOTION_GOOD_FIGHT</Type> 
 			<Description>TXT_KEY_PROMOTION_GOOD_FIGHT</Description> 
 			<Help>TXT_KEY_PROMOTION_GOOD_FIGHT_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>33</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<MovesChange>2</MovesChange> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_XTRA_MOVES_I</PediaEntry> 
-		</Row>
+		<IconAtlas>ABILITY_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>302</ID> 
 			<Type>PROMOTION_PHIL_MARINE</Type> 
@@ -3810,12 +3810,12 @@
 			<Type>PROMOTION_ATTACK_MOD</Type> 
 			<Description>TXT_KEY_PROMOTION_ATTACK_MOD</Description> 
 			<Help>TXT_KEY_PROMOTION_ATTACK_MOD_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>104</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<AttackMod>50</AttackMod> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_XTRA_MOVES_I</PediaEntry> 
-		</Row>
+		<IconAtlas>NOVA_PROMOTIONS_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>307</ID> 
 			<Type>PROMOTION_GEORGIA_GOLDEN</Type> 
@@ -3981,13 +3981,13 @@
 			<Type>PROMOTION_MOVEMENT_TO_LAND_CIVILIAN</Type> 
 			<Description>TXT_KEY_PROMOTION_MOVEMENT_TO_LAND</Description> 
 			<Help>TXT_KEY_PROMOTION_MOVEMENT_TO_LAND_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>43</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<CannotBeChosen>true</CannotBeChosen> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_MOVEMENT_TO_LAND</PediaEntry> 
 			<LandUnitReceivesMovement>true</LandUnitReceivesMovement>
-		</Row>
+		<IconAtlas>ABILITY_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>323</ID> 
 			<Type>PROMOTION_ANTI_NAVAL_HELI_1</Type> 
@@ -4130,12 +4130,12 @@
 			<Type>PROMOTION_EXTRA_MOVES_RUIN</Type> 
 			<Description>TXT_KEY_PROMOTION_XTRA_MOVES_I</Description> 
 			<Help>TXT_KEY_PROMOTION_XTRA_MOVES_I_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>33</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<MovesChange>1</MovesChange> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_XTRA_MOVES_I</PediaEntry> 
-		</Row>
+		<IconAtlas>ABILITY_ATLAS</IconAtlas></Row>
 		<Row>
 			<ID>335</ID> 
 			<Type>PROMOTION_IDEOLOGY_COMBAT</Type> 
@@ -4238,13 +4238,13 @@
 			<Description>TXT_KEY_PROMOTION_NO_FORTIFY_VS_RANGED</Description>
 			<Help>TXT_KEY_PROMOTION_NO_FORTIFY_VS_RANGED_HELP</Help>
 			<Sound>AS2D_IF_LEVELUP</Sound>
-			<PortraitIndex>57</PortraitIndex>
+			<PortraitIndex>89</PortraitIndex>
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_NO_FORTIFY_VS_RANGED</PediaEntry>
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NoFortifyVsRanged>true</NoFortifyVsRanged>
-		</Row>
+		<IconAtlas>NOVA_PROMOTIONS_RED_ATLAS</IconAtlas></Row>
 	</UnitPromotions>
 
 	<Table name="UnitPromotions_KillYieldValidEras">
@@ -4289,7 +4289,7 @@
 
 	<Table name="UnitPromotions_UnitCombatPromotionConversion">
         <Column name="PromotionType" type="text" reference="UnitPromotions(Type)" /> <!-- Current Promotion -->
-		<Column name="UnitCombatType" type="text" reference="UnitCombatInfos(Type)"/> <!-- the Upgraded Unit's New Unitcombat -->
+		<Column name="UnitCombatType" type="text" reference="UnitCombatInfos(Type)" /> <!-- the Upgraded Unit's New Unitcombat -->
         <Column name="ToPromotion" type="text" reference="UnitPromotions(Type)" /> <!-- Promotion that the Current Promotion should become -->
     </Table>
 	<!-- This table only does something when the unit changes UnitCombatType -->
@@ -5276,8 +5276,8 @@
 		<Column name="PromotionType" type="text" reference="UnitPromotions(Type)" />
 		<Column name="DomainType" type="text" reference="Domains(Type)" />
 		<Column name="Modifier" type="integer" />
-		<Column name="Attack" type="integer" default="0"/>
-		<Column name="Defense" type="integer" default="0"/>
+		<Column name="Attack" type="integer" default="0" />
+		<Column name="Defense" type="integer" default="0" />
 		<Column name="PediaType" type="text" />
 	</Table> 
 	<UnitPromotions_Domains>
@@ -5382,12 +5382,12 @@
 	<Table name="UnitPromotions_Features">
 		<Column name="PromotionType" type="text" reference="UnitPromotions(Type)" />
 		<Column name="FeatureType" type="text" reference="Features(Type)" />
-		<Column name="Attack" type="integer"  default="0"/>
-		<Column name="Defense" type="integer"  default="0"/>
-		<Column name="DoubleMove" type="boolean"  default="false"/>
-		<Column name="Impassable" type="boolean"  default="false"/>
+		<Column name="Attack" type="integer" default="0" />
+		<Column name="Defense" type="integer" default="0" />
+		<Column name="DoubleMove" type="boolean" default="false" />
+		<Column name="Impassable" type="boolean" default="false" />
 		<Column name="PassableTech" type="text" reference="Technologies(Type)" />
-		<Column name="PediaType" type="text"  />
+		<Column name="PediaType" type="text" />
 	</Table> 
 	<UnitPromotions_Features>
 		<Delete />
@@ -5567,12 +5567,12 @@
 	<Table name="UnitPromotions_Terrains">
 		<Column name="PromotionType" type="text" reference="UnitPromotions(Type)" />
 		<Column name="TerrainType" type="text" reference="Terrains(Type)" />
-		<Column name="Attack" type="integer"  default="0"/>
-		<Column name="Defense" type="integer"  default="0"/>
-		<Column name="DoubleMove" type="boolean"  default="false"/>
-		<Column name="Impassable" type="boolean"  default="false"/>
+		<Column name="Attack" type="integer" default="0" />
+		<Column name="Defense" type="integer" default="0" />
+		<Column name="DoubleMove" type="boolean" default="false" />
+		<Column name="Impassable" type="boolean" default="false" />
 		<Column name="PassableTech" type="text" reference="Technologies(Type)" />
-		<Column name="PediaType" type="text"  />
+		<Column name="PediaType" type="text" />
 	</Table> 
 	<UnitPromotions_Terrains>
 		<Delete />
@@ -5636,10 +5636,10 @@
 	<Table name="UnitPromotions_UnitClasses">
 		<Column name="PromotionType" type="text" reference="UnitPromotions(Type)" />
 		<Column name="UnitClassType" type="text" reference="UnitClasses(Type)" />
-		<Column name="Modifier" type="integer"  />
-		<Column name="Attack" type="integer"  />
-		<Column name="Defense" type="integer"  />
-		<Column name="PediaType" type="text"  />
+		<Column name="Modifier" type="integer" />
+		<Column name="Attack" type="integer" />
+		<Column name="Defense" type="integer" />
+		<Column name="PediaType" type="text" />
 	</Table> 
 	<UnitPromotions_UnitClasses>
 		<Delete />
@@ -5694,11 +5694,11 @@
 
 	<Table name="UnitPromotions_UnitCombatMods">
 		<Column name="PromotionType" type="text" reference="UnitPromotions(Type)" />
-		<Column name="UnitCombatType" type="text" reference="UnitCombatInfos(Type)"/>
-		<Column name="Modifier" type="integer"  />
-		<Column name="Attack" type="integer"  />
-		<Column name="Defense" type="integer"  />
-		<Column name="PediaType" type="text"  />
+		<Column name="UnitCombatType" type="text" reference="UnitCombatInfos(Type)" />
+		<Column name="Modifier" type="integer" />
+		<Column name="Attack" type="integer" />
+		<Column name="Defense" type="integer" />
+		<Column name="PediaType" type="text" />
 	</Table> 
 	<UnitPromotions_UnitCombatMods>
 		<Delete />
@@ -5927,8 +5927,8 @@
 
 	<Table name="UnitPromotions_UnitCombats">
 		<Column name="PromotionType" type="text" reference="UnitPromotions(Type)" />
-		<Column name="UnitCombatType" type="text" reference="UnitCombatInfos(Type)"/>
-		<Column name="PediaType" type="text"  />
+		<Column name="UnitCombatType" type="text" reference="UnitCombatInfos(Type)" />
+		<Column name="PediaType" type="text" />
 	</Table> 
 	<UnitPromotions_UnitCombats>
 		<Delete />
