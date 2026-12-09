@@ -3,12 +3,12 @@
 
 	<!-- START v35 new tables -->
 	<Table name="Unit_EraStrengthChanges">
-		<Column name="UnitType" type="text" reference="Units(Type)"/>
-		<Column name="EraType" type="text" reference="Eras(Type)"/>
-		<Column name="StrengthChange" type="integer" default="0"/>
-		<Column name="RangedStrengthChange" type="integer" default="0"/>
-		<Column name="MovesChange" type="integer" default="0"/>
-		<Column name="StartingExperienceChange" type="integer" default="0"/>
+		<Column name="UnitType" type="text" reference="Units(Type)" />
+		<Column name="EraType" type="text" reference="Eras(Type)" />
+		<Column name="StrengthChange" type="integer" default="0" />
+		<Column name="RangedStrengthChange" type="integer" default="0" />
+		<Column name="MovesChange" type="integer" default="0" />
+		<Column name="StartingExperienceChange" type="integer" default="0" />
 	</Table>
 	<!-- Cumulative -->
 	<Unit_EraStrengthChanges>
@@ -60,9 +60,9 @@
 	</Unit_EraStrengthChanges>
 	
 	<Table name="Unit_FreePromotionEras">
-		<Column name="UnitType" type="text" reference="Units(Type)"/>
-		<Column name="EraType" type="text" reference="Eras(Type)"/>
-		<Column name="PromotionType" type="text" reference="UnitPromotions(Type)"/>
+		<Column name="UnitType" type="text" reference="Units(Type)" />
+		<Column name="EraType" type="text" reference="Eras(Type)" />
+		<Column name="PromotionType" type="text" reference="UnitPromotions(Type)" />
 	</Table>
 	<Unit_FreePromotionEras>
 		<Delete />
@@ -79,8 +79,8 @@
 	</Unit_FreePromotionEras> 
 
 	<Table name="CivilianAttackPriorities">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" notnull="true" />
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text" unique="true" notnull="true" />
 	</Table> 
 	<CivilianAttackPriorities>
 		<Delete />
@@ -104,9 +104,9 @@
 	</CivilianAttackPriorities> 
 
 	<Table name="Domains">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" notnull="true" />
-		<Column name="Description" type="text"  />
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text" unique="true" notnull="true" />
+		<Column name="Description" type="text" />
 	</Table> 
 	<Domains>
 		<Delete />
@@ -139,9 +139,9 @@
 	</Domains> 
 
 	<Table name="InvisibleInfos">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" notnull="true" />
-		<Column name="Description" type="text"  />
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text" unique="true" notnull="true" />
+		<Column name="Description" type="text" />
 	</Table> 
 	<InvisibleInfos>
 		<Delete />
@@ -154,15 +154,15 @@
 	</InvisibleInfos> 
 
 	<Table name="MovementRates">
-		<Column name="Type" type="text"  notnull="true" />
-		<Column name="NumHexes" type="integer"  notnull="true" />
-		<Column name="TotalTime" type="float"  />
-		<Column name="EaseIn" type="float"  />
-		<Column name="EaseOut" type="float"  />
-		<Column name="IndividualOffset" type="float"  />
-		<Column name="RowOffset" type="float"  />
-		<Column name="CurveRoll" type="float"  />
-		<Column name="PathSubdivision" type="integer"  />
+		<Column name="Type" type="text" notnull="true" />
+		<Column name="NumHexes" type="integer" notnull="true" />
+		<Column name="TotalTime" type="float" />
+		<Column name="EaseIn" type="float" />
+		<Column name="EaseOut" type="float" />
+		<Column name="IndividualOffset" type="float" />
+		<Column name="RowOffset" type="float" />
+		<Column name="CurveRoll" type="float" />
+		<Column name="PathSubdivision" type="integer" />
 	</Table> 
 	<MovementRates>
 		<Delete />
@@ -2150,11 +2150,11 @@
 	</MovementRates> 
 
 	<Table name="MultiUnitFormation_SlotEntries">
-		<Column name="MultiUnitFormationType" type="text"  />
-		<Column name="PrimaryUnitType" type="text"  />
-		<Column name="SecondaryUnitType" type="text"  />
-		<Column name="MultiUnitPositionType" type="text"  />
-		<Column name="RequiredSlot" type="boolean"  />
+		<Column name="MultiUnitFormationType" type="text" />
+		<Column name="PrimaryUnitType" type="text" />
+		<Column name="SecondaryUnitType" type="text" />
+		<Column name="MultiUnitPositionType" type="text" />
+		<Column name="RequiredSlot" type="boolean" />
 	</Table> 
 	<MultiUnitFormation_SlotEntries>
 		<Delete />
@@ -3072,11 +3072,11 @@
 	</MultiUnitFormation_SlotEntries> 
 
 	<Table name="MultiUnitFormations">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" notnull="true" />
-		<Column name="Description" type="text"  />
-		<Column name="Name" type="text"  />
-		<Column name="RequiresNavalUnitConsistency" type="boolean"  default="false"/>
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text" unique="true" notnull="true" />
+		<Column name="Description" type="text" />
+		<Column name="Name" type="text" />
+		<Column name="RequiresNavalUnitConsistency" type="boolean" default="false" />
 	</Table> 
 	<MultiUnitFormations>
 		<Delete />
@@ -3206,10 +3206,10 @@
 	</MultiUnitFormations> 
 
 	<Table name="MultiUnitPositions">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" notnull="true" />
-		<Column name="Description" type="text"  />
-		<Column name="Name" type="text"  />
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text" unique="true" notnull="true" />
+		<Column name="Description" type="text" />
+		<Column name="Name" type="text" />
 	</Table> 
 	<MultiUnitPositions>
 		<Delete />
@@ -3241,8 +3241,8 @@
 	</MultiUnitPositions> 
 
 	<Table name="SpecialUnit_CarrierUnitAI">
-		<Column name="SpecialUnitType" type="text"  />
-		<Column name="UnitAIType" type="text"  />
+		<Column name="SpecialUnitType" type="text" />
+		<Column name="UnitAIType" type="text" />
 	</Table> 
 	<SpecialUnit_CarrierUnitAI>
 		<Delete />
@@ -3268,11 +3268,11 @@
  
 
 	<Table name="SpecialUnits">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" />
-		<Column name="Description" type="text"  />
-		<Column name="Valid" type="boolean"  />
-		<Column name="CityLoad" type="boolean"  />
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text" unique="true" />
+		<Column name="Description" type="text" />
+		<Column name="Valid" type="boolean" />
+		<Column name="CityLoad" type="boolean" />
 	</Table> 
 	<SpecialUnits>
 		<Delete />
@@ -3308,9 +3308,9 @@
 	</SpecialUnits> 
 
 	<Table name="UnitAIInfos">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" notnull="true" />
-		<Column name="Description" type="text"  />
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text" unique="true" notnull="true" />
+		<Column name="Description" type="text" />
 	</Table> 
 	<UnitAIInfos>
 		<Delete />
@@ -3528,13 +3528,13 @@
 	</UnitAIInfos> 
 
 	<Table name="UnitClasses">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" notnull="true" />
-		<Column name="Description" type="text"  />
-		<Column name="MaxGlobalInstances" type="integer"  default="-1"/>
-		<Column name="MaxTeamInstances" type="integer"  default="-1"/>
-		<Column name="MaxPlayerInstances" type="integer"  default="-1"/>
-		<Column name="InstanceCostModifier" type="integer"  default="0"/>
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text" unique="true" notnull="true" />
+		<Column name="Description" type="text" />
+		<Column name="MaxGlobalInstances" type="integer" default="-1" />
+		<Column name="MaxTeamInstances" type="integer" default="-1" />
+		<Column name="MaxPlayerInstances" type="integer" default="-1" />
+		<Column name="InstanceCostModifier" type="integer" default="0" />
 		<Column name="DefaultUnit" type="text" reference="Units(Type)" />
 	</Table> 
 	<UnitClasses>
@@ -4105,9 +4105,9 @@
 	</UnitClasses> 
 
 	<Table name="UnitCombatInfos">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" notnull="true" />
-		<Column name="Description" type="text"  />
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text" unique="true" notnull="true" />
+		<Column name="Description" type="text" />
 	</Table> 
 	<UnitCombatInfos>
 		<Delete />
@@ -4206,8 +4206,8 @@
 
 	<Table name="UnitGameplay2DScripts">
 		<Column name="UnitType" type="text" reference="Units(Type)" />
-		<Column name="SelectionSound" type="text"  />
-		<Column name="FirstSelectionSound" type="text"  />
+		<Column name="SelectionSound" type="text" />
+		<Column name="FirstSelectionSound" type="text" />
 	</Table> 
 	<UnitGameplay2DScripts>
 		<Delete />
@@ -8103,7 +8103,7 @@
 	<Table name="Unit_Flavors">
 		<Column name="UnitType" type="text" reference="Units(Type)" />
 		<Column name="FlavorType" type="text" reference="Flavors(Type)" />
-		<Column name="Flavor" type="integer"  notnull="true" />
+		<Column name="Flavor" type="integer" notnull="true" />
 	</Table> 
 	<Unit_Flavors>
 		<Delete />
@@ -12793,7 +12793,7 @@
 	<Table name="Unit_ResourceQuantityRequirements">
 		<Column name="UnitType" type="text" reference="Units(Type)" />
 		<Column name="ResourceType" type="text" reference="Resources(Type)" />
-		<Column name="Cost" type="integer"  default="1"/>
+		<Column name="Cost" type="integer" default="1" />
 	</Table> 
 	<Unit_ResourceQuantityRequirements>
 		<Delete />
@@ -13060,14 +13060,14 @@
 			<UnitType>UNIT_IRONCLAD</UnitType> 
 			<ResourceType>RESOURCE_COAL</ResourceType> 
 		</Row>
-	</Unit_ResourceQuantityRequirements> 
+	<Row><UnitType>UNIT_BATTLESHIP</UnitType><ResourceType>RESOURCE_IRON</ResourceType><Cost>2</Cost></Row><Row><UnitType>UNIT_CANNON</UnitType><ResourceType>RESOURCE_IRON</ResourceType><Cost>1</Cost></Row><Row><UnitType>UNIT_ARTILLERY</UnitType><ResourceType>RESOURCE_IRON</ResourceType><Cost>1</Cost></Row><Row><UnitType>UNIT_CARRIER</UnitType><ResourceType>RESOURCE_IRON</ResourceType><Cost>1</Cost></Row><Row><UnitType>UNIT_CARRIER</UnitType><ResourceType>RESOURCE_OIL</ResourceType><Cost>2</Cost></Row><Row><UnitType>UNIT_DESTROYER</UnitType><ResourceType>RESOURCE_OIL</ResourceType><Cost>1</Cost></Row><Row><UnitType>UNIT_DESTROYER</UnitType><ResourceType>RESOURCE_IRON</ResourceType><Cost>1</Cost></Row><Row><UnitType>UNIT_GATLINGGUN</UnitType><ResourceType>RESOURCE_IRON</ResourceType><Cost>1</Cost></Row><Row><UnitType>UNIT_MECH</UnitType><ResourceType>RESOURCE_IRON</ResourceType><Cost>1</Cost></Row><Row><UnitType>UNIT_MECH</UnitType><ResourceType>RESOURCE_ALUMINUM</ResourceType><Cost>1</Cost></Row><Row><UnitType>UNIT_HEAVY_CRUISER</UnitType><ResourceType>RESOURCE_IRON</ResourceType><Cost>1</Cost></Row><Row><UnitType>UNIT_HEAVY_CRUISER</UnitType><ResourceType>RESOURCE_OIL</ResourceType><Cost>1</Cost></Row><Row><UnitType>UNIT_IRONCLAD</UnitType><ResourceType>RESOURCE_IRON</ResourceType><Cost>1</Cost></Row><Row><UnitType>UNIT_WWI_TANK</UnitType><ResourceType>RESOURCE_IRON</ResourceType><Cost>1</Cost></Row><Row><UnitType>UNIT_MISSILE_CRUISER</UnitType><ResourceType>RESOURCE_OIL</ResourceType><Cost>1</Cost></Row><Row><UnitType>UNIT_MODERN_ARMOR</UnitType><ResourceType>RESOURCE_OIL</ResourceType><Cost>1</Cost></Row><Row><UnitType>UNIT_TANK</UnitType><ResourceType>RESOURCE_IRON</ResourceType><Cost>1</Cost></Row><Row><UnitType>UNIT_ROCKET_ARTILLERY</UnitType><ResourceType>RESOURCE_OIL</ResourceType><Cost>1</Cost></Row><Row><UnitType>UNIT_NUCLEAR_SUBMARINE</UnitType><ResourceType>RESOURCE_URANIUM</ResourceType><Cost>1</Cost></Row><Row><UnitType>UNIT_MOBILE_SAM</UnitType><ResourceType>RESOURCE_OIL</ResourceType><Cost>1</Cost></Row><Row><UnitType>UNIT_MECHANIZED_INFANTRY</UnitType><ResourceType>RESOURCE_OIL</ResourceType><Cost>1</Cost></Row><Row><UnitType>UNIT_KNIGHT</UnitType><ResourceType>RESOURCE_IRON</ResourceType><Cost>1</Cost></Row><Row><UnitType>UNIT_SPANISH_CONQUISTADOR</UnitType><ResourceType>RESOURCE_HORSE</ResourceType><Cost>1</Cost></Row><Row><UnitType>UNIT_SUBMARINE</UnitType><ResourceType>RESOURCE_OIL</ResourceType><Cost>1</Cost></Row></Unit_ResourceQuantityRequirements> 
 
  
 
 	<Table name="Unit_UniqueNames">
 		<Column name="UnitType" type="text" reference="Units(Type)" />
-		<Column name="UniqueName" type="text"  notnull="true" />
-		<Column name="GreatWorkType" type="text"  />
+		<Column name="UniqueName" type="text" notnull="true" />
+		<Column name="GreatWorkType" type="text" />
 	</Table> 
 	<Unit_UniqueNames>
 		<Delete />
@@ -15824,7 +15824,7 @@
 	<Table name="Unit_YieldFromKills">
 		<Column name="UnitType" type="text" reference="Units(Type)" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  />
+		<Column name="Yield" type="integer" />
 		<Column name="Max" type="integer" />
 	</Table> 
 	<Unit_YieldFromKills>
@@ -15878,110 +15878,110 @@
 	</Unit_YieldFromKills> 
 
 	<Table name="Units">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" notnull="true" />
-		<Column name="Description" type="text"  />
-		<Column name="Civilopedia" type="text"  />
-		<Column name="Strategy" type="text"  />
-		<Column name="Help" type="text"  />
-		<Column name="Requirements" type="text"  />
-		<Column name="Combat" type="integer"  default="0"/>
-		<Column name="RangedCombat" type="integer"  default="0"/>
-		<Column name="Cost" type="integer"  default="0"/>
-		<Column name="FaithCost" type="integer"  default="0"/>
-		<Column name="RequiresFaithPurchaseEnabled" type="boolean"  default="false"/>
-		<Column name="PurchaseOnly" type="boolean"  default="false"/>
-		<Column name="MoveAfterPurchase" type="boolean"  default="false"/>
-		<Column name="Moves" type="integer"  default="0"/>
-		<Column name="Immobile" type="boolean"  default="false"/>
-		<Column name="Range" type="integer"  default="0"/>
-		<Column name="BaseSightRange" type="integer"  default="2"/>
-		<Column name="Class" type="text"  default="NULL" reference="UnitClasses(Type)" />
-		<Column name="Special" type="text"  default="NULL"/>
-		<Column name="Capture" type="text"  default="NULL"/>
-		<Column name="CombatClass" type="text"  default="NULL" reference="UnitCombatInfos(Type)" />
-		<Column name="Domain" type="text"  default="NULL" reference="Domains(Type)" />
-		<Column name="CivilianAttackPriority" type="text"  default="NULL"/>
-		<Column name="DefaultUnitAI" type="text"  default="NULL"/>
-		<Column name="Food" type="boolean"  default="false"/>
-		<Column name="NoBadGoodies" type="boolean"  default="false"/>
-		<Column name="RivalTerritory" type="boolean"  default="false"/>
-		<Column name="MilitarySupport" type="boolean"  default="false"/>
-		<Column name="MilitaryProduction" type="boolean"  default="false"/>
-		<Column name="Pillage" type="boolean"  default="false"/>
-		<Column name="PillagePrereqTech" type="text"  default="NULL"/>
-		<Column name="Found" type="boolean"  default="false"/>
-		<Column name="FoundAbroad" type="boolean"  default="false"/>
-		<Column name="CultureBombRadius" type="integer"  default="0"/>
-		<Column name="GoldenAgeTurns" type="integer"  default="0"/>
-		<Column name="FreePolicies" type="integer"  default="0"/>
-		<Column name="OneShotTourism" type="integer"  default="0"/>
-		<Column name="OneShotTourismPercentOthers" type="integer"  default="0"/>
-		<Column name="IgnoreBuildingDefense" type="boolean" default="false"/> <!-- Seems to do Nothing anymore. -->
-		<Column name="PrereqResources" type="boolean"  default="false"/> <!-- Only Active for Workboat, seems unnessessary but w/e -->
-		<Column name="Mechanized" type="boolean"  default="false"/> <!-- Does Nothing -->
-		<Column name="Suicide" type="boolean"  default="false"/> <!-- Kills itself when it attacks -->
-		<Column name="CaptureWhileEmbarked" type="boolean"  default="false"/> <!-- Seems to allow this unit to be captured while embarked, instead of being killed. -->
-		<Column name="PrereqTech" type="text"  default="NULL"/> <!-- Required tech to Train this Unit -->
-		<Column name="ObsoleteTech" type="text"  default="NULL"/> <!-- Tech that will prohibt training this Unit -->
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text" unique="true" notnull="true" />
+		<Column name="Description" type="text" />
+		<Column name="Civilopedia" type="text" />
+		<Column name="Strategy" type="text" />
+		<Column name="Help" type="text" />
+		<Column name="Requirements" type="text" />
+		<Column name="Combat" type="integer" default="0" />
+		<Column name="RangedCombat" type="integer" default="0" />
+		<Column name="Cost" type="integer" default="0" />
+		<Column name="FaithCost" type="integer" default="0" />
+		<Column name="RequiresFaithPurchaseEnabled" type="boolean" default="false" />
+		<Column name="PurchaseOnly" type="boolean" default="false" />
+		<Column name="MoveAfterPurchase" type="boolean" default="false" />
+		<Column name="Moves" type="integer" default="0" />
+		<Column name="Immobile" type="boolean" default="false" />
+		<Column name="Range" type="integer" default="0" />
+		<Column name="BaseSightRange" type="integer" default="2" />
+		<Column name="Class" type="text" default="NULL" reference="UnitClasses(Type)" />
+		<Column name="Special" type="text" default="NULL" />
+		<Column name="Capture" type="text" default="NULL" />
+		<Column name="CombatClass" type="text" default="NULL" reference="UnitCombatInfos(Type)" />
+		<Column name="Domain" type="text" default="NULL" reference="Domains(Type)" />
+		<Column name="CivilianAttackPriority" type="text" default="NULL" />
+		<Column name="DefaultUnitAI" type="text" default="NULL" />
+		<Column name="Food" type="boolean" default="false" />
+		<Column name="NoBadGoodies" type="boolean" default="false" />
+		<Column name="RivalTerritory" type="boolean" default="false" />
+		<Column name="MilitarySupport" type="boolean" default="false" />
+		<Column name="MilitaryProduction" type="boolean" default="false" />
+		<Column name="Pillage" type="boolean" default="false" />
+		<Column name="PillagePrereqTech" type="text" default="NULL" />
+		<Column name="Found" type="boolean" default="false" />
+		<Column name="FoundAbroad" type="boolean" default="false" />
+		<Column name="CultureBombRadius" type="integer" default="0" />
+		<Column name="GoldenAgeTurns" type="integer" default="0" />
+		<Column name="FreePolicies" type="integer" default="0" />
+		<Column name="OneShotTourism" type="integer" default="0" />
+		<Column name="OneShotTourismPercentOthers" type="integer" default="0" />
+		<Column name="IgnoreBuildingDefense" type="boolean" default="false" /> <!-- Seems to do Nothing anymore. -->
+		<Column name="PrereqResources" type="boolean" default="false" /> <!-- Only Active for Workboat, seems unnessessary but w/e -->
+		<Column name="Mechanized" type="boolean" default="false" /> <!-- Does Nothing -->
+		<Column name="Suicide" type="boolean" default="false" /> <!-- Kills itself when it attacks -->
+		<Column name="CaptureWhileEmbarked" type="boolean" default="false" /> <!-- Seems to allow this unit to be captured while embarked, instead of being killed. -->
+		<Column name="PrereqTech" type="text" default="NULL" /> <!-- Required tech to Train this Unit -->
+		<Column name="ObsoleteTech" type="text" default="NULL" /> <!-- Tech that will prohibt training this Unit -->
 		<Column name="GoodyHutUpgradeUnitClass" type="text" reference="UnitClasses(Type)" default="NULL" /> <!-- Unit this turns into when collecting a Goody that Upgrades it. Leave blank to not have it be upgraded -->
-		<Column name="HurryCostModifier" type="integer"  default="0"/> <!-- Percent modifier applied to the gold cost of this unit, if Negative prevents purchase. -->
-		<Column name="AdvancedStartCost" type="integer"  default="0"/>
-		<Column name="MinAreaSize" type="integer"  default="-1"/> <!-- The size of the Area required for this unit to be trained, -1 means it matches the expected parameters. Its a bit hard to explain. -->
-		<Column name="AirInterceptRange" type="integer"  default="0"/> <!-- Range that a Unit can intercept an Air Unit. -->
-		<Column name="AirUnitCap" type="integer"  default="0"/> <!-- Is how many Air slots a unit takes up in a city. -->
-		<Column name="NukeDamageLevel" type="integer"  default="-1"/> <!-- Decides if something is a nuke, level 1 cannot kill cities, lvl 2 can at a low pop and lvl 3 does unless its an Orignal Capital. -->
-		<Column name="WorkRate" type="integer"  default="0"/> <!-- Rate at which this unit works Standard value is 100, Great people have 1. -->
-		<Column name="NumFreeTechs" type="integer"  default="0"/> <!-- Used in Vanilla Scientists, gives you X free techs. -->
-		<Column name="BaseBeakersTurnsToCount" type="integer"  default="0"/> <!-- Number of turns of science to consider when setting Scientist Bulb amount. Only considers Science from Cities. -->
-		<Column name="BaseCultureTurnsToCount" type="integer"  default="0"/> <!-- Number of turns of culture to consider when updating Writer bulb amount. Considers totoal culture output, no just from cities. -->
-		<Column name="RushBuilding" type="boolean"  default="false"/> <!-- Used to give Engineers, and any other unit the ability to rush a building. -->
-		<Column name="BaseHurry" type="integer"  default="0"/> <!-- Base amount of hammers for Rushing a Building, effected by UnitHurryPercent -->
-		<Column name="HurryMultiplier" type="integer"  default="0"/> <!-- Amount of hammers added for each population in the city, effected by UnitHurryPercent -->
-		<Column name="BaseGold" type="integer"  default="0"/> <!-- Starting amount for Merchant Trade Missions, effected by UnitTradePercent -->
-		<Column name="NumGoldPerEra" type="integer"  default="0"/> <!-- Each Era adds this much gold to the trade mission -->
-		<Column name="SpreadReligion" type="boolean"  default="false"/> <!-- Marks this unit as allowing to spread a religion -->
-		<Column name="RemoveHeresy" type="boolean"  default="false"/> <!-- Marks this unit as being able to remove foreign religions. Kills the Unit after performing the action -->
-		<Column name="ReligionSpreads" type="integer"  default="0"/> <!-- Amount of Spreads this unit has as a baseline -->
-		<Column name="ReligiousStrength" type="integer"  default="0"/> <!-- Religious Strength of Spread and Remove Heresy -->
-		<Column name="FoundReligion" type="boolean"  default="false"/> <!-- Allows this unit to Found a Religion -->
-		<Column name="RequiresEnhancedReligion" type="boolean"  default="false"/> <!-- Can only be made or Purchased if the city's religion is enhanced -->
-		<Column name="ProhibitsSpread" type="boolean"  default="false"/> <!-- If in or next to a friendly city, prevent units from spreading to the city. -->
-		<Column name="CanBuyCityState" type="boolean"  default="false"/> <!-- Allows this unit to buyout a CityState -->
-		<Column name="CombatLimit" type="integer"  default="100"/> <!-- Seems to be used in AI calculations -->
-		<Column name="RangeAttackOnlyInDomain" type="boolean"  default="false"/> <!-- Can only attack units of your domain type -->
-		<Column name="RangeAttackIgnoreLOS" type="boolean"  default="false"/>
-		<Column name="Trade" type="boolean"  default="false"/>
-		<Column name="NumExoticGoods" type="integer"  default="0"/>
-		<Column name="Submerge" type="boolean" default="false"/> <!-- Allows this unit to perform the Submerge Mission. -->
+		<Column name="HurryCostModifier" type="integer" default="0" /> <!-- Percent modifier applied to the gold cost of this unit, if Negative prevents purchase. -->
+		<Column name="AdvancedStartCost" type="integer" default="0" />
+		<Column name="MinAreaSize" type="integer" default="-1" /> <!-- The size of the Area required for this unit to be trained, -1 means it matches the expected parameters. Its a bit hard to explain. -->
+		<Column name="AirInterceptRange" type="integer" default="0" /> <!-- Range that a Unit can intercept an Air Unit. -->
+		<Column name="AirUnitCap" type="integer" default="0" /> <!-- Is how many Air slots a unit takes up in a city. -->
+		<Column name="NukeDamageLevel" type="integer" default="-1" /> <!-- Decides if something is a nuke, level 1 cannot kill cities, lvl 2 can at a low pop and lvl 3 does unless its an Orignal Capital. -->
+		<Column name="WorkRate" type="integer" default="0" /> <!-- Rate at which this unit works Standard value is 100, Great people have 1. -->
+		<Column name="NumFreeTechs" type="integer" default="0" /> <!-- Used in Vanilla Scientists, gives you X free techs. -->
+		<Column name="BaseBeakersTurnsToCount" type="integer" default="0" /> <!-- Number of turns of science to consider when setting Scientist Bulb amount. Only considers Science from Cities. -->
+		<Column name="BaseCultureTurnsToCount" type="integer" default="0" /> <!-- Number of turns of culture to consider when updating Writer bulb amount. Considers totoal culture output, no just from cities. -->
+		<Column name="RushBuilding" type="boolean" default="false" /> <!-- Used to give Engineers, and any other unit the ability to rush a building. -->
+		<Column name="BaseHurry" type="integer" default="0" /> <!-- Base amount of hammers for Rushing a Building, effected by UnitHurryPercent -->
+		<Column name="HurryMultiplier" type="integer" default="0" /> <!-- Amount of hammers added for each population in the city, effected by UnitHurryPercent -->
+		<Column name="BaseGold" type="integer" default="0" /> <!-- Starting amount for Merchant Trade Missions, effected by UnitTradePercent -->
+		<Column name="NumGoldPerEra" type="integer" default="0" /> <!-- Each Era adds this much gold to the trade mission -->
+		<Column name="SpreadReligion" type="boolean" default="false" /> <!-- Marks this unit as allowing to spread a religion -->
+		<Column name="RemoveHeresy" type="boolean" default="false" /> <!-- Marks this unit as being able to remove foreign religions. Kills the Unit after performing the action -->
+		<Column name="ReligionSpreads" type="integer" default="0" /> <!-- Amount of Spreads this unit has as a baseline -->
+		<Column name="ReligiousStrength" type="integer" default="0" /> <!-- Religious Strength of Spread and Remove Heresy -->
+		<Column name="FoundReligion" type="boolean" default="false" /> <!-- Allows this unit to Found a Religion -->
+		<Column name="RequiresEnhancedReligion" type="boolean" default="false" /> <!-- Can only be made or Purchased if the city's religion is enhanced -->
+		<Column name="ProhibitsSpread" type="boolean" default="false" /> <!-- If in or next to a friendly city, prevent units from spreading to the city. -->
+		<Column name="CanBuyCityState" type="boolean" default="false" /> <!-- Allows this unit to buyout a CityState -->
+		<Column name="CombatLimit" type="integer" default="100" /> <!-- Seems to be used in AI calculations -->
+		<Column name="RangeAttackOnlyInDomain" type="boolean" default="false" /> <!-- Can only attack units of your domain type -->
+		<Column name="RangeAttackIgnoreLOS" type="boolean" default="false" />
+		<Column name="Trade" type="boolean" default="false" />
+		<Column name="NumExoticGoods" type="integer" default="0" />
+		<Column name="Submerge" type="boolean" default="false" /> <!-- Allows this unit to perform the Submerge Mission. -->
 		<Column name="PolicyType" type="text" default="NULL" reference="Policies(Type)" />
-		<Column name="AnyIdeologyUnlock" type="BOOLEAN" default="false"/>
-		<Column name="RangedCombatLimit" type="integer" default="0"/> <!-- Seems to be used in AI calculations -->
-		<Column name="XPValueAttack" type="integer" default="0"/>
-		<Column name="XPValueDefense" type="integer" default="0"/>
+		<Column name="AnyIdeologyUnlock" type="BOOLEAN" default="false" />
+		<Column name="RangedCombatLimit" type="integer" default="0" /> <!-- Seems to be used in AI calculations -->
+		<Column name="XPValueAttack" type="integer" default="0" />
+		<Column name="XPValueDefense" type="integer" default="0" />
 		<Column name="SpecialCargo" type="text" default="NULL" reference="SpecialUnits(Type)" />
 		<Column name="DomainCargo" type="text" default="NULL" reference="Domains(Type)" />
-		<Column name="Conscription" type="integer" default="0"/>
-		<Column name="ExtraMaintenanceCost" type="integer" default="0"/>
-		<Column name="NoMaintenance" type="boolean" default="false"/>
-		<Column name="Unhappiness" type="integer" default="0"/>
-		<Column name="UnitArtInfo" type="text" default="NULL"/>
-		<Column name="UnitArtInfoCulturalVariation" type="boolean" default="false"/>
-		<Column name="UnitArtInfoEraVariation" type="boolean" default="false"/>
+		<Column name="Conscription" type="integer" default="0" />
+		<Column name="ExtraMaintenanceCost" type="integer" default="0" />
+		<Column name="NoMaintenance" type="boolean" default="false" />
+		<Column name="Unhappiness" type="integer" default="0" />
+		<Column name="UnitArtInfo" type="text" default="NULL" />
+		<Column name="UnitArtInfoCulturalVariation" type="boolean" default="false" />
+		<Column name="UnitArtInfoEraVariation" type="boolean" default="false" />
 		<Column name="ProjectPrereq" type="text" default="NULL" reference="Projects(Type)" />
 		<Column name="SpaceshipProject" type="text" default="NULL" reference="Projects(Type)" />
-		<Column name="LeaderPromotion" type="text" default="NULL"/>
-		<Column name="LeaderExperience" type="integer" default="0"/>
-		<Column name="DontShowYields" type="boolean" default="false"/>
-		<Column name="ShowInPedia" type="boolean" default="true"/>
-		<Column name="MoveRate" type="text" default="BIPED"/>
-		<Column name="UnitFlagIconOffset" type="integer" default="0"/>
-		<Column name="PortraitIndex" type="integer" default="-1"/>
-		<Column name="IconAtlas" type="text" reference="IconTextureAtlases(Atlas)" default="NULL"/>
-		<Column name="UnitFlagAtlas" type="text" reference="IconTextureAtlases(Atlas)" default="UNIT_FLAG_ATLAS"/>
-		<Column name="PopulationReq" type="integer"  default="0"/>
-		<Column name="SettlerCostModifier" type="integer"  default="0"/>
-		<Column name="LocalPopChange" type="integer"  default="0"/>
+		<Column name="LeaderPromotion" type="text" default="NULL" />
+		<Column name="LeaderExperience" type="integer" default="0" />
+		<Column name="DontShowYields" type="boolean" default="false" />
+		<Column name="ShowInPedia" type="boolean" default="true" />
+		<Column name="MoveRate" type="text" default="BIPED" />
+		<Column name="UnitFlagIconOffset" type="integer" default="0" />
+		<Column name="PortraitIndex" type="integer" default="-1" />
+		<Column name="IconAtlas" type="text" reference="IconTextureAtlases(Atlas)" default="NULL" />
+		<Column name="UnitFlagAtlas" type="text" reference="IconTextureAtlases(Atlas)" default="UNIT_FLAG_ATLAS" />
+		<Column name="PopulationReq" type="integer" default="0" />
+		<Column name="SettlerCostModifier" type="integer" default="0" />
+		<Column name="LocalPopChange" type="integer" default="0" />
 	</Table> 
 	<Units>
 		<Delete />
