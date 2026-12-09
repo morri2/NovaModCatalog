@@ -1,0 +1,45 @@
+{
+  "atlas": "NOVA_PROMOTIONS_ATLAS",
+  "cell_size": 64,
+  "strip_red_guides": true,
+  "sizes": {
+    "256": {
+      "rescale": "promotion-circle",
+      "background": "Backgrounds/Regular256.png"
+    },
+    "64": {
+      "rescale": "canvas"
+    },
+    "45": {
+      "rescale": "canvas"
+    },
+    "32": {
+      "rescale": "canvas",
+      "inset": 0,
+      "source_inset": 4,
+      "background": "Backgrounds/Regular32.png"
+    }
+  },
+  "hue_shifts": {
+    "Blue": [
+      137.16,
+      -28.579756226815046,
+      -7.609962904080552
+    ],
+    "Red": [
+      -55.440000000000005,
+      -21.49443561208267,
+      -13.963963963963963
+    ],
+    "Purple": [
+      -103.32,
+      -38.841873547755895,
+      -14.41545391545392
+    ],
+    "White": [
+      -7.920000000000001,
+      -100.0,
+      -4.807692307692307
+    ]
+  }
+}

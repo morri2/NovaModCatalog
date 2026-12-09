@@ -8,14 +8,13 @@ from typing import Literal
 
 from PIL import Image, ImageTk
 
-from .mod_art import IconAssets
+from .mod_art import IconAssets, LOAD_ERRORS
 from .mod_xml import IconAtlasVariant, ModXml
 
 
 IconCallback = Callable[[str, int], None]
 CELL = 74
 COLUMNS = 8
-LOAD_ERRORS = (OSError, ValueError, NotImplementedError)
 
 
 class IconPicker(tk.Toplevel):

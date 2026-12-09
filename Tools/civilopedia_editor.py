@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import re
 import tkinter as tk
 from functools import lru_cache
 from pathlib import Path
@@ -10,7 +9,10 @@ from tkinter import messagebox, ttk
 from xml.etree.ElementTree import ParseError
 
 from civilopedia import build_catalog, fields, load_portraits
-from civilopedia_search import compile_query, number, search_index, unit_links
+from civilopedia_search import compile_query, search_index, unit_links
+from mod_util.editor_fields import apply_fields, text_for_tk, validate_field
+from mod_util.editor_session import XmlEditorSession
+from mod_util.editor_widgets import DetailSplit, ReferencePanel, ScrollablePanel, scrollable_tree
 from mod_util.mod_xml import OVERRIDE_SOURCE, ModXml
 
 
@@ -33,43 +35,12 @@ Numeric comparisons use explicit XML values. Field names ignore case.
 The Category dropdown narrows every group."""
 
 
-def text_for_tk(value):
-    value = value.replace("[NEWLINE]", "\n").replace("[NEWPARAGRAPH]", "\n\n").replace("[TAB]", "    ")
-    value = re.sub(r"\[ICON_([^\]]+)\]", lambda match: match[1].replace("_", " ").lower(), value)
-    return re.sub(r"\[(?:COLOR_[^\]]+|ENDCOLOR|LINK=[^\]]+|[\\/]LINK)\]", "", value)
-
-
-def scrollable_tree(parent, **options):
-    frame = ttk.Frame(parent)
-    tree = ttk.Treeview(frame, **options)
-    scroll = ttk.Scrollbar(frame, orient="vertical", command=tree.yview)
-    tree.configure(yscrollcommand=scroll.set)
-    tree.pack(side="left", fill="both", expand=True)
-    scroll.pack(side="right", fill="y")
-    return frame, tree
-
-
-def validate_field(field, value, definition):
-    if not value:
-        if definition.get("notnull", "").lower() == "true" and definition.get("default", "NULL").upper() == "NULL":
-            raise ValueError(f"{field} requires a value.")
-        return
-    if re.search(r"[^\x09\x0a\x0d\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]", value):
-        raise ValueError(f"{field} contains a character XML cannot store.")
-    kind = definition.get("type", "").lower()
-    if kind == "integer" and not re.fullmatch(r"[+-]?[0-9]+", value):
-        raise ValueError(f"{field} requires a whole number.")
-    if kind in {"real", "float", "double"} and number(value) is None:
-        raise ValueError(f"{field} requires a number.")
-    if kind == "boolean" and value.lower() not in {"true", "false", "0", "1"}:
-        raise ValueError(f"{field} requires true, false, 1, or 0.")
-
-
 class Civilopedia:
     def __init__(self, window, source):
         self.window = window
         self.source = source
         self.mod = ModXml(source)
+        self.session = XmlEditorSession(window, self.mod)
         self.selected = None
         self.draft = None
         self.field = None
@@ -111,12 +82,11 @@ class Civilopedia:
             "Search help", SEARCH_HELP, parent=self.window)).pack(side="left")
         self.query.trace_add("write", self.schedule_search)
 
-        panes = ttk.Panedwindow(self.window, orient="horizontal")
+        panes = DetailSplit(
+            self.window, selection_options={"padding": (0, 0, 10, 0), "width": 290},
+            detail_options={"padding": (10, 0, 0, 0)})
         panes.pack(fill="both", expand=True, padx=12)
-        sidebar = ttk.Frame(panes, padding=(0, 0, 10, 0), width=290)
-        right = ttk.Frame(panes, padding=(10, 0, 0, 0))
-        panes.add(sidebar, weight=1)
-        panes.add(right, weight=3)
+        sidebar, right = panes.selection, panes.details
         ttk.Label(sidebar, text="Category").pack(anchor="w")
         self.category_box = ttk.Combobox(sidebar, state="readonly", textvariable=self.category)
         self.category_box.pack(fill="x", pady=(3, 5))
@@ -157,17 +127,14 @@ class Civilopedia:
         self.tabs.add(self.field_tab, text="XML fields")
         self.tabs.add(reference_tab, text="References")
 
-        self.canvas = tk.Canvas(article_tab, highlightthickness=0, background="#f5f4ed")
-        article_scroll = ttk.Scrollbar(article_tab, orient="vertical", command=self.canvas.yview)
-        self.canvas.configure(yscrollcommand=article_scroll.set)
-        self.canvas.pack(side="left", fill="both", expand=True)
-        article_scroll.pack(side="right", fill="y")
         ttk.Style(self.window).configure("Article.TFrame", background="#f5f4ed")
         ttk.Style(self.window).configure("Article.TLabel", background="#f5f4ed")
-        self.article = ttk.Frame(self.canvas, style="Article.TFrame", padding=14)
-        self.article_window = self.canvas.create_window(0, 0, anchor="nw", window=self.article)
-        self.article.bind("<Configure>", lambda event: self.canvas.configure(scrollregion=self.canvas.bbox("all")))
-        self.canvas.bind("<Configure>", self.resize_article)
+        scroll = ScrollablePanel(
+            article_tab, fit_width=True, canvas_options={"background": "#f5f4ed"},
+            content_options={"style": "Article.TFrame", "padding": 14})
+        scroll.pack(fill="both", expand=True)
+        self.canvas, self.article = scroll.canvas, scroll.content
+        self.canvas.bind("<Configure>", self.resize_article, add=True)
         self.window.bind("<MouseWheel>", self.scroll_article, add="+")
 
         ttk.Checkbutton(self.field_tab, text="Show unset XML columns", variable=self.show_unset,
@@ -183,14 +150,10 @@ class Civilopedia:
         self.field_value = tk.Text(self.field_tab, height=3, wrap="word", state="disabled", font="TkDefaultFont")
         self.field_value.pack(fill="x", pady=(4, 0))
 
-        reference_frame, self.references = scrollable_tree(reference_tab, columns=("value",), selectmode="browse")
-        self.references.heading("#0", text="Table / field")
-        self.references.heading("value", text="Referenced XML data")
-        self.references.column("#0", width=235)
-        self.references.column("value", width=490)
-        reference_frame.pack(fill="both", expand=True)
-        self.references.bind("<Double-1>", self.open_reference)
-        self.references.bind("<Return>", self.open_reference)
+        self.references = ReferencePanel(
+            reference_tab, "Table / field", "Referenced XML data",
+            widths=(235, 490), on_open=self.open_article)
+        self.references.pack(fill="both", expand=True)
         ttk.Label(self.window, textvariable=self.status, padding=(12, 6)).pack(fill="x")
         self.window.bind("<Control-f>", lambda event: self.search.focus_set())
         self.window.bind("<Control-s>", lambda event: self.save())
@@ -296,7 +259,6 @@ class Civilopedia:
         return tk.PhotoImage(master=self.window, data=data.partition(",")[2]) if data else None
 
     def resize_article(self, event):
-        self.canvas.itemconfigure(self.article_window, width=event.width)
         for label in self.article.winfo_children():
             if isinstance(label, ttk.Label):
                 label.configure(wraplength=max(200, event.width - 30))
@@ -391,24 +353,16 @@ class Civilopedia:
         return self.articles[key]["name"] if key else self.mod.resolve_textcode(value) or value
 
     def refresh_references(self, article):
-        self.references.delete(*self.references.get_children())
-        self.reference_targets = {}
+        self.references.clear()
         for index, column in article["references"]:
             table, owner, data = self.catalog["relatedRows"][index]
-            if not self.references.exists(table):
-                self.references.insert("", "end", iid=table, text=table, values=(self.catalog["sources"][table],))
+            group = self.references.group(table, table, self.catalog["sources"][table])
             label = self.articles[owner]["name"] if owner else " · ".join(
                 f"{field}={value}" for field, value in data.items() if field != column and value)
-            item = self.references.insert(table, "end", text=column, values=(label,))
             targets = {self.aliases[value] for field, value in data.items()
                        if field != column and value in self.aliases and self.aliases[value] != self.selected}
-            if owner or len(targets) == 1:
-                self.reference_targets[item] = owner or targets.pop()
-
-    def open_reference(self, _event):
-        target = self.reference_targets.get(self.references.focus())
-        if target:
-            self.open_article(target)
+            target = owner or (targets.pop() if len(targets) == 1 else None)
+            self.references.add(column, label, parent=group, target=target)
 
     def capture_field(self):
         if self.field and self.draft is not None and str(self.field_value["state"]) == "normal":
@@ -494,8 +448,7 @@ class Civilopedia:
                 messagebox.showerror("Invalid XML value", str(error), parent=self.window)
                 return False
         if changes:
-            self.mod.set_fields(row, **{name: value for name, value in changes.items() if value})
-            self.mod.clear_fields(row, *(name for name, value in changes.items() if not value))
+            apply_fields(self.mod, row, changes)
             self.pending = self.mod.has_changed()
         self.draft = None
         self.reload()
@@ -522,38 +475,29 @@ class Civilopedia:
         return True
 
     def save(self):
-        if not self.apply_edits():
-            return False
-        try:
-            self.mod.save()
-        except (OSError, ValueError, ParseError) as error:
+        def saved():
+            self.pending = False
+            self.status.set("Source XML saved.")
+            self.update_buttons()
+
+        def failed():
             self.pending = self.mod.has_changed()
             self.update_buttons()
-            messagebox.showerror("Could not save XML", str(error), parent=self.window)
-            return False
-        self.pending = False
-        self.status.set("Source XML saved.")
-        self.update_buttons()
-        return True
+
+        return self.session.save(prepare=self.apply_edits, saved=saved, failed=failed)
 
     def discard(self):
-        if not messagebox.askyesno("Discard changes", "Restore the last saved XML values?", parent=self.window):
-            return
-        self.draft = None
-        self.pending = False
-        self.mod.discard_changes()
-        self.reload()
-        self.status.set("Changes discarded.")
+        def restored():
+            self.draft = None
+            self.pending = False
+            self.reload()
+            self.status.set("Changes discarded.")
+
+        self.session.discard(prompt="Restore the last saved XML values?",
+                             dirty=self.pending or self.draft is not None, restored=restored)
 
     def close(self):
-        if not self.finish_draft():
-            return
-        if self.pending:
-            answer = messagebox.askyesnocancel("Unsaved XML", "Save changes to the source XML before closing?",
-                                              parent=self.window)
-            if answer is None or (answer and not self.save()):
-                return
-        self.window.destroy()
+        self.session.close(self.save, prepare=self.finish_draft)
 
     def add_filter(self):
         dialog = tk.Toplevel(self.window)

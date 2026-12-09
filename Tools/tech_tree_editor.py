@@ -1,17 +1,17 @@
 """Edit NovaMod's technology tree. Run with python Tools/tech_tree_editor.py."""
 
-import json
 import re
 import tkinter as tk
-from functools import lru_cache
 from tkinter import messagebox, ttk
 from xml.etree.ElementTree import ParseError
 
-from PIL import Image, ImageTk
-
+from mod_util.editor_fields import apply_fields, field_control, validate_field
+from mod_util.editor_session import XmlEditorSession
+from mod_util.editor_widgets import DetailSplit, ReferencePanel
 from mod_util.mod_art import IconAssets
-from mod_util.mod_xml import ModXml, OVERRIDE_SOURCE
+from mod_util.mod_xml import ModXml
 from mod_util.icon_picker import IconPicker
+from mod_util.tk_portraits import Portraits
 
 
 LINKS = {"Required": "Technology_PrereqTechs", "Alternative": "Technology_ORPrereqTechs"}
@@ -39,6 +39,8 @@ def era_at(column):
 class TechTreeEditor:
     def __init__(self, window, mod, assets):
         self.window, self.mod, self.assets = window, mod, assets
+        self.session = XmlEditorSession(window, mod)
+        self.portraits = Portraits(window, mod, assets)
         self.key = tk.StringVar(window)
         self.picking_prereq = False
         self.target = tk.StringVar(window)
@@ -90,10 +92,9 @@ class TechTreeEditor:
                                ("Show improvement yields", self.show_yields)):
             ttk.Checkbutton(filters, text=text, variable=variable,
                             command=lambda: self.select(self.selected)).pack(side="left", padx=4)
-        panes = ttk.Panedwindow(window, orient="horizontal")
+        panes = DetailSplit(window, weights=(4, 1), detail_options={"padding": 10})
         panes.pack(fill="both", expand=True)
-        graph = ttk.Frame(panes)
-        panes.add(graph, weight=4)
+        graph, panel = panes.selection, panes.details
         graph.columnconfigure(0, weight=1)
         graph.rowconfigure(0, weight=1)
         self.canvas = tk.Canvas(graph, background="#152733", highlightthickness=0)
@@ -110,8 +111,6 @@ class TechTreeEditor:
         self.canvas.bind("<MouseWheel>", lambda e: self.canvas.yview_scroll(-int(e.delta / 120), "units"))
         self.canvas.bind("<Shift-MouseWheel>", lambda e: self.canvas.xview_scroll(-int(e.delta / 120), "units"))
 
-        panel = ttk.Frame(panes, padding=10)
-        panes.add(panel, weight=1)
         self.title = ttk.Label(panel, compound="left", wraplength=310)
         self.title.pack(anchor="w", pady=5)
         actions = ttk.Frame(panel)
@@ -128,10 +127,8 @@ class TechTreeEditor:
         ttk.Button(linkbar, text="Remove", command=self.remove_link).pack(side="left")
         self.reference_heading = tk.StringVar(window)
         ttk.Label(panel, textvariable=self.reference_heading).pack(anchor="w", pady=(14, 2))
-        self.refs = ttk.Treeview(panel, columns=("value",), selectmode="browse", height=7)
-        for col, title, width in (("#0", "Reference / field", 165), ("value", "Row / value", 155)):
-            self.refs.heading(col, text=title)
-            self.refs.column(col, width=width)
+        self.refs = ReferencePanel(panel, "Reference / field", "Row / value",
+                                   widths=(165, 155), height=7)
         self.refs.pack(fill="both", expand=True)
         ttk.Label(panel, text="Move selected reference to").pack(anchor="w", pady=(6, 0))
         self.target_picker = ttk.Combobox(panel, textvariable=self.target, state="readonly")
@@ -146,7 +143,7 @@ class TechTreeEditor:
 
     def reload(self):
         self.era_names = {r.field("Type"): self.mod.display_name(r) for r in self.mod.rows("Eras")}
-        self.card_image.cache_clear()
+        self.portraits.cached_for_row.cache_clear()
         self.improvements = {r.field("Type"): r for r in self.mod.rows("Improvements")} if "Improvements" in self.mod.tables else {}
         self.unique_improvements = {key for key, row in self.improvements.items()
                                     if row.field("CivilizationType") or row.field("SpecificCivRequired").lower() in ("true", "1")}
@@ -162,23 +159,9 @@ class TechTreeEditor:
         row = self.techs[key]
         return int(row.field("GridX", "0")), int(row.field("GridY", "0"))
 
-    @lru_cache(maxsize=128)
-    def portrait(self, region):
-        return ImageTk.PhotoImage(self.assets.load_icon(region), master=self.window)
-
-    @lru_cache(maxsize=2048)
     def card_image(self, row, pixels, is_tech):
         sizes = (64, 45, 80) if is_tech else (32, 45, 64, 80)
-        try:
-            for size in sizes:
-                region = self.mod.resolve_icon(row, size)
-                if region:
-                    image = self.assets.load_icon(region)
-                    return ImageTk.PhotoImage(image.resize((pixels, pixels), Image.Resampling.LANCZOS),
-                                              master=self.window)
-        except (OSError, ValueError, NotImplementedError):
-            pass
-        return None
+        return self.portraits.cached_for_row(row, pixels, sizes=sizes)
 
     def select(self, key):
         if self.picking_prereq:
@@ -186,7 +169,7 @@ class TechTreeEditor:
         self.selected = key
         self.key.set(key)
         self.parents.delete(0, "end")
-        self.refs.delete(*self.refs.get_children())
+        self.refs.clear()
         self.links = []
         self.references = []
         choices = sorted(self.techs.keys() - {key})
@@ -198,15 +181,11 @@ class TechTreeEditor:
         if not key:
             return
         row = self.techs[key]
-        image = None
-        try:
-            region = self.mod.resolve_icon(row, 64)
-            if region:
-                image = self.portrait(region)
-        except (ValueError, OSError, NotImplementedError) as error:
-            self.status.set(f"Portrait unavailable: {error}")
+        self.title_image = self.portraits.for_row(
+            row, 64, sizes=(45, 80),
+            on_error=lambda error: self.status.set(f"Portrait unavailable: {error}"))
         self.title.configure(text=f"{self.names[key]}\n{row.field('Era')}  ·  Cost {row.field('Cost', '0')}",
-                             image=image or "")
+                             image=self.title_image or "")
         for kind, table in LINKS.items():
             for link in self.mod.rows(table, TechType=key):
                 self.links.append(link)
@@ -214,16 +193,15 @@ class TechTreeEditor:
         for ref in self.mod.find_all_references(key):
             if ref.table in LINKS.values() or (ref.table, ref.column) == ("Technologies", "Type"):
                 continue
-            index = len(self.references)
             self.references.append(ref)
             if not self.visible_row(ref.row):
                 continue
-            label = ref.row.field("Type") or ref.row.field("Tag") or ", ".join(
-                c.text.strip() for c in ref.row.element if isinstance(c.tag, str) and c.tag != ref.column and c.text)
-            item = self.refs.insert("", "end", iid=str(index), text=f"{ref.table}.{ref.column}", values=(label,))
+            label = (self.mod.display_name(ref.row) or ref.row.field("Tag") or ", ".join(
+                c.text.strip() for c in ref.row.element if isinstance(c.tag, str) and c.tag != ref.column and c.text))
+            item = self.refs.add(f"{ref.table}.{ref.column}", label, target=ref)
             for name, value in self.mod.non_default_fields(ref.row):
-                self.refs.insert(item, "end", text=name, values=(value,))
-        visible = len(self.refs.get_children())
+                self.refs.add(name, value, parent=item)
+        visible = len(self.refs.tree.get_children())
         total = len(self.references)
         count = str(total) if visible == total else f"{visible} of {total}"
         self.reference_heading.set(f"References and unlocks ({count})")
@@ -480,6 +458,7 @@ class TechTreeEditor:
                     "IconAtlas":"TECH_ATLAS_1", "PortraitIndex":"0"}
         if new:
             defaults["GridX"] = str(1 + max((self.position(k)[0] for k in self.techs), default=-1))
+        definitions = self.mod.column_definitions("Technologies")
         values = {}
         icon_fields = []
         for i, (field, default) in enumerate(defaults.items()):
@@ -487,9 +466,8 @@ class TechTreeEditor:
             value = row.field(field, "0" if field in ("Cost","GridX","GridY") else "") if row else default
             values[field] = tk.StringVar(dialog, value)
             ttk.Label(body, text="Description (text key)" if field=="Description" else field).grid(row=i,column=0,sticky="w")
-            control = ttk.Entry(body, textvariable=values[field], width=40)
-            if field=="Type" and row:
-                control.configure(state="readonly")
+            control = field_control(body, definitions.get(field, {}), values[field],
+                                    readonly=field == "Type" and row is not None)
             control.grid(row=i,column=1,sticky="ew",pady=2)
             if field in ("IconAtlas", "PortraitIndex"):
                 icon_fields.append(control)
@@ -526,6 +504,9 @@ class TechTreeEditor:
             data = {f:v.get().strip() for f,v in values.items()}
             key = data["Type"]
             try:
+                for field, value in data.items():
+                    if new or value != initial[field]:
+                        validate_field(field, value, definitions.get(field, {}))
                 if new and (not re.fullmatch(r"TECH_[A-Z0-9_]+", key) or key in self.techs):
                     raise ValueError("Enter a unique TECH_ identifier.")
                 x, y = int(data["GridX"]), int(data["GridY"])
@@ -545,7 +526,7 @@ class TechTreeEditor:
             else:
                 if (x, y) != self.position(key):
                     self.move_tech(key, x, y)
-                self.mod.set_fields(row, **{k:v for k,v in data.items() if v != initial[k]})
+                apply_fields(self.mod, row, {k: v for k, v in data.items() if v != initial[k]})
             dialog.destroy()
             self.selected = key
             self.reload()
@@ -599,13 +580,11 @@ class TechTreeEditor:
             self.changed("Removed prerequisite")
 
     def move_ref(self):
-        choice = self.refs.selection()
+        ref = self.refs.selected_target()
         target = self.target.get()
-        if not choice or target not in self.techs:
+        if ref is None or target not in self.techs:
             self.status.set("Select a reference and its destination technology.")
             return
-        item = self.refs.parent(choice[0]) or choice[0]
-        ref = self.references[int(item)]
         self.mod.set_fields(ref.row, **{ref.column:target})
         self.select(self.selected)
         self.changed("Moved reference")
@@ -628,41 +607,31 @@ class TechTreeEditor:
         self.changed(f"Deleted {key}")
 
     def save(self):
-        try:
-            self.mod.save()
-        except (OSError,ValueError,ParseError) as error:
-            messagebox.showerror("Could not save XML", str(error),parent=self.window)
-            return False
-        self.window.title("NovaMod Tech Tree Editor")
-        self.status.set("Source XML saved.")
-        self.saved_positions = {key: self.position(key) for key in self.techs}
-        self.draw()
-        return True
+        def saved():
+            self.window.title("NovaMod Tech Tree Editor")
+            self.status.set("Source XML saved.")
+            self.saved_positions = {key: self.position(key) for key in self.techs}
+            self.draw()
+
+        return self.session.save(saved=saved)
 
     def discard(self):
-        if self.mod.has_changed() and messagebox.askyesno("Discard edits","Restore the last saved technology tree?",parent=self.window):
-            self.mod.discard_changes()
+        def restored():
             self.saved_positions.clear()
             self.reload()
             self.window.title("NovaMod Tech Tree Editor")
             self.status.set("Edits discarded.")
 
+        self.session.discard(prompt="Restore the last saved technology tree?", restored=restored)
+
     def close(self):
-        if self.mod.has_changed():
-            answer = messagebox.askyesnocancel("Unsaved edits","Save XML changes before closing?",parent=self.window)
-            if answer is None or (answer and not self.save()):
-                return
-        self.window.destroy()
+        self.session.close(self.save)
 
 
 def main():
     window = tk.Tk()
     try:
-        try:
-            config = json.loads((OVERRIDE_SOURCE.parent/".NovaLauncher_config.json").read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            config = {}
-        TechTreeEditor(window, ModXml(), IconAssets(config.get("game_dir")))
+        TechTreeEditor(window, ModXml(), IconAssets.from_launcher())
     except (OSError, KeyError, ValueError, ParseError) as error:
         messagebox.showerror("Could not open technology tree",str(error),parent=window)
         window.destroy()

@@ -148,12 +148,17 @@ class ModXml:
         _, default = self._defaults.get(row.table, {}).get(column, ("", None))
         return default if default and default.upper() != "NULL" else ""
 
-    def non_default_fields(self, row: XmlRow) -> Iterator[tuple[str, str]]:
+    def non_default_fields(
+        self, row: XmlRow, *, include_autoincrement: bool = True
+    ) -> Iterator[tuple[str, str]]:
         """Yield explicit fields, omitting values equal to their declared defaults."""
         defaults = self._defaults.get(row.table, {})
+        definitions = {} if include_autoincrement else self.column_definitions(row.table)
         names = dict.fromkeys(row.element.attrib)
         names.update((c.tag, None) for c in row.element if isinstance(c.tag, str))
         for name in names:
+            if self._column_flag(definitions.get(name, {}), "autoincrement"):
+                continue
             value = row.field(name)
             kind, default = defaults.get(name, ("", None))
             if default is not None and default.upper() != "NULL":
@@ -280,6 +285,66 @@ class ModXml:
         return IconAtlasVariant(filename, size, columns, rows)
 
     # Modify
+
+    @staticmethod
+    def _column_flag(definition: dict[str, str], flag: str) -> bool:
+        return definition.get(flag, "").lower() in ("true", "1")
+
+    def copy_row(
+        self, row: XmlRow, *, prefix: str = "COPY_OF_", overrides: dict[str, str] | None = None
+    ) -> XmlRow:
+        """Append a copy with fresh text identifiers and database-assigned IDs.
+
+        Supply overrides for required unique columns and non-generated numeric keys.
+        Identifiers already used in the working table get a numeric suffix.
+        """
+        _, table = self.tables[row.table]
+        if not any(candidate.element is row.element for candidate in self.rows(row.table)):
+            raise ValueError("This row does not belong to the working table")
+        if not prefix.strip():
+            raise ValueError("The copy prefix must be nonempty")
+        definitions = self.column_definitions(row.table)
+        overrides = dict(overrides or ())
+        columns = dict(row.element.attrib)
+        columns.update((child.tag, child.text or "") for child in row.element
+                       if isinstance(child.tag, str))
+        existing = [XmlRow(row.table, element) for element in table.findall(row.element.tag)]
+        for name in dict.fromkeys((*definitions, *columns)):
+            definition = definitions.get(name, {})
+            if self._column_flag(definition, "autoincrement"):
+                if name in overrides:
+                    raise ValueError(f"{name} is auto-incrementing")
+                columns.pop(name, None)
+                continue
+            primary = self._column_flag(definition, "primarykey")
+            unique = self._column_flag(definition, "unique")
+            identifier = (name == "Type" or (name == "Tag" and row.element.tag == "Replace")
+                          or (primary and definition.get("type", "").lower() == "text"))
+            if not (identifier or primary or unique):
+                continue
+            used = {value for other in existing if (value := other.field(name, None)) is not None}
+            if name in overrides:
+                value = overrides[name].strip()
+                if definition.get("type", "").lower() == "integer":
+                    value = str(int(value))
+                    used = {str(int(item)) for item in used}
+                if not value or value in used:
+                    raise ValueError(f"Supply an unused value for {name}")
+            elif identifier and row.field(name):
+                base = prefix + row.field(name)
+                value = base
+                suffix = 2
+                while value.strip() in used:
+                    value = f"{base}_{suffix}"
+                    suffix += 1
+                columns[name] = value
+            elif primary or identifier or (self._column_flag(definition, "notnull")
+                                           and definition.get("default", "NULL").upper() == "NULL"):
+                raise ValueError(f"Supply a value for {name} in overrides")
+            else:
+                columns.pop(name, None)
+        columns.update(overrides)
+        return self.add_row(row.table, **columns)
 
     def set_fields(self, row: XmlRow, **columns: str) -> None:
         """Update a row in place, preserving its position and existing column storage."""

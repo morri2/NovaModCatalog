@@ -1,6 +1,7 @@
 """Load portrait textures from a NovaMod folder or a Civ V installation."""
 
 import io
+import json
 import struct
 from collections import defaultdict
 from functools import cached_property, lru_cache
@@ -14,6 +15,7 @@ from .mod_xml import IconRegion
 
 DDS_HEADER_SIZE = 128
 NOVAMOD = Path(__file__).resolve().parents[2] / "NovaMod"
+LOAD_ERRORS = (OSError, ValueError, NotImplementedError)
 
 
 def fpk_directory(stream):
@@ -114,6 +116,15 @@ class IconAssets:
     ) -> None:
         self.game = Path(game) if game is not None else None
         self.mod = Path(mod)
+
+    @classmethod
+    def from_launcher(cls, *, mod: Path = NOVAMOD):
+        config_path = mod.parent / ".NovaLauncher_config.json"
+        try:
+            config = json.loads(config_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            config = {}
+        return cls(config.get("game_dir") if isinstance(config, dict) else None, mod=mod)
 
     @cached_property
     def _mod_dds(self) -> dict[str, list[Path]]:

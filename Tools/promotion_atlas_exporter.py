@@ -11,24 +11,26 @@ from tkinter import filedialog, messagebox, simpledialog, ttk
 from xml.etree import ElementTree as ET
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageOps, ImageTk
+from PIL import Image, ImageDraw, ImageTk
 
 if __package__:
-    from .promotion_atlas import SIZES, render_icon
+    from .mod_util.editor_widgets import ScrollablePanel
     from .mod_util.mod_xml import OVERRIDE_SOURCE, ModXml
 else:
-    from promotion_atlas import SIZES, render_icon
+    from mod_util.editor_widgets import ScrollablePanel
     from mod_util.mod_xml import OVERRIDE_SOURCE, ModXml
 
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "ArtAtlasSources"
-YELLOW_ATLAS = SOURCES / "ATLAS_NOVA_PROMOTIONS_64.png"
+YELLOW_ATLAS = SOURCES / "NOVA_PROMOTIONS_ATLAS.png"
 SLOT_MAP = SOURCES / "yellow_promotion_slots.csv"
 SHIFT_FILE = SOURCES / "promotion_hue_shifts.json"
 EXPORT_DIR = ROOT / "NovaMod" / "Art" / "NovaModArt"
 BACKGROUNDS = SOURCES / "Backgrounds"
 SIZE = 64
+SQUARE_SOURCE_INSET = 5
+SIZES = (256, 64, 45, 32)
 GUIDE_COLOR = (255, 0, 0, 255)
 # The existing sprites, including translucent edges, fit inside this 44 px area.
 GUIDE_INSET = 9
@@ -111,7 +113,7 @@ def atlas_id(name: str) -> str:
     color = re.sub(r"[ -]+", "_", name).upper()
     if "_ON_" in color or color.endswith("_ON"):
         raise ValueError("The name cannot contain the reserved background suffix _ON_.")
-    return "ATLAS_NOVA_PROMOTIONS" + ("" if color == "YELLOW" else f"_{color}")
+    return "NOVA_PROMOTIONS" + ("" if color == "YELLOW" else f"_{color}") + "_ATLAS"
 
 
 def load_shifts(path: Path) -> dict[str, tuple[float, float, float]]:
@@ -150,8 +152,12 @@ def export_plan(shifts: dict) -> dict:
 
 def export_files(plan: dict) -> list[str]:
     return [
-        f"{identifier}_{size}.dds" for identifier in plan for size in SIZES
+        atlas_filename(identifier, size) for identifier in plan for size in SIZES
     ]
+
+
+def atlas_filename(identifier: str, size: int) -> str:
+    return f"{identifier.removesuffix('_ATLAS')}_{size}_ATLAS.dds"
 
 
 def update_atlas_definitions(mod: ModXml, definitions: list[dict[str, str]]) -> None:
@@ -180,15 +186,24 @@ def atlas_source(source: Path) -> ModXml:
 
 
 def render_square_icon(tile: Image.Image, badge: Image.Image) -> Image.Image:
-    # Fit the visible symbol inside the roughly 23 px stock square.
-    bounds = tile.getchannel("A").getbbox()
-    symbol = ImageOps.contain(tile.crop(bounds), (21, 21), Image.Resampling.LANCZOS)
     result = badge.copy()
-    badge_bounds = badge.getchannel("A").getbbox()
-    if badge_bounds is None:
-        raise ValueError("The square badge is fully transparent.")
-    x0, y0, x1, y1 = badge_bounds
-    result.alpha_composite(symbol, ((x0 + x1 - symbol.width) // 2, (y0 + y1 - symbol.height) // 2))
+    inset = SQUARE_SOURCE_INSET
+    symbol = tile.crop((inset, inset, tile.width - inset, tile.height - inset))
+    result.alpha_composite(symbol.resize(badge.size, Image.Resampling.LANCZOS))
+    return result
+
+
+def render_icon(tile: Image.Image, size: int, badge: Image.Image | None) -> Image.Image:
+    if badge is None:
+        return tile.resize((size, size), Image.Resampling.LANCZOS)
+    left, top, right, bottom = tile.getchannel("A").getbbox()
+    center = SIZE // 2
+    extent = max(center - left, center - top, right - center, bottom - center)
+    symbol_size = min(size, round(size * 0.25 * SIZE / extent))
+    symbol = tile.resize((symbol_size, symbol_size), Image.Resampling.LANCZOS)
+    result = badge.copy()
+    offset = (size - symbol_size) // 2
+    result.alpha_composite(symbol, (offset, offset))
     return result
 
 
@@ -204,7 +219,7 @@ def export_atlases(
     columns, rows = image.width // SIZE, image.height // SIZE
     mod = atlas_source(override_source)
     definitions = [
-        {"Atlas": identifier, "IconSize": str(size), "Filename": f"{identifier}_{size}.dds",
+        {"Atlas": identifier, "IconSize": str(size), "Filename": atlas_filename(identifier, size),
          "IconsPerRow": str(columns), "IconsPerColumn": str(rows)}
         for identifier in plan for size in SIZES
     ]
@@ -227,8 +242,7 @@ def export_atlases(
                             icon = (render_square_icon(tile, badges[32]) if size == 32
                                     else render_icon(tile, size, badges.get(size)))
                             sheet.paste(icon, (x * size, y * size))
-                stem = f"{identifier}_{size}"
-                sheet.save(destination / f"{stem}.dds")
+                sheet.save(destination / atlas_filename(identifier, size))
         for name in files:
             (destination / name).replace(output / name)
         mod.save()
@@ -241,7 +255,9 @@ class ShiftAtlasApp:
     ) -> None:
         self.root = root
         self.shift_path = shift_path
-        self.slots_path = slots_path
+        self.atlas_path = atlas_path
+        self.source_changed = False
+        self.copy_source = None
         with Image.open(atlas_path) as source:
             self.original = source.convert("RGBA")
         if self.original.width % SIZE or self.original.height % SIZE:
@@ -275,6 +291,8 @@ class ShiftAtlasApp:
         root.title("Promotion Atlas HSV Editor")
         root.geometry("1000x760")
         root.minsize(830, 500)
+        root.protocol("WM_DELETE_WINDOW", self.close)
+        root.bind("<Escape>", lambda _: self.cancel_copy())
         root.columnconfigure(0, weight=1)
         root.rowconfigure(0, weight=1)
         frame = ttk.Frame(root, padding=12)
@@ -350,19 +368,19 @@ class ShiftAtlasApp:
         sidebar = ttk.Frame(frame, padding=(12, 0, 0, 0))
         sidebar.grid(row=2, column=1, sticky="nsew")
         sidebar.columnconfigure(0, weight=1)
-        sidebar.rowconfigure(1, weight=1)
+        sidebar.rowconfigure(2, weight=1)
         self.selection_title = ttk.Label(sidebar, wraplength=265)
         self.selection_title.grid(row=0, column=0, sticky="w", pady=(0, 6))
-        gallery_canvas = tk.Canvas(sidebar, width=260, highlightthickness=0)
-        gallery_canvas.grid(row=1, column=0, sticky="nsew")
-        gallery_scroll = ttk.Scrollbar(sidebar, command=gallery_canvas.yview)
-        gallery_scroll.grid(row=1, column=1, sticky="ns")
-        gallery_canvas.configure(yscrollcommand=gallery_scroll.set)
-        self.gallery = ttk.Frame(gallery_canvas)
-        gallery_canvas.create_window(0, 0, window=self.gallery, anchor="nw")
-        self.gallery.bind("<Configure>", lambda _: gallery_canvas.configure(
-            scrollregion=gallery_canvas.bbox("all")
-        ))
+        slot_actions = ttk.Frame(sidebar)
+        slot_actions.grid(row=1, column=0, sticky="w", pady=(0, 6))
+        self.copy_button = ttk.Button(slot_actions, text="Duplicate icon…", command=self.start_copy)
+        self.copy_button.pack(side="left")
+        self.save_source_button = ttk.Button(slot_actions, text="Save source PNG…",
+                                             command=self.save_source, state="disabled")
+        self.save_source_button.pack(side="left", padx=(6, 0))
+        gallery = ScrollablePanel(sidebar, canvas_options={"width": 260})
+        gallery.grid(row=2, column=0, sticky="nsew")
+        self.gallery = gallery.content
         ttk.Label(frame, textvariable=self.status, wraplength=770).grid(
             row=3, column=0, columnspan=2, sticky="w", pady=(8, 0)
         )
@@ -451,18 +469,95 @@ class ShiftAtlasApp:
         point = (int(self.canvas.canvasx(event.x)) // size * SIZE,
                  int(self.canvas.canvasy(event.y)) // size * SIZE)
         if point in self.names:
-            self.select(point)
+            if self.copy_source is None:
+                self.select(point)
+            else:
+                self.copy_icon(point)
+
+    def slot_index(self, position: tuple[int, int]) -> int:
+        x, y = position
+        return (y // SIZE) * (self.original.width // SIZE) + x // SIZE
+
+    def start_copy(self) -> None:
+        if self.copy_source is not None:
+            self.cancel_copy()
+        elif self.position is not None and self.position not in self.empty_slots:
+            self.copy_source = self.position
+            self.copy_button.configure(text="Cancel duplicate")
+            self.canvas.configure(cursor="crosshair")
+            self.status.set(f"Click a destination for slot {self.slot_index(self.position)}.")
+
+    def cancel_copy(self) -> None:
+        if self.copy_source is not None:
+            self.copy_source = None
+            self.copy_button.configure(text="Duplicate icon…")
+            self.canvas.configure(cursor="")
+            self.status.set("Duplication cancelled.")
+
+    def copy_icon(self, destination: tuple[int, int]) -> None:
+        source = self.copy_source
+        if source is None or destination == source:
+            self.status.set("Choose a different destination slot.")
+            return
+        index = self.slot_index(destination)
+        if destination not in self.empty_slots and not messagebox.askyesno(
+            "Replace icon", f"Replace the icon in slot {index}?", parent=self.root
+        ):
+            return
+        x, y = source
+        self.original.paste(self.original.crop((x, y, x + SIZE, y + SIZE)), destination)
+        self.empty_slots.discard(destination)
+        self.cancel_copy()
+        self.source_changed = True
+        self.save_source_button.configure(state="normal")
+        self.refresh_atlas()
+        self.select(destination)
+        self.status.set(f"Duplicated slot {self.slot_index(source)} into slot {index}.")
+
+    def save_source(self) -> bool:
+        name = filedialog.asksaveasfilename(
+            parent=self.root, title="Save source atlas", initialdir=self.atlas_path.parent,
+            initialfile=self.atlas_path.name, defaultextension=".png", filetypes=(("PNG image", "*.png"),))
+        if not name:
+            return False
+        path = Path(name)
+        try:
+            with NamedTemporaryFile(dir=path.parent, suffix=".png", delete=False) as file:
+                temporary = Path(file.name)
+            try:
+                draw_slot_guides(self.original, self.empty_slots).save(temporary)
+                temporary.replace(path)
+            finally:
+                temporary.unlink(missing_ok=True)
+        except OSError as error:
+            self.status.set(str(error))
+            return False
+        self.atlas_path = path
+        self.source_changed = False
+        self.save_source_button.configure(state="disabled")
+        self.status.set(f"Saved source atlas to {path}.")
+        return True
+
+    def close(self) -> None:
+        if self.source_changed:
+            answer = messagebox.askyesnocancel(
+                "Unsaved source atlas", "Save changes to the source PNG before closing?", parent=self.root)
+            if answer is None or (answer and not self.save_source()):
+                return
+        self.root.destroy()
 
     def select(self, position: tuple[int, int]) -> None:
         self.position = position
         x, y = position
-        index = (y // SIZE) * (self.original.width // SIZE) + x // SIZE
+        index = self.slot_index(position)
         size = ZOOM_SIZES[self.zoom]
         zx, zy = x // SIZE * size, y // SIZE * size
         self.canvas.coords(self.selection, zx + 1, zy + 1, zx + size - 1, zy + size - 1)
         names = ", ".join(self.names[position] or ())
         if position in self.empty_slots:
             names = "Empty drawing slot"
+        if self.copy_source is None:
+            self.copy_button.configure(state="disabled" if position in self.empty_slots else "normal")
         self.selection_title.configure(text=f"Slot {index}  ·  {names}" if names else f"Slot {index}")
         self.refresh_gallery()
 
