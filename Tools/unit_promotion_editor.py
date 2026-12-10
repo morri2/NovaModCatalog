@@ -1,16 +1,18 @@
 """Browse and edit NovaMod's units and promotions using the source XML."""
 
+import re
 import tkinter as tk
 from collections import defaultdict
 from tkinter import messagebox, simpledialog, ttk
 from xml.etree.ElementTree import ParseError
 
-from mod_util.editor_fields import apply_fields, prompt_field, text_for_tk
+from mod_util.editor_fields import apply_fields, field_control, prompt_field, text_for_tk, validate_field
 from mod_util.editor_session import XmlEditorSession
 from mod_util.editor_widgets import DetailSplit, ReferencePanel, Tooltip, scrollable_tree
 from mod_util.icon_picker import IconPicker
 from mod_util.mod_art import IconAssets
 from mod_util.mod_xml import ModXml
+from mod_util.row_picker import pick_row
 from mod_util.row_widgets import RowBadge
 from mod_util.textcode_widgets import TextcodeLabel, edit_textcode
 from mod_util.tk_portraits import Portraits
@@ -27,6 +29,7 @@ ICON_SIZES = (32, 45, 64, 256, 128, 80, 48, 24, 16)
 UNIT_COLUMNS = {"Cost": "Cost", "Combat": "Melee", "RangedCombat": "Ranged",
                 "Moves": "Moves", "Promotions": "Starting promotions"}
 LOCALIZED_FIELDS = {"Description", "Help", "Civilopedia", "Strategy"}
+OPTIONAL_PROMOTION_REFERENCES = {"PassableTech"}
 PRIMARY_FIELDS = {
     "Units": ("Type", "Description", "Help", "Civilopedia", "Strategy", "Cost", "Combat", "RangedCombat",
               "Moves", "Range", "PrereqTech", "Class", "CombatClass", "Domain"),
@@ -35,12 +38,129 @@ PRIMARY_FIELDS = {
 }
 
 
-def civilization_units(mod):
+def validate_promotion_link(mod, table, values):
+    """Validate a new promotion relationship before touching the working XML."""
+    promotion = values["PromotionType"]
+    keys = {"PromotionType": promotion}
+    for column, definition in mod.column_definitions(table).items():
+        value = values.get(column, "")
+        validate_field(column, value, definition)
+        reference = definition.get("reference")
+        if not reference:
+            continue
+        if not value and column not in OPTIONAL_PROMOTION_REFERENCES:
+            raise ValueError(f"Choose a value for {column}.")
+        if value:
+            target, target_column = reference.rstrip(")").split("(")
+            if target in mod.tables and next(mod.rows(target, **{target_column: value}), None) is None:
+                raise ValueError(f"Unknown {column}: {value}")
+        if column not in OPTIONAL_PROMOTION_REFERENCES:
+            keys[column] = value
+    if table == PREREQUISITES and values.get("PrerequisitePromotion") == promotion:
+        raise ValueError("A promotion cannot be its own prerequisite.")
+    if next(mod.rows(table, **keys), None) is not None:
+        raise ValueError("This promotion already has a record for the selected target.")
+
+
+class PromotionLinkDialog(simpledialog.Dialog):
+    def __init__(self, parent, mod, assets, promotion, tables, title, image_for_row):
+        self.mod, self.promotion, self.tables = mod, promotion, tables
+        self.assets, self.image_for_row = assets, image_for_row
+        super().__init__(parent, title=title)
+
+    def body(self, master):
+        self.table_name = tk.StringVar(self, next(iter(self.tables)))
+        self.form = ttk.Frame(master)
+        if len(self.tables) > 1:
+            ttk.Label(master, text="Type").pack(anchor="w")
+            picker = ttk.Combobox(master, textvariable=self.table_name, values=tuple(self.tables),
+                                  state="readonly", width=43)
+            picker.pack(fill="x", pady=(0, 6))
+            picker.bind("<<ComboboxSelected>>", lambda _: self.build_fields())
+        self.form.pack(fill="both", expand=True)
+        return self.build_fields()
+
+    def build_fields(self):
+        for widget in self.form.winfo_children():
+            widget.destroy()
+        self.form.columnconfigure(1, weight=1)
+        self.fields = {}
+        self.table = self.tables[self.table_name.get()]
+        first = None
+        for column, definition in self.mod.column_definitions(self.table).items():
+            if column == "PromotionType":
+                continue
+            index = len(self.fields)
+            variable = tk.StringVar(self)
+            reference = definition.get("reference")
+            if reference:
+                target, target_column = reference.rstrip(")").split("(")
+                if target in self.mod.tables:
+                    control = self.reference_control(column, target, target_column, variable)
+                else:
+                    control = field_control(self.form, definition, variable)
+            else:
+                control = field_control(self.form, definition, variable)
+            label = column
+            if definition.get("default") not in (None, "NULL"):
+                label += f" (default {definition['default']})"
+            ttk.Label(self.form, text=label).grid(row=index, column=0, sticky="w", padx=(0, 8))
+            control.grid(row=index, column=1, sticky="ew", pady=2)
+            self.fields[column] = variable
+            if first is None:
+                first = control.winfo_children()[0] if isinstance(control, ttk.Frame) else control
+        return first
+
+    def reference_control(self, column, table, key, variable):
+        def choose():
+            rows = (row for row in self.mod.rows(table) if row.field(key)
+                    and not (self.table == PREREQUISITES and row.field(key) == self.promotion))
+            row = pick_row(self, self.mod, self.assets, table, title=f"Select {column}", rows=rows,
+                           identifier=lambda item: item.field(key), image_for_row=self.image_for_row)
+            if row is not None:
+                variable.set(row.field(key))
+                label.set(self.mod.display_name(row) or variable.get())
+
+        control = ttk.Frame(self.form)
+        label = tk.StringVar(control, "Choose…")
+        button = ttk.Button(control, textvariable=label, command=choose)
+        button.pack(side="left", fill="x", expand=True)
+        if column in OPTIONAL_PROMOTION_REFERENCES:
+            def clear():
+                variable.set("")
+                label.set("Choose…")
+
+            ttk.Button(control, text="Clear", command=clear).pack(side="left", padx=(4, 0))
+        return control
+
+    def validate(self):
+        values = {"PromotionType": self.promotion}
+        for column, variable in self.fields.items():
+            value = variable.get().strip()
+            if value:
+                values[column] = value
+        try:
+            validate_promotion_link(self.mod, self.table, values)
+        except ValueError as error:
+            messagebox.showerror("Could not add promotion record", str(error), parent=self)
+            return False
+        self.result = self.table, values
+        return True
+
+
+def civilization_replacements(mod):
+    """Map unique units to the default unit of their overridden class."""
     if "Civilization_UnitClassOverrides" not in mod.tables:
-        return set()
-    defaults = {row.field("DefaultUnit") for row in mod.rows("UnitClasses")} if "UnitClasses" in mod.tables else set()
-    return {row.field("UnitType") for row in mod.rows("Civilization_UnitClassOverrides")
-            if row.field("UnitType")} - defaults
+        return {}
+    classes = mod.rows("UnitClasses") if "UnitClasses" in mod.tables else ()
+    defaults = {row.field("Type"): row.field("DefaultUnit") for row in classes}
+    standard_units = set(defaults.values())
+    replacements = {}
+    for row in mod.rows("Civilization_UnitClassOverrides"):
+        unit = row.field("UnitType")
+        if unit and unit not in standard_units:
+            replacements.setdefault(unit, defaults.get(row.field("UnitClassType"), ""))
+    return replacements
 
 
 def add_table(parent, columns, first_heading, *, height=10, style="Treeview", on_scroll=None):
@@ -75,10 +195,15 @@ class RecordTab:
         filters = ttk.Frame(listing)
         filters.pack(fill="x", pady=(0, 6))
         self.search = tk.StringVar()
+        if not self.is_unit:
+            self.copy_button = ttk.Button(filters, text="Make Copy", command=self.copy_promotion)
+            self.copy_button.pack(side="right")
         ttk.Label(filters, text="Filter").pack(side="left")
-        ttk.Entry(filters, textvariable=self.search, width=18).pack(side="left", padx=6)
+        ttk.Entry(filters, textvariable=self.search, width=18 if self.is_unit else 13).pack(side="left", padx=6)
         if self.is_unit:
             self.show_civ_units = tk.BooleanVar(value=True)
+            self.expanded_units = set()
+            self.last_unit_query = ""
             ttk.Checkbutton(filters, text="Show civ-specific units", variable=self.show_civ_units,
                             command=self.refresh_list).pack(side="left")
         self.tree = add_table(listing, UNIT_COLUMNS if self.is_unit else {}, "Name",
@@ -90,7 +215,8 @@ class RecordTab:
             for column in tuple(UNIT_COLUMNS)[:-1]:
                 self.tree.column(column, width=51, minwidth=48, stretch=False, anchor="center")
             self.tree.column("Promotions", width=195, minwidth=155)
-            for event in ("<Configure>", "<B1-Motion>", "<ButtonRelease-1>", "<Map>"):
+            for event in ("<Configure>", "<B1-Motion>", "<ButtonRelease-1>", "<Map>",
+                          "<<TreeviewOpen>>", "<<TreeviewClose>>"):
                 self.tree.bind(event, self.queue_promotion_icons, add=True)
         self.tree.bind("<<TreeviewSelect>>", self.on_select)
         self.search.trace_add("write", lambda *_: self.refresh_list())
@@ -144,10 +270,8 @@ class RecordTab:
             unit_tabs.add(resources, text="Strategic Resource Costs")
             bar = ttk.Frame(promotions)
             bar.pack(fill="x", pady=(0, 4))
-            self.promotion_choice = ttk.Combobox(bar, state="disabled", width=26)
-            self.promotion_choice.pack(side="left")
-            self.add_button = ttk.Button(bar, text="Add", command=self.add_promotion)
-            self.add_button.pack(side="left", padx=6)
+            self.add_button = ttk.Button(bar, text="Add promotion…", command=self.add_promotion)
+            self.add_button.pack(side="left")
             self.remove_button = ttk.Button(bar, text="Remove selected", command=self.remove_promotion)
             self.remove_button.pack(side="right")
             self.promotions = add_table(promotions, {"type": "Type"}, "Promotion",
@@ -209,18 +333,49 @@ class RecordTab:
         notebook.add(grants, text="Units with Promotion")
         notebook.add(level_up, text="Level-up Prerequisites")
         notebook.add(effects, text="Related Effects")
+        self.add_grant = ttk.Button(grants, text="Add unit…", command=self.add_promotion_grant)
+        self.add_grant.pack(anchor="w", pady=(0, 4))
         self.grants = ReferencePanel(grants, "Unit", "Granted", widths=(215, 125),
                                      height=4, horizontal=True, style="Portrait.Treeview",
                                      on_open=self.editor.open_unit)
         self.grants.pack(fill="both", expand=True)
-        self.level_up_status = ttk.Label(level_up)
-        self.level_up_status.pack(fill="x", pady=(0, 4))
+        prerequisite_bar = ttk.Frame(level_up)
+        prerequisite_bar.pack(fill="x", pady=(0, 4))
+        self.add_prerequisite = ttk.Button(prerequisite_bar, text="Add prerequisite…",
+                                           command=self.add_promotion_prerequisite)
+        self.add_prerequisite.pack(side="right")
+        self.level_up_status = ttk.Label(prerequisite_bar)
+        self.level_up_status.pack(side="left", fill="x", expand=True)
         self.prerequisites = add_table(level_up, {}, "Qualifying promotion", height=3,
                                        style="Portrait.Treeview")
+        self.add_effect = ttk.Button(effects, text="Add effect…", command=self.add_promotion_effect)
+        self.add_effect.pack(anchor="w", pady=(0, 4))
         self.effects = ReferencePanel(
             effects, "Table / Field", "Value", widths=(250, 155), height=7, horizontal=True,
             on_open=lambda entry: self.edit_value(*entry))
         self.effects.pack(fill="both", expand=True)
+
+    def add_promotion_grant(self):
+        self.add_promotion_link("Add unit grant", {"Starting": FREE_PROMOTIONS, "Era grant": ERA_PROMOTIONS})
+
+    def add_promotion_prerequisite(self):
+        self.add_promotion_link("Add prerequisite", {"Promotion prerequisite": PREREQUISITES})
+
+    def add_promotion_effect(self):
+        effects = {re.sub(r"(?<=[a-z])(?=[A-Z])", " ", table.removeprefix("UnitPromotions_")): table
+                   for table in sorted(self.related_definitions) if table != PREREQUISITES}
+        self.add_promotion_link("Add effect", effects)
+
+    def add_promotion_link(self, title, tables):
+        tables = {name: table for name, table in tables.items() if table in self.mod.tables}
+        if not self.record or not tables:
+            return
+        dialog = PromotionLinkDialog(self.editor.window, self.mod, self.editor.assets,
+                                     self.record.field("Type"), tables, title, self.editor.icon)
+        if dialog.result is not None:
+            table, values = dialog.result
+            self.mod.add_row(table, **values)
+            self.editor.changed(f"Added {title.removeprefix('Add ')}")
 
     def reload(self):
         key = self.record.field("Type") if self.record else None
@@ -239,12 +394,7 @@ class RecordTab:
             self.links = defaultdict(list)
             for link in self.mod.rows(FREE_PROMOTIONS):
                 self.links[link.field("UnitType")].append(link)
-            self.civ_units = civilization_units(self.mod)
-            self.choices = {
-                f"{name} ({kind})": kind
-                for kind, name in sorted(self.promotion_names.items(), key=lambda item: item[1].casefold())
-            }
-            self.promotion_choice.configure(values=tuple(self.choices))
+            self.replacements = civilization_replacements(self.mod)
         else:
             self.units_by_type = {row.field("Type"): row for row in self.mod.rows("Units")}
             self.grants_by_promotion = defaultdict(list)
@@ -266,27 +416,61 @@ class RecordTab:
     def refresh_list(self):
         selected = self.record.field("Type") if self.record else None
         query = self.search.get().strip().casefold()
-        self.tree.delete(*self.tree.get_children())
+        roots = self.tree.get_children()
+        if self.is_unit and not self.last_unit_query:
+            for key in roots:
+                if self.tree.get_children(key):
+                    if self.tree.item(key, "open"):
+                        self.expanded_units.add(key)
+                    else:
+                        self.expanded_units.discard(key)
+        if self.is_unit:
+            self.last_unit_query = query
+        self.tree.delete(*roots)
         most_promotions = 0
-        entries = sorted(self.rows.items(), key=lambda item: self.mod.display_name(item[1]).casefold())
-        for key, row in entries:
+        entries = {}
+        variants = defaultdict(list)
+        for key, row in self.rows.items():
             name = self.mod.display_name(row)
             values = ()
             promotions = ""
+            kinds = ()
             if self.is_unit:
-                if not self.show_civ_units.get() and key in self.civ_units:
+                if not self.show_civ_units.get() and key in self.replacements:
                     continue
                 kinds = self.assigned(key)
                 promotions = ", ".join(self.promotion_names.get(kind, kind)
                                        for kind in kinds)
                 values = tuple(self.mod.field_with_default(row, field)
                                for field in tuple(UNIT_COLUMNS)[:-1])
-            if query not in " ".join((key, name, *values, promotions)).casefold():
+            matches = query in " ".join((key, name, *values, promotions)).casefold()
+            entries[key] = (name, values, len(kinds), matches)
+
+        ordered = sorted(entries, key=lambda key: entries[key][0].casefold())
+        parents = {}
+        if self.is_unit:
+            for key in ordered:
+                parent = self.replacements.get(key)
+                if parent in entries:
+                    parents[key] = parent
+                    variants[parent].append(key)
+
+        for key in ordered:
+            if key in parents:
                 continue
-            if self.is_unit:
-                most_promotions = max(most_promotions, len(kinds))
+            name, values, count, matches = entries[key]
+            children = [child for child in variants[key] if matches or entries[child][3]]
+            if not matches and not children:
+                continue
+            expanded = self.is_unit and bool(children) and (bool(query) or key in self.expanded_units)
             self.tree.insert("", "end", iid=key, text=name, values=values,
-                             image=self.editor.icon(row))
+                             image=self.editor.icon(self.rows[key]), open=expanded)
+            most_promotions = max(most_promotions, count)
+            for child in children:
+                child_name, child_values, child_count, _ = entries[child]
+                self.tree.insert(key, "end", iid=child, text=child_name, values=child_values,
+                                 image=self.editor.icon(self.rows[child]))
+                most_promotions = max(most_promotions, child_count)
         if selected and self.tree.exists(selected):
             self.tree.selection_set(selected)
             self.tree.focus(selected)
@@ -336,7 +520,7 @@ class RecordTab:
         selected = style.lookup("Portrait.Treeview", "background", ("selected",)) or normal
         selection = self.tree.selection()
         viewport = self.tree.winfo_width() - 2
-        for key in self.tree.get_children():
+        for key in self.visible_unit_rows():
             box = self.tree.bbox(key, "Promotions")
             kinds = self.assigned(key)
             if not box or not kinds:
@@ -368,6 +552,12 @@ class RecordTab:
                     canvas.create_text(center, height // 2, text="?", tags=tag)
                 canvas.tag_bind(tag, "<Enter>", lambda event, item=kind: self.show_tooltip(event, item))
                 canvas.tag_bind(tag, "<Leave>", lambda _: self.hide_tooltip())
+
+    def visible_unit_rows(self):
+        for key in self.tree.get_children():
+            yield key
+            if self.tree.item(key, "open"):
+                yield from self.tree.get_children(key)
 
     def select_unit(self, key):
         self.tree.focus_set()
@@ -512,9 +702,46 @@ class RecordTab:
         if self.is_unit:
             self.resource_choice.configure(state="readonly" if self.record else "disabled")
             self.resource_button.state(["!disabled" if self.record else "disabled"])
-            self.promotion_choice.configure(state="readonly" if self.record else "disabled")
             self.add_button.state(["!disabled" if self.record else "disabled"])
             self.remove_button.state(["!disabled" if self.promotions.selection() else "disabled"])
+        else:
+            state = ["!disabled" if self.record else "disabled"]
+            for button in (self.copy_button, self.add_grant, self.add_prerequisite, self.add_effect):
+                button.state(state)
+
+    def copy_promotion(self):
+        source = self.record
+        if not source:
+            return
+        source_type = source.field("Type")
+        base = f"{source_type}_COPY"
+        key = base
+        suffix = 2
+        while key in self.rows:
+            key = f"{base}_{suffix}"
+            suffix += 1
+
+        created = []
+        try:
+            copy = self.mod.copy_row(source, overrides={"Type": key})
+            created.append(copy)
+            for link in self.relations.get(source_type, ()):
+                created.append(self.mod.copy_row(link, overrides={"PromotionType": key}))
+            name = self.mod.localized_field(source, "Description") or self.mod.display_name(source)
+            self.mod.set_localized_field(copy, "Description", f"{name} (Copy)")
+        except ValueError as error:
+            for row in reversed(created):
+                self.mod.remove_row(row)
+            messagebox.showerror("Could not copy promotion", str(error), parent=self.editor.window)
+            return
+
+        if self.picker is not None and self.picker.winfo_exists():
+            self.picker.destroy()
+        if self.search.get().strip().casefold() not in f"{key} {self.mod.display_name(copy)}".casefold():
+            self.search.set("")
+        self.record = copy
+        self.field_search.set("")
+        self.editor.changed(f"Created {key}")
 
     def edit_field(self, event=None):
         if event and event.type == tk.EventType.ButtonPress:
@@ -573,13 +800,16 @@ class RecordTab:
                                  initial_index=int(index) if index.lstrip("-").isdigit() else 0)
 
     def add_promotion(self):
-        kind = self.choices.get(self.promotion_choice.get())
-        key = self.record.field("Type")
-        if not kind or kind in self.assigned(key):
-            self.editor.status.set("Choose a promotion this unit does not already have.")
+        if self.record is None:
             return
-        self.mod.add_row(FREE_PROMOTIONS, UnitType=key, PromotionType=kind)
-        self.promotion_choice.set("")
+        key = self.record.field("Type")
+        assigned = set(self.assigned(key))
+        choices = [row for kind, row in self.promotions_by_type.items() if kind not in assigned]
+        row = pick_row(self.editor.window, self.mod, self.editor.assets, "UnitPromotions",
+                       title="Add promotion", rows=choices, image_for_row=self.editor.icon)
+        if row is None:
+            return
+        self.mod.add_row(FREE_PROMOTIONS, UnitType=key, PromotionType=row.field("Type"))
         self.editor.changed("Added starting promotion")
 
     def remove_promotion(self):

@@ -47,24 +47,22 @@ def edit_textcode(parent, mod, row, column, *, multiline=False):
     return True
 
 
-class TextcodeLabel(tk.Frame):
+class TextcodeLabel(ttk.LabelFrame):
     """A boxed English text preview with a compact edit control."""
 
     def __init__(self, parent, mod, column, *, title=None, multiline=False, font=None, on_change=None):
         background = "#f3f3f3"
-        super().__init__(parent, background=background, highlightbackground="#d2d2d2",
-                         highlightthickness=1, padx=6, pady=4)
+        super().__init__(parent, text=title if title is not None else column, labelanchor="nw")
         self.mod, self.column, self.row = mod, column, None
         self.multiline, self.on_change = multiline, on_change
-        self.columnconfigure(0, weight=1)
-        heading = tk.Label(self, text=title if title is not None else column,
-                           background=background, foreground="#404040", anchor="w")
-        heading.grid(row=0, column=0, sticky="ew")
-        self.preview = tk.Label(self, background=background, foreground="#202020",
+        body = tk.Frame(self, background=background, padx=6, pady=4)
+        body.pack(fill="both", expand=True)
+        body.columnconfigure(0, weight=1)
+        self.preview = tk.Label(body, background=background, foreground="#202020",
                                 anchor="w", justify="left", font=font,
                                 wraplength=300 if multiline else 0)
-        self.preview.grid(row=1, column=0, columnspan=2, sticky="ew")
-        self.edit_button = ttk.Button(self, text="Edit", width=4, command=self.edit)
+        self.preview.grid(row=0, column=0, sticky="new")
+        self.edit_button = ttk.Button(body, text="Edit", width=4, command=self.edit)
         self.edit_button.grid(row=0, column=1, sticky="ne", padx=(6, 0))
         if multiline:
             self.preview.bind("<Configure>", self.wrap)

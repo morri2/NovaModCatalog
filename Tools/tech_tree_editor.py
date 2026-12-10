@@ -28,6 +28,30 @@ UNLOCKS = {"Units": "PrereqTech", "Buildings": "PrereqTech", "Builds": "PrereqTe
            "UnitPromotions": "TechPrereq", **dict.fromkeys(YIELD_TABLES, "TechType")}
 TECH_FIELDS = {"Type": "TECH_", "Description": "", "Cost": "0", "GridX": "0", "GridY": "0",
                "IconAtlas": "TECH_ATLAS_1", "PortraitIndex": "0"}
+TECH_EFFECT_AMOUNTS = {
+    "InternationalTradeRoutesChange": "{:+d} trade route capacity",
+    "EmbarkedMoveChange": "{:+d} embarked movement",
+    "EmbarkedSightChange": "{:+d} embarked sight",
+    "PolicyDiscountPercent": "{:d}% policy discount",
+    "InfluenceSpreadModifier": "{:+d}% influence spread",
+    "AdditionalDelegates": "{:+d} World Congress delegates",
+    "ExtraVotesPerDiplomat": "{:+d} votes per diplomat",
+}
+TECH_EFFECT_FLAGS = {
+    "AllowsEmbarking": "Allows embarkation",
+    "EmbarkedAllWaterPassage": "Allows embarked units to cross ocean",
+    "BridgeBuilding": "Enables bridge building",
+    "AllowEmbassyTradingAllowed": "Enables embassy trading",
+    "OpenBordersTradingAllowed": "Enables open borders trading",
+    "DefensivePactTradingAllowed": "Enables defensive pacts",
+    "AllowsWorldCongress": "Enables the World Congress",
+    "TriggersArchaeologicalSites": "Triggers archaeological sites",
+    "MapVisible": "Reveals the map",
+    "Repeat": "Repeatable research",
+    "Trade": "Technology trading flag enabled",
+    "GoodyTech": "Eligible as a goody-hut reward",
+    "DisableTechSteal": "Cannot be stolen",
+}
 MARGIN = 22
 TREE_TOP = 58
 ERA_STARTS = ((0, "ERA_ANCIENT"), (3, "ERA_CLASSICAL"), (5, "ERA_MEDIEVAL"),
@@ -37,6 +61,18 @@ ERA_STARTS = ((0, "ERA_ANCIENT"), (3, "ERA_CLASSICAL"), (5, "ERA_MEDIEVAL"),
 
 def era_at(column):
     return next(era for start, era in reversed(ERA_STARTS) if column >= start)
+
+
+def tech_effects(mod, row):
+    effects = []
+    for column, label in TECH_EFFECT_AMOUNTS.items():
+        amount = int(mod.field_with_default(row, column) or 0)
+        if amount:
+            effects.append(label.format(amount))
+    for column, label in TECH_EFFECT_FLAGS.items():
+        if mod.field_with_default(row, column).lower() in ("true", "1"):
+            effects.append(label)
+    return effects
 
 
 class TechTreeEditor:
@@ -124,8 +160,12 @@ class TechTreeEditor:
         self.name.pack(fill="x")
         self.title = ttk.Label(panel, compound="left", wraplength=310)
         self.title.pack(anchor="w", pady=5)
+        self.effects = ttk.LabelFrame(panel, text="Tech effects", padding=(6, 3))
+        self.effect_text = ttk.Label(self.effects, wraplength=290, justify="left")
+        self.effect_text.pack(fill="x")
         actions = ttk.Frame(panel)
         actions.pack(fill="x")
+        self.actions = actions
         ttk.Button(actions, text="Edit technology", command=self.properties).pack(side="left")
         ttk.Button(actions, text="Delete", command=self.delete).pack(side="left", padx=4)
         ttk.Label(panel, text="Prerequisites").pack(anchor="w", pady=(14, 2))
@@ -194,18 +234,21 @@ class TechTreeEditor:
         self.reference_heading.set("References and unlocks (0)")
         self.draw()
         self.name.set_row(self.techs.get(key), fallback=self.names.get(key, "No technology selected"))
+        row = self.techs.get(key)
+        effects = tech_effects(self.mod, row) if row is not None else []
+        if effects:
+            self.effect_text.configure(text="\n".join(effects))
+            self.effects.pack(fill="x", before=self.actions, pady=(0, 5))
+        else:
+            self.effects.pack_forget()
         if not key:
             self.title.configure(text="", image="")
             self.title_image = None
             return
-        row = self.techs[key]
         self.title_image = self.portraits.for_row(
             row, 64, sizes=(45, 80),
             on_error=lambda error: self.status.set(f"Portrait unavailable: {error}"))
         summary = f"{row.field('Era')}  ·  Cost {self.mod.field_with_default(row, 'Cost')}"
-        slots = int(self.mod.field_with_default(row, "InternationalTradeRoutesChange") or 0)
-        if slots:
-            summary += f"\n{slots:+d} trade route {'slot' if abs(slots) == 1 else 'slots'}"
         self.title.configure(text=summary, image=self.title_image or "")
         for kind, table in LINKS.items():
             for link in self.mod.rows(table, TechType=key):
