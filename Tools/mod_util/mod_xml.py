@@ -1,5 +1,7 @@
 from collections.abc import Iterator
 from dataclasses import dataclass
+from hashlib import sha256
+import json
 from pathlib import Path
 import re
 from tempfile import NamedTemporaryFile
@@ -106,7 +108,9 @@ class ModXml:
         self._defaults = {}
         self._files: dict[Path, _FileState] = {}
         self._english: dict[str, XmlRow] | None = None
-        paths = sorted(Path(source).rglob("*.xml"))
+        self._atlas_rows: dict[tuple[str, str], list[XmlRow]] | None = None
+        self.source = Path(source).resolve()
+        paths = sorted(self.source.rglob("*.xml"))
         if not paths:
             raise ValueError(f"No XML files found in {source}")
         for path in paths:
@@ -318,8 +322,13 @@ class ModXml:
         """Find the exact size variant shared by portrait lookup and the icon picker."""
         if size <= 0 or "IconTextureAtlases" not in self.tables:
             return None
+        if self._atlas_rows is None:
+            self._atlas_rows = {}
+            for row in self.rows("IconTextureAtlases"):
+                key = row.field("Atlas"), row.field("IconSize")
+                self._atlas_rows.setdefault(key, []).append(row)
         definitions = {}
-        for definition in self.rows("IconTextureAtlases", Atlas=atlas, IconSize=str(size)):
+        for definition in self._atlas_rows.get((atlas, str(size)), ()):
             filename = definition.field("Filename")
             try:
                 columns = int(definition.field("IconsPerRow"))
@@ -405,6 +414,8 @@ class ModXml:
             raise ValueError("This row does not belong to the working table")
         if row.table == "Language_en_US" and "Tag" in columns:
             self._english = None
+        if row.table == "IconTextureAtlases":
+            self._atlas_rows = None
         for name, value in columns.items():
             child = row.element.find(name)
             if child is not None:
@@ -436,6 +447,8 @@ class ModXml:
             raise ValueError("This row does not belong to the working table")
         if row.table == "Language_en_US" and "Tag" in columns:
             self._english = None
+        if row.table == "IconTextureAtlases":
+            self._atlas_rows = None
         for name in columns:
             row.element.attrib.pop(name, None)
             for child in row.element.findall(name):
@@ -447,6 +460,8 @@ class ModXml:
         table.remove(row.element)
         if row.table == "Language_en_US":
             self._english = None
+        if row.table == "IconTextureAtlases":
+            self._atlas_rows = None
 
     # Save/Discard etc
 
@@ -458,10 +473,62 @@ class ModXml:
     def discard_changes(self) -> None:
         """Restore the last loaded or saved state and invalidate existing row handles."""
         self._english = None
+        self._atlas_rows = None
         for path, state in self._files.items():
             parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True, insert_pis=True))
             root = ET.fromstring(state.baseline_xml, parser)
             state.root = root
+            for table in root:
+                if table.tag in self.tables:
+                    self.tables[table.tag] = path, table
+
+    def save_draft(self, destination: Path) -> None:
+        """Store changed XML with the source hashes it was edited against."""
+        files = {}
+        for path, state in self._files.items():
+            body = ET.tostring(state.root, encoding="utf-8")
+            if body != state.baseline_xml:
+                files[path.relative_to(self.source).as_posix()] = {
+                    "base": sha256(state.original_bytes).hexdigest(),
+                    "xml": body.decode("utf-8"),
+                }
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        path = None
+        try:
+            with NamedTemporaryFile(dir=destination.parent, mode="w", encoding="utf-8", delete=False) as temp:
+                path = Path(temp.name)
+                json.dump({"version": 1, "files": files}, temp, ensure_ascii=False)
+            path.replace(destination)
+        finally:
+            if path is not None:
+                path.unlink(missing_ok=True)
+
+    def load_draft(self, source: Path) -> None:
+        """Apply a draft to a freshly loaded source, checking all files before replacing rows."""
+        draft = json.loads(source.read_text(encoding="utf-8"))
+        if not isinstance(draft, dict) or draft.get("version") != 1 or not isinstance(draft.get("files"), dict):
+            raise ValueError("Unrecognized XML draft.")
+        files = {path.relative_to(self.source).as_posix(): (path, state)
+                 for path, state in self._files.items()}
+        changes = {}
+        for name, entry in draft["files"].items():
+            if name not in files:
+                raise ValueError(f"Draft source file is missing: {name}")
+            path, state = files[name]
+            if not isinstance(entry, dict) or not isinstance(entry.get("xml"), str):
+                raise ValueError(f"Invalid draft entry: {name}")
+            if entry.get("base") != sha256(state.original_bytes).hexdigest():
+                raise ValueError(f"Source XML changed since this draft was saved: {name}")
+            parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True, insert_pis=True))
+            root = ET.fromstring(entry["xml"], parser)
+            table_names = [table.tag for table in root if isinstance(table.tag, str) and table.tag != "Table"]
+            if root.tag != "GameData" or table_names != [name for name, (owner, _) in self.tables.items() if owner == path]:
+                raise ValueError(f"Draft tables do not match the source: {name}")
+            changes[path] = root
+        self._english = None
+        self._atlas_rows = None
+        for path, root in changes.items():
+            self._files[path].root = root
             for table in root:
                 if table.tag in self.tables:
                     self.tables[table.tag] = path, table

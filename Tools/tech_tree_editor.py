@@ -1,5 +1,6 @@
 """Edit NovaMod's technology tree. Run with python Tools/tech_tree_editor.py."""
 
+from collections import Counter
 import re
 import tkinter as tk
 from tkinter import messagebox, ttk
@@ -75,11 +76,40 @@ def tech_effects(mod, row):
     return effects
 
 
+def prerequisite_graph(mod):
+    graph = {}
+    for table in LINKS.values():
+        for row in mod.rows(table):
+            graph.setdefault(row.field("TechType"), set()).add(row.field("PrereqTech"))
+    return graph
+
+
+def prerequisite_cost(mod, techs, key):
+    graph = prerequisite_graph(mod)
+    pending = list(graph.get(key, ()))
+    seen = {key}
+    total = 0
+    while pending:
+        parent = pending.pop()
+        if parent in seen or parent not in techs:
+            continue
+        seen.add(parent)
+        total += int(mod.field_with_default(techs[parent], "Cost"))
+        pending.extend(graph.get(parent, ()))
+    return total
+
+
 class TechTreeEditor:
     def __init__(self, window, mod, assets):
         self.window, self.mod, self.assets = window, mod, assets
         self.session = XmlEditorSession(window, mod)
         self.portraits = Portraits.for_widget(window, mod, assets)
+        self.saved_mod = None
+        self.saved_file_state = None
+        self.draft_path = mod.source.parent / ".mod-drafts" / "tech-tree.json"
+        self.draft_current = False
+        self.show_saved = tk.BooleanVar(window, False)
+        self.edit_buttons = []
         self.key = tk.StringVar(window)
         self.picking_prereq = False
         self.target = tk.StringVar(window)
@@ -103,30 +133,17 @@ class TechTreeEditor:
         self.picker.bind("<<ComboboxSelected>>", self.locate)
         self.picker.bind("<Return>", self.locate)
         for label, command in (("New", lambda: self.properties(new=True)), ("Save XML", self.save),
-                               ("Discard", self.discard), ("Zoom −", lambda: self.scale(-ZOOM_STEP)),
-                               ("Zoom +", lambda: self.scale(ZOOM_STEP))):
-            ttk.Button(bar, text=label, command=command).pack(side="left", padx=2)
+                               ("Save draft", self.save_draft), ("Load draft", self.load_draft),
+                               ("Discard", self.discard)):
+            button = ttk.Button(bar, text=label, command=command)
+            button.pack(side="left", padx=2)
+            self.edit_buttons.append(button)
+        for label, delta in (("Zoom −", -ZOOM_STEP), ("Zoom +", ZOOM_STEP)):
+            ttk.Button(bar, text=label, command=lambda step=delta: self.scale(step)).pack(side="left", padx=2)
         filters = ttk.Frame(window, padding=(8, 0, 8, 5))
         filters.pack(fill="x")
-        for table, classes, overrides, kind in (
-            ("Units", "UnitClasses", "Civilization_UnitClassOverrides", "Unit"),
-            ("Buildings", "BuildingClasses", "Civilization_BuildingClassOverrides", "Building"),
-        ):
-            defaults = {row.field("Type"): row.field("Default"+kind)
-                        for row in mod.rows(classes)} if classes in mod.tables else {}
-            self.civ_specific[table] = set()
-            # Some legacy replacements (e.g. the Zero) have no active civ override.
-            class_column = "Class" if table == "Units" else "BuildingClass"
-            if table in mod.tables:
-                for row in mod.rows(table):
-                    default = defaults.get(row.field(class_column))
-                    if default and row.field("Type") != default:
-                        self.civ_specific[table].add(row.field("Type"))
-            if overrides in mod.tables:
-                for row in mod.rows(overrides):
-                    replacement = row.field(kind+"Type")
-                    if replacement and replacement != defaults.get(row.field(kind+"ClassType")):
-                        self.civ_specific[table].add(replacement)
+        ttk.Checkbutton(filters, text="Show on-disk XML", variable=self.show_saved,
+                        command=self.toggle_view).pack(side="left", padx=4)
         for text, variable in (("Show civ-specific", self.show_civ),
                                ("Show improvement yields", self.show_yields)):
             ttk.Checkbutton(filters, text=text, variable=variable,
@@ -166,8 +183,10 @@ class TechTreeEditor:
         actions = ttk.Frame(panel)
         actions.pack(fill="x")
         self.actions = actions
-        ttk.Button(actions, text="Edit technology", command=self.properties).pack(side="left")
-        ttk.Button(actions, text="Delete", command=self.delete).pack(side="left", padx=4)
+        for label, command in (("Edit technology", self.properties), ("Delete", self.delete)):
+            button = ttk.Button(actions, text=label, command=command)
+            button.pack(side="left", padx=(0, 4))
+            self.edit_buttons.append(button)
         ttk.Label(panel, text="Prerequisites").pack(anchor="w", pady=(14, 2))
         self.parents = tk.Listbox(panel, height=5, exportselection=False)
         self.parents.pack(fill="x")
@@ -175,7 +194,9 @@ class TechTreeEditor:
         linkbar.pack(fill="x")
         self.pick_button = ttk.Button(linkbar, text="Add prerequisite", command=self.toggle_prerequisite)
         self.pick_button.pack(side="left")
-        ttk.Button(linkbar, text="Remove", command=self.remove_link).pack(side="left")
+        remove = ttk.Button(linkbar, text="Remove", command=self.remove_link)
+        remove.pack(side="left")
+        self.edit_buttons.extend((self.pick_button, remove))
         self.reference_heading = tk.StringVar(window)
         ttk.Label(panel, textvariable=self.reference_heading).pack(anchor="w", pady=(14, 2))
         self.refs = ReferencePanel(panel, "Reference / field", "Row / value",
@@ -184,7 +205,9 @@ class TechTreeEditor:
         ttk.Label(panel, text="Move selected reference to").pack(anchor="w", pady=(6, 0))
         self.target_picker = ttk.Combobox(panel, textvariable=self.target, state="readonly")
         self.target_picker.pack(fill="x")
-        ttk.Button(panel, text="Move reference", command=self.move_ref).pack(anchor="e", pady=3)
+        move_reference = ttk.Button(panel, text="Move reference", command=self.move_ref)
+        move_reference.pack(anchor="e", pady=3)
+        self.edit_buttons.extend((self.target_picker, move_reference))
         ttk.Label(window, textvariable=self.status, padding=5).pack(fill="x")
         self.selected = ""
         self.reload()
@@ -192,16 +215,69 @@ class TechTreeEditor:
         window.bind("<Control-s>", lambda _: self.save())
         window.bind("<Escape>", lambda _: self.toggle_prerequisite() if self.picking_prereq else None)
 
-    def reload(self):
+    def toggle_view(self):
+        if self.show_saved.get():
+            try:
+                source = self.session.mod.source
+                file_state = {}
+                for path in source.rglob("*.xml"):
+                    info = path.stat()
+                    file_state[path] = (info.st_mtime_ns, info.st_size)
+                if self.saved_mod is None or file_state != self.saved_file_state:
+                    self.saved_mod = ModXml(source)
+                    self.saved_file_state = file_state
+                self.mod = self.saved_mod
+            except (OSError, ValueError, ParseError) as error:
+                self.show_saved.set(False)
+                messagebox.showerror("Could not read on-disk XML", str(error), parent=self.window)
+                return
+        else:
+            self.mod = self.session.mod
+        self.portraits.mod = self.mod
+        self.drag = self.unlock_drag = None
+        if self.picking_prereq:
+            self.toggle_prerequisite()
+        self.canvas.configure(cursor="")
+        self.name.mod = self.mod
+        state = "disabled" if self.show_saved.get() else "!disabled"
+        for button in self.edit_buttons:
+            button.state([state])
+        self.reload(refresh_portraits=False)
+        self.status.set("Viewing on-disk XML (read-only)." if self.show_saved.get()
+                        else "Viewing the working tree.")
+
+    def reload(self, *, refresh_portraits=True):
+        for table, classes, overrides, kind in (
+            ("Units", "UnitClasses", "Civilization_UnitClassOverrides", "Unit"),
+            ("Buildings", "BuildingClasses", "Civilization_BuildingClassOverrides", "Building"),
+        ):
+            defaults = {row.field("Type"): row.field("Default" + kind)
+                        for row in self.mod.rows(classes)} if classes in self.mod.tables else {}
+            class_column = "Class" if table == "Units" else "BuildingClass"
+            replacements = set()
+            # Some legacy replacements (e.g. the Zero) have no active civ override.
+            if table in self.mod.tables:
+                for row in self.mod.rows(table):
+                    default = defaults.get(row.field(class_column))
+                    if default and row.field("Type") != default:
+                        replacements.add(row.field("Type"))
+            if overrides in self.mod.tables:
+                for row in self.mod.rows(overrides):
+                    replacement = row.field(kind + "Type")
+                    if replacement and replacement != defaults.get(row.field(kind + "ClassType")):
+                        replacements.add(replacement)
+            self.civ_specific[table] = replacements
         self.era_names = {r.field("Type"): self.mod.display_name(r) for r in self.mod.rows("Eras")}
-        self.portraits.cached_for_row.cache_clear()
+        if refresh_portraits:
+            self.portraits.cached_for_row.cache_clear()
         self.improvements = {r.field("Type"): r for r in self.mod.rows("Improvements")} if "Improvements" in self.mod.tables else {}
         self.unique_improvements = {key for key, row in self.improvements.items()
                                     if row.field("CivilizationType") or row.field("SpecificCivRequired").lower() in ("true", "1")}
         self.techs = {r.field("Type"): r for r in self.mod.rows("Technologies")}
         self.names = {k: self.mod.display_name(r) for k, r in self.techs.items()}
-        for key in self.techs:
-            self.saved_positions.setdefault(key, self.position(key))
+        if not self.show_saved.get():
+            for key in self.techs:
+                self.saved_positions.setdefault(key, self.position(key))
         keys = sorted(self.techs, key=self.names.__getitem__)
         self.picker.configure(values=keys)
         self.select(self.selected if self.selected in self.techs else next(iter(self.techs), ""))
@@ -209,6 +285,12 @@ class TechTreeEditor:
     def position(self, key):
         row = self.techs[key]
         return int(self.mod.field_with_default(row, "GridX")), int(self.mod.field_with_default(row, "GridY"))
+
+    def tier_cost(self, tier, *, exclude=None):
+        counts = Counter(int(self.mod.field_with_default(row, "Cost"))
+                         for key, row in self.techs.items()
+                         if key != exclude and self.position(key)[0] == tier)
+        return min(counts, key=lambda cost: (-counts[cost], cost), default=None)
 
     def rename(self, _column):
         key = self.selected
@@ -234,6 +316,8 @@ class TechTreeEditor:
         self.reference_heading.set("References and unlocks (0)")
         self.draw()
         self.name.set_row(self.techs.get(key), fallback=self.names.get(key, "No technology selected"))
+        if self.show_saved.get():
+            self.name.edit_button.state(["disabled"])
         row = self.techs.get(key)
         effects = tech_effects(self.mod, row) if row is not None else []
         if effects:
@@ -248,7 +332,8 @@ class TechTreeEditor:
         self.title_image = self.portraits.for_row(
             row, 64, sizes=(45, 80),
             on_error=lambda error: self.status.set(f"Portrait unavailable: {error}"))
-        summary = f"{row.field('Era')}  ·  Cost {self.mod.field_with_default(row, 'Cost')}"
+        summary = (f"{row.field('Era')}  ·  Cost {self.mod.field_with_default(row, 'Cost')}\n"
+                   f"All prerequisite costs: {prerequisite_cost(self.mod, self.techs, key):,}")
         self.title.configure(text=summary, image=self.title_image or "")
         for kind, table in LINKS.items():
             for link in self.mod.rows(table, TechType=key):
@@ -333,7 +418,7 @@ class TechTreeEditor:
         for key, (x, y) in positions.items():
             tags = ("card", key)
             active = key == self.selected
-            moved = self.position(key) != self.saved_positions[key]
+            moved = not self.show_saved.get() and self.position(key) != self.saved_positions[key]
             fill = "#284c55" if active else "#223943"
             if moved:
                 fill = "#51465e" if active else "#40394e"
@@ -396,8 +481,10 @@ class TechTreeEditor:
         self.canvas.yview_moveto(max(0, (y*CELL_H*self.zoom - 30)/h))
 
     def scale(self, delta):
-        self.zoom = min(1.6, max(0.45, self.zoom + delta))
-        self.draw()
+        zoom = min(1.6, max(0.45, round(self.zoom + delta, 2)))
+        if zoom != self.zoom:
+            self.zoom = zoom
+            self.draw()
 
     def press(self, event):
         self.hide_unlock_tooltip()
@@ -411,6 +498,9 @@ class TechTreeEditor:
             if "page" in tags:
                 self.pages[key] = self.pages.get(key, 0)+1
                 self.draw()
+                return
+            if self.show_saved.get():
+                self.select(key)
                 return
             if "unlock" in tags:
                 code = tags[tags.index("unlock")+1]
@@ -447,7 +537,8 @@ class TechTreeEditor:
         row = rows[0]
         name = self.unlock_name(row)
         identifiers = ", ".join(item.field("Type") for item in rows if item.field("Type"))
-        self.status.set(" · ".join(filter(None, (name, identifiers, "Drag to move."))))
+        hint = None if self.show_saved.get() else "Drag to move."
+        self.status.set(" · ".join(filter(None, (name, identifiers, hint))))
         help_text = text_for_tk(self.mod.resolve_hover_description(row) or "")
         if row.table == "Builds" and help_text == name:
             help_text = ""
@@ -515,7 +606,12 @@ class TechTreeEditor:
         return min(x, y) >= 0 and all(self.position(k) != (x, y) for k in self.techs if k != key)
 
     def move_tech(self, key, x, y):
-        self.mod.set_fields(self.techs[key], GridX=str(x), GridY=str(y), Era=era_at(x))
+        fields = {"GridX": str(x), "GridY": str(y), "Era": era_at(x)}
+        if x != self.position(key)[0]:
+            cost = self.tier_cost(x, exclude=key)
+            if cost is not None:
+                fields["Cost"] = str(cost)
+        self.mod.set_fields(self.techs[key], **fields)
         removed = 0
         for table in LINKS.values():
             for link in list(self.mod.rows(table)):
@@ -526,6 +622,7 @@ class TechTreeEditor:
         return removed
 
     def changed(self, action):
+        self.draft_current = False
         self.window.title("NovaMod Tech Tree Editor *")
         self.status.set(f"{action}. Changes are in memory until saved.")
 
@@ -610,6 +707,9 @@ class TechTreeEditor:
                 return
             if new:
                 data["Era"] = era_at(x)
+                cost = self.tier_cost(x)
+                if data["Cost"] == initial["Cost"] and cost is not None:
+                    data["Cost"] = str(cost)
                 self.mod.add_row("Technologies", **{k:v for k,v in data.items() if v})
             else:
                 if (x, y) != self.position(key):
@@ -641,11 +741,8 @@ class TechTreeEditor:
         if self.position(parent)[0] >= self.position(key)[0]:
             self.status.set("Choose a prerequisite from an earlier column.")
             return
-        graph = {k:set() for k in self.techs}
-        for table in LINKS.values():
-            for row in self.mod.rows(table):
-                graph.setdefault(row.field("TechType"),set()).add(row.field("PrereqTech"))
-        if parent in graph[key]:
+        graph = prerequisite_graph(self.mod)
+        if parent in graph.get(key, ()):
             self.status.set("That prerequisite already exists.")
             return
         pending, seen = [parent], set()
@@ -696,7 +793,11 @@ class TechTreeEditor:
         self.changed(f"Deleted {key}")
 
     def save(self):
+        if self.show_saved.get():
+            return False
+
         def saved():
+            self.saved_file_state = None
             self.window.title("NovaMod Tech Tree Editor")
             self.status.set("Source XML saved.")
             self.saved_positions = {key: self.position(key) for key in self.techs}
@@ -704,8 +805,43 @@ class TechTreeEditor:
 
         return self.session.save(saved=saved)
 
+    def save_draft(self):
+        try:
+            self.mod.save_draft(self.draft_path)
+        except (OSError, ValueError) as error:
+            messagebox.showerror("Could not save draft", str(error), parent=self.window)
+            return
+        self.draft_current = True
+        self.status.set("Draft saved in .mod-drafts. Use Save XML to apply it to OverrideSource.")
+
+    def load_draft(self):
+        if not self.draft_path.is_file():
+            self.status.set("No tech tree draft has been saved yet.")
+            return
+        if not self.draft_current and self.mod.has_changed() and not messagebox.askyesno(
+            "Load draft", "Replace the current unsaved edits with the temporary draft?", parent=self.window
+        ):
+            return
+        try:
+            draft = ModXml(self.mod.source)
+            positions = {row.field("Type"): (int(draft.field_with_default(row, "GridX")),
+                                             int(draft.field_with_default(row, "GridY")))
+                         for row in draft.rows("Technologies")}
+            draft.load_draft(self.draft_path)
+        except (OSError, ValueError, ParseError) as error:
+            messagebox.showerror("Could not load draft", str(error), parent=self.window)
+            return
+        self.mod = self.session.mod = self.portraits.mod = self.name.mod = draft
+        self.saved_positions = positions
+        self.reload()
+        self.draft_current = True
+        marker = " *" if draft.has_changed() else ""
+        self.window.title(f"NovaMod Tech Tree Editor{marker}")
+        self.status.set("Temporary draft loaded.")
+
     def discard(self):
         def restored():
+            self.draft_current = False
             self.saved_positions.clear()
             self.reload()
             self.window.title("NovaMod Tech Tree Editor")
@@ -714,7 +850,10 @@ class TechTreeEditor:
         self.session.discard(prompt="Restore the last saved technology tree?", restored=restored)
 
     def close(self):
-        self.session.close(self.save)
+        if self.draft_current:
+            self.window.destroy()
+            return
+        self.session.close(self.session.save if self.show_saved.get() else self.save)
 
 
 def main():

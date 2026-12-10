@@ -20,16 +20,17 @@ class Portraits:
 
     def __init__(self, master, mod, assets, *, cache_size=2048):
         self.mod = mod
+        load_icon = lru_cache(maxsize=cache_size)(assets.load_icon)
 
         @lru_cache(maxsize=cache_size)
         def photo(region, pixels, upscale):
-            image = assets.load_icon(region)
+            image = load_icon(region)
             if image.size != (pixels, pixels) and (upscale or max(image.size) > pixels):
                 image = image.resize((pixels, pixels), Image.Resampling.LANCZOS)
             return ImageTk.PhotoImage(image, master=master)
 
         self.photo = photo
-        self.cached_for_row = lru_cache(maxsize=2048)(self.for_row)
+        self.cached_for_row = lru_cache(maxsize=cache_size)(self.for_row)
 
     def for_row(self, row, pixels, *, sizes=(), use_defaults=False, upscale=True, on_error=None):
         for size in dict.fromkeys((pixels, *sizes)):
