@@ -12780,7 +12780,7 @@
 			<UnitType>UNIT_BUGANDA_EXPEDITIONARY_FORCE</UnitType> 
 			<PromotionType>PROMOTION_BUGANDA_WATER_PILLAGE</PromotionType> 
 		</Row>
-	</Unit_FreePromotions> 
+	<Row><UnitType>UNIT_MUSKETMAN</UnitType><PromotionType>PROMOTION_RANGED_SUPPORT_FIRE</PromotionType></Row><Row><UnitType>UNIT_FRENCH_MUSKETEER</UnitType><PromotionType>PROMOTION_RANGED_SUPPORT_FIRE</PromotionType></Row><Row><UnitType>UNIT_RIFLEMAN</UnitType><PromotionType>PROMOTION_RANGED_SUPPORT_FIRE</PromotionType></Row><Row><UnitType>UNIT_RCE</UnitType><PromotionType>PROMOTION_RANGED_SUPPORT_FIRE</PromotionType></Row><Row><UnitType>UNIT_IRISH_RIFLEMAN</UnitType><PromotionType>PROMOTION_RANGED_SUPPORT_FIRE</PromotionType></Row><Row><UnitType>UNIT_LANDWHER</UnitType><PromotionType>PROMOTION_RANGED_SUPPORT_FIRE</PromotionType></Row><Row><UnitType>UNIT_ETHIOPIAN_MEHAL_SEFARI</UnitType><PromotionType>PROMOTION_RANGED_SUPPORT_FIRE</PromotionType></Row></Unit_FreePromotions> 
 
  
 

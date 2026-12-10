@@ -2069,12 +2069,12 @@
 			<Type>PROMOTION_RANGED_SUPPORT_FIRE</Type> 
 			<Description>TXT_KEY_PROMOTION_RANGED_SUPPORT_FIRE</Description> 
 			<Help>TXT_KEY_PROMOTION_RANGED_SUPPORT_FIRE_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
+			<PortraitIndex>88</PortraitIndex> 
 			<Sound>AS2D_IF_LEVELUP</Sound> 
 			<RangedSupportFire>true</RangedSupportFire> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_RANGED_SUPPORT_FIRE</PediaEntry> 
-		</Row>
+		<IconAtlas>NOVA_PROMOTIONS_ATLAS</IconAtlas></Row>
 		<Row> 
 			<ID>152</ID> 
 			<Type>PROMOTION_CAN_MOVE_AFTER_ATTACKING</Type> 
