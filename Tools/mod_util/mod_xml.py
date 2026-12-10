@@ -223,6 +223,58 @@ class ModXml:
         match = self._english.get(tag)
         return match.field("Text") if match is not None else None
 
+    def set_textcode(self, tag: str, text: str) -> XmlRow:
+        """Update or create an English localization entry in the working XML."""
+        if not re.fullmatch(r"TXT_KEY_[A-Za-z0-9_]+", tag):
+            raise ValueError(f"Invalid text key: {tag}")
+        table = "Language_en_US"
+        if table not in self.tables:
+            raise ValueError("The source has no English localization table.")
+        row = self.row(table, Tag=tag)
+        if row is None:
+            return self.add_row(table, Tag=tag, Text=text)
+        self.set_fields(row, Text=text)
+        return row
+
+    def localized_field(self, row: XmlRow, column: str) -> str:
+        """Read a field's English text or literal value."""
+        value = row.field(column)
+        text = self.resolve_textcode(value) if value else None
+        if text is not None:
+            return text
+        return "" if value.startswith("TXT_KEY_") else value
+
+    def textcode_references(self, tag: str) -> Iterator[XmlReference]:
+        """Yield XML fields that use a text key, excluding its language definitions."""
+        if tag.startswith("TXT_KEY_"):
+            for ref in self.find_all_references(tag):
+                if not (ref.table.startswith("Language_") and ref.column == "Tag"):
+                    yield ref
+
+    def set_localized_field(self, row: XmlRow, column: str, text: str, *,
+                            edit_all: bool = False) -> str:
+        """Update a record's English text, allocating a private key if needed."""
+        if row.element not in self.tables[row.table][1]:
+            raise ValueError("This row does not belong to the working table")
+        key = row.field(column)
+        if not key.startswith("TXT_KEY_") or (not edit_all and any(
+            (ref.row.element is not row.element or ref.column != column)
+            for ref in self.textcode_references(key)
+        )):
+            identifier = row.field("Type")
+            if not identifier:
+                raise ValueError("A Type is required to generate a text key.")
+            base = f"TXT_KEY_{identifier}_{column.upper()}_EDITOR"
+            key = base
+            suffix = 2
+            while self.resolve_textcode(key) is not None or any(self.find_all_references(key)):
+                key = f"{base}_{suffix}"
+                suffix += 1
+        self.set_textcode(key, text)
+        if key != row.field(column):
+            self.set_fields(row, **{column: key})
+        return key
+
     def display_name(self, row: XmlRow) -> str:
         """Resolve the row's Description, falling back to a readable Type."""
         description = row.field("Description")

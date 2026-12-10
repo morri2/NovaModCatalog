@@ -5,12 +5,13 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 from xml.etree.ElementTree import ParseError
 
-from mod_util.editor_fields import apply_fields, field_control, validate_field
+from mod_util.editor_fields import apply_fields, field_control, text_for_tk, validate_field
 from mod_util.editor_session import XmlEditorSession
-from mod_util.editor_widgets import DetailSplit, ReferencePanel
+from mod_util.editor_widgets import DetailSplit, ReferencePanel, Tooltip
 from mod_util.mod_art import IconAssets
 from mod_util.mod_xml import ModXml
 from mod_util.icon_picker import IconPicker
+from mod_util.textcode_widgets import TextcodeLabel
 from mod_util.tk_portraits import Portraits
 
 
@@ -25,6 +26,8 @@ YIELD_TABLES = {"Improvement_TechYieldChanges": "",
 UNLOCKS = {"Units": "PrereqTech", "Buildings": "PrereqTech", "Builds": "PrereqTech",
            "Resources": "TechReveal", "Projects": "TechPrereq", "Processes": "TechPrereq",
            "UnitPromotions": "TechPrereq", **dict.fromkeys(YIELD_TABLES, "TechType")}
+TECH_FIELDS = {"Type": "TECH_", "Description": "", "Cost": "0", "GridX": "0", "GridY": "0",
+               "IconAtlas": "TECH_ATLAS_1", "PortraitIndex": "0"}
 MARGIN = 22
 TREE_TOP = 58
 ERA_STARTS = ((0, "ERA_ANCIENT"), (3, "ERA_CLASSICAL"), (5, "ERA_MEDIEVAL"),
@@ -40,7 +43,7 @@ class TechTreeEditor:
     def __init__(self, window, mod, assets):
         self.window, self.mod, self.assets = window, mod, assets
         self.session = XmlEditorSession(window, mod)
-        self.portraits = Portraits(window, mod, assets)
+        self.portraits = Portraits.for_widget(window, mod, assets)
         self.key = tk.StringVar(window)
         self.picking_prereq = False
         self.target = tk.StringVar(window)
@@ -98,6 +101,8 @@ class TechTreeEditor:
         graph.columnconfigure(0, weight=1)
         graph.rowconfigure(0, weight=1)
         self.canvas = tk.Canvas(graph, background="#152733", highlightthickness=0)
+        self.unlock_tooltip = Tooltip(self.canvas)
+        self.hovered_unlock = None
         self.canvas.grid(sticky="nsew")
         horizontal = ttk.Scrollbar(graph, orient="horizontal", command=self.canvas.xview)
         vertical = ttk.Scrollbar(graph, orient="vertical", command=self.canvas.yview)
@@ -107,10 +112,16 @@ class TechTreeEditor:
         self.canvas.bind("<ButtonPress-1>", self.press)
         self.canvas.bind("<B1-Motion>", self.motion)
         self.canvas.bind("<ButtonRelease-1>", self.release)
-        self.canvas.tag_bind("unlock", "<Enter>", self.describe_unlock)
+        self.canvas.bind("<Motion>", self.describe_unlock)
+        self.canvas.bind("<Leave>", self.hide_unlock_tooltip)
         self.canvas.bind("<MouseWheel>", lambda e: self.canvas.yview_scroll(-int(e.delta / 120), "units"))
         self.canvas.bind("<Shift-MouseWheel>", lambda e: self.canvas.xview_scroll(-int(e.delta / 120), "units"))
+        for event in ("<MouseWheel>", "<Shift-MouseWheel>"):
+            self.canvas.bind(event, self.hide_unlock_tooltip, add=True)
 
+        self.name = TextcodeLabel(panel, mod, "Description", title="Technology name",
+                                  font="TkHeadingFont", on_change=self.rename)
+        self.name.pack(fill="x")
         self.title = ttk.Label(panel, compound="left", wraplength=310)
         self.title.pack(anchor="w", pady=5)
         actions = ttk.Frame(panel)
@@ -157,7 +168,12 @@ class TechTreeEditor:
 
     def position(self, key):
         row = self.techs[key]
-        return int(row.field("GridX", "0")), int(row.field("GridY", "0"))
+        return int(self.mod.field_with_default(row, "GridX")), int(self.mod.field_with_default(row, "GridY"))
+
+    def rename(self, _column):
+        key = self.selected
+        self.reload()
+        self.changed(f"Updated the English name for {key}")
 
     def card_image(self, row, pixels, is_tech):
         sizes = (64, 45, 80) if is_tech else (32, 45, 64, 80)
@@ -177,15 +193,20 @@ class TechTreeEditor:
         self.target.set("")
         self.reference_heading.set("References and unlocks (0)")
         self.draw()
-        self.title.configure(text="No technology selected", image="")
+        self.name.set_row(self.techs.get(key), fallback=self.names.get(key, "No technology selected"))
         if not key:
+            self.title.configure(text="", image="")
+            self.title_image = None
             return
         row = self.techs[key]
         self.title_image = self.portraits.for_row(
             row, 64, sizes=(45, 80),
             on_error=lambda error: self.status.set(f"Portrait unavailable: {error}"))
-        self.title.configure(text=f"{self.names[key]}\n{row.field('Era')}  ·  Cost {row.field('Cost', '0')}",
-                             image=self.title_image or "")
+        summary = f"{row.field('Era')}  ·  Cost {self.mod.field_with_default(row, 'Cost')}"
+        slots = int(self.mod.field_with_default(row, "InternationalTradeRoutesChange") or 0)
+        if slots:
+            summary += f"\n{slots:+d} trade route {'slot' if abs(slots) == 1 else 'slots'}"
+        self.title.configure(text=summary, image=self.title_image or "")
         for kind, table in LINKS.items():
             for link in self.mod.rows(table, TechType=key):
                 self.links.append(link)
@@ -216,6 +237,7 @@ class TechTreeEditor:
         )
 
     def draw(self):
+        self.hide_unlock_tooltip()
         c, z = self.canvas, self.zoom
         c.delete("all")
         self.card_images = []
@@ -280,7 +302,8 @@ class TechTreeEditor:
                 c.create_image(x+42*z, y+CARD_H*z/2, image=art, tags=tags)
             c.create_text(x+85*z, y+15*z, anchor="w", text=self.names[key], width=175*z,
                           font=("TkDefaultFont", max(7, round(10*z)), "bold"), fill="#f5edda", tags=tags)
-            c.create_text(x+(CARD_W-7)*z, y+8*z, anchor="ne", text=self.techs[key].field("Cost", "0"),
+            c.create_text(x+(CARD_W-7)*z, y+8*z, anchor="ne",
+                          text=self.mod.field_with_default(self.techs[key], "Cost"),
                           font=("TkDefaultFont", max(7, round(9*z))), fill="#f4cb84", tags=(*tags, "cost"))
             items = list(unlocks[key].values())
             pages = max(1, (len(items)+PAGE_SIZE-1)//PAGE_SIZE)
@@ -334,6 +357,7 @@ class TechTreeEditor:
         self.draw()
 
     def press(self, event):
+        self.hide_unlock_tooltip()
         tags = self.canvas.gettags("current")
         if "card" in tags:
             key = tags[tags.index("card")+1]
@@ -363,12 +387,29 @@ class TechTreeEditor:
             return f"{name}: {int(row.field('Yield')):+d} {yield_name}{YIELD_TABLES[row.table]}"
         return self.mod.display_name(row)
 
-    def describe_unlock(self, _event):
+    def hide_unlock_tooltip(self, _event=None):
+        self.hovered_unlock = None
+        self.unlock_tooltip.hide()
+
+    def describe_unlock(self, event):
         tags = self.canvas.gettags("current")
-        if "unlock" in tags and not self.unlock_drag:
-            _, rows = self.icon_items[tags[tags.index("unlock")+1]]
-            identifiers = ", ".join(row.field("Type") for row in rows if row.field("Type"))
-            self.status.set(" · ".join(filter(None, (self.unlock_name(rows[0]), identifiers, "Drag to move."))))
+        if "unlock" not in tags or self.unlock_drag or self.drag or self.picking_prereq:
+            self.hide_unlock_tooltip()
+            return
+        code = tags[tags.index("unlock")+1]
+        if code == self.hovered_unlock:
+            return
+        self.hovered_unlock = code
+        _, rows = self.icon_items[code]
+        row = rows[0]
+        name = self.unlock_name(row)
+        identifiers = ", ".join(item.field("Type") for item in rows if item.field("Type"))
+        self.status.set(" · ".join(filter(None, (name, identifiers, "Drag to move."))))
+        help_text = text_for_tk(self.mod.resolve_hover_description(row) or "")
+        if row.table == "Builds" and help_text == name:
+            help_text = ""
+        self.unlock_tooltip.show("\n".join(filter(None, (name or row.table, help_text))),
+                                 event.x_root + 16, event.y_root + 20)
 
     def motion(self, event):
         if self.unlock_drag:
@@ -454,8 +495,7 @@ class TechTreeEditor:
         dialog.transient(self.window)
         body = ttk.Frame(dialog, padding=12)
         body.pack()
-        defaults = {"Type":"TECH_", "Description":"", "Cost":"0", "GridX":"0", "GridY":"0",
-                    "IconAtlas":"TECH_ATLAS_1", "PortraitIndex":"0"}
+        defaults = TECH_FIELDS.copy()
         if new:
             defaults["GridX"] = str(1 + max((self.position(k)[0] for k in self.techs), default=-1))
         definitions = self.mod.column_definitions("Technologies")
@@ -463,7 +503,12 @@ class TechTreeEditor:
         icon_fields = []
         for i, (field, default) in enumerate(defaults.items()):
             # Existing optional fields stay absent unless edited.
-            value = row.field(field, "0" if field in ("Cost","GridX","GridY") else "") if row else default
+            if row is None:
+                value = default
+            elif field in ("Cost", "GridX", "GridY"):
+                value = self.mod.field_with_default(row, field)
+            else:
+                value = row.field(field)
             values[field] = tk.StringVar(dialog, value)
             ttk.Label(body, text="Description (text key)" if field=="Description" else field).grid(row=i,column=0,sticky="w")
             control = field_control(body, definitions.get(field, {}), values[field],
@@ -541,6 +586,7 @@ class TechTreeEditor:
     def toggle_prerequisite(self):
         if not self.selected and not self.picking_prereq:
             return
+        self.hide_unlock_tooltip()
         self.picking_prereq = not self.picking_prereq
         self.pick_button.configure(text="Cancel" if self.picking_prereq else "Add prerequisite")
         self.canvas.configure(cursor="crosshair" if self.picking_prereq else "")

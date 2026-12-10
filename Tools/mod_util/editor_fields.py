@@ -49,23 +49,42 @@ def field_control(parent, definition, variable, *, readonly=False):
     return ttk.Entry(parent, textvariable=variable, width=40, state="readonly" if readonly else "normal")
 
 
-def prompt_field(parent, field, initial, definition, *, check=None):
+def prompt_field(parent, field, initial, definition, *, check=None, multiline=False, hint=None,
+                 extra_controls=None, title="Edit field"):
     kind = definition.get("type", "text").lower()
     default = definition.get("default", "NULL")
-    hint = ("Clear the value to remove this field." if default.upper() == "NULL"
-            else f"Clear the value to use the database default ({default}).")
+    if hint is None:
+        hint = ("Clear the value to remove this field." if default.upper() == "NULL"
+                else f"Clear the value to use the database default ({default}).")
 
     class FieldDialog(simpledialog.Dialog):
         def body(self, master):
             ttk.Label(master, text=f"{field} ({kind})\n{hint}", justify="left").pack(anchor="w")
+            if multiline:
+                self.text = tk.Text(master, width=62, height=8, wrap="word")
+                self.text.insert("1.0", initial)
+                self.text.pack(fill="both", expand=True)
+                # The base dialog binds Return to submit at the toplevel.
+                self.text.bind("<Return>", self.newline)
+                if extra_controls:
+                    extra_controls(master)
+                return self.text
             self.value = tk.StringVar(self, initial)
             control = field_control(master, definition, self.value)
             control.pack(fill="x", expand=True)
             control.selection_range(0, "end")
+            if extra_controls:
+                extra_controls(master)
             return control
 
+        def newline(self, _event):
+            if self.text.tag_ranges("sel"):
+                self.text.delete("sel.first", "sel.last")
+            self.text.insert("insert", "\n")
+            return "break"
+
         def validate(self):
-            value = self.value.get().strip()
+            value = (self.text.get("1.0", "end-1c") if multiline else self.value.get()).strip()
             try:
                 validate_field(field, value, definition)
                 if check:
@@ -76,4 +95,4 @@ def prompt_field(parent, field, initial, definition, *, check=None):
             self.result = value
             return True
 
-    return FieldDialog(parent, title="Edit field").result
+    return FieldDialog(parent, title=title).result

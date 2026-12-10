@@ -12,6 +12,7 @@ from mod_util.icon_picker import IconPicker
 from mod_util.mod_art import IconAssets
 from mod_util.mod_xml import ModXml
 from mod_util.row_widgets import RowBadge
+from mod_util.textcode_widgets import TextcodeLabel, edit_textcode
 from mod_util.tk_portraits import Portraits
 
 
@@ -25,8 +26,9 @@ PROMOTION_SLOT = 28
 ICON_SIZES = (32, 45, 64, 256, 128, 80, 48, 24, 16)
 UNIT_COLUMNS = {"Cost": "Cost", "Combat": "Melee", "RangedCombat": "Ranged",
                 "Moves": "Moves", "Promotions": "Starting promotions"}
+LOCALIZED_FIELDS = {"Description", "Help", "Civilopedia", "Strategy"}
 PRIMARY_FIELDS = {
-    "Units": ("Type", "Description", "Help", "Cost", "Combat", "RangedCombat",
+    "Units": ("Type", "Description", "Help", "Civilopedia", "Strategy", "Cost", "Combat", "RangedCombat",
               "Moves", "Range", "PrereqTech", "Class", "CombatClass", "Domain"),
     "UnitPromotions": ("Type", "Description", "Help", "CannotBeChosen",
                        "LostWithUpgrade", "TechPrereq"),
@@ -101,14 +103,18 @@ class RecordTab:
             image_for_row=editor.icon,
         )
         self.portrait.pack(side="left", padx=(0, 10))
-        self.name = ttk.Label(header, font="TkHeadingFont")
-        self.name.pack(side="left")
         self.icon_button = ttk.Button(header, text="Choose icon…", command=self.choose_icon)
-        self.icon_button.pack(side="right")
-        self.help = ttk.Label(details, justify="left")
+        self.icon_button.pack(side="right", padx=(6, 0))
+        title = ttk.Frame(header)
+        title.pack(side="left", fill="x", expand=True)
+        self.name = TextcodeLabel(title, self.mod, "Description", font="TkHeadingFont",
+                                  on_change=self.text_changed)
+        self.name.pack(fill="x")
+        self.record_type = ttk.Label(title)
+        self.record_type.pack(anchor="w")
+        self.help = TextcodeLabel(details, self.mod, "Help", multiline=True,
+                                  on_change=self.text_changed)
         self.help.pack(fill="x", pady=6)
-        self.name.configure(justify="left")
-        details.bind("<Configure>", lambda event: self.wrap_details(event.width))
 
         controls = ttk.Frame(details)
         controls.pack(fill="x", pady=(0, 4))
@@ -150,10 +156,6 @@ class RecordTab:
             self.build_resource_costs(resources)
         else:
             self.build_promotion_details(details)
-
-    def wrap_details(self, width):
-        self.help.configure(wraplength=max(100, width - 18))
-        self.name.configure(wraplength=max(90, width - 172))
 
     def build_resource_costs(self, parent):
         controls = ttk.Frame(parent)
@@ -392,11 +394,10 @@ class RecordTab:
 
     def refresh_details(self):
         row = self.record
-        self.name.configure(text=f"{self.mod.display_name(row)}\n{row.field('Type')}" if row
-                            else "Select a record from the list.")
+        self.name.set_row(row, fallback=self.mod.display_name(row) if row else "Select a record from the list.")
+        self.record_type.configure(text=row.field("Type") if row else "")
         self.portrait.set_row(row)
-        help_text = (self.mod.resolve_hover_description(row) or "") if row else ""
-        self.help.configure(text=text_for_tk(help_text))
+        self.help.set_row(row, fallback="No help text" if row else "")
         self.refresh_fields()
         if self.is_unit:
             self.promotions.delete(*self.promotions.get_children())
@@ -489,10 +490,15 @@ class RecordTab:
             query = self.field_search.get().strip().casefold()
             for field in dict.fromkeys((*fields, *sorted(others))):
                 value = row.field(field)
+                display = value
+                if field in LOCALIZED_FIELDS:
+                    localized = self.mod.localized_field(row, field)
+                    if localized:
+                        display = " ".join(text_for_tk(localized).split())
                 default = self.definitions.get(field, {}).get("default", "")
-                if query in f"{field} {value}".casefold():
+                if query in f"{field} {value} {display}".casefold():
                     self.fields.insert("", "end", iid=field, text=field,
-                                       values=(value, default if default.upper() != "NULL" else ""))
+                                       values=(display, default if default.upper() != "NULL" else ""))
         if selected and self.fields.exists(selected[0]):
             self.fields.selection_set(selected)
             self.fields.focus(selected[0])
@@ -521,6 +527,9 @@ class RecordTab:
         self.edit_value(row, field, self.definitions.get(field, {}))
 
     def edit_value(self, row, field, definition):
+        if row.table == self.table and field in LOCALIZED_FIELDS:
+            self.edit_localized_text(row, field)
+            return
         initial = row.field(field)
 
         def check_prerequisite(value):
@@ -538,6 +547,13 @@ class RecordTab:
         if value is not None and value != initial:
             apply_fields(self.mod, row, {field: value})
             self.editor.changed(f"Updated {field}")
+
+    def edit_localized_text(self, row, field):
+        if edit_textcode(self.editor.window, self.mod, row, field, multiline=field != "Description"):
+            self.text_changed(field)
+
+    def text_changed(self, field):
+        self.editor.changed(f"Updated {field} text")
 
     def choose_icon(self):
         if self.picker is not None and self.picker.winfo_exists():
