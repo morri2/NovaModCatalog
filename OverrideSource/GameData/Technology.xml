@@ -2,9 +2,9 @@
 <GameData> 
 
 	<Table name="Era_CitySoundscapes">
-		<Column name="EraType" type="text"  />
-		<Column name="CitySizeType" type="text"  />
-		<Column name="SoundscapeScript" type="text"  />
+		<Column name="EraType" type="text" />
+		<Column name="CitySizeType" type="text" />
+		<Column name="SoundscapeScript" type="text" />
 	</Table> 
 	<Era_CitySoundscapes>
 		<Delete />
@@ -132,8 +132,8 @@
 	</Era_CitySoundscapes> 
 
 	<Table name="Era_NewEraVOs">
-		<Column name="EraType" type="text"  />
-		<Column name="VOScript" type="text"  />
+		<Column name="EraType" type="text" />
+		<Column name="VOScript" type="text" />
 	</Table> 
 	<Era_NewEraVOs>
 		<Delete />
@@ -253,8 +253,8 @@
 	</Era_NewEraVOs> 
 
 	<Table name="Era_Soundtracks">
-		<Column name="EraType" type="text"  />
-		<Column name="SoundTrack" type="text"  />
+		<Column name="EraType" type="text" />
+		<Column name="SoundTrack" type="text" />
 	</Table> 
 	<Era_Soundtracks>
 		<Delete />
@@ -742,53 +742,53 @@
 	</Era_Soundtracks> 
 
 	<Table name="Eras">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" notnull="true" />
-		<Column name="Description" type="text"  />
-		<Column name="ShortDescription" type="text"  />
-		<Column name="Abbreviation" type="text"  />
-		<Column name="ArtPrefix" type="text"  />
-		<Column name="Strategy" type="text"  />
-		<Column name="NoGoodies" type="boolean"  default="false"/>
-		<Column name="NoBarbUnits" type="boolean"  default="false"/>
-		<Column name="NoReligion" type="boolean"  default="false"/>
-		<Column name="FirstSoundtrackFirst" type="boolean"  default="false"/>
-		<Column name="ResearchAgreementCost" type="integer"  default="0"/>
-		<Column name="EmbarkedUnitDefense" type="integer"  default="0"/>
-		<Column name="StartingUnitMultiplier" type="integer"  default="0"/>
-		<Column name="StartingDefenseUnits" type="integer"  default="0"/>
-		<Column name="StartingWorkerUnits" type="integer"  default="0"/>
-		<Column name="StartingExploreUnits" type="integer"  default="0"/>
-		<Column name="StartingGold" type="integer"  default="0"/>
-		<Column name="StartingCulture" type="integer"  default="0"/>
-		<Column name="FreePopulation" type="integer"  default="0"/>
-		<Column name="LaterEraBuildingConstructMod" type="integer"  default="0"/>
-		<Column name="StartPercent" type="integer"  default="0"/>
-		<Column name="BuildingMaintenancePercent" type="integer"  default="0"/>
-		<Column name="GrowthPercent" type="integer"  default="0"/>
-		<Column name="TrainPercent" type="integer"  default="0"/>
-		<Column name="ConstructPercent" type="integer"  default="0"/>
-		<Column name="CreatePercent" type="integer"  default="0"/>
-		<Column name="ResearchPercent" type="integer"  default="0"/>
-		<Column name="BuildPercent" type="integer"  default="0"/>
-		<Column name="ImprovementPercent" type="integer"  default="0"/>
-		<Column name="GreatPeoplePercent" type="integer"  default="0"/>
-		<Column name="CulturePercent" type="integer"  default="0"/>
-		<Column name="TradeRouteFoodBonusTimes100" type="integer"  default="0"/>
-		<Column name="TradeRouteProductionBonusTimes100" type="integer"  default="0"/>
-		<Column name="EventChancePerTurn" type="integer"  default="0"/>
-		<Column name="SpiesGrantedForPlayer" type="integer"  default="0"/>
-		<Column name="SpiesGrantedForEveryone" type="integer"  default="0"/>
-		<Column name="FaithCostMultiplier" type="integer"  default="0"/>
-		<Column name="DiploEmphasisReligion" type="integer"  default="0"/>
-		<Column name="DiploEmphasisLatePolicies" type="integer"  default="0"/>
-		<Column name="LeaguePercent" type="integer"  default="0"/>
-		<Column name="WarmongerPercent" type="integer"  default="0"/>
-		<Column name="SoundtrackSpace" type="integer"  default="0"/>
-		<Column name="CityBombardEffectTag" type="text"  />
-		<Column name="AudioUnitVictoryScript" type="text"  />
-		<Column name="AudioUnitDefeatScript" type="text"  />
-		<Column name="CityArtType" type="text"  />
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text" unique="true" notnull="true" />
+		<Column name="Description" type="text" />
+		<Column name="ShortDescription" type="text" />
+		<Column name="Abbreviation" type="text" />
+		<Column name="ArtPrefix" type="text" />
+		<Column name="Strategy" type="text" />
+		<Column name="NoGoodies" type="boolean" default="false" />
+		<Column name="NoBarbUnits" type="boolean" default="false" />
+		<Column name="NoReligion" type="boolean" default="false" />
+		<Column name="FirstSoundtrackFirst" type="boolean" default="false" />
+		<Column name="ResearchAgreementCost" type="integer" default="0" />
+		<Column name="EmbarkedUnitDefense" type="integer" default="0" />
+		<Column name="StartingUnitMultiplier" type="integer" default="0" />
+		<Column name="StartingDefenseUnits" type="integer" default="0" />
+		<Column name="StartingWorkerUnits" type="integer" default="0" />
+		<Column name="StartingExploreUnits" type="integer" default="0" />
+		<Column name="StartingGold" type="integer" default="0" />
+		<Column name="StartingCulture" type="integer" default="0" />
+		<Column name="FreePopulation" type="integer" default="0" />
+		<Column name="LaterEraBuildingConstructMod" type="integer" default="0" />
+		<Column name="StartPercent" type="integer" default="0" />
+		<Column name="BuildingMaintenancePercent" type="integer" default="0" />
+		<Column name="GrowthPercent" type="integer" default="0" />
+		<Column name="TrainPercent" type="integer" default="0" />
+		<Column name="ConstructPercent" type="integer" default="0" />
+		<Column name="CreatePercent" type="integer" default="0" />
+		<Column name="ResearchPercent" type="integer" default="0" />
+		<Column name="BuildPercent" type="integer" default="0" />
+		<Column name="ImprovementPercent" type="integer" default="0" />
+		<Column name="GreatPeoplePercent" type="integer" default="0" />
+		<Column name="CulturePercent" type="integer" default="0" />
+		<Column name="TradeRouteFoodBonusTimes100" type="integer" default="0" />
+		<Column name="TradeRouteProductionBonusTimes100" type="integer" default="0" />
+		<Column name="EventChancePerTurn" type="integer" default="0" />
+		<Column name="SpiesGrantedForPlayer" type="integer" default="0" />
+		<Column name="SpiesGrantedForEveryone" type="integer" default="0" />
+		<Column name="FaithCostMultiplier" type="integer" default="0" />
+		<Column name="DiploEmphasisReligion" type="integer" default="0" />
+		<Column name="DiploEmphasisLatePolicies" type="integer" default="0" />
+		<Column name="LeaguePercent" type="integer" default="0" />
+		<Column name="WarmongerPercent" type="integer" default="0" />
+		<Column name="SoundtrackSpace" type="integer" default="0" />
+		<Column name="CityBombardEffectTag" type="text" />
+		<Column name="AudioUnitVictoryScript" type="text" />
+		<Column name="AudioUnitDefeatScript" type="text" />
+		<Column name="CityArtType" type="text" />
 	</Table> 
 	<Eras>
 		<Delete />
@@ -1125,64 +1125,64 @@
 	</Eras> 
 
 	<Table name="Technologies">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" notnull="true" />
-		<Column name="Description" type="text"  default="NULL"/>
-		<Column name="Civilopedia" type="text"  default="NULL"/>
-		<Column name="Help" type="text"  default="NULL"/>
-		<Column name="AIWeight" type="integer"  default="0"/>
-		<Column name="AITradeModifier" type="integer"  default="0"/>
-		<Column name="Cost" type="integer"  default="0"/>
-		<Column name="AdvancedStartCost" type="integer"  default="-1"/>
-		<Column name="Era" type="text"  default="NULL"/>
-		<Column name="FirstFreeUnitClass" type="text"  default="NULL"/>
-		<Column name="FeatureProductionModifier" type="integer"  default="0"/>
-		<Column name="UnitFortificationModifier" type="integer"  default="0"/>
-		<Column name="UnitBaseHealModifier" type="integer"  default="0"/>
-		<Column name="WorkerSpeedModifier" type="integer"  default="0"/>
-		<Column name="FirstFreeTechs" type="integer"  default="0"/>
-		<Column name="EmbarkedMoveChange" type="integer"  default="0"/>
-		<Column name="EmbarkedSightChange" type="integer"  default="0"/>
-		<Column name="InternationalTradeRoutesChange" type="integer"  default="0"/>
-		<Column name="InfluenceSpreadModifier" type="integer"  default="0"/>
-		<Column name="ExtraVotesPerDiplomat" type="integer"  default="0"/>
-		<Column name="EndsGame" type="boolean"  default="false"/>
-		<Column name="AllowsEmbarking" type="boolean"  default="false"/>
-		<Column name="AllowsDefensiveEmbarking" type="boolean"  default="false"/>
-		<Column name="EmbarkedAllWaterPassage" type="boolean"  default="false"/>
-		<Column name="AllowsBarbarianBoats" type="boolean"  default="false"/>
-		<Column name="Repeat" type="boolean"  default="false"/>
-		<Column name="Trade" type="boolean"  default="false"/>
-		<Column name="Disable" type="boolean"  default="false"/>
-		<Column name="DisableTechSteal" type="boolean"  default="false"/>
-		<Column name="GoodyTech" type="boolean"  default="false"/>
-		<Column name="ExtraWaterSeeFrom" type="boolean"  default="false"/>
-		<Column name="MapCentering" type="boolean"  default="false"/>
-		<Column name="MapVisible" type="boolean"  default="false"/>
-		<Column name="MapTrading" type="boolean"  default="false"/>
-		<Column name="TechTrading" type="boolean"  default="false"/>
-		<Column name="GoldTrading" type="boolean"  default="false"/>
-		<Column name="AllowEmbassyTradingAllowed" type="boolean"  default="false"/>
-		<Column name="OpenBordersTradingAllowed" type="boolean"  default="false"/>
-		<Column name="DefensivePactTradingAllowed" type="boolean"  default="false"/>
-		<Column name="ResearchAgreementTradingAllowed" type="boolean"  default="false"/>
-		<Column name="TradeAgreementTradingAllowed" type="boolean"  default="false"/>
-		<Column name="PermanentAllianceTradingAllowed" type="boolean"  default="false"/>
-		<Column name="BridgeBuilding" type="boolean"  default="false"/>
-		<Column name="WaterWork" type="boolean"  default="false"/>
-		<Column name="TriggersArchaeologicalSites" type="boolean"  default="false"/>
-		<Column name="AllowsWorldCongress" type="boolean"  default="false"/>
-		<Column name="GridX" type="integer"  default="0"/>
-		<Column name="GridY" type="integer"  default="0"/>
-		<Column name="Quote" type="text"  default="NULL"/>
-		<Column name="PortraitIndex" type="integer"  default="-1"/>
-		<Column name="ScenarioTechButton" type="integer"  default="-1"/>
-		<Column name="IconAtlas" type="text"  default="NULL"/>
-		<Column name="AudioIntro" type="text"  default="NULL"/>
-		<Column name="AudioIntroHeader" type="text"  default="NULL"/>
-		<Column name="PolicyDiscountPercent" type="INTEGER"  default="0"/>
-		<Column name="AllowsEmbarkingCivilian" type="boolean"  default="false"/>
-		<Column name="AdditionalDelegates" type="integer"  default="0"/>
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text" unique="true" notnull="true" />
+		<Column name="Description" type="text" default="NULL" />
+		<Column name="Civilopedia" type="text" default="NULL" />
+		<Column name="Help" type="text" default="NULL" />
+		<Column name="AIWeight" type="integer" default="0" />
+		<Column name="AITradeModifier" type="integer" default="0" />
+		<Column name="Cost" type="integer" default="0" />
+		<Column name="AdvancedStartCost" type="integer" default="-1" />
+		<Column name="Era" type="text" default="NULL" />
+		<Column name="FirstFreeUnitClass" type="text" default="NULL" />
+		<Column name="FeatureProductionModifier" type="integer" default="0" />
+		<Column name="UnitFortificationModifier" type="integer" default="0" />
+		<Column name="UnitBaseHealModifier" type="integer" default="0" />
+		<Column name="WorkerSpeedModifier" type="integer" default="0" />
+		<Column name="FirstFreeTechs" type="integer" default="0" />
+		<Column name="EmbarkedMoveChange" type="integer" default="0" />
+		<Column name="EmbarkedSightChange" type="integer" default="0" />
+		<Column name="InternationalTradeRoutesChange" type="integer" default="0" />
+		<Column name="InfluenceSpreadModifier" type="integer" default="0" />
+		<Column name="ExtraVotesPerDiplomat" type="integer" default="0" />
+		<Column name="EndsGame" type="boolean" default="false" />
+		<Column name="AllowsEmbarking" type="boolean" default="false" />
+		<Column name="AllowsDefensiveEmbarking" type="boolean" default="false" />
+		<Column name="EmbarkedAllWaterPassage" type="boolean" default="false" />
+		<Column name="AllowsBarbarianBoats" type="boolean" default="false" />
+		<Column name="Repeat" type="boolean" default="false" />
+		<Column name="Trade" type="boolean" default="false" />
+		<Column name="Disable" type="boolean" default="false" />
+		<Column name="DisableTechSteal" type="boolean" default="false" />
+		<Column name="GoodyTech" type="boolean" default="false" />
+		<Column name="ExtraWaterSeeFrom" type="boolean" default="false" />
+		<Column name="MapCentering" type="boolean" default="false" />
+		<Column name="MapVisible" type="boolean" default="false" />
+		<Column name="MapTrading" type="boolean" default="false" />
+		<Column name="TechTrading" type="boolean" default="false" />
+		<Column name="GoldTrading" type="boolean" default="false" />
+		<Column name="AllowEmbassyTradingAllowed" type="boolean" default="false" />
+		<Column name="OpenBordersTradingAllowed" type="boolean" default="false" />
+		<Column name="DefensivePactTradingAllowed" type="boolean" default="false" />
+		<Column name="ResearchAgreementTradingAllowed" type="boolean" default="false" />
+		<Column name="TradeAgreementTradingAllowed" type="boolean" default="false" />
+		<Column name="PermanentAllianceTradingAllowed" type="boolean" default="false" />
+		<Column name="BridgeBuilding" type="boolean" default="false" />
+		<Column name="WaterWork" type="boolean" default="false" />
+		<Column name="TriggersArchaeologicalSites" type="boolean" default="false" />
+		<Column name="AllowsWorldCongress" type="boolean" default="false" />
+		<Column name="GridX" type="integer" default="0" />
+		<Column name="GridY" type="integer" default="0" />
+		<Column name="Quote" type="text" default="NULL" />
+		<Column name="PortraitIndex" type="integer" default="-1" />
+		<Column name="ScenarioTechButton" type="integer" default="-1" />
+		<Column name="IconAtlas" type="text" default="NULL" />
+		<Column name="AudioIntro" type="text" default="NULL" />
+		<Column name="AudioIntroHeader" type="text" default="NULL" />
+		<Column name="PolicyDiscountPercent" type="INTEGER" default="0" />
+		<Column name="AllowsEmbarkingCivilian" type="boolean" default="false" />
+		<Column name="AdditionalDelegates" type="integer" default="0" />
 	</Table> 
 	<Technologies>
 		<Delete />
@@ -1563,7 +1563,7 @@
 			<Trade>true</Trade> 
 			<BridgeBuilding>true</BridgeBuilding> 
 			<GridX>4</GridX> 
-			<GridY>7</GridY> 
+			<GridY>8</GridY> 
 			<Quote>TXT_KEY_TECH_ENGINEERING_QUOTE</Quote> 
 			<PortraitIndex>0</PortraitIndex> 
 			<IconAtlas>SHARED_TECH_ATLAS</IconAtlas> 
@@ -1577,10 +1577,10 @@
 			<Description>TXT_KEY_TECH_IRON_WORKING_TITLE</Description> 
 			<Civilopedia>TXT_KEY_TECH_IRON_WORKING_DESC</Civilopedia> 
 			<Help>TXT_KEY_TECH_IRON_WORKING_HELP</Help> 
-			<Cost>175</Cost> 
+			<Cost>105</Cost> 
 			<Era>ERA_CLASSICAL</Era> 
 			<Trade>true</Trade> 
-			<GridX>4</GridX> 
+			<GridX>3</GridX> 
 			<GridY>9</GridY> 
 			<Quote>TXT_KEY_TECH_IRON_WORKING_QUOTE</Quote> 
 			<PortraitIndex>10</PortraitIndex> 
@@ -1613,11 +1613,11 @@
 			<Description>TXT_KEY_TECH_CIVIL_SERVICE_TITLE</Description> 
 			<Civilopedia>TXT_KEY_TECH_CIVIL_SERVICE_DESC</Civilopedia> 
 			<Help>TXT_KEY_TECH_CIVIL_SERVICE_HELP</Help> 
-			<Cost>275</Cost> 
+			<Cost>485</Cost> 
 			<Era>ERA_MEDIEVAL</Era> 
 			<Trade>true</Trade> 
-			<GridX>5</GridX> 
-			<GridY>4</GridY> 
+			<GridX>6</GridX> 
+			<GridY>5</GridY> 
 			<Quote>TXT_KEY_TECH_CIVIL_SERVICE_QUOTE</Quote> 
 			<PortraitIndex>22</PortraitIndex> 
 			<IconAtlas>TECH_ATLAS_1</IconAtlas> 
@@ -1648,11 +1648,11 @@
 			<Description>TXT_KEY_TECH_METAL_CASTING_TITLE</Description> 
 			<Civilopedia>TXT_KEY_TECH_METAL_CASTING_DESC</Civilopedia> 
 			<Help>TXT_KEY_TECH_METAL_CASTING_HELP</Help> 
-			<Cost>275</Cost> 
-			<Era>ERA_MEDIEVAL</Era> 
+			<Cost>175</Cost> 
+			<Era>ERA_CLASSICAL</Era> 
 			<Trade>true</Trade> 
-			<GridX>5</GridX> 
-			<GridY>8</GridY> 
+			<GridX>4</GridX> 
+			<GridY>9</GridY> 
 			<Quote>TXT_KEY_TECH_METAL_CASTING_QUOTE</Quote> 
 			<PortraitIndex>14</PortraitIndex> 
 			<IconAtlas>TECH_ATLAS_1</IconAtlas> 
@@ -1702,12 +1702,12 @@
 			<Description>TXT_KEY_TECH_CHIVALRY_TITLE</Description> 
 			<Civilopedia>TXT_KEY_TECH_CHIVALRY_DESC</Civilopedia> 
 			<Help>TXT_KEY_TECH_CHIVALRY_HELP</Help> 
-			<Cost>485</Cost> 
+			<Cost>275</Cost> 
 			<Era>ERA_MEDIEVAL</Era> 
 			<Trade>true</Trade> 
 			<DefensivePactTradingAllowed>true</DefensivePactTradingAllowed> 
-			<GridX>6</GridX> 
-			<GridY>5</GridY> 
+			<GridX>5</GridX> 
+			<GridY>4</GridY> 
 			<Quote>TXT_KEY_TECH_CHIVALRY_QUOTE</Quote> 
 			<PortraitIndex>27</PortraitIndex> 
 			<IconAtlas>TECH_ATLAS_1</IconAtlas> 
@@ -1757,10 +1757,10 @@
 			<Description>TXT_KEY_TECH_STEEL_TITLE</Description> 
 			<Civilopedia>TXT_KEY_TECH_STEEL_DESC</Civilopedia> 
 			<Help>TXT_KEY_TECH_STEEL_HELP</Help> 
-			<Cost>485</Cost> 
+			<Cost>275</Cost> 
 			<Era>ERA_MEDIEVAL</Era> 
 			<Trade>true</Trade> 
-			<GridX>6</GridX> 
+			<GridX>5</GridX> 
 			<GridY>9</GridY> 
 			<Quote>TXT_KEY_TECH_STEEL_QUOTE</Quote> 
 			<PortraitIndex>28</PortraitIndex> 
@@ -1852,7 +1852,7 @@
 			<Era>ERA_RENAISSANCE</Era> 
 			<Trade>true</Trade> 
 			<GridX>7</GridX> 
-			<GridY>9</GridY> 
+			<GridY>8</GridY> 
 			<Quote>TXT_KEY_TECH_GUNPOWDER_QUOTE</Quote> 
 			<PortraitIndex>32</PortraitIndex> 
 			<IconAtlas>TECH_ATLAS_1</IconAtlas> 
@@ -2725,9 +2725,9 @@
  
 
 	<Table name="Technology_Flavors">
-		<Column name="TechType" type="text"  />
-		<Column name="FlavorType" type="text"  />
-		<Column name="Flavor" type="integer"  />
+		<Column name="TechType" type="text" />
+		<Column name="FlavorType" type="text" />
+		<Column name="Flavor" type="integer" />
 	</Table> 
 	<Technology_Flavors>
 		<Delete />
@@ -3969,8 +3969,8 @@
  
 
 	<Table name="Technology_PrereqTechs">
-		<Column name="TechType" type="text"  />
-		<Column name="PrereqTech" type="text"  />
+		<Column name="TechType" type="text" />
+		<Column name="PrereqTech" type="text" />
 	</Table> 
 	<Technology_PrereqTechs>
 		<Delete />
@@ -4088,22 +4088,6 @@
 			<PrereqTech>TECH_CURRENCY</PrereqTech> 
 		</Row>
 		<Row> 
-			<TechType>TECH_CIVIL_SERVICE</TechType> 
-			<PrereqTech>TECH_DRAMA</PrereqTech> 
-		</Row>
-		<Row> 
-			<TechType>TECH_CIVIL_SERVICE</TechType> 
-			<PrereqTech>TECH_HORSEBACK_RIDING</PrereqTech> 
-		</Row>
-		<Row> 
-			<TechType>TECH_CIVIL_SERVICE</TechType> 
-			<PrereqTech>TECH_CURRENCY</PrereqTech> 
-		</Row>
-		<Row> 
-			<TechType>TECH_METAL_CASTING</TechType> 
-			<PrereqTech>TECH_ENGINEERING</PrereqTech> 
-		</Row>
-		<Row> 
 			<TechType>TECH_METAL_CASTING</TechType> 
 			<PrereqTech>TECH_IRON_WORKING</PrereqTech> 
 		</Row>
@@ -4121,28 +4105,8 @@
 			<PrereqTech>TECH_THEOLOGY</PrereqTech> 
 		</Row>
 		<Row> 
-			<TechType>TECH_EDUCATION</TechType> 
-			<PrereqTech>TECH_CIVIL_SERVICE</PrereqTech> 
-		</Row>
-		<Row> 
-			<TechType>TECH_CHIVALRY</TechType> 
-			<PrereqTech>TECH_CIVIL_SERVICE</PrereqTech> 
-		</Row>
-		<Row> 
-			<TechType>TECH_CHIVALRY</TechType> 
-			<PrereqTech>TECH_GUILDS</PrereqTech> 
-		</Row>
-		<Row> 
-			<TechType>TECH_MACHINERY</TechType> 
-			<PrereqTech>TECH_ENGINEERING</PrereqTech> 
-		</Row>
-		<Row> 
 			<TechType>TECH_MACHINERY</TechType> 
 			<PrereqTech>TECH_GUILDS</PrereqTech> 
-		</Row>
-		<Row> 
-			<TechType>TECH_PHYSICS</TechType> 
-			<PrereqTech>TECH_METAL_CASTING</PrereqTech> 
 		</Row>
 		<Row> 
 			<TechType>TECH_STEEL</TechType> 
@@ -4165,28 +4129,12 @@
 			<PrereqTech>TECH_EDUCATION</PrereqTech> 
 		</Row>
 		<Row> 
-			<TechType>TECH_BANKING</TechType> 
-			<PrereqTech>TECH_CHIVALRY</PrereqTech> 
-		</Row>
-		<Row> 
 			<TechType>TECH_PRINTING_PRESS</TechType> 
 			<PrereqTech>TECH_MACHINERY</PrereqTech> 
 		</Row>
 		<Row> 
-			<TechType>TECH_PRINTING_PRESS</TechType> 
-			<PrereqTech>TECH_PHYSICS</PrereqTech> 
-		</Row>
-		<Row> 
-			<TechType>TECH_PRINTING_PRESS</TechType> 
-			<PrereqTech>TECH_CHIVALRY</PrereqTech> 
-		</Row>
-		<Row> 
 			<TechType>TECH_GUNPOWDER</TechType> 
 			<PrereqTech>TECH_PHYSICS</PrereqTech> 
-		</Row>
-		<Row> 
-			<TechType>TECH_GUNPOWDER</TechType> 
-			<PrereqTech>TECH_STEEL</PrereqTech> 
 		</Row>
 		<Row> 
 			<TechType>TECH_NAVIGATION</TechType> 
@@ -4510,12 +4458,12 @@
 			<TechType>TECH_FUTURE_TECH</TechType> 
 			<PrereqTech>TECH_STEALTH</PrereqTech> 
 		</Row>
-	</Technology_PrereqTechs> 
+	<Row><TechType>TECH_METAL_CASTING</TechType><PrereqTech>TECH_CONSTRUCTION</PrereqTech></Row><Row><TechType>TECH_GUNPOWDER</TechType><PrereqTech>TECH_MACHINERY</PrereqTech></Row><Row><TechType>TECH_PHYSICS</TechType><PrereqTech>TECH_STEEL</PrereqTech></Row><Row><TechType>TECH_PHYSICS</TechType><PrereqTech>TECH_ENGINEERING</PrereqTech></Row><Row><TechType>TECH_MACHINERY</TechType><PrereqTech>TECH_ENGINEERING</PrereqTech></Row><Row><TechType>TECH_CHIVALRY</TechType><PrereqTech>TECH_HORSEBACK_RIDING</PrereqTech></Row><Row><TechType>TECH_EDUCATION</TechType><PrereqTech>TECH_CHIVALRY</PrereqTech></Row><Row><TechType>TECH_CIVIL_SERVICE</TechType><PrereqTech>TECH_GUILDS</PrereqTech></Row><Row><TechType>TECH_BANKING</TechType><PrereqTech>TECH_CIVIL_SERVICE</PrereqTech></Row><Row><TechType>TECH_PRINTING_PRESS</TechType><PrereqTech>TECH_CIVIL_SERVICE</PrereqTech></Row><Row><TechType>TECH_CHIVALRY</TechType><PrereqTech>TECH_DRAMA</PrereqTech></Row><Row><TechType>TECH_CHIVALRY</TechType><PrereqTech>TECH_CURRENCY</PrereqTech></Row></Technology_PrereqTechs> 
 
 	<Table name="Technology_TradeRouteDomainExtraRange">
-		<Column name="TechType" type="text"  />
-		<Column name="DomainType" type="text"  />
-		<Column name="Range" type="integer"  />
+		<Column name="TechType" type="text" />
+		<Column name="DomainType" type="text" />
+		<Column name="Range" type="integer" />
 	</Table> 
 	<Technology_TradeRouteDomainExtraRange>
 		<Delete />

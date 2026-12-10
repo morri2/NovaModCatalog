@@ -641,9 +641,9 @@
     <!-- This table is used to add additional yields to a city if the city is on the same land mass as a city where this building is built -->
     <!-- The other table has the same effect but for different land masses instead -->
     <Table name="Building_SameLandMassYieldChanges">
-        <Column name="BuildingType" type="text" reference="Buildings(Type)"/>
-        <Column name="YieldType" type="text" reference="Yields(Type)"/>
-        <Column name="Yield" type="integer" default="0"/>
+        <Column name="BuildingType" type="text" reference="Buildings(Type)" />
+        <Column name="YieldType" type="text" reference="Yields(Type)" />
+        <Column name="Yield" type="integer" default="0" />
     </Table>
 
 	<Building_SameLandMassYieldChanges>
@@ -661,9 +661,9 @@
     </Building_SameLandMassYieldChanges>
 
     <Table name="Building_DifferentLandMassYieldChanges">
-        <Column name="BuildingType" type="text" reference="Buildings(Type)"/>
-        <Column name="YieldType" type="text" reference="Yields(Type)"/>
-        <Column name="Yield" type="integer" default="0"/>
+        <Column name="BuildingType" type="text" reference="Buildings(Type)" />
+        <Column name="YieldType" type="text" reference="Yields(Type)" />
+        <Column name="Yield" type="integer" default="0" />
     </Table>
 
 	<Building_DifferentLandMassYieldChanges>
@@ -678,9 +678,9 @@
     <!-- Building_UnitCombatProductionCostModifiers -->
     <!-- This table is used for buildings that change the base production cost of a unit class -->
     <Table name="Building_UnitCombatProductionCostModifiers">
-		<Column name="BuildingType" type="text" reference="Buildings(Type)"/>
-		<Column name="UnitCombatType" type="text" reference="UnitCombatInfos(Type)"/>
-		<Column name="CostModifier" type="integer" default="0"/>
+		<Column name="BuildingType" type="text" reference="Buildings(Type)" />
+		<Column name="UnitCombatType" type="text" reference="UnitCombatInfos(Type)" />
+		<Column name="CostModifier" type="integer" default="0" />
 	</Table>
 
 	<Building_UnitCombatProductionCostModifiers>
@@ -710,9 +710,9 @@
     <!-- Building_UnitCombatExtraProduction -->
     <!-- This table is used for buildings that generate extra units for every unit produced, applied to specific unit classes -->
 	<Table name="Building_UnitCombatExtraProduction">
-		<Column name="BuildingType" type="text" reference="Buildings(Type)"/>
-		<Column name="UnitCombatType" type="text" reference="UnitCombatInfos(Type)"/>
-		<Column name="ExtraProduction" type="integer" default="0"/>
+		<Column name="BuildingType" type="text" reference="Buildings(Type)" />
+		<Column name="UnitCombatType" type="text" reference="UnitCombatInfos(Type)" />
+		<Column name="ExtraProduction" type="integer" default="0" />
 	</Table>
 
 	<Building_UnitCombatExtraProduction>
@@ -740,7 +740,7 @@
 	</Building_UnitCombatExtraProduction>
 
 	<Table name="Building_ResourceClassYieldChanges">
-		<Column name="BuildingType" type="text" reference="Buildings(Type)"/>
+		<Column name="BuildingType" type="text" reference="Buildings(Type)" />
 		<Column name="ResourceClassType" type="text" reference="ResourceClasses(Type)" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
 		<Column name="Yield" type="integer" notnull="true" />
@@ -841,10 +841,10 @@
 		</Row>
 	</Building_GarrisonYieldChanges>
 
-	<Table name ="Building_GreatPersonExpendedYields">
+	<Table name="Building_GreatPersonExpendedYields">
 		<Column name="BuildingType" type="text" reference="Buildings(Type)" /> 
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer" notnull="true"/>
+		<Column name="Yield" type="integer" notnull="true" />
 	</Table>
 	<Building_GreatPersonExpendedYields>
 		<Delete />
@@ -877,15 +877,15 @@
 	<!-- Adds a dummy building to either the cap or all cities either when the player has a specific tech or from the beginning -->
 	<!-- Supports various checks as read below. Also supports dummy buildings for every civ by not entering a specific one. -->
 	<!-- These types of adding dummy buildings is very common so I made it into a table to be read by a lua script in Lekmod_global_dummies.lua -->
-	<Table name ="Global_Dummy_Buildings">
-		<Column name="BuildingType" type="text" reference="Buildings(Type)"/>
-		<Column name="CivilizationType" type="text" reference="Civilizations(Type)" default="NULL"/>
-		<Column name="TechType" type="text" reference="Technologies(Type)" default="NULL"/>
-		<Column name="PolicyType" type="text" reference="Policies(Type)" default="NULL"/>
-		<Column name="PolicyBranchFinished" type="text" reference="PolicyBranchTypes(Type)" default="NULL"/>
-		<Column name="PolicyBranchChosen" type="text" reference="PolicyBranchTypes(Type)" default="NULL"/>
-		<Column name="IsCapitalOnly" type="boolean" default="false"/>
-		<Column name="RequiresGoldenAge" type="boolean" default="false"/>
+	<Table name="Global_Dummy_Buildings">
+		<Column name="BuildingType" type="text" reference="Buildings(Type)" />
+		<Column name="CivilizationType" type="text" reference="Civilizations(Type)" default="NULL" />
+		<Column name="TechType" type="text" reference="Technologies(Type)" default="NULL" />
+		<Column name="PolicyType" type="text" reference="Policies(Type)" default="NULL" />
+		<Column name="PolicyBranchFinished" type="text" reference="PolicyBranchTypes(Type)" default="NULL" />
+		<Column name="PolicyBranchChosen" type="text" reference="PolicyBranchTypes(Type)" default="NULL" />
+		<Column name="IsCapitalOnly" type="boolean" default="false" />
+		<Column name="RequiresGoldenAge" type="boolean" default="false" />
 	</Table>
 	
 	<Global_Dummy_Buildings>
@@ -961,10 +961,10 @@
 
 	<!-- new tables from the community patch dll -->
 	<Table name="Building_ImprovementYieldChanges">
-		<Column name="BuildingType" type="text" reference="Buildings(Type)"/>
-		<Column name="ImprovementType" type="text" reference="Improvements(Type)"/>
-		<Column name="YieldType" type="text" reference="Yields(Type)"/>
-		<Column name="Yield" type="integer"/>
+		<Column name="BuildingType" type="text" reference="Buildings(Type)" />
+		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" />
 	</Table>
 	<Building_ImprovementYieldChanges>
 		<Delete />
@@ -1074,10 +1074,10 @@
 	</Building_ImprovementYieldChanges>
 
 	<Table name="Building_ImprovementYieldChangesGlobal">
-		<Column name="BuildingType" type="text" reference="Buildings(Type)"/>
-		<Column name="ImprovementType" type="text" reference="Improvements(Type)"/>
-		<Column name="YieldType" type="text" reference="Yields(Type)"/>
-		<Column name="Yield" type="integer"/>
+		<Column name="BuildingType" type="text" reference="Buildings(Type)" />
+		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" />
 	</Table>
 	<Building_ImprovementYieldChangesGlobal>
 		<Delete />
@@ -1106,10 +1106,10 @@
 	</Building_ImprovementYieldChangesGlobal>
 	
 	<Table name="Building_ResourceYieldChangesGlobal">
-		<Column name="BuildingType" type="text" reference="Buildings(Type)"/>
-		<Column name="ResourceType" type="text" reference="Resources(Type)"/>
-		<Column name="YieldType" type="text" reference="Yields(Type)"/>
-		<Column name="Yield" type="integer"/>
+		<Column name="BuildingType" type="text" reference="Buildings(Type)" />
+		<Column name="ResourceType" type="text" reference="Resources(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" />
 	</Table>
 	<Building_ResourceYieldChangesGlobal>
 		<Delete />
@@ -1160,7 +1160,7 @@
 		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
 		<Column name="Type" type="text" unique="true" notnull="true" />
 		<Column name="Description" type="text" />
-		<Column name="DefaultBuilding" type="text"  reference="Buildings(Type)" />
+		<Column name="DefaultBuilding" type="text" reference="Buildings(Type)" />
 		<Column name="MaxGlobalInstances" type="integer" default="-1" />
 		<Column name="MaxTeamInstances" type="integer" default="-1" />
 		<Column name="MaxPlayerInstances" type="integer" default="-1" />
@@ -2245,8 +2245,8 @@
  
 
 	<Table name="Building_BuildingClassHappiness">
-		<Column name="BuildingType" type="text"  reference="Buildings(Type)" />
-		<Column name="BuildingClassType" type="text"  reference="BuildingClasses(Type)" />
+		<Column name="BuildingType" type="text" reference="Buildings(Type)" />
+		<Column name="BuildingClassType" type="text" reference="BuildingClasses(Type)" />
 		<Column name="Happiness" type="integer" notnull="true" />
 	</Table> 
 	<!-- NOTE: This provides GLOBAL HAPPINESS -->
@@ -2264,7 +2264,7 @@
 		<Column name="BuildingType" type="text" reference="Buildings(Type)" />
 		<Column name="BuildingClassType" type="text" reference="BuildingClasses(Type)" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="YieldChange" type="integer" default="0"/>
+		<Column name="YieldChange" type="integer" default="0" />
 	</Table> 
 	<Building_BuildingClassYieldChanges>
 		<Delete />
@@ -2307,8 +2307,8 @@
 	</Building_BuildingClassYieldChanges> 
 
 	<Table name="Building_ClassesNeededInCity">
-		<Column name="BuildingType" type="text"  reference="Buildings(Type)" />
-		<Column name="BuildingClassType" type="text"  reference="BuildingClasses(Type)" />
+		<Column name="BuildingType" type="text" reference="Buildings(Type)" />
+		<Column name="BuildingClassType" type="text" reference="BuildingClasses(Type)" />
 	</Table> 
 	<Building_ClassesNeededInCity>
 		<Delete />
@@ -2579,7 +2579,7 @@
 	<Table name="Building_DomainFreeExperiencePerGreatWork">
 		<Column name="BuildingType" type="text" reference="Buildings(Type)" />
 		<Column name="DomainType" type="text" reference="Domains(Type)" />
-		<Column name="Experience" type="integer"  />
+		<Column name="Experience" type="integer" />
 	</Table> 
 	<Building_DomainFreeExperiencePerGreatWork>
 		<Delete />
@@ -2607,9 +2607,9 @@
 	</Building_DomainFreeExperiencePerGreatWork> 
 
 	<Table name="Building_DomainFreeExperiences">
-		<Column name="BuildingType" type="text"  reference="Buildings(Type)" />
+		<Column name="BuildingType" type="text" reference="Buildings(Type)" />
 		<Column name="DomainType" type="text" reference="Domains(Type)" />
-		<Column name="Experience" type="integer"  />
+		<Column name="Experience" type="integer" />
 	</Table> 
 	<Building_DomainFreeExperiences>
 		<Delete />
@@ -2822,9 +2822,9 @@
 	</Building_DomainFreeExperiences> 
 
 	<Table name="Building_DomainProductionModifiers">
-		<Column name="BuildingType" type="text"  />
-		<Column name="DomainType" type="text"  />
-		<Column name="Modifier" type="integer"  />
+		<Column name="BuildingType" type="text" />
+		<Column name="DomainType" type="text" />
+		<Column name="Modifier" type="integer" />
 	</Table> 
 	<Building_DomainProductionModifiers>
 		<Delete />
@@ -2852,10 +2852,10 @@
 	</Building_DomainProductionModifiers> 
 
 	<Table name="Building_FeatureYieldChanges">
-		<Column name="BuildingType" type="text"  />
-		<Column name="FeatureType" type="text"  />
+		<Column name="BuildingType" type="text" />
+		<Column name="FeatureType" type="text" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  />
+		<Column name="Yield" type="integer" />
 	</Table> 
 	<Building_FeatureYieldChanges>
 		<Delete />
@@ -3299,9 +3299,9 @@
 	</Building_FeatureYieldChanges> 
 
 	<Table name="Building_Flavors">
-		<Column name="BuildingType" type="text"  />
-		<Column name="FlavorType" type="text"  />
-		<Column name="Flavor" type="integer"  />
+		<Column name="BuildingType" type="text" />
+		<Column name="FlavorType" type="text" />
+		<Column name="Flavor" type="integer" />
 	</Table> 
 	<Building_Flavors>
 		<Delete />
@@ -5761,9 +5761,9 @@
  
 
 	<Table name="Building_FreeUnits">
-		<Column name="BuildingType" type="text"  />
-		<Column name="UnitType" type="text"  />
-		<Column name="NumUnits" type="integer"  />
+		<Column name="BuildingType" type="text" />
+		<Column name="UnitType" type="text" />
+		<Column name="NumUnits" type="integer" />
 	</Table> 
 	<Building_FreeUnits>
 		<Delete />
@@ -5851,9 +5851,9 @@
 	</Building_FreeUnits> 
 
 	<Table name="Building_GlobalYieldModifiers">
-		<Column name="BuildingType" type="text"  />
+		<Column name="BuildingType" type="text" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  />
+		<Column name="Yield" type="integer" />
 	</Table> 
 	<Building_GlobalYieldModifiers>
 		<Delete />
@@ -5865,9 +5865,9 @@
 	</Building_GlobalYieldModifiers> 
 
 	<Table name="Building_HurryModifiers">
-		<Column name="BuildingType" type="text"  />
-		<Column name="HurryType" type="text"  />
-		<Column name="HurryCostModifier" type="integer"  />
+		<Column name="BuildingType" type="text" />
+		<Column name="HurryType" type="text" />
+		<Column name="HurryCostModifier" type="integer" />
 	</Table> 
 	<Building_HurryModifiers>
 		<Delete />
@@ -5880,9 +5880,9 @@
 	</Building_HurryModifiers> 
 
 	<Table name="Building_LakePlotYieldChanges">
-		<Column name="BuildingType" type="text"  />
+		<Column name="BuildingType" type="text" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  />
+		<Column name="Yield" type="integer" />
 	</Table> 
 	<Building_LakePlotYieldChanges>
 		<Delete />
@@ -5939,8 +5939,8 @@
 	</Building_LakePlotYieldChanges> 
 
 	<Table name="Building_LocalResourceAnds">
-		<Column name="BuildingType" type="text"  />
-		<Column name="ResourceType" type="text"  />
+		<Column name="BuildingType" type="text" />
+		<Column name="ResourceType" type="text" />
 	</Table> 
 	<Building_LocalResourceAnds>
 		<Delete />
@@ -5952,8 +5952,8 @@
 	</Building_LocalResourceAnds> 
 
 	<Table name="Building_LocalResourceOrs">
-		<Column name="BuildingType" type="text"  />
-		<Column name="ResourceType" type="text"  />
+		<Column name="BuildingType" type="text" />
+		<Column name="ResourceType" type="text" />
 	</Table> 
 	<Building_LocalResourceOrs>
 		<Delete />
@@ -6182,9 +6182,9 @@
  
 
 	<Table name="Building_PrereqBuildingClasses">
-		<Column name="BuildingType" type="text"  />
+		<Column name="BuildingType" type="text" />
 		<Column name="BuildingClassType" type="text" reference="BuildingClasses(Type)" />
-		<Column name="NumBuildingNeeded" type="integer"  />
+		<Column name="NumBuildingNeeded" type="integer" />
 	</Table> 
 	<Building_PrereqBuildingClasses>
 		<Delete />
@@ -6283,9 +6283,9 @@
  
 	
 	<Table name="Building_ResourceQuantity">
-		<Column name="BuildingType" type="text"  />
-		<Column name="ResourceType" type="text"  />
-		<Column name="Quantity" type="integer"  />
+		<Column name="BuildingType" type="text" />
+		<Column name="ResourceType" type="text" />
+		<Column name="Quantity" type="integer" />
 	</Table> 
 	<Building_ResourceQuantity>
 		<Delete />
@@ -6333,9 +6333,9 @@
 	</Building_ResourceQuantity> 
 
 	<Table name="Building_ResourceQuantityRequirements">
-		<Column name="BuildingType" type="text"  />
-		<Column name="ResourceType" type="text"  />
-		<Column name="Cost" type="integer"  />
+		<Column name="BuildingType" type="text" />
+		<Column name="ResourceType" type="text" />
+		<Column name="Cost" type="integer" />
 	</Table> 
 	<Building_ResourceQuantityRequirements>
 		<Delete />
@@ -6368,10 +6368,10 @@
 	</Building_ResourceQuantityRequirements> 
 
 	<Table name="Building_ResourceYieldChanges">
-		<Column name="BuildingType" type="text"  />
-		<Column name="ResourceType" type="text"  />
+		<Column name="BuildingType" type="text" />
+		<Column name="ResourceType" type="text" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  />
+		<Column name="Yield" type="integer" />
 	</Table> 
 	<Building_ResourceYieldChanges>
 		<Delete />
@@ -7082,9 +7082,9 @@
  
 
 	<Table name="Building_RiverPlotYieldChanges">
-		<Column name="BuildingType" type="text"  />
+		<Column name="BuildingType" type="text" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  />
+		<Column name="Yield" type="integer" />
 	</Table> 
 	<Building_RiverPlotYieldChanges>
 		<Delete />
@@ -7124,7 +7124,7 @@
 	<Table name="Building_SeaResourceYieldChanges">
 		<Column name="BuildingType" type="text" reference="Buildings(Type)" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  />
+		<Column name="Yield" type="integer" />
 	</Table> 
 	<Building_SeaResourceYieldChanges>
 		<Delete />
@@ -7165,7 +7165,7 @@
 		<Column name="BuildingType" type="text" reference="Buildings(Type)" />
 		<Column name="SpecialistType" type="text" reference="Specialists(Type)" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  />
+		<Column name="Yield" type="integer" />
 	</Table> 
 	<Building_SpecialistYieldChanges>
 		<Delete />
@@ -7232,7 +7232,7 @@
 	<Table name="Building_TechEnhancedYieldChanges">
 		<Column name="BuildingType" type="text" reference="Buildings(Type)" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  />
+		<Column name="Yield" type="integer" />
 	</Table> 
 	<Building_TechEnhancedYieldChanges>
 		<Delete />
@@ -7291,10 +7291,10 @@
 	</Building_TechEnhancedYieldChanges> 
 
 	<Table name="Building_TerrainYieldChanges">
-		<Column name="BuildingType" type="text"  />
-		<Column name="TerrainType" type="text"  />
+		<Column name="BuildingType" type="text" />
+		<Column name="TerrainType" type="text" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  />
+		<Column name="Yield" type="integer" />
 	</Table> 
 	<Building_TerrainYieldChanges>
 		<Delete />
@@ -7397,19 +7397,19 @@
 	</Building_TerrainYieldChanges> 
 
 	<Table name="Building_ThemingBonuses">
-		<Column name="BuildingType" type="text"  />
-		<Column name="Description" type="text"  />
-		<Column name="Bonus" type="integer"  />
-		<Column name="SameEra" type="boolean"  />
-		<Column name="UniqueEras" type="boolean"  />
-		<Column name="MustBeArt" type="boolean"  />
-		<Column name="MustBeArtifact" type="boolean"  />
-		<Column name="MustBeEqualArtArtifact" type="boolean"  />
-		<Column name="RequiresOwner" type="boolean"  />
-		<Column name="RequiresAnyButOwner" type="boolean"  />
-		<Column name="RequiresSamePlayer" type="boolean"  />
-		<Column name="RequiresUniquePlayers" type="boolean"  />
-		<Column name="AIPriority" type="integer"  />
+		<Column name="BuildingType" type="text" />
+		<Column name="Description" type="text" />
+		<Column name="Bonus" type="integer" />
+		<Column name="SameEra" type="boolean" />
+		<Column name="UniqueEras" type="boolean" />
+		<Column name="MustBeArt" type="boolean" />
+		<Column name="MustBeArtifact" type="boolean" />
+		<Column name="MustBeEqualArtArtifact" type="boolean" />
+		<Column name="RequiresOwner" type="boolean" />
+		<Column name="RequiresAnyButOwner" type="boolean" />
+		<Column name="RequiresSamePlayer" type="boolean" />
+		<Column name="RequiresUniquePlayers" type="boolean" />
+		<Column name="AIPriority" type="integer" />
 	</Table> 
 	<Building_ThemingBonuses>
 		<Delete />
@@ -7802,9 +7802,9 @@
 	</Building_ThemingBonuses> 
 
 	<Table name="Building_UnitCombatFreeExperiences">
-		<Column name="BuildingType" type="text"  />
-		<Column name="UnitCombatType" type="text" reference="UnitCombatInfos(Type)"/>
-		<Column name="Experience" type="integer"  />
+		<Column name="BuildingType" type="text" />
+		<Column name="UnitCombatType" type="text" reference="UnitCombatInfos(Type)" />
+		<Column name="Experience" type="integer" />
 	</Table> 
 	<Building_UnitCombatFreeExperiences>
 		<Delete />
@@ -7834,9 +7834,9 @@
 	</Building_UnitCombatFreeExperiences> 
 
 	<Table name="Building_UnitCombatProductionModifiers">
-		<Column name="BuildingType" type="text"  />
-		<Column name="UnitCombatType" type="text" reference="UnitCombatInfos(Type)"/>
-		<Column name="Modifier" type="integer"  />
+		<Column name="BuildingType" type="text" />
+		<Column name="UnitCombatType" type="text" reference="UnitCombatInfos(Type)" />
+		<Column name="Modifier" type="integer" />
 	</Table> 
 	<Building_UnitCombatProductionModifiers>
 		<Delete />
@@ -7979,9 +7979,9 @@
 	</Building_UnitCombatProductionModifiers> 
 
 	<Table name="Building_YieldChanges">
-		<Column name="BuildingType" type="text"  />
+		<Column name="BuildingType" type="text" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  />
+		<Column name="Yield" type="integer" />
 	</Table> 
 	<Building_YieldChanges>
 		<Delete />
@@ -9268,9 +9268,9 @@
 	</Building_YieldChanges> 
 
 	<Table name="Building_YieldChangesPerPop">
-		<Column name="BuildingType" type="text"  />
+		<Column name="BuildingType" type="text" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  />
+		<Column name="Yield" type="integer" />
 	</Table> 
 	<Building_YieldChangesPerPop>
 		<Delete />
@@ -9329,9 +9329,9 @@
 	</Building_YieldChangesPerPop> 
 
 	<Table name="Building_YieldChangesPerReligion">
-		<Column name="BuildingType" type="text"  />
+		<Column name="BuildingType" type="text" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  />
+		<Column name="Yield" type="integer" />
 	</Table> 
 	<Building_YieldChangesPerReligion>
 		<Delete />
@@ -9354,9 +9354,9 @@
 	</Building_YieldChangesPerReligion> 
 
 	<Table name="Building_YieldModifiers">
-		<Column name="BuildingType" type="text"  />
+		<Column name="BuildingType" type="text" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  />
+		<Column name="Yield" type="integer" />
 	</Table> 
 	<Building_YieldModifiers>
 		<Delete />
@@ -9768,11 +9768,11 @@
 		<Column name="GarrisonStrengthBonus" type="INTEGER" default="0" /> <!-- Raw strength added to the city if it has a garrison, regardless of the unit. Only effects defensive strength and not Ranged Strikes. -->
 		<Column name="GarrisonMaintenceFree" type="INTEGER" default="0" /> <!-- Marks the garrisoned unit as maintenence free, like the Oligarchy policy. -->
 		<Column name="FreeGreatWorkCount" type="integer" default="0" /> <!-- Spawns X free great works of the kind the building can hold, of the Era the player is currently in. -->
-		<Column name="ExcessGrowth" type="integer" default="0"/> <!-- A local excess food modifier for the city. Excess food is food left over after citizens subract 2 per pop. -->
-		<Column name="MilitaryProductionMod" type="integer" default="0"/> <!-- Production modifier for all military units that also have a combat strength -->
-		<Column name="GreatWorkHappiness" type="integer" default="0"/> <!-- Happiness to GreatWorks inside this building -->
-		<Column name="GreatWorkMilitaryProductionModifier" type="integer" default="0"/> <!-- Military production from GreatWorks inside this building -->
-		<Column name="FirstPurchaseDiscount" type="integer" default="0"/> <!-- Faith and Gold Discount if the city has purchased nothing this turn -->
+		<Column name="ExcessGrowth" type="integer" default="0" /> <!-- A local excess food modifier for the city. Excess food is food left over after citizens subract 2 per pop. -->
+		<Column name="MilitaryProductionMod" type="integer" default="0" /> <!-- Production modifier for all military units that also have a combat strength -->
+		<Column name="GreatWorkHappiness" type="integer" default="0" /> <!-- Happiness to GreatWorks inside this building -->
+		<Column name="GreatWorkMilitaryProductionModifier" type="integer" default="0" /> <!-- Military production from GreatWorks inside this building -->
+		<Column name="FirstPurchaseDiscount" type="integer" default="0" /> <!-- Faith and Gold Discount if the city has purchased nothing this turn -->
     </Table>
 	<!-- NOTE: This table is organized, but don't feel like you need to follow it as it uses manually assigned IDs which can be combersome to change. Just add to the end. 
 	Most normal buildings are organized by when the base version appears on the tech tree, and have all the variants below them. Same with other kinds of buildings. 
@@ -11147,7 +11147,7 @@
 			<ConquestProb>66</ConquestProb> 
 			<AllowsProductionTradeRoutes>true</AllowsProductionTradeRoutes> 
 			<FreeStartEra>ERA_INDUSTRIAL</FreeStartEra> 
-			<PrereqTech>TECH_METAL_CASTING</PrereqTech> 
+			<PrereqTech>TECH_STEEL</PrereqTech> 
 			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType> 
 			<SpecialistCount>1</SpecialistCount> 
 			<ArtDefineTag>ART_DEF_BUILDING_FORGE</ArtDefineTag> 
@@ -11170,7 +11170,7 @@
 			<ConquestProb>66</ConquestProb> 
 			<AllowsProductionTradeRoutes>true</AllowsProductionTradeRoutes> 
 			<FreeStartEra>ERA_INDUSTRIAL</FreeStartEra> 
-			<PrereqTech>TECH_METAL_CASTING</PrereqTech> 
+			<PrereqTech>TECH_STEEL</PrereqTech> 
 			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType> 
 			<SpecialistCount>1</SpecialistCount> 
 			<ArtDefineTag>ART_DEF_BUILDING_FORGE</ArtDefineTag> 
@@ -11193,7 +11193,7 @@
 			<ConquestProb>66</ConquestProb> 
 			<AllowsProductionTradeRoutes>true</AllowsProductionTradeRoutes> 
 			<FreeStartEra>ERA_INDUSTRIAL</FreeStartEra> 
-			<PrereqTech>TECH_METAL_CASTING</PrereqTech> 
+			<PrereqTech>TECH_STEEL</PrereqTech> 
 			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType> 
 			<SpecialistCount>1</SpecialistCount> 
 			<ArtDefineTag>ART_DEF_BUILDING_FORGE</ArtDefineTag> 
@@ -11471,7 +11471,7 @@
 			<NeverCapture>true</NeverCapture> 
 			<Cost>160</Cost> 
 			<HurryCostModifier>25</HurryCostModifier>
-			<PrereqTech>TECH_STEEL</PrereqTech> 
+			<PrereqTech>TECH_METAL_CASTING</PrereqTech> 
 			<ArtDefineTag>ART_DEF_BUILDING_BARRACKS</ArtDefineTag> 
 			<PortraitIndex>6</PortraitIndex> 
 			<IconAtlas>BW_ATLAS_1</IconAtlas> 
@@ -11505,7 +11505,7 @@
 			<Cost>160</Cost>  
 			<HurryCostModifier>25</HurryCostModifier>
 			<TrainedFreePromotion>PROMOTION_SWISS_MOUNTAINEER</TrainedFreePromotion>
-			<PrereqTech>TECH_STEEL</PrereqTech> 
+			<PrereqTech>TECH_METAL_CASTING</PrereqTech> 
 			<ArtDefineTag>ART_DEF_BUILDING_BARRACKS</ArtDefineTag> 
 			<PortraitIndex>1</PortraitIndex> 
 			<IconAtlas>SWISS_ICON_ATLAS</IconAtlas> 
@@ -11722,7 +11722,7 @@
 			<HurryCostModifier>25</HurryCostModifier>
 			<Espionage>true</Espionage> 
 			<EspionageModifier>-25</EspionageModifier> 
-			<PrereqTech>TECH_CHIVALRY</PrereqTech> 
+			<PrereqTech>TECH_CIVIL_SERVICE</PrereqTech> 
 			<ArtDefineTag>COLESSEUM</ArtDefineTag> 
 			<PortraitIndex>12</PortraitIndex> 
 			<IconAtlas>EXPANSION_BW_ATLAS_1</IconAtlas> 
@@ -13059,7 +13059,7 @@
 			<NumCityCostMod>30</NumCityCostMod> 
 			<HurryCostModifier>-1</HurryCostModifier>
 			<EnhancedYieldTech>TECH_FLIGHT</EnhancedYieldTech> 
-			<PrereqTech>TECH_METAL_CASTING</PrereqTech> 
+			<PrereqTech>TECH_STEEL</PrereqTech> 
 			<ArtDefineTag>ART_DEF_BUILDING_IRONWORKS</ArtDefineTag> 
 			<PortraitIndex>10</PortraitIndex> 
 			<IconAtlas>LEKMOD_BUILDING_ATLAS</IconAtlas> 
@@ -13684,7 +13684,7 @@
 			<ConquestProb>100</ConquestProb>
 			<NearbyTerrainRequired>TERRAIN_TUNDRA</NearbyTerrainRequired> 
 			<MaxStartEra>ERA_RENAISSANCE</MaxStartEra> 
-			<PrereqTech>TECH_METAL_CASTING</PrereqTech> 
+			<PrereqTech>TECH_STEEL</PrereqTech> 
 			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType> 
 			<GreatPeopleRateChange>1</GreatPeopleRateChange> 
 			<ArtDefineTag>PETRA</ArtDefineTag> 

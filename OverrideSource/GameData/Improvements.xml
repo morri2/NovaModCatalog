@@ -2,14 +2,14 @@
 <GameData>
 
 	<Table name="BuildFeatures">
-		<Column name="BuildType" type="text"  />
-		<Column name="FeatureType" type="text"  />
-		<Column name="PrereqTech" type="text"  />
-		<Column name="Time" type="integer"  />
-		<Column name="Production" type="integer"  default="0"/>
-		<Column name="Cost" type="integer"  default="0"/>
-		<Column name="Remove" type="boolean"  default="false"/>
-		<Column name="Food" type="INTEGER"  default="0"/>
+		<Column name="BuildType" type="text" />
+		<Column name="FeatureType" type="text" />
+		<Column name="PrereqTech" type="text" />
+		<Column name="Time" type="integer" />
+		<Column name="Production" type="integer" default="0" />
+		<Column name="Cost" type="integer" default="0" />
+		<Column name="Remove" type="boolean" default="false" />
+		<Column name="Food" type="INTEGER" default="0" />
 	</Table> 
 	<BuildFeatures>
 		<Delete />
@@ -1707,13 +1707,13 @@
 
 
 
-	<Table name ="Improvement_AdjacencyYieldCivilization">
+	<Table name="Improvement_AdjacencyYieldCivilization">
 		<Column name="ImprovementType" type="text" reference="Improvements(Type)" default="NULL" />
-		<Column name="OtherImprovementType" type="text" reference="Improvements(Type)" default="NULL"/>
-		<Column name="CivilizationType" type="text" reference="Civilizations(Type)" default="NULL"/>
-		<Column name="Amount" type="integer" default="0"/>
-		<Column name="YieldType" type="text" reference="Yields(Type)" default="0"/>
-		<Column name="Yield" type="integer"/>
+		<Column name="OtherImprovementType" type="text" reference="Improvements(Type)" default="NULL" />
+		<Column name="CivilizationType" type="text" reference="Civilizations(Type)" default="NULL" />
+		<Column name="Amount" type="integer" default="0" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" default="0" />
+		<Column name="Yield" type="integer" />
 	</Table>
 	<Improvement_AdjacencyYieldCivilization>
 		<Delete />
@@ -1782,12 +1782,12 @@
 		</Row>
 	</Improvement_AdjacencyYieldCivilization>
 	
-	<Table name ="Improvement_AdjacencyYield">
-		<Column name="ImprovementType" type="text" reference="Improvements(Type)" default="NULL"/>
-		<Column name="OtherImprovementType" type="text" reference="Improvements(Type)" default="NULL"/>
-		<Column name="Amount" type="integer" default="0"/>
-		<Column name="YieldType" type="text" reference="Yields(Type)" default="0"/>
-		<Column name="Yield" type="integer"/>
+	<Table name="Improvement_AdjacencyYield">
+		<Column name="ImprovementType" type="text" reference="Improvements(Type)" default="NULL" />
+		<Column name="OtherImprovementType" type="text" reference="Improvements(Type)" default="NULL" />
+		<Column name="Amount" type="integer" default="0" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" default="0" />
+		<Column name="Yield" type="integer" />
 	</Table>
 	<Improvement_AdjacencyYield>
 		<Delete />
@@ -1802,7 +1802,7 @@
 	<Table name="Improvement_AdjacentCityYields">
 		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  default="0"/>
+		<Column name="Yield" type="integer" default="0" />
 	</Table> 
 	<Improvement_AdjacentCityYields>
 		<Delete />
@@ -1817,7 +1817,7 @@
 	<Table name="Improvement_AdjacentMountainYieldChanges">
 		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  default="0"/>
+		<Column name="Yield" type="integer" default="0" />
 	</Table> 
 	<Improvement_AdjacentMountainYieldChanges>
 		<Delete />
@@ -1848,7 +1848,7 @@
 		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
 		<Column name="ResourceType" type="text" reference="Resources(Type)" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  default="0"/>
+		<Column name="Yield" type="integer" default="0" />
 	</Table> 
 	<Improvement_ResourceType_Yields>
 		<Delete />
@@ -2218,10 +2218,10 @@
 	<Table name="Improvement_ResourceTypes">
 		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
 		<Column name="ResourceType" type="text" reference="Resources(Type)" />
-		<Column name="ResourceMakesValid" type="boolean"  default="true"/>
-		<Column name="ResourceTrade" type="boolean"  default="true"/>
-		<Column name="DiscoveryRand" type="integer"  default="0"/>
-		<Column name="QuantityRequirement" type="integer"  default="0"/>
+		<Column name="ResourceMakesValid" type="boolean" default="true" />
+		<Column name="ResourceTrade" type="boolean" default="true" />
+		<Column name="DiscoveryRand" type="integer" default="0" />
+		<Column name="QuantityRequirement" type="integer" default="0" />
 	</Table> 
 	<Improvement_ResourceTypes>
 		<Delete />
@@ -2888,7 +2888,7 @@
 	<Table name="Improvement_RiverSideYields">
 		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  default="0"/>
+		<Column name="Yield" type="integer" default="0" />
 	</Table> 
 	<Improvement_RiverSideYields>
 		<Delete />
@@ -2906,7 +2906,7 @@
 		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
 		<Column name="TechType" type="text" reference="Technologies(Type)" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  />
+		<Column name="Yield" type="integer" />
 	</Table> 
 	<Improvement_TechFreshWaterYieldChanges>
 		<Delete />
@@ -2929,7 +2929,7 @@
 		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
 		<Column name="TechType" type="text" reference="Technologies(Type)" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  />
+		<Column name="Yield" type="integer" />
 	</Table> 
 	<Improvement_TechNoFreshWaterYieldChanges>
 		<Delete />
@@ -2952,7 +2952,7 @@
 		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
 		<Column name="TechType" type="text" reference="Technologies(Type)" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  />
+		<Column name="Yield" type="integer" />
 	</Table> 
 	<Improvement_TechYieldChanges>
 		<Delete />
@@ -2970,7 +2970,7 @@
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_LUMBERMILL</ImprovementType> 
-			<TechType>TECH_STEEL</TechType> 
+			<TechType>TECH_METAL_CASTING</TechType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
@@ -3433,8 +3433,8 @@
 	</Improvement_TechYieldChanges> 
 
 	<Table name="Improvement_ValidFeatures">
-		<Column name="ImprovementType" type="text"  />
-		<Column name="FeatureType" type="text"  />
+		<Column name="ImprovementType" type="text" />
+		<Column name="FeatureType" type="text" />
 	</Table> 
 	<Improvement_ValidFeatures>
 		<Delete />
@@ -3918,7 +3918,7 @@
 	<Table name="Improvement_YieldPerEra">
 		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  default="0"/>
+		<Column name="Yield" type="integer" default="0" />
 	</Table> 
 	<Improvement_YieldPerEra>
 		<Delete />
@@ -3933,7 +3933,7 @@
 	<Table name="Improvement_Yields">
 		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  default="0"/>
+		<Column name="Yield" type="integer" default="0" />
 	</Table> 
 	<Improvement_Yields>
 		<Delete />
@@ -4840,9 +4840,9 @@
  
 
 	<Table name="Route_TechMovementChanges">
-		<Column name="RouteType" type="text"  />
-		<Column name="TechType" type="text"  />
-		<Column name="MovementChange" type="integer"  notnull="true" />
+		<Column name="RouteType" type="text" />
+		<Column name="TechType" type="text" />
+		<Column name="MovementChange" type="integer" notnull="true" />
 	</Table> 
 	<Route_TechMovementChanges>
 		<Delete />
@@ -4855,9 +4855,9 @@
 	</Route_TechMovementChanges> 
 
 	<Table name="Route_Yields">
-		<Column name="RouteType" type="text"  />
+		<Column name="RouteType" type="text" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  notnull="true" />
+		<Column name="Yield" type="integer" notnull="true" />
 	</Table> 
 	<Route_Yields>
 		<Delete />
@@ -4875,18 +4875,18 @@
 	</Route_Yields> 
 
 	<Table name="Routes">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" notnull="true" />
-		<Column name="Description" type="text"  />
-		<Column name="AdvancedStartCost" type="integer"  default="0"/>
-		<Column name="Value" type="integer"  default="0"/>
-		<Column name="Movement" type="integer"  default="0"/>
-		<Column name="FlatMovement" type="integer"  default="0"/>
-		<Column name="GoldMaintenance" type="integer"  default="0"/>
-		<Column name="Industrial" type="boolean"  default="false"/>
-		<Column name="PortraitIndex" type="integer"  default="-1"/>
-		<Column name="IconAtlas" type="text"  default="NULL"/>
-		<Column name="Civilopedia" type="text"  />
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text" unique="true" notnull="true" />
+		<Column name="Description" type="text" />
+		<Column name="AdvancedStartCost" type="integer" default="0" />
+		<Column name="Value" type="integer" default="0" />
+		<Column name="Movement" type="integer" default="0" />
+		<Column name="FlatMovement" type="integer" default="0" />
+		<Column name="GoldMaintenance" type="integer" default="0" />
+		<Column name="Industrial" type="boolean" default="false" />
+		<Column name="PortraitIndex" type="integer" default="-1" />
+		<Column name="IconAtlas" type="text" default="NULL" />
+		<Column name="Civilopedia" type="text" />
 	</Table> 
 	<Routes>
 		<Delete />

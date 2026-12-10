@@ -147,8 +147,8 @@
 		</Row>
 	</TradeConnections_BaseYieldEraBonus>
 	<Table name="TradeConnections">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" notnull="true" />
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text" unique="true" notnull="true" />
 	</Table> 
 	<TradeConnections>
 		<Delete />
@@ -168,14 +168,14 @@
 	</TradeConnections> 
 
 	<Table name="HurryInfos">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" notnull="true" />
-		<Column name="Description" type="text"  />
-		<Column name="PolicyPrereq" type="text"  />
-		<Column name="GoldPerProduction" type="integer"  default="0"/>
-		<Column name="ProductionPerPopulation" type="integer"  default="0"/>
-		<Column name="GoldPerBeaker" type="integer"  default="0"/>
-		<Column name="GoldPerCulture" type="integer"  default="0"/>
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text" unique="true" notnull="true" />
+		<Column name="Description" type="text" />
+		<Column name="PolicyPrereq" type="text" />
+		<Column name="GoldPerProduction" type="integer" default="0" />
+		<Column name="ProductionPerPopulation" type="integer" default="0" />
+		<Column name="GoldPerBeaker" type="integer" default="0" />
+		<Column name="GoldPerCulture" type="integer" default="0" />
 	</Table> 
 	<HurryInfos>
 		<Delete />
@@ -195,9 +195,9 @@
 	</HurryInfos> 
 
 	<Table name="Process_Flavors">
-		<Column name="ProcessType" type="text"  />
-		<Column name="FlavorType" type="text"  />
-		<Column name="Flavor" type="integer"  notnull="true" />
+		<Column name="ProcessType" type="text" />
+		<Column name="FlavorType" type="text" />
+		<Column name="Flavor" type="integer" notnull="true" />
 	</Table> 
 	<Process_Flavors>
 		<Delete />
@@ -275,9 +275,9 @@
 	</Process_Flavors> 
 
 	<Table name="Process_ProductionYields">
-		<Column name="ProcessType" type="text"  />
+		<Column name="ProcessType" type="text" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  notnull="true" />
+		<Column name="Yield" type="integer" notnull="true" />
 	</Table> 
 	<Process_ProductionYields>
 		<Delete />
@@ -295,14 +295,14 @@
 	</Process_ProductionYields> 
 
 	<Table name="Processes">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" notnull="true" />
-		<Column name="Description" type="text"  />
-		<Column name="Help" type="text"  />
-		<Column name="Strategy" type="text"  />
-		<Column name="TechPrereq" type="text"  />
-		<Column name="PortraitIndex" type="integer"  default="-1"/>
-		<Column name="IconAtlas" type="text"  default="NULL"/>
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text" unique="true" notnull="true" />
+		<Column name="Description" type="text" />
+		<Column name="Help" type="text" />
+		<Column name="Strategy" type="text" />
+		<Column name="TechPrereq" type="text" />
+		<Column name="PortraitIndex" type="integer" default="-1" />
+		<Column name="IconAtlas" type="text" default="NULL" />
 	</Table> 
 	<Processes>
 		<Delete />
@@ -313,7 +313,7 @@
 			<Description>TXT_KEY_PROCESS_WEALTH</Description> 
 			<Help>TXT_KEY_PROCESS_WEALTH_HELP</Help> 
 			<Strategy>TXT_KEY_PROCESS_WEALTH_STRATEGY</Strategy> 
-			<TechPrereq>TECH_GUILDS</TechPrereq> 
+			<TechPrereq>TECH_BANKING</TechPrereq> 
 			<PortraitIndex>8</PortraitIndex> 
 			<IconAtlas>CITIZEN_ATLAS</IconAtlas> 
 		</Row>
@@ -359,9 +359,9 @@
  
 
 	<Table name="SpecialistYields">
-		<Column name="SpecialistType" type="text"  />
+		<Column name="SpecialistType" type="text" />
 		<Column name="YieldType" type="text" reference="Yields(Type)" />
-		<Column name="Yield" type="integer"  />
+		<Column name="Yield" type="integer" />
 	</Table> 
 	<SpecialistYields>
 		<Delete />
@@ -404,21 +404,21 @@
 	</SpecialistYields> 
 
 	<Table name="Specialists">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" notnull="true" />
-		<Column name="Description" type="text"  />
-		<Column name="Help" type="text"  />
-		<Column name="Civilopedia" type="text"  />
-		<Column name="Strategy" type="text"  />
-		<Column name="GreatPeopleTitle" type="text"  />
-		<Column name="PortraitIndex" type="integer"  default="-1"/>
-		<Column name="IconAtlas" type="text"  default="NULL"/>
-		<Column name="Visible" type="boolean"  default="false"/>
-		<Column name="Cost" type="integer"  default="0"/>
-		<Column name="Experience" type="integer"  default="0"/>
-		<Column name="GreatPeopleRateChange" type="integer"  default="0"/>
-		<Column name="CulturePerTurn" type="integer"  default="0"/>
-		<Column name="GreatPeopleUnitClass" type="text"  default="NULL"/>
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text" unique="true" notnull="true" />
+		<Column name="Description" type="text" />
+		<Column name="Help" type="text" />
+		<Column name="Civilopedia" type="text" />
+		<Column name="Strategy" type="text" />
+		<Column name="GreatPeopleTitle" type="text" />
+		<Column name="PortraitIndex" type="integer" default="-1" />
+		<Column name="IconAtlas" type="text" default="NULL" />
+		<Column name="Visible" type="boolean" default="false" />
+		<Column name="Cost" type="integer" default="0" />
+		<Column name="Experience" type="integer" default="0" />
+		<Column name="GreatPeopleRateChange" type="integer" default="0" />
+		<Column name="CulturePerTurn" type="integer" default="0" />
+		<Column name="GreatPeopleUnitClass" type="text" default="NULL" />
 		<Column name="IconString" type="text" />
 		<Column name="GreatPersonIconString" type="text" />
 	</Table> 
@@ -522,11 +522,11 @@
 	</Specialists> 
 
 	<Table name="Trades">
-		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
-		<Column name="Type" type="text"  unique="true" notnull="true" />
-		<Column name="Description" type="text"  />
-		<Column name="InitialPercent" type="integer"  default="0"/>
-		<Column name="AIWeightPercent" type="integer"  default="0"/>
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text" unique="true" notnull="true" />
+		<Column name="Description" type="text" />
+		<Column name="InitialPercent" type="integer" default="0" />
+		<Column name="AIWeightPercent" type="integer" default="0" />
 	</Table> 
 	<Trades>
 		<Delete />
@@ -555,22 +555,22 @@
 	<Table name="Yields">
 		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
 		<Column name="Type" type="text" unique="true" notnull="true" />
-		<Column name="Description" type="text"  />
-		<Column name="IconString" type="text"  />
-		<Column name="HillsChange" type="integer" default="0"/>
-		<Column name="MountainChange" type="integer" default="0"/>
-		<Column name="LakeChange" type="integer" default="0"/>
-		<Column name="CityChange" type="integer" default="0"/>
-		<Column name="PopulationChangeOffset" type="integer" default="0"/>
-		<Column name="PopulationChangeDivisor" type="integer" default="0"/>
-		<Column name="MinCity" type="integer" default="0"/>
-		<Column name="MinCityOnHillsAdjust" type="integer" default="0"/>
-		<Column name="GoldenAgeYield" type="integer" default="0"/>
-		<Column name="GoldenAgeYieldThreshold" type="integer" default="0"/>
-		<Column name="GoldenAgeYieldMod" type="integer" default="0"/>
-		<Column name="PlayerGoldenAgeYieldMod" type="integer" default="0"/>
-		<Column name="PuppetYieldMod" type="integer" default="0"/>
-		<Column name="AIWeightPercent" type="integer"  />
+		<Column name="Description" type="text" />
+		<Column name="IconString" type="text" />
+		<Column name="HillsChange" type="integer" default="0" />
+		<Column name="MountainChange" type="integer" default="0" />
+		<Column name="LakeChange" type="integer" default="0" />
+		<Column name="CityChange" type="integer" default="0" />
+		<Column name="PopulationChangeOffset" type="integer" default="0" />
+		<Column name="PopulationChangeDivisor" type="integer" default="0" />
+		<Column name="MinCity" type="integer" default="0" />
+		<Column name="MinCityOnHillsAdjust" type="integer" default="0" />
+		<Column name="GoldenAgeYield" type="integer" default="0" />
+		<Column name="GoldenAgeYieldThreshold" type="integer" default="0" />
+		<Column name="GoldenAgeYieldMod" type="integer" default="0" />
+		<Column name="PlayerGoldenAgeYieldMod" type="integer" default="0" />
+		<Column name="PuppetYieldMod" type="integer" default="0" />
+		<Column name="AIWeightPercent" type="integer" />
 	</Table> 
 	<Yields>
 		<Delete />

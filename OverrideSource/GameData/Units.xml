@@ -12780,7 +12780,7 @@
 			<UnitType>UNIT_BUGANDA_EXPEDITIONARY_FORCE</UnitType> 
 			<PromotionType>PROMOTION_BUGANDA_WATER_PILLAGE</PromotionType> 
 		</Row>
-	<Row><UnitType>UNIT_MUSKETMAN</UnitType><PromotionType>PROMOTION_RANGED_SUPPORT_FIRE</PromotionType></Row><Row><UnitType>UNIT_FRENCH_MUSKETEER</UnitType><PromotionType>PROMOTION_RANGED_SUPPORT_FIRE</PromotionType></Row><Row><UnitType>UNIT_RIFLEMAN</UnitType><PromotionType>PROMOTION_RANGED_SUPPORT_FIRE</PromotionType></Row><Row><UnitType>UNIT_RCE</UnitType><PromotionType>PROMOTION_RANGED_SUPPORT_FIRE</PromotionType></Row><Row><UnitType>UNIT_IRISH_RIFLEMAN</UnitType><PromotionType>PROMOTION_RANGED_SUPPORT_FIRE</PromotionType></Row><Row><UnitType>UNIT_LANDWHER</UnitType><PromotionType>PROMOTION_RANGED_SUPPORT_FIRE</PromotionType></Row><Row><UnitType>UNIT_ETHIOPIAN_MEHAL_SEFARI</UnitType><PromotionType>PROMOTION_RANGED_SUPPORT_FIRE</PromotionType></Row></Unit_FreePromotions> 
+	<Row><UnitType>UNIT_MUSKETMAN</UnitType><PromotionType>PROMOTION_RANGED_SUPPORT_FIRE</PromotionType></Row><Row><UnitType>UNIT_FRENCH_MUSKETEER</UnitType><PromotionType>PROMOTION_RANGED_SUPPORT_FIRE</PromotionType></Row><Row><UnitType>UNIT_RIFLEMAN</UnitType><PromotionType>PROMOTION_RANGED_SUPPORT_FIRE</PromotionType></Row><Row><UnitType>UNIT_RCE</UnitType><PromotionType>PROMOTION_RANGED_SUPPORT_FIRE</PromotionType></Row><Row><UnitType>UNIT_IRISH_RIFLEMAN</UnitType><PromotionType>PROMOTION_RANGED_SUPPORT_FIRE</PromotionType></Row><Row><UnitType>UNIT_LANDWHER</UnitType><PromotionType>PROMOTION_RANGED_SUPPORT_FIRE</PromotionType></Row><Row><UnitType>UNIT_ETHIOPIAN_MEHAL_SEFARI</UnitType><PromotionType>PROMOTION_RANGED_SUPPORT_FIRE</PromotionType></Row><Row><UnitType>UNIT_CAROL</UnitType><PromotionType>PROMOTION_RANGED_SUPPORT_FIRE</PromotionType></Row><Row><UnitType>UNIT_OTTOMAN_JANISSARY</UnitType><PromotionType>PROMOTION_RANGED_SUPPORT_FIRE</PromotionType></Row><Row><UnitType>UNIT_AMERICAN_MINUTEMAN</UnitType><PromotionType>PROMOTION_RANGED_SUPPORT_FIRE</PromotionType></Row></Unit_FreePromotions> 
 
  
 
@@ -17537,7 +17537,7 @@
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MEDIEVAL_MUSKETMAN_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_MUSKETMAN_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_MUSKETMAN</Help>
-			<Combat>24</Combat>
+			<Combat>22</Combat>
 			<Cost>150</Cost>
 			<FaithCost>300</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
@@ -17568,7 +17568,7 @@
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MEDIEVAL_MINUTEMAN_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_AMERICAN_MINUTEMAN_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_MINUTEMAN</Help>
-			<Combat>24</Combat>
+			<Combat>22</Combat>
 			<Cost>150</Cost>
 			<FaithCost>300</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
@@ -17599,7 +17599,7 @@
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MEDIEVAL_MUSKETEER_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_FRENCH_MUSKETEER_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_MUSKETEER</Help>
-			<Combat>28</Combat>
+			<Combat>26</Combat>
 			<Cost>150</Cost>
 			<FaithCost>300</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
@@ -17630,7 +17630,7 @@
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MEDIEVAL_JANISSARY_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_OTTOMAN_JANISSARY_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_JANISSARY</Help>
-			<Combat>24</Combat>
+			<Combat>22</Combat>
 			<Cost>120</Cost>
 			<FaithCost>240</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
@@ -17980,7 +17980,7 @@
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MEDIEVAL_PIKEMAN_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_PIKEMAN</Help>
-			<Combat>16</Combat>
+			<Combat>18</Combat>
 			<Cost>90</Cost>
 			<FaithCost>180</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
@@ -18011,7 +18011,7 @@
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MEDIEVAL_LANDSKNECHT_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_GERMAN_LANDSKNECHT_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_LANDSKNECHT</Help>
-			<Combat>16</Combat>
+			<Combat>18</Combat>
 			<Cost>45</Cost>
 			<PurchaseOnly>true</PurchaseOnly>
 			<Moves>3</Moves>
@@ -21556,7 +21556,7 @@
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MEDIEVAL_MUSKETMAN_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_MUSKETMAN_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_CAROLEAN</Help>
-			<Combat>24</Combat>
+			<Combat>22</Combat>
 			<Cost>150</Cost>
 			<FaithCost>300</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
@@ -22340,7 +22340,7 @@
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MEDIEVAL_PIKEMAN_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_PIKEMAN</Help>
-			<Combat>16</Combat>
+			<Combat>18</Combat>
 			<Cost>-1</Cost>
 			<FaithCost>-1</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
