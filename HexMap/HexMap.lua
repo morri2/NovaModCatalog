@@ -303,41 +303,17 @@ function GetMapScriptInfo()
 
 			-- 18
 			{
-				Name = "Fjord Distance", -- Distance between fjords (18)
-				Values = {
-					"No fjords",
-					"20 tiles",
-					"15 tiles",
-					"12 tiles",
-					"10 tiles -- Default",
-					"8 tiles",
-					"6 tiles",
-				},
-
+				Name = "Fjords",
+				Values = {"None", "Few", "Normal", "Extreme", "Random"},
 				DefaultValue = 1,
 				SortPriority = -82,
 			},
 
-			--20
+			-- 19
 			{
-				Name = "Fjord Length", -- Length of fjords (19)
+				Name = "Round Earth",
 				Values = {
-					"2 tiles -- Default",
-					"3 tiles",
-					"4 tiles",
-					"5 tiles",
-					"6 tiles",
-				},
-
-				DefaultValue = 1,
-				SortPriority = -81,
-			},
-
-			--21
-			{
-				Name = "Round Earth", -- Length of fjords (20)
-				Values = {
-					"Round! -- Default",
+					"Round",
 					"Flat!?!",
 					"Random",
 				},
@@ -388,6 +364,14 @@ end
 ------------------------------------------------------------------------------
 
 -- Option indices follow the order of CustomOptions above.
+local fjordPresets = {
+	{spacing = 0, length = 0, waterReduction = 0}, -- None
+	{spacing = 20, length = 2, waterReduction = 0}, -- Few
+	{spacing = 10, length = 3, waterReduction = 1}, -- Normal
+	{spacing = 6, length = 6, waterReduction = 3}, -- Extreme
+}
+local activeFjordPreset
+
 function MakeGlobalOptions()
 	Option_world_age = Map.GetCustomOption(1) -- 1/2/3 = young,mid/old 
 	Option_temp = Map.GetCustomOption(2) -- Temperature: 1 cool, 2 temperate, 3 hot, 4 random.
@@ -406,9 +390,9 @@ function MakeGlobalOptions()
 	Option_mixed_bias = Map.GetCustomOption(15) -- Coastal starts: 1 coastal civs only, 2 random, 3 Random+.
 	Option_coast_lux = Map.GetCustomOption(16) -- Coastal luxuries: 1 guaranteed menu preset, 2 random.
 	Option_allow_inland_sea = Map.GetCustomOption(17) -- Inland sea starts: 1 allowed, 2 disallowed.
-	Option_fjord_dist = Map.GetCustomOption(18) -- Fjord spacing: 1 none, 2-7 select 20, 15, 12, 10, 8, or 6 tiles.
-	Option_fjord_length = Map.GetCustomOption(19) -- Fjord length: 1-5 select 2, 3, 4, 5, or 6 tiles.
-	Option_round_earth = Map.GetCustomOption(20) -- Horizontal wrapping: 1 on, 2 off, 3 random.
+	Option_fjords = Map.GetCustomOption(18) -- 1 none, 2 few, 3 normal, 4 extreme, 5 random.
+	activeFjordPreset = nil
+	Option_round_earth = Map.GetCustomOption(19) -- Horizontal wrapping: 1 on, 2 off, 3 random.
 end
 
 function GetMapInitData(worldSize)
@@ -465,7 +449,66 @@ function PangaeaFractalWorld.Create(fracXExp, fracYExp)
 end
 
 ------------------------------------------------------------------------------
+-- Fjord generator by t0m. Scan inland from each edge, then carve a random hex walk.
+local function GenerateFjords(plots, width, height, preset)
+	local spacing, length = preset.spacing, preset.length
+	if spacing == 0 then return end
+	local ocean = PlotTypes.PLOT_OCEAN
+
+	local function inside(x, y)
+		return x >= 0 and x < width and y >= 0 and y < height
+	end
+
+	local function sweep(horizontal, direction, edge, scanLimit, carveLimit, along, last)
+		while along <= last do
+			local x, y = along, edge
+			if horizontal then x, y = edge, along end
+			while inside(x, y) and direction * ((horizontal and x or y) - scanLimit) <= 0 do
+				local index = y * width + x
+				if plots[index] ~= nil and plots[index] ~= ocean then
+					plots[index] = ocean
+					local carved = 1
+					while carved < length - 1 + Map.Rand(3, "") do
+						local odd = y % 2 == 1
+						if horizontal then
+							local roll = Map.Rand(4, "")
+							if roll >= 2 or odd == (direction == 1) then x = x + direction end
+							if roll == 0 then y = y + 1 elseif roll == 1 then y = y - 1 end
+						else
+							local roll = Map.Rand(10, "")
+							if roll == 4 then x = x - 1
+							elseif roll == 5 then x = x + 1
+							else
+								y = y + direction
+								if roll > 5 then x = x + (odd and 1 or -1) end
+							end
+						end
+						if not inside(x, y) or direction * ((horizontal and x or y) - carveLimit) > 0 then break end
+						plots[y * width + x] = ocean
+						carved = carved + 1
+					end
+					break
+				end
+				if horizontal then x = x + direction else y = y + direction end
+			end
+			local nextAlong = (horizontal and y or x) + spacing - 2 + Map.Rand(5, "")
+			along = math.max(along + 1, nextAlong)
+		end
+	end
+
+	-- West, east, north, south. Each pass keeps its original scan and carve margins.
+	sweep(true, 1, 6, width - 18, width - 18, 9, height - 9)
+	sweep(true, -1, width - 6, 18, 18, 9, height - 9)
+	sweep(false, -1, height - 6, 10, 3, 10, width - 10)
+	sweep(false, 1, 6, height - 9, height - 9, 10, width - 10)
+end
+
 function PangaeaFractalWorld:GeneratePlotTypes(args)
+	if not activeFjordPreset then
+		local choice = Option_fjords
+		if choice == 5 then choice = 1 + Map.Rand(#fjordPresets, "Random fjord preset") end
+		activeFjordPreset = fjordPresets[choice] or fjordPresets[1]
+	end
 	if (args == nil) then args = {}; end
 
 	local allcomplete = false;
@@ -505,9 +548,6 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 
 		-- Set Sea Level according to user selection.
 		local water_percent = sea_level_normal;
-		local fjorddistmodif = Option_fjord_dist; -- Small effect added based on fjord settings
-		local fjordlengthmodif = Option_fjord_length;
-		local fjordmodif = (fjorddistmodif - 1) * (fjordlengthmodif + 1);
 		if sea_level == 1 then -- Low Sea Level
 			water_percent = sea_level_low
 		elseif sea_level == 3 then -- High Sea Level
@@ -515,7 +555,7 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 		else                 -- Normal Sea Level
 
 		end
-		water_percent = water_percent - math.floor(fjordmodif / 10);
+		water_percent = water_percent - activeFjordPreset.waterReduction;
 
 		-- Set values for hills and mountains according to World Age chosen by user.
 		local adjustment = world_age_normal;
@@ -974,263 +1014,7 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 			end
 		end
 
-		-- Nova. here the fjord code used to be!
-		
-        iW, iH = Map.GetGridSize();
-		--Fjordgenerator by t0m:
-		fjord_distance_setting = Option_fjord_dist;
-		if fjord_distance_setting ~= 1 then
-			if fjord_distance_setting == 2 then
-				fjord_d = 20;
-			elseif fjord_distance_setting == 3 then
-				fjord_d = 15;
-			elseif fjord_distance_setting == 4 then
-				fjord_d = 12;
-			elseif fjord_distance_setting == 5 then
-				fjord_d = 10;
-			elseif fjord_distance_setting == 6 then
-				fjord_d = 8;
-			else
-				fjord_d = 6;
-			end
-		
-			fjord_length_setting = Option_fjord_length;
-			if fjord_length_setting == 1 then
-				fjord_l = 2;
-			elseif fjord_length_setting == 2 then
-				fjord_l = 3;
-			elseif fjord_length_setting == 3 then
-				fjord_l = 4;
-			elseif fjord_length_setting == 4 then
-				fjord_l = 5;
-			else
-				fjord_l = 6;
-			end
-
-			
-			y = 9;
-			k = 0;
-			while (k == 0) -- Starts from bottom left going up. Fjordmaking towards right
-			do
-				x = 6;
-				i = 0;
-				while (i == 0)
-				do
-					local PlotIndex = iW * y + x;
-					if self.plotTypes[PlotIndex] ~= PlotTypes.PLOT_OCEAN then
-						self.plotTypes[PlotIndex] = PlotTypes.PLOT_OCEAN;
-						j = 1;
-						while (j < fjord_l - 1 + Map.Rand(3, ""))
-						do
-							local rdm = Map.Rand(4, "")
-							if (y % 2 == 0) then --even, either y increases or decreases, or x increases
-								if rdm == 0 then
-									y = y + 1;
-								elseif rdm == 1 then
-									y = y - 1;
-								else
-									x = x + 1;
-								end
-							else --odd, x increases by 1 and y increases or decreases by 1
-								x = x + 1;
-								if rdm == 0 then
-									y = y + 1;
-								elseif rdm == 1 then
-									y = y - 1;
-								end
-							end
-							if x > iW - 18 then
-								i = 1;
-							end
-							local PlotIndex = iW * y + x;
-							self.plotTypes[PlotIndex] = PlotTypes.PLOT_OCEAN;
-							j = j + 1;
-						end
-						i = 1;
-					else
-						x = x + 1;
-						if x > iW - 18 then
-							i = 1;
-						end
-					end
-				end
-				y = y + fjord_d - 2 + Map.Rand(5, "");
-				if y > iH - 9 then
-					k = 1;
-				end
-				i = 0;
-			end
-			y = 9;
-			k = 0;
-			while (k == 0)	-- Starts from bottom right going up. Fjordmaking towards left
-			do
-				x = iW - 6;
-				i = 0;
-				while (i == 0)
-				do
-					local PlotIndex = iW * y + x;
-					if self.plotTypes[PlotIndex] ~= PlotTypes.PLOT_OCEAN then
-						self.plotTypes[PlotIndex] = PlotTypes.PLOT_OCEAN;
-						j = 1;
-						while (j < fjord_l - 1 + Map.Rand(3, ""))
-						do
-							local rdm = Map.Rand(4, "")
-							if (y % 2 == 0) then
-								x = x - 1;
-								if rdm == 0 then
-									y = y + 1;
-								elseif rdm == 1 then
-									y = y - 1;
-								end
-							else
-								if rdm == 0 then
-									y = y + 1;
-								elseif rdm == 1 then
-									y = y - 1;
-								else
-									x = x - 1;
-								end
-							end
-							if x < 18 then
-								i = 1;
-							end
-							local PlotIndex = iW * y + x;
-							self.plotTypes[PlotIndex] = PlotTypes.PLOT_OCEAN;
-							j = j + 1;
-						end
-						i = 1;
-					else
-						x = x - 1;
-						if x < 18 then
-							i = 1;
-						end
-					end
-				end
-				y = y + fjord_d - 2 + Map.Rand(5, "");
-				if y > iH - 9 then
-					k = 1;
-				end
-				i = 0;
-			end
-			x = 10;
-			k = 0;
-			while (k == 0) -- Starts from top left going right. Fjordmaking downwards.
-			do
-				y = iH - 6;
-				i = 0;
-				while (i == 0)
-				do
-					local PlotIndex = iW * y + x;
-					if self.plotTypes[PlotIndex] ~= PlotTypes.PLOT_OCEAN then
-						self.plotTypes[PlotIndex] = PlotTypes.PLOT_OCEAN;
-						j = 1;
-						while (j < fjord_l - 1 + Map.Rand(3, ""))
-						do
-							local rdm = Map.Rand(10, "")
-							if (y % 2 == 0) then
-								if rdm < 4 then
-									y = y - 1;
-								elseif rdm > 5 then
-									y = y - 1;
-									x = x - 1;
-								elseif rdm == 4 then
-									x = x - 1;
-								else
-									x = x + 1;
-								end
-							else
-								if rdm < 4 then
-									y = y - 1;
-								elseif rdm > 5 then
-									y = y - 1;
-									x = x + 1;
-								elseif rdm == 4 then
-									x = x - 1;
-								else
-									x = x + 1;
-								end
-							end
-							if y < 3 then
-								i = 1;
-							end
-							local PlotIndex = iW * y + x;
-							self.plotTypes[PlotIndex] = PlotTypes.PLOT_OCEAN;
-							j = j + 1;
-						end
-						i = 1;
-					else
-						y = y - 1;
-						if y < 10 then
-							i = 1;
-						end
-					end
-				end
-				x = x + fjord_d - 2 + Map.Rand(5, "");
-				if x > iW - 10 then
-					k = 1;
-				end
-				i = 0;
-			end
-			x = 10;
-			k = 0;
-			while (k == 0) -- Starts from bottom left going right. Fjordmaking upwards.
-			do
-				y = 6;
-				i = 0;
-				while (i == 0)
-				do
-					local PlotIndex = iW * y + x;
-					if self.plotTypes[PlotIndex] ~= PlotTypes.PLOT_OCEAN then
-						self.plotTypes[PlotIndex] = PlotTypes.PLOT_OCEAN;
-						j = 1;
-						while (j < fjord_l - 1 + Map.Rand(3, ""))
-						do
-							local rdm = Map.Rand(10, "")
-							if (y % 2 == 0) then
-								if rdm < 4 then
-									y = y + 1;
-								elseif rdm > 5 then
-									y = y + 1;
-									x = x - 1;
-								elseif rdm == 4 then
-									x = x - 1;
-								else
-									x = x + 1;
-								end
-							else --odd, x increases by 1 and y increases or decreases by 1
-								if rdm < 4 then
-									y = y + 1;
-								elseif rdm > 5 then
-									y = y + 1;
-									x = x + 1;
-								elseif rdm == 4 then
-									x = x - 1;
-								else
-									x = x + 1;
-								end
-							end
-							if y > iH - 9 then
-								i = 1;
-							end
-							local PlotIndex = iW * y + x;
-							self.plotTypes[PlotIndex] = PlotTypes.PLOT_OCEAN;
-							j = j + 1;
-						end
-						i = 1;
-					else
-						y = y + 1;
-						if y > iH - 9 then
-							i = 1;
-						end
-					end
-				end
-				x = x + fjord_d - 2 + Map.Rand(5, "");
-				if x > iW - 10 then
-					k = 1;
-				end
-				i = 0;
-			end
-		end --fjord-process ends
+		GenerateFjords(self.plotTypes, self.iNumPlotsX, self.iNumPlotsY, activeFjordPreset)
 
 
 
