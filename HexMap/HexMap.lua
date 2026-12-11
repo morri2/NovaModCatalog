@@ -353,21 +353,21 @@ end
 ------------------------------------------------------------------------------
 local function DecideGridSize(modifier, wrapX)
 	local majorCivCount = GetPlayerAndTeamInfo()
-	local wrapMinWidth = 36;
+	local wrapMinWidth = 34;
 	local scales = {0.8, 1.0, 1.2, 1.5}
 	-- Total area grows with the roster while tiles per major civ taper off.
 	local sizesByPlayerCount = {
 		[2] = {28, 18},
-		[3] = {34, 22},
-		[4] = {36, 24},
-		[5] = {38, 26},
-		[6] = {40, 28},
-		[7] = {42, 30},
-		[8] = {44, 32},
-		[9] = {46, 34},
-		[10] = {48, 34},
-		[11] = {50, 35},
-		[12] = {52, 36},
+		[3] = {32, 22},
+		[4] = {34, 24},
+		[5] = {36, 26},
+		[6] = {38, 28},
+		[7] = {40, 30},
+		[8] = {42, 32},
+		[9] = {44, 34},
+		[10] = {46, 36},
+		[11] = {50, 36},
+		[12] = {54, 36},
 	}
 
 	local size = sizesByPlayerCount[math.max(2, math.min(12, majorCivCount))]
