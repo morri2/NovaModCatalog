@@ -15,6 +15,9 @@
 include("HBMapmakerUtilities");
 include("NaturalWondersCustomMethods");
 
+include("Log");
+Log("\n#### Custom (MOD.Nova) HBAssignStartingPlots loaded! ####\n");
+
 ------------------------------------------------------------------------------
 -- NOTE FOR MODDERS: There is a detailed Reference at the end of the file.
 ------------------------------------------------------------------------------
