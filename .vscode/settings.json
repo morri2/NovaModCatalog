@@ -1,0 +1,5 @@
+{
+  "Lua.runtime.version": "Lua 5.1",
+  "Lua.type.weakNilCheck": true,
+  "Lua.workspace.library": ["${workspaceFolder}/.vscode/civ5-api"]
+}

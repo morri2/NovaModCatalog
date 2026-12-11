@@ -97,6 +97,15 @@ jobs:
             python3 OverrideSource/apply_overrides.py
           fi
           cp -a "$FOLDER/." "$RUNNER_TEMP/$ARCHIVE_NAME/"
+          if [[ "$FOLDER" == "NovaMap" ]]; then
+            PACK="$RUNNER_TEMP/$ARCHIVE_NAME"
+            for helper in "$PACK"/HB/HB*.lua; do
+              target="$PACK/${helper##*/}"
+              [[ ! -e "$target" ]]
+              mv "$helper" "$target"
+            done
+            rmdir "$PACK/HB"
+          fi
 
           (cd "$RUNNER_TEMP" && zip -qr "$ZIP" "$ARCHIVE_NAME")
 
