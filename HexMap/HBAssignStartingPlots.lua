@@ -2819,7 +2819,7 @@ function AssignStartingPlots:PlaceImpactAndRipples(x, y)
 	local wrapY = Map:IsWrapY();
 	local impact_value = 99;
 
-	local ripple_decider = Map.GetCustomOption(6);
+	local ripple_decider = Option_ripple_decider;
 	local ripple_values = {97, 95, 92, 88, 83, 77, 70, 62, 51, 41, 30, 18};	
 	if ripple_decider == 1 then
 		local ripple_values = {97, 95, 92, 89, 69, 57, 24, 15};
@@ -9814,7 +9814,7 @@ function AssignStartingPlots:AssignLuxuryToRegion(region_number)
 	local region_type = self.regionTypes[region_number];
 	local luxury_candidates;
 	local CoastLux = self.CoastLux;
-	local BalancedRegionals = Map.GetCustomOption(13)
+	local BalancedRegionals = Option_balanced_regionals
 
 	if region_type > 0 and region_type < 9 then -- Note: if number of Region Types is modified, this line and the table to which it refers need adjustment.
 		luxury_candidates = self.luxury_region_weights[region_type];
@@ -13589,7 +13589,7 @@ function AssignStartingPlots:FixResourceGraphics()
 					 Get Rainfall setting to determine appropriate jungle range.
 					 Assumed Formula: (jungle percent) / ((jungle percent) * (jungle factor)) = X; Jungle will form from 0.0 to X, decreasing as it gets further.
 					 Example: Normal Rainfall: 65 / (65 * 5) = 0.2; Divide by 2 to get the mid range, which we'll use to blend it in.  ]]
-				local rain = Map.GetCustomOption(2)	
+				local rain = Option_temp	
 				if rain == 1 then		
 					-- Arid
 					AvgJungleRange = 0.08

@@ -384,10 +384,38 @@ local function DecideGridSize(modifier, wrapX)
 	return width, height
 end
 
+------------------------------------------------------------------------------
+
+-- Option indices follow the order of CustomOptions above.
+function MakeGlobalOptions()
+	Option_world_age = Map.GetCustomOption(1) -- 1/2/3 = young,mid/old 
+	Option_temp = Map.GetCustomOption(2) -- Temperature: 1 cool, 2 temperate, 3 hot, 4 random.
+	Option_rain = Map.GetCustomOption(3) -- Rainfall: 1 arid, 2 normal, 3 wet, 4 random.
+	Option_sea_level = Map.GetCustomOption(4) -- Sea level: 1 low, 2 medium, 3 high, 4 random.
+	Option_starts = Map.GetCustomOption(5) -- Start quality: 1 legendary and balanced, 2 adds uranium, 3 balanced, 4 adds coal, 5 adds aluminum, 6 adds both, 7 Random menu preset.
+	Option_ripple_decider = Map.GetCustomOption(6) -- Start distance: 1 close, 2 normal, 3 far.
+	Option_wonders = Map.GetCustomOption(7) -- Wonder menu: 1-13 select 0-12 wonders, 14 random, 15 default, 16 labeled 3-5, 17 labeled 2-6.
+	Option_grass_moist = Map.GetCustomOption(8) -- Grass moisture: 1 wet, 2 normal, 3 dry.
+	Option_river_level = Map.GetCustomOption(9) -- Rivers: 1 sparse, 2 average, 3 plentiful.
+	Option_tundra_level = Map.GetCustomOption(10) -- Tundra: 1 sparse, 2 average, 3 plentiful.
+	Option_map_size_mod = Map.GetCustomOption(11) -- Grid size: 1 scales to 80%, 2 to 100%, 3 to 120%, 4 to 150%.
+	Option_res = Map.GetCustomOption(12) -- Resource abundance: 1 scarcest, 5 default, 10 most abundant.
+	Option_balanced_regionals = Map.GetCustomOption(13) -- Balanced regionals: 1 enabled, 2 disabled.
+	Option_island_setting = Map.GetCustomOption(14) -- Island count: 1-25 select 0-24 islands, 26 selects 6-10, 27 selects 8-12, 28 selects 10-14.
+	Option_mixed_bias = Map.GetCustomOption(15) -- Coastal starts: 1 coastal civs only, 2 random, 3 Random+.
+	Option_coast_lux = Map.GetCustomOption(16) -- Coastal luxuries: 1 guaranteed menu preset, 2 random.
+	Option_allow_inland_sea = Map.GetCustomOption(17) -- Inland sea starts: 1 allowed, 2 disallowed.
+	Option_fjord_dist = Map.GetCustomOption(18) -- Fjord spacing: 1 none, 2-7 select 20, 15, 12, 10, 8, or 6 tiles.
+	Option_fjord_length = Map.GetCustomOption(19) -- Fjord length: 1-5 select 2, 3, 4, 5, or 6 tiles.
+	Option_round_earth = Map.GetCustomOption(20) -- Horizontal wrapping: 1 on, 2 off, 3 random.
+end
+
 function GetMapInitData(worldSize)
-	local wrapOption = Map.GetCustomOption(20)
+	MakeGlobalOptions()
+
+	local wrapOption = Option_round_earth
 	local wrapX = wrapOption == 1 or (wrapOption == 3 and Map.Rand(2, "Random Wrap - Lua") == 0)
-	local width, height = DecideGridSize(Map.GetCustomOption("11"), wrapX)
+	local width, height = DecideGridSize(Option_map_size_mod, wrapX)
 
 	
 	return {
@@ -396,6 +424,10 @@ function GetMapInitData(worldSize)
 		WrapX = wrapX,
 	}
 end
+
+------------------------------------------------------------------------------
+
+
 
 ------------------------------------------------------------------------------
 
@@ -461,19 +493,19 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 		local xstart, xend = 0, 0;
 		local ystart, yend = 0, 0;
 
-		local sea_level = Map.GetCustomOption(4)
+		local sea_level = Option_sea_level
 		if sea_level == 4 then
 			sea_level = 1 + Map.Rand(3, "Random Sea Level - Lua");
 		end
-		local world_age = Map.GetCustomOption(1)
+		local world_age = Option_world_age
 		if world_age == 5 then
 			world_age = 1 + Map.Rand(3, "Random World Age - Lua");
 		end
 
 		-- Set Sea Level according to user selection.
 		local water_percent = sea_level_normal;
-		local fjorddistmodif = Map.GetCustomOption(18); -- Small effect added based on fjord settings
-		local fjordlengthmodif = Map.GetCustomOption(19);
+		local fjorddistmodif = Option_fjord_dist; -- Small effect added based on fjord settings
+		local fjordlengthmodif = Option_fjord_length;
 		local fjordmodif = (fjorddistmodif - 1) * (fjordlengthmodif + 1);
 		if sea_level == 1 then -- Low Sea Level
 			water_percent = sea_level_low
@@ -945,7 +977,7 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 		
         iW, iH = Map.GetGridSize();
 		--Fjordgenerator by t0m:
-		fjord_distance_setting = Map.GetCustomOption(18);
+		fjord_distance_setting = Option_fjord_dist;
 		if fjord_distance_setting ~= 1 then
 			if fjord_distance_setting == 2 then
 				fjord_d = 20;
@@ -961,7 +993,7 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 				fjord_d = 6;
 			end
 		
-			fjord_length_setting = Map.GetCustomOption(19);
+			fjord_length_setting = Option_fjord_length;
 			if fjord_length_setting == 1 then
 				fjord_l = 2;
 			elseif fjord_length_setting == 2 then
@@ -1280,10 +1312,10 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 
 		print("######### Creating Islands #########");
 
-		islandSetting = Map.GetCustomOption(14);
+		islandSetting = Option_island_setting;
 
 		if islandSetting < 26 then
-			islCount = Map.GetCustomOption(14) - 1;
+			islCount = Option_island_setting - 1;
 		elseif islandSetting == 26 then
 			islCount = Map.Rand(5, "") + 6
 		elseif islandSetting == 27 then
@@ -1623,12 +1655,12 @@ function GenerateTerrain()
 	local DesertPercent = 22;
 
 	-- Get Temperature setting input by user.
-	local temp = Map.GetCustomOption(2)
+	local temp = Option_temp
 	if temp == 4 then
 		temp = 1 + Map.Rand(3, "Random Temperature - Lua");
 	end
 
-	local grassMoist = Map.GetCustomOption(8);
+	local grassMoist = Option_grass_moist;
 
 	local args = {
 		temperature = temp,
@@ -1721,7 +1753,7 @@ end
 ------------------------------------------------------------------------------
 function AddFeatures()
 	-- Get Rainfall setting input by user.
-	local rain = Map.GetCustomOption(3)
+	local rain = Option_rain
 	if rain == 4 then
 		rain = 1 + Map.Rand(3, "Random Rainfall - Lua");
 	end
@@ -1740,34 +1772,34 @@ function StartPlotSystem()
 	local RegionalMethod = 1;
 
 	-- Get Resources setting input by user.
-	local AllowInlandSea = Map.GetCustomOption(17)
-	local res = Map.GetCustomOption(12)
-	local starts = Map.GetCustomOption(5)
+	local AllowInlandSea = Option_allow_inland_sea
+	local res = Option_res
+	local starts = Option_starts
 	--if starts == 7 then
 	--starts = 1 + Map.Rand(8, "Random Resources Option - Lua");
 	--end
 
 	-- Handle coastal spawns and start bias
 	MixedBias = false;
-	if Map.GetCustomOption(15) == 1 then
+	if Option_mixed_bias == 1 then
 		OnlyCoastal = true;
 		BalancedCoastal = false;
 	end
-	if Map.GetCustomOption(15) == 2 then
+	if Option_mixed_bias == 2 then
 		BalancedCoastal = false;
 		OnlyCoastal = false;
 	end
 
-	if Map.GetCustomOption(15) == 3 then
+	if Option_mixed_bias == 3 then
 		OnlyCoastal = true;
 		BalancedCoastal = true;
 	end
 
-	if Map.GetCustomOption(16) == 1 then
+	if Option_coast_lux == 1 then
 		CoastLux = true
 	end
 
-	if Map.GetCustomOption(16) == 2 then
+	if Option_coast_lux == 2 then
 		CoastLux = false
 	end
 
@@ -1806,7 +1838,7 @@ function StartPlotSystem()
 	start_plot_database:BalanceAndAssign(args)
 
 	print("Placing Natural Wonders.");
-	local wonders = Map.GetCustomOption(7)
+	local wonders = Option_wonders
 	if wonders == 14 then
 		wonders = Map.Rand(13, "Number of Wonders To Spawn - Lua");
 	elseif wonders == 15 then
