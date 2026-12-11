@@ -7852,8 +7852,11 @@ function AssignStartingPlots:AssignCityStatesToRegionsOrToUninhabited(args)
 			local uninhabited_ratio = iNumUninhabitedLandmassPlots / (iNumCivLandmassPlots + iNumUninhabitedLandmassPlots)
 			local max_by_ratio = math.max(1, math.floor(3 * uninhabited_ratio * self.iNumCityStates))
 			local max_by_method = math.ceil(self.iNumCityStates / (self.method == 1 and 4 or 2))
-			self.iNumCityStatesUninhabited = math.min(self.iNumCityStatesUnassigned, islandCandidates,
+			local islandSlotCap = math.min(self.iNumCityStatesUnassigned, islandCandidates,
 				max_by_ratio, max_by_method, maximumIslandCityStates)
+			if islandSlotCap > 0 then
+				self.iNumCityStatesUninhabited = Map.Rand(islandSlotCap + 1, "Island city-state slots")
+			end
 			self.iNumCityStatesUnassigned = self.iNumCityStatesUnassigned - self.iNumCityStatesUninhabited
 		end
 		Log("Offshore city-state candidate tiles:", islandCandidates, "slots reserved:", self.iNumCityStatesUninhabited)
