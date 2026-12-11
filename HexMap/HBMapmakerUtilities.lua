@@ -337,7 +337,7 @@ end
 ------------------------------------------------------------------------------
 function GenerateMainlandCoastDataTable()
 	local iW, iH = Map.GetGridSize();
-	local biggest_area = Map.FindBiggestArea(False);
+	local biggest_area = Map.FindBiggestArea(false);
 	local iAreaID = biggest_area:GetID();
 	local plotDataMainlandCoast = {};
 	table.fill(plotDataMainlandCoast, false, iW * iH);

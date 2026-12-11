@@ -1652,7 +1652,7 @@ end
 function FixIslands()
 	--function to change some of the flat land tundra on islands to plains tiles
 	local iW, iH = Map.GetGridSize();
-	local biggest_area = Map.FindBiggestArea(False);
+	local biggest_area = Map.FindBiggestArea(false);
 	local iAreaID = biggest_area:GetID();
 
 	for y = 0, iH - 1 do
@@ -1677,10 +1677,6 @@ function FixIslands()
 		end
 	end
 end
-
-
-
-
 
 ------------------------------------------------------------------------------
 function FixCoastLine()

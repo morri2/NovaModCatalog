@@ -1913,7 +1913,7 @@ function AssignStartingPlots:GenerateRegions(args)
 	
 	if self.method == 1 then -- Biggest Landmass
 		-- Identify the biggest landmass.
-		local biggest_area = Map.FindBiggestArea(False);
+		local biggest_area = Map.FindBiggestArea(false);
 		local iAreaID = biggest_area:GetID();
 		-- We'll need all eight data fields returned in the results table from the boundary finder:
 		local landmass_data = ObtainLandmassBoundaries(iAreaID);
@@ -7984,7 +7984,7 @@ function AssignStartingPlots:CanPlaceCityStateAt(x, y, area_ID, force_it, ignore
 	local iW, iH = Map.GetGridSize();
 	local plot = Map.GetPlot(x, y)
 	local area = plot:GetArea()
-	local biggest_area = Map.FindBiggestArea(False);
+	local biggest_area = Map.FindBiggestArea(false);
 	local iAreaID = biggest_area:GetID();
 
 	if self.method == 1 then
