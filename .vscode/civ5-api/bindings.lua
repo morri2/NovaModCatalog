@@ -140,11 +140,6 @@ function Game.GetStartEra(...) end
 ---@param ... any
 function Game.IsOption(arg1, ...) end
 
----DLL binding: CvLuaGame::lSetPlotExtraYield.
----@param ... any
----@return any
-function Game.SetPlotExtraYield(...) end
-
 ---DLL binding: CvLuaGame::lGetResourceUsageType.
 ---@param arg1 integer
 ---@return any
@@ -160,30 +155,6 @@ function Game.GetCustomOption(arg1, ...) end
 ---@class Civ5Player
 local Civ5Player = {}
 
----DLL binding: CvLuaPlayer::lInitCity.
----@param arg1 integer
----@param arg2 integer
----@param arg3? integer
----@param arg4? integer
----@return Civ5City
----@param ... any
-function Civ5Player:InitCity(arg1, arg2, arg3, arg4, ...) end
-
----DLL binding: CvLuaPlayer::lInitUnit.
----@param arg1 integer
----@param arg2 integer
----@param arg3 integer
----@param arg4? integer
----@param arg5? integer
----@return Civ5Unit
----@param ... any
-function Civ5Player:InitUnit(arg1, arg2, arg3, arg4, arg5, ...) end
-
----DLL binding: CvLuaPlayer::lGetName.
----@return string
----@param ... any
-function Civ5Player:GetName(...) end
-
 ---DLL binding: CvLuaPlayer::lGetStartingPlot.
 ---@return Civ5Plot
 ---@param ... any
@@ -193,11 +164,6 @@ function Civ5Player:GetStartingPlot(...) end
 ---@param arg1 Civ5Plot
 ---@param ... any
 function Civ5Player:SetStartingPlot(arg1, ...) end
-
----DLL binding: CvLuaPlayer::lGetMinorCivTrait.
----@return integer
----@param ... any
-function Civ5Player:GetMinorCivTrait(...) end
 
 ---DLL binding: CvLuaPlayer::lIsEverAlive.
 ---@param ... any
@@ -218,18 +184,6 @@ function Civ5Player:GetCivilizationType(...) end
 ---@return any
 ---@param ... any
 function Civ5Player:GetTeam(...) end
-
----DLL binding: CvLuaPlayer::lAddNotification.
----@param arg1 integer
----@param arg2 string
----@param arg3 string
----@param arg4 integer
----@param arg5 integer
----@param arg6 integer
----@param arg7 integer
----@return integer
----@param ... any
-function Civ5Player:AddNotification(arg1, arg2, arg3, arg4, arg5, arg6, arg7, ...) end
 
 ---@class Civ5Plot
 local Civ5Plot = {}
@@ -394,11 +348,6 @@ function Civ5Plot:IsNWOfRiver(...) end
 ---@return any
 function Civ5Plot:SetNWOfRiver(...) end
 
----DLL binding: CvLuaPlot::lSetOwner.
----@param ... any
----@return any
-function Civ5Plot:SetOwner(...) end
-
 ---DLL binding: CvLuaPlot::lGetPlotType.
 ---@param ... any
 ---@return any
@@ -439,11 +388,6 @@ function Civ5Plot:GetImprovementType(...) end
 ---@param ... any
 ---@return any
 function Civ5Plot:SetImprovementType(...) end
-
----DLL binding: CvLuaPlot::lCalculateBestNatureYield.
----@param ... any
----@return any
-function Civ5Plot:CalculateBestNatureYield(...) end
 
 ---DLL binding: CvLuaPlot::lSetContinentArtType.
 ---@param arg1 integer
@@ -512,11 +456,6 @@ function Civ5City:Area(...) end
 ---@return any
 function Civ5City:GetTeam(...) end
 
----DLL binding: CvLuaCity::lGetName.
----@return string
----@param ... any
-function Civ5City:GetName(...) end
-
 ---@class Civ5Unit
 local Civ5Unit = {}
 
@@ -524,11 +463,6 @@ local Civ5Unit = {}
 ---@return integer
 ---@param ... any
 function Civ5Unit:GetCivilizationType(...) end
-
----DLL binding: CvLuaUnit::lDomainCargo.
----@return integer
----@param ... any
-function Civ5Unit:DomainCargo(...) end
 
 ---DLL binding: CvLuaUnit::lGetID.
 ---@return integer
@@ -550,17 +484,7 @@ function Civ5Unit:GetY(...) end
 ---@param ... any
 function Civ5Unit:GetArea(...) end
 
----DLL binding: CvLuaUnit::lSetMoves.
----@param arg1 integer
----@param ... any
-function Civ5Unit:SetMoves(arg1, ...) end
-
 ---DLL binding: CvLuaUnit::lGetTeam.
 ---@return integer
 ---@param ... any
 function Civ5Unit:GetTeam(...) end
-
----DLL binding: CvLuaUnit::lGetName.
----@return string
----@param ... any
-function Civ5Unit:GetName(...) end

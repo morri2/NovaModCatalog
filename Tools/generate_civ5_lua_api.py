@@ -104,7 +104,7 @@ def declarations(owner, map_scripts):
 
 def main():
     map_scripts = "\n".join(
-        path.read_text(encoding="latin-1") for path in sorted((ROOT / "NovaMap").rglob("*.lua"))
+        path.read_text(encoding="latin-1") for path in sorted((ROOT / "HexMap").rglob("*.lua"))
     )
     lines = [
         "---@meta",

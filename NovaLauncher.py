@@ -15,7 +15,7 @@ REPO = "morri2/NovaModCatalog"
 SCRIPT_DIR = Path(__file__).resolve().parent
 CONFIG = SCRIPT_DIR / ".NovaLauncher_config.json"
 
-PATTERN = re.compile(r"^Nova(Map|Mod)(?:-([\w.-]+))?_v\d+\.\d+$")
+PATTERN = re.compile(r"^(HexMap|NovaMod)(?:-([\w.-]+))?_v\d+\.\d+$")
 
 Kind = Literal["Map", "Mod"]
 Release = tuple[str, str, bool, str]
@@ -138,7 +138,7 @@ def get_options(
         for name, url, _, _ in releases[kind]
     ]
 
-    local = SCRIPT_DIR / f"Nova{kind}"
+    local = SCRIPT_DIR / ("HexMap" if kind == "Map" else "NovaMod")
 
     if local.is_dir():
         options.insert(0, (
@@ -296,7 +296,7 @@ def get_releases(repo: str) -> dict[Kind, list[Release]]:
         if not isinstance(asset_url, str):
             continue
 
-        kind: Kind = "Map" if match.group(1) == "Map" else "Mod"
+        kind: Kind = "Map" if match.group(1) == "HexMap" else "Mod"
         published = release.get("published_at")
 
         items[kind].append((
