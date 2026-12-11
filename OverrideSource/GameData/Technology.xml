@@ -1852,7 +1852,7 @@
 			<Era>ERA_RENAISSANCE</Era> 
 			<Trade>true</Trade> 
 			<GridX>7</GridX> 
-			<GridY>8</GridY> 
+			<GridY>9</GridY> 
 			<Quote>TXT_KEY_TECH_GUNPOWDER_QUOTE</Quote> 
 			<PortraitIndex>32</PortraitIndex> 
 			<IconAtlas>TECH_ATLAS_1</IconAtlas> 
