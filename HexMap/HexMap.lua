@@ -18,8 +18,16 @@ include("HBTerrainGenerator");
 include("IslandMaker");
 include("MultilayeredFractal");
 
+
+-- include("Fjord") -- Moved below PangaeaFractalWorld definition
+include("Log")
+
+
+
+
 ------------------------------------------------------------------------------
 function GetMapScriptInfo()
+
 	local world_age, temperature, rainfall, sea_level, resources = GetCoreMapOptions()
 	return {
 		Name = "HexMap",
@@ -28,7 +36,7 @@ function GetMapScriptInfo()
 		IconIndex = 0,
 		SortIndex = 2,
 		SupportsMultiplayer = true,
-	CustomOptions = {
+		CustomOptions = {
 			-- 1
 			{
 				Name = "TXT_KEY_MAP_OPTION_WORLD_AGE", -- 1
@@ -38,7 +46,7 @@ function GetMapScriptInfo()
 					"TXT_KEY_MAP_OPTION_FIVE_BILLION_YEARS",
 					"No Mountains",
 					"TXT_KEY_MAP_OPTION_RANDOM",
-					
+
 				},
 				DefaultValue = 2,
 				SortPriority = -99,
@@ -46,7 +54,7 @@ function GetMapScriptInfo()
 
 			-- 2
 			{
-				Name = "TXT_KEY_MAP_OPTION_TEMPERATURE",	-- 2 add temperature defaults to random
+				Name = "TXT_KEY_MAP_OPTION_TEMPERATURE", -- 2 add temperature defaults to random
 				Values = {
 					"TXT_KEY_MAP_OPTION_COOL",
 					"TXT_KEY_MAP_OPTION_TEMPERATE",
@@ -59,7 +67,7 @@ function GetMapScriptInfo()
 
 			-- 3
 			{
-				Name = "TXT_KEY_MAP_OPTION_RAINFALL",	-- 3 add rainfall defaults to random
+				Name = "TXT_KEY_MAP_OPTION_RAINFALL", -- 3 add rainfall defaults to random
 				Values = {
 					"TXT_KEY_MAP_OPTION_ARID",
 					"TXT_KEY_MAP_OPTION_NORMAL",
@@ -72,7 +80,7 @@ function GetMapScriptInfo()
 
 			-- 4
 			{
-				Name = "TXT_KEY_MAP_OPTION_SEA_LEVEL",	-- 4 add sea level defaults to random.
+				Name = "TXT_KEY_MAP_OPTION_SEA_LEVEL", -- 4 add sea level defaults to random.
 				Values = {
 					"TXT_KEY_MAP_OPTION_LOW",
 					"TXT_KEY_MAP_OPTION_MEDIUM",
@@ -85,7 +93,7 @@ function GetMapScriptInfo()
 
 			-- 5
 			{
-				Name = "Start Quality",	-- 5 start quality
+				Name = "Start Quality", -- 5 start quality
 				Values = {
 					"Legendary Start - Strat Balance",
 					"Legendary - Strat Balance + Uranium",
@@ -101,7 +109,7 @@ function GetMapScriptInfo()
 
 			-- 6
 			{
-				Name = "Start Distance",	-- 6 start distance
+				Name = "Start Distance", -- 6 start distance
 				Values = {
 					"Close",
 					"Normal",
@@ -139,7 +147,7 @@ function GetMapScriptInfo()
 
 			-- 8
 			{
-				Name = "Grass Moisture",	-- add setting for grassland moisture (8)
+				Name = "Grass Moisture", -- add setting for grassland moisture (8)
 				Values = {
 					"Wet",
 					"Normal",
@@ -152,7 +160,7 @@ function GetMapScriptInfo()
 
 			-- 9
 			{
-				Name = "Rivers",	-- add setting for rivers (9)
+				Name = "Rivers", -- add setting for rivers (9)
 				Values = {
 					"Sparse",
 					"Average",
@@ -165,7 +173,7 @@ function GetMapScriptInfo()
 
 			-- 10
 			{
-				Name = "Tundra",	-- add setting for tundra (10)
+				Name = "Tundra", -- add setting for tundra (10)
 				Values = {
 					"Sparse",
 					"Average",
@@ -178,14 +186,14 @@ function GetMapScriptInfo()
 
 			-- 11
 			{
-				Name = "Land Size X",	-- add setting for land type (11)
+				Name = "Land Size X", -- add setting for land type (11)
 				Values = {
 					"Default -10 tiles",
 					"Default -8 tiles",
 					"Default -6 tiles",
 					"Default -4 tiles",
 					"Default -2 tiles",
-					"Default (58 on Small)",
+					"Default (32 on Small)",
 					"Default +2 tiles",
 					"Default +4 tiles",
 					"Default +6 tiles",
@@ -199,14 +207,14 @@ function GetMapScriptInfo()
 
 			-- 12
 			{
-				Name = "Land Size Y",	-- add setting for land type (12)
+				Name = "Land Size Y", -- add setting for land type (12)
 				Values = {
 					"Default -10 tiles",
 					"Default -8 tiles",
 					"Default -6 tiles",
 					"Default -4 tiles",
 					"Default -2 tiles",
-					"Default (52 on Small)",
+					"Default (28 on Small)",
 					"Default +2 tiles",
 					"Default +4 tiles",
 					"Default +6 tiles",
@@ -221,7 +229,7 @@ function GetMapScriptInfo()
 
 			-- 13
 			{
-				Name = "TXT_KEY_MAP_OPTION_RESOURCES",	-- add setting for resources (13)
+				Name = "TXT_KEY_MAP_OPTION_RESOURCES", -- add setting for resources (13)
 				Values = {
 					"1 -- Nearly Nothing",
 					"2",
@@ -241,7 +249,7 @@ function GetMapScriptInfo()
 
 			-- 14
 			{
-				Name = "Balanced Regionals",	-- add setting for removing OP luxes from regional pool (14)
+				Name = "Balanced Regionals", -- add setting for removing OP luxes from regional pool (14)
 				Values = {
 					"Yes",
 					"No",
@@ -253,7 +261,7 @@ function GetMapScriptInfo()
 
 			-- 15
 			{
-				Name = "Islands",	-- add setting for islands (15)
+				Name = "Islands", -- add setting for islands (15)
 				Values = {
 					"No Islands",
 					"1",
@@ -291,20 +299,21 @@ function GetMapScriptInfo()
 
 			-- 16
 			{
-				Name = "Coastal Spawns",	-- Can inland civ spawn on the coast (16)
+				Name = "Coastal Spawns", -- Can inland civ spawn on the coast (16)
 				Values = {
 					"Coastal Civs Only",
 					"Random",
 					"Random+ (~2 coastals)",
+					--"Everybody Coastal",
 				},
 
-				DefaultValue = 1,
+				DefaultValue = 2,
 				SortPriority = -85,
 			},
 
 			-- 17
 			{
-				Name = "Coastal Luxes",	-- Can coast spawns have non-coastal luxes (17)
+				Name = "Coastal Luxes", -- Can coast spawns have non-coastal luxes (17)
 				Values = {
 					"Guaranteed",
 					"Random",
@@ -316,7 +325,7 @@ function GetMapScriptInfo()
 
 			-- 18
 			{
-				Name = "Inland Sea Spawns",	-- Can coastal civ spawn on inland seas (18)
+				Name = "Inland Sea Spawns", -- Can coastal civ spawn on inland seas (18)
 				Values = {
 					"Allowed",
 					"Not allowed",
@@ -325,10 +334,10 @@ function GetMapScriptInfo()
 				DefaultValue = 2,
 				SortPriority = -83,
 			},
-			
+
 			-- 19
 			{
-				Name = "Fjord Distance",	-- Distance between fjords (19)
+				Name = "Fjord Distance", -- Distance between fjords (19)
 				Values = {
 					"No fjords",
 					"20 tiles",
@@ -342,10 +351,10 @@ function GetMapScriptInfo()
 				DefaultValue = 1,
 				SortPriority = -82,
 			},
-			
+
 			--20
 			{
-				Name = "Fjord Length",	-- Length of fjords (20)
+				Name = "Fjord Length", -- Length of fjords (20)
 				Values = {
 					"2 tiles -- Default",
 					"3 tiles",
@@ -357,64 +366,94 @@ function GetMapScriptInfo()
 				DefaultValue = 1,
 				SortPriority = -81,
 			},
+
+			--21
+			{
+				Name = "Round Earth", -- Length of fjords (21)
+				Values = {
+					"Round! -- Default",
+					"Flat!?!",
+					"Random",
+				},
+
+				DefaultValue = 1,
+				SortPriority = -81,
+			},
+
+			
 		},
 	};
 end
+
 ------------------------------------------------------------------------------
 function GetMapInitData(worldSize)
+	local WrapMapX = Map.GetCustomOption(21) == 1 or (Map.GetCustomOption(21) == 3 and Map.Rand(2, "Random Wrap - Lua") == 0);
+	-- x minimum for rendering to work properly is ~28 if there is wrapX on
+	local xSizeMod = (Map.GetCustomOption(11) * 2) - 10;
+	local ySizeMod = (Map.GetCustomOption(12) * 2) - 10;
+	 
 	
-	local LandSizeXDuel = 22 + (Map.GetCustomOption(11) * 2);
-	local LandSizeYDuel = 18 + (Map.GetCustomOption(12) * 2);
+	local LandSizeXDuel = 22 + xSizeMod;
+	local LandSizeYDuel = 18 + ySizeMod;
 
-	local LandSizeXTiny = 36 + (Map.GetCustomOption(11) * 2);
-	local LandSizeYTiny = 30 + (Map.GetCustomOption(12) * 2);
+	local LandSizeXTiny = 28 + xSizeMod;
+	local LandSizeYTiny = 24 + ySizeMod;
 
-	local LandSizeXSmall = 46 + (Map.GetCustomOption(11) * 2);
-	local LandSizeYSmall = 40 + (Map.GetCustomOption(12) * 2);
+	local LandSizeXSmall = 32 + xSizeMod;
+	local LandSizeYSmall = 28 + ySizeMod;
 
-	local LandSizeXStandard = 54 + (Map.GetCustomOption(11) * 2);
-	local LandSizeYStandard = 48 + (Map.GetCustomOption(12) * 2);
+	local LandSizeXStandard = 36 + xSizeMod;
+	local LandSizeYStandard = 28 + ySizeMod;
 
-	local LandSizeXLarge = 62 + (Map.GetCustomOption(11) * 2);
-	local LandSizeYLarge = 54 + (Map.GetCustomOption(12) * 2);
+	local LandSizeXLarge = 40 + xSizeMod;
+	local LandSizeYLarge = 36 + ySizeMod;
 
-	local LandSizeXHuge = 70 + (Map.GetCustomOption(11) * 2);
-	local LandSizeYHuge = 62 + (Map.GetCustomOption(12) * 2);
+	local LandSizeXHuge = 60 + xSizeMod;
+	local LandSizeYHuge = 52 + ySizeMod;
 
 	local worldsizes = {};
 
 	worldsizes = {
 
-		[GameInfo.Worlds.WORLDSIZE_DUEL.ID] = {LandSizeXDuel, LandSizeYDuel}, -- 1020
-		[GameInfo.Worlds.WORLDSIZE_TINY.ID] = {LandSizeXTiny, LandSizeYTiny}, -- 2016
-		[GameInfo.Worlds.WORLDSIZE_SMALL.ID] = {LandSizeXSmall, LandSizeYSmall}, -- 3016
-		[GameInfo.Worlds.WORLDSIZE_STANDARD.ID] = {LandSizeXStandard, LandSizeYStandard}, -- 3960
-		[GameInfo.Worlds.WORLDSIZE_LARGE.ID] = {LandSizeXLarge, LandSizeYLarge}, -- 5032
-		[GameInfo.Worlds.WORLDSIZE_HUGE.ID] = {LandSizeXHuge, LandSizeYHuge} -- 6068
-		}
-		
+		[GameInfo.Worlds.WORLDSIZE_DUEL.ID] = { LandSizeXDuel, LandSizeYDuel },      
+		[GameInfo.Worlds.WORLDSIZE_TINY.ID] = { LandSizeXTiny, LandSizeYTiny },      
+		[GameInfo.Worlds.WORLDSIZE_SMALL.ID] = { LandSizeXSmall, LandSizeYSmall },    
+		[GameInfo.Worlds.WORLDSIZE_STANDARD.ID] = { LandSizeXStandard, LandSizeYStandard },
+		[GameInfo.Worlds.WORLDSIZE_LARGE.ID] = { LandSizeXLarge, LandSizeYLarge },    
+		[GameInfo.Worlds.WORLDSIZE_HUGE.ID] = { LandSizeXHuge, LandSizeYHuge }      
+	}
+
 	local grid_size = worldsizes[worldSize];
-	--
+	
+	-- set xSize to at least 28 to prevent graphics issues, if wrapX is on
+	if WrapMapX and grid_size[1] < 28 then
+		grid_size[1] = 28;
+	end
+
 	local world = GameInfo.Worlds[worldSize];
+
+
+
 	if (world ~= nil) then
 		return {
 			Width = grid_size[1],
 			Height = grid_size[2],
-			WrapX = true,
-		}; 
+			WrapX = WrapMapX,
+		};
 	end
-
 end
+
 ------------------------------------------------------------------------------
 
 ------------------------------------------------------------------------------
 -- START OF FRACTAL PANGAEA CREATION CODE
 ------------------------------------------------------------------------------
 PangaeaFractalWorld = {};
+
 ------------------------------------------------------------------------------
 function PangaeaFractalWorld.Create(fracXExp, fracYExp)
 	local gridWidth, gridHeight = Map.GetGridSize();
-	
+
 	local data = {
 		InitFractal = FractalWorld.InitFractal,
 		ShiftPlotTypes = FractalWorld.ShiftPlotTypes,
@@ -422,28 +461,29 @@ function PangaeaFractalWorld.Create(fracXExp, fracYExp)
 		DetermineXShift = FractalWorld.DetermineXShift,
 		DetermineYShift = FractalWorld.DetermineYShift,
 		GenerateCenterRift = FractalWorld.GenerateCenterRift,
-		GeneratePlotTypes = PangaeaFractalWorld.GeneratePlotTypes,	-- Custom method
-		
+		GeneratePlotTypes = PangaeaFractalWorld.GeneratePlotTypes, -- Custom method
+
+
 		iFlags = Map.GetFractalFlags(),
-		
+
 		fracXExp = fracXExp,
 		fracYExp = fracYExp,
-		
+
 		iNumPlotsX = gridWidth,
 		iNumPlotsY = gridHeight,
 		plotTypes = table.fill(PlotTypes.PLOT_OCEAN, gridWidth * gridHeight)
 	};
-		
+
 	return data;
 end
+
 ------------------------------------------------------------------------------
 function PangaeaFractalWorld:GeneratePlotTypes(args)
-	if(args == nil) then args = {}; end
-	
+	if (args == nil) then args = {}; end
+
 	local allcomplete = false;
 
 	while allcomplete == false do
-
 		local sea_level_low = 64;
 		local sea_level_normal = 67;
 		local sea_level_high = 70;
@@ -451,7 +491,7 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 		local world_age_normal = 4;
 		local world_age_new = 5;
 		--
-		local extra_mountains = 6;
+		local extra_mountains = 15; -- Nova 6 -> 15, more mountains
 		local grain_amount = 0;
 		local adjust_plates = 1.3;
 		local shift_plot_types = true;
@@ -464,8 +504,8 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 		local yshift = 0;
 		local yshiftamt = 0;
 		local xshiftamt = 0;
-		local xstart, xend = 0,0;
-		local ystart, yend = 0,0;
+		local xstart, xend = 0, 0;
+		local ystart, yend = 0, 0;
 
 		local sea_level = Map.GetCustomOption(4)
 		if sea_level == 4 then
@@ -478,18 +518,18 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 
 		-- Set Sea Level according to user selection.
 		local water_percent = sea_level_normal;
-		local fjorddistmodif = Map.GetCustomOption(19);		-- Small effect added based on fjord settings
+		local fjorddistmodif = Map.GetCustomOption(19); -- Small effect added based on fjord settings
 		local fjordlengthmodif = Map.GetCustomOption(20);
 		local fjordmodif = (fjorddistmodif - 1) * (fjordlengthmodif + 1);
 		if sea_level == 1 then -- Low Sea Level
 			water_percent = sea_level_low
 		elseif sea_level == 3 then -- High Sea Level
 			water_percent = sea_level_high
-		else -- Normal Sea Level
-		
+		else                 -- Normal Sea Level
+
 		end
 		water_percent = water_percent - math.floor(fjordmodif / 10);
-		
+
 		-- Set values for hills and mountains according to World Age chosen by user.
 		local adjustment = world_age_normal;
 		if world_age == 4 then -- No Moutains
@@ -511,7 +551,7 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 		local hillsClumps = 1 + (adjustment * adjadj);
 		local hillsNearMountains = 91 - (adjustment * 2) - extra_mountains;
 		local mountains = 95 - adjustment - extra_mountains;
-	
+
 		if world_age == 4 then
 			mountains = 300 - adjustment - extra_mountains;
 		end
@@ -529,12 +569,12 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 			[WorldSizeTypes.WORLDSIZE_SMALL]    = 3,
 			[WorldSizeTypes.WORLDSIZE_STANDARD] = 3,
 			[WorldSizeTypes.WORLDSIZE_LARGE]    = 3,
-			[WorldSizeTypes.WORLDSIZE_HUGE]		= 3
+			[WorldSizeTypes.WORLDSIZE_HUGE]     = 3
 		};
 		local grain = sizevalues[sizekey] or 3;
 		-- Tectonics Plate Counts
 		local platevalues = {
-			[WorldSizeTypes.WORLDSIZE_DUEL]		= 100,
+			[WorldSizeTypes.WORLDSIZE_DUEL]     = 100,
 			[WorldSizeTypes.WORLDSIZE_TINY]     = 100,
 			[WorldSizeTypes.WORLDSIZE_SMALL]    = 100,
 			[WorldSizeTypes.WORLDSIZE_STANDARD] = 100,
@@ -564,19 +604,19 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 					rift_dice = -1;
 				end
 
-				rift_dice = -1;
-				grain_dice = 7;
+				-- rift_dice = -1; -- Nova, removed overwrite
+				-- grain_dice = 7; -- Nova, removed overwrite
 
 				self.continentsFrac = nil;
-				self:InitFractal{continent_grain = grain_dice, rift_grain = rift_dice};
+				self:InitFractal { continent_grain = grain_dice, rift_grain = rift_dice };
 				iWaterThreshold = self.continentsFrac:GetHeight(water_percent);
-		
+
 				iNumTotalLandTiles = 0;
 				for x = 0, self.iNumPlotsX - 1 do
 					for y = 0, self.iNumPlotsY - 1 do
 						local i = y * self.iNumPlotsX + x;
 						local val = self.continentsFrac:GetHeight(x, y);
-						if(val <= iWaterThreshold) then
+						if (val <= iWaterThreshold) then
 							self.plotTypes[i] = PlotTypes.PLOT_OCEAN;
 						else
 							self.plotTypes[i] = PlotTypes.PLOT_LAND;
@@ -585,16 +625,24 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 					end
 				end
 
+				--Log("NovaPangea: making fjords!")
+				--self:GenerateFjords()
+				--Log("NovaPangea: done making fjords!")
+				
 				SetPlotTypes(self.plotTypes);
 				Map.RecalculateAreas();
-		
+
 				biggest_area = Map.FindBiggestArea(false);
 				iNumBiggestAreaTiles = biggest_area:GetNumTiles();
 				-- Now test the biggest landmass to see if it is large enough.
-				if iNumBiggestAreaTiles >= iNumTotalLandTiles * 1 then
+				if iNumBiggestAreaTiles >= iNumTotalLandTiles * 0.8 then -- Nova, reduced from 1 to 0.8 
 					done = true;
 					iBiggestID = biggest_area:GetID();
+					Log("NovaPangea: Initial Landmass Test Passed!")
 				end
+				
+
+
 				iAttempts = iAttempts + 1;
 
 				--[[--Printout for debug use only
@@ -607,12 +655,13 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 				print("- Rift Grain for this attempt: ", rift_dice);
 				print("- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -");
 				print(".");--]]
-		
 			end
 
 			-- Generate fractals to govern hills and mountains
-			self.hillsFrac = Fractal.Create(self.iNumPlotsX, self.iNumPlotsY, grain, self.iFlags, self.fracXExp, self.fracYExp);
-			self.mountainsFrac = Fractal.Create(self.iNumPlotsX, self.iNumPlotsY, grain, self.iFlags, self.fracXExp, self.fracYExp);
+			self.hillsFrac = Fractal.Create(self.iNumPlotsX, self.iNumPlotsY, grain, self.iFlags, self.fracXExp,
+				self.fracYExp);
+			self.mountainsFrac = Fractal.Create(self.iNumPlotsX, self.iNumPlotsY, grain, self.iFlags, self.fracXExp,
+				self.fracYExp);
 			self.hillsFrac:BuildRidges(numPlates, hills_ridge_flags, 1, 2);
 			self.mountainsFrac:BuildRidges((numPlates * 2) / 3, peaks_ridge_flags, 6, 1);
 			-- Get height values
@@ -630,20 +679,19 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 			local iMountain97 = self.mountainsFrac:GetHeight(97);
 			local iMountain95 = self.mountainsFrac:GetHeight(95);
 
-			-- Because we haven't yet shifted the plot types, we will not be able to take advantage 
+			-- Because we haven't yet shifted the plot types, we will not be able to take advantage
 			-- of having water and flatland plots already set. We still have to generate all data
 			-- for hills and mountains, too, then shift everything, then set plots one more time.
 			for x = 0, self.iNumPlotsX - 1 do
 				for y = 0, self.iNumPlotsY - 1 do
-		
 					local i = y * self.iNumPlotsX + x;
 					local val = self.continentsFrac:GetHeight(x, y);
 					local mountainVal = self.mountainsFrac:GetHeight(x, y);
 					local hillVal = self.hillsFrac:GetHeight(x, y);
-	
-					if(val <= iWaterThreshold) then
+
+					if (val <= iWaterThreshold) then
 						self.plotTypes[i] = PlotTypes.PLOT_OCEAN;
-				
+
 						if tectonic_islands then -- Build islands in oceans along tectonic ridge lines - Brian
 							if (mountainVal == iMountain100) then -- Isolated peak in the ocean
 								self.plotTypes[i] = PlotTypes.PLOT_MOUNTAIN;
@@ -653,12 +701,11 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 								self.plotTypes[i] = PlotTypes.PLOT_LAND;
 							end
 						end
-					
 					else
 						if (mountainVal >= iMountainThreshold) then
 							if (hillVal >= iPassThreshold) then -- Mountain Pass though the ridgeline - Brian
 								self.plotTypes[i] = PlotTypes.PLOT_HILLS;
-							else -- Mountain
+							else           -- Mountain
 								-- set some randomness to mountains next to each other
 								local iIsMount = Map.Rand(100, "Mountain Spawn Chance");
 								--print("-"); print("Mountain Spawn Chance: ", iIsMount);
@@ -691,9 +738,9 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 			end
 
 			self:ShiftPlotTypes();
-	
+
 			--#####################
-		
+
 
 
 
@@ -726,8 +773,8 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 			for x = 1, iW do
 				bfland = false;
 				landincol = 0;
-		
-				for y = 2, iH-2  do
+
+				for y = 2, iH - 2 do
 					local i = iW * y + x;
 					--print("Plot Location = ", i);
 					if self.plotTypes[i] ~= PlotTypes.PLOT_OCEAN then
@@ -735,14 +782,14 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 						bfland = true;
 					end
 				end
-		
+
 				if bfland == false then
 					--print("No Land Found in Col: ", x);
 					bprev = false;
 					if cont > biggest then
 						biggest = cont;
 						mainstart = startcol;
-						mainend = x-1;
+						mainend = x - 1;
 					end
 					cont = 0;
 					startcol = 0;
@@ -752,15 +799,15 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 						startcol = x;
 					end
 					bprev = true;
-					cont = cont + 1;	
+					cont = cont + 1;
 				end
 			end
-		
+
 			xstart = mainstart;
 			xend = mainend;
 
 			chkstart = mainstart + 8;
-			chkend = mainend -  8;
+			chkend = mainend - 8;
 
 			local landincol_prev1 = chokepoint;
 			local landincol_prev2 = chokepoint;
@@ -768,11 +815,10 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 			for x = chkstart, chkend do
 				landincol = 0;
 				contlandincol = 0;
-				for y = 2, iH-2  do
+				for y = 2, iH - 2 do
 					local i = iW * y + x;
 					--print("Plot Location = ", i);
 					if self.plotTypes[i] ~= PlotTypes.PLOT_OCEAN then
-					
 						if bLastLand == true then
 							landincol = landincol + 1;
 							bLastLand = true;
@@ -808,11 +854,11 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 			startcol = 0;
 			cont = 0;
 			biggest = 0;
-			for y = 2, iH-2 do
+			for y = 2, iH - 2 do
 				bfland = false;
 				landincol = 0;
-		
-				for x = 1, iW  do
+
+				for x = 1, iW do
 					local i = iW * y + x;
 					--print("Plot Location = ", i);
 					if self.plotTypes[i] ~= PlotTypes.PLOT_OCEAN then
@@ -820,14 +866,14 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 						bfland = true;
 					end
 				end
-		
+
 				if bfland == false then
 					--print("No Land Found in Row: ", y);
 					bprev = false;
 					if cont > biggest then
 						biggest = cont;
 						mainstart = startcol;
-						mainend = y-1;
+						mainend = y - 1;
 					end
 					cont = 0;
 					startcol = 0;
@@ -837,15 +883,15 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 						startcol = y;
 					end
 					bprev = true;
-					cont = cont + 1;	
+					cont = cont + 1;
 				end
 			end
-	
+
 			ystart = mainstart;
 			yend = mainend;
 
 			chkstart = mainstart + 5;
-			chkend = mainend -  5;
+			chkend = mainend - 5;
 			--print("-----");
 			--print("Mainland Start Row: ", chkstart);
 			--print("Mainland End Row: ", chkend);
@@ -853,11 +899,10 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 			for y = chkstart, chkend do
 				landincol = 0;
 				contlandincol = 0;
-				for x = 1, iW  do
+				for x = 1, iW do
 					local i = iW * y + x;
 					--print("Plot Location = ", i);
 					if self.plotTypes[i] ~= PlotTypes.PLOT_OCEAN then
-					
 						if bLastLand == true then
 							landincol = landincol + 1;
 							bLastLand = true;
@@ -883,6 +928,9 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 			end
 
 
+			bXChkFail = false; -- Nova, bypass x check
+			bYChkFail = false; -- Nova, bypass y check
+
 
 			if bXChkFail == true then
 				print("X Check: False");
@@ -906,9 +954,9 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 				print("Map Passes");
 				print("##############################################");
 				bMapOK = true;
-			
+
 				cencol = xstart + ((xend - xstart) / 2);
-				colshift = (iW/2)-cencol;
+				colshift = (iW / 2) - cencol;
 				print("Pangaea X Starts At Col: ", xstart, " And Edns At Col: ", xend);
 				print("Center X of Lanmass is at Col: ", cencol, "Shift Need: ", colshift);
 				xshiftamt = math.ceil(colshift);
@@ -923,7 +971,7 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 
 				print("##############################################");
 				cencol = ystart + ((yend - ystart) / 2);
-				colshift = (iH/2)-cencol;
+				colshift = (iH / 2) - cencol;
 				print("Pangaea Y Starts At Col: ", ystart, " And Edns At Col: ", yend);
 				print("Center Y of Lanmass is at Col: ", cencol, "Shift Need: ", colshift);
 				yshiftamt = math.ceil(colshift);
@@ -937,128 +985,11 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 					yshift = 0;
 				end
 			end
+		end
 
+		-- Nova. here the fjord code used to be!
 		
-
-		
-		end
-
-		--####################################################
-		--clear area around pangaea
-		local iW, iH = Map.GetGridSize();
-		for x = 0, xstart - 1 do --clear west side of map
-			for y = 0, iH  do
-				destPlotIndex = iW * y + x;
-				self.plotTypes[destPlotIndex] = PlotTypes.PLOT_OCEAN;
-			end
-		end
-
-
-		for x = xend + 1, iW  do --clear east side of map
-			for y = 0, iH  do
-				destPlotIndex = iW * y + x;
-				self.plotTypes[destPlotIndex] = PlotTypes.PLOT_OCEAN;
-			end
-		end
-
-		for y = 0, ystart - 1 do --clear south side of map
-			for x = 0, iW  do
-				destPlotIndex = iW * y + x;
-				self.plotTypes[destPlotIndex] = PlotTypes.PLOT_OCEAN;
-			end
-		end
-	
-		for y = yend + 1, iH  do --clear north side of map
-			for x = 0, iW  do
-				destPlotIndex = iW * y + x;
-				self.plotTypes[destPlotIndex] = PlotTypes.PLOT_OCEAN;
-			end
-		end
-
-		--map generated now shift to center
-		-- x shift first
-		if xshift == 1 then --shift east
-			print("-----------------------------------");
-			print("Shifting East........");
-			print("-----------------------------------");
-
-			for x = iW, 0, -1 do
-				for y = iH, 0, -1 do
-					local destPlotIndex = iW * y + x;
-					local sourcePlotIndex = destPlotIndex - math.abs(xshiftamt);
-					--print("Moving Plot: ", sourcePlotIndex, "To Location: ",destPlotIndex );
-					self.plotTypes[destPlotIndex] = self.plotTypes[sourcePlotIndex]
-				end	
-			end
-		elseif xshift == 2 then --shift west
-			print("-----------------------------------");
-			print("Shifting West........");
-			print("-----------------------------------");
-
-			for x = 0, iW do
-				for y = 0, iH do
-					local destPlotIndex = iW * y + x;
-					local sourcePlotIndex = destPlotIndex + math.abs(xshiftamt);
-					--print("Moving Plot: ", sourcePlotIndex, "To Location: ",destPlotIndex );
-					self.plotTypes[destPlotIndex] = self.plotTypes[sourcePlotIndex]
-				end	
-			end
-
-		else
-			--no shift
-		end
-
-
-
-		-- now shift y
-		if yshift == 1 then --shift north
-			print("-----------------------------------");
-			print("Shifting North........");
-			print("-----------------------------------");
-
-			for y = iH, 0, -1 do
-				for x = iW, 0, -1 do
-					local destPlotIndex = iW * y + x;
-					local sourcePlotIndex = destPlotIndex - iW * (math.abs(yshiftamt));
-					--print("Moving Plot: ", sourcePlotIndex, "To Location: ",destPlotIndex );
-					self.plotTypes[destPlotIndex] = self.plotTypes[sourcePlotIndex]
-				end	
-			end
-		
-			local i = math.abs(yshiftamt);
-			for y = 0, i do
-				for x = 0, iW do
-					destPlotIndex = iW * y + x;
-					self.plotTypes[destPlotIndex] = PlotTypes.PLOT_OCEAN;
-				end
-			end
-
-		elseif yshift == 2 then --shift south
-			print("-----------------------------------");
-			print("Shifting South........");
-			print("-----------------------------------");
-
-			for y = 0, iH do
-				for x = 0, iW do
-					local destPlotIndex = iW * y + x;
-					local sourcePlotIndex = destPlotIndex + iW * (math.abs(yshiftamt));
-					--print("Moving Plot: ", sourcePlotIndex, "To Location: ",destPlotIndex );
-					self.plotTypes[destPlotIndex] = self.plotTypes[sourcePlotIndex]
-				end	
-			end
-		
-			local i = math.abs(yshiftamt);
-			for y = iH-i, iH do
-				for x = 0, iW do
-					destPlotIndex = iW * y + x;
-					self.plotTypes[destPlotIndex] = PlotTypes.PLOT_OCEAN;
-				end
-			end
-
-		else
-			--no shift
-		end
-
+        iW, iH = Map.GetGridSize();
 		--Fjordgenerator by t0m:
 		fjord_distance_setting = Map.GetCustomOption(19);
 		if fjord_distance_setting ~= 1 then
@@ -1313,70 +1244,49 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 				i = 0;
 			end
 		end --fjord-process ends
-		
-		--#####################
-		--add bays to the outter edge of the biggest landmass
-		--[[
-		local baysdone = false;
-		local iW, iH = Map.GetGridSize();
-
-		while baysdone == false do
-			local x = Map.Rand(iW, "");
-			local y = 6 + Map.Rand((iH-12), "");
-			local plot = Map.GetPlot(x, y);
-
-			if plot:IsCoastalLand() then
-				--add a bay here
 
 
-
-				print("----"); print("Bay Added"); print("----");
-				baysdone = true;
-			end
-		end
-		--]]
-		--#####################
 
 
 		-- Create islands. Try to make more useful islands than the default code.
 		-- pick a random tile and check if it is ocean, if it is check tiles around it
 		-- to see how big an island we can make, then make an island from size 1 up to the biggest we can make
 
-		-- Hex Adjustment tables. These tables direct plot by plot scans in a radius 
+		-- Hex Adjustment tables. These tables direct plot by plot scans in a radius
 		-- around a center hex, starting to Northeast, moving clockwise.
 		local islandQty = {
-			[WorldSizeTypes.WORLDSIZE_DUEL]		= 5,
+			[WorldSizeTypes.WORLDSIZE_DUEL]     = 5,
 			[WorldSizeTypes.WORLDSIZE_TINY]     = 16,
 			[WorldSizeTypes.WORLDSIZE_SMALL]    = 24,
 			[WorldSizeTypes.WORLDSIZE_STANDARD] = 32,
 			[WorldSizeTypes.WORLDSIZE_LARGE]    = 52,
-			[WorldSizeTypes.WORLDSIZE_HUGE]		= 77
+			[WorldSizeTypes.WORLDSIZE_HUGE]     = 77
 		}
 
-		local firstRingYIsEven = {{0, 1}, {1, 0}, {0, -1}, {-1, -1}, {-1, 0}, {-1, 1}};
+		local firstRingYIsEven = { { 0, 1 }, { 1, 0 }, { 0, -1 }, { -1, -1 }, { -1, 0 }, { -1, 1 } };
 
 		local secondRingYIsEven = {
-		{1, 2}, {1, 1}, {2, 0}, {1, -1}, {1, -2}, {0, -2},
-		{-1, -2}, {-2, -1}, {-2, 0}, {-2, 1}, {-1, 2}, {0, 2}
+			{ 1,  2 }, { 1, 1 }, { 2, 0 }, { 1, -1 }, { 1, -2 }, { 0, -2 },
+			{ -1, -2 }, { -2, -1 }, { -2, 0 }, { -2, 1 }, { -1, 2 }, { 0, 2 }
 		};
 
 		local thirdRingYIsEven = {
-		{1, 3}, {2, 2}, {2, 1}, {3, 0}, {2, -1}, {2, -2},
-		{1, -3}, {0, -3}, {-1, -3}, {-2, -3}, {-2, -2}, {-3, -1},
-		{-3, 0}, {-3, 1}, {-2, 2}, {-2, 3}, {-1, 3}, {0, 3}
+			{ 1, 3 }, { 2, 2 }, { 2, 1 }, { 3, 0 }, { 2, -1 }, { 2, -2 },
+			{ 1, -3 }, { 0, -3 }, { -1, -3 }, { -2, -3 }, { -2, -2 }, { -3, -1 },
+			{ -3, 0 }, { -3, 1 }, { -2, 2 }, { -2, 3 }, { -1, 3 }, { 0, 3 }
 		};
 
-		local firstRingYIsOdd = {{1, 1}, {1, 0}, {1, -1}, {0, -1}, {-1, 0}, {0, 1}};
+		local firstRingYIsOdd = { { 1, 1 }, { 1, 0 }, { 1, -1 }, { 0, -1 }, { -1, 0 }, { 0, 1 } };
 
-		local secondRingYIsOdd = {		
-		{1, 2}, {2, 1}, {2, 0}, {2, -1}, {1, -2}, {0, -2},
-		{-1, -2}, {-1, -1}, {-2, 0}, {-1, 1}, {-1, 2}, {0, 2}
+		local secondRingYIsOdd = {
+			{ 1,  2 }, { 2, 1 }, { 2, 0 }, { 2, -1 }, { 1, -2 }, { 0, -2 },
+			{ -1, -2 }, { -1, -1 }, { -2, 0 }, { -1, 1 }, { -1, 2 }, { 0, 2 }
 		};
 
-		local thirdRingYIsOdd = {		
-		{2, 3}, {2, 2}, {3, 1}, {3, 0}, {3, -1}, {2, -2},
-		{2, -3}, {1, -3}, {0, -3}, {-1, -3}, {-2, -2}, {-2, -1},
-		{-3, 0}, {-2, 1}, {-2, 2}, {-1, 3}, {0, 3}, {1, 3}
+		local thirdRingYIsOdd = {
+			{ 2, 3 }, { 2, 2 }, { 3, 1 }, { 3, 0 }, { 3, -1 }, { 2, -2 },
+			{ 2, -3 }, { 1, -3 }, { 0, -3 }, { -1, -3 }, { -2, -2 }, { -2, -1 },
+			{ -3, 0 }, { -2, 1 }, { -2, 2 }, { -1, 3 }, { 0, 3 }, { 1, 3 }
 		};
 
 		-- Direction types table, another method of handling hex adjustments, in combination with Map.PlotDirection()
@@ -1387,7 +1297,7 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 			DirectionTypes.DIRECTION_SOUTHWEST,
 			DirectionTypes.DIRECTION_WEST,
 			DirectionTypes.DIRECTION_NORTHWEST
-			};
+		};
 
 
 		plotTypesTwo = self.plotTypes;
@@ -1417,8 +1327,8 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 		print("######### Creating Islands #########");
 
 		islandSetting = Map.GetCustomOption(15);
-		
-		if islandSetting < 26 then	
+
+		if islandSetting < 26 then
 			islCount = Map.GetCustomOption(15) - 1;
 		elseif islandSetting == 26 then
 			islCount = Map.Rand(5, "") + 6
@@ -1427,14 +1337,13 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 		else
 			islCount = Map.Rand(5, "") + 10
 		end
-		
+
 		-- MOD.EAP: Island Nerf
 		maxIslandSize = 3;
-		
+
 
 
 		while islCount > 0 and escapeRedo > 0 do
-
 			local islLandInRing = 0;
 			local startingPlot = 0;
 			local landX = 0;
@@ -1443,7 +1352,7 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 
 			--pick random location
 			local x = Map.Rand(iW, "");
-			local y = 3 + Map.Rand((iH-6), "");	
+			local y = 3 + Map.Rand((iH - 6), "");
 			local plotIndex = y * iW + x + 1;
 
 			local radius = Map.Rand(4, "");
@@ -1452,25 +1361,24 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 			--print ("Radius: ", radius);
 			--print("X=", x);
 			--print("Y=", y);		
-		
+
 			--print("--------");
 			--print("Random Plot Is: ", plotIndex);
 
 			--check if random location is ocean
 			if self.plotTypes[plotIndex] == PlotTypes.PLOT_OCEAN then
-				
 				startingPlot = plotIndex;
 
 				--print("Location is Ocean");
 				local radiuschk = 5;
-	
+
 				for ripple_radius = 1, radiuschk do
 					local ripple_value = radiuschk - ripple_radius + 1;
 					local currentX = x - ripple_radius;
 					local currentY = y;
 					for direction_index = 1, 6 do
 						for plot_to_handle = 1, ripple_radius do
-				 			if currentY / 2 > math.floor(currentY / 2) then
+							if currentY / 2 > math.floor(currentY / 2) then
 								plot_adjustments = odd[direction_index];
 							else
 								plot_adjustments = even[direction_index];
@@ -1493,15 +1401,15 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 								-- We've arrived at the correct x and y for the current plot.
 								--local plot = Map.GetPlot(realX, realY);
 								local plotIndex = realY * iW + realX + 1;
-	
+
 								--print("--------");
 								--print("Plot Is: ", plotIndex);
-	
+
 								-- Check this plot for land.
 
 								if self.plotTypes[plotIndex] == PlotTypes.PLOT_LAND then
 									islLandInRing = ripple_radius;
-									
+
 									landPlot = plotIndex;
 
 									landX = realX;
@@ -1521,16 +1429,14 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 							break;
 						end
 					end
-	
+
 					if islLandInRing ~= 0 then
 						break;
 					end
-
 				end
 
 
 				if islLandInRing ~= 0 then
-
 					--print("We hit land, check if it is the Mainland");
 
 					local biggest_area = Map.FindBiggestArea(false);
@@ -1545,120 +1451,117 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 
 					-- pull back the radius by 2 to 3 tiles and as long as island will be a radius of 2 then plunk it in da water init bruv!
 
---					if iAreaID == biggest_ID then
-						if plotTypesTwo[landPlot] == PlotTypes.PLOT_LAND then
+					--					if iAreaID == biggest_ID then
+					if plotTypesTwo[landPlot] == PlotTypes.PLOT_LAND then
+						-- create us an island
+						islLandInRing = islLandInRing - pullBack;
 
-							-- create us an island
-							islLandInRing = islLandInRing - pullBack;
+						--self.plotTypes[startingPlot] = PlotTypes.PLOT_LAND
 
-							--self.plotTypes[startingPlot] = PlotTypes.PLOT_LAND
+						if islLandInRing > minIslandSize and islLandInRing < maxIslandSize then
+							local islThresh = 0;
+							local landvarDefault = 10;
 
-							if islLandInRing > minIslandSize and islLandInRing < maxIslandSize then
+							local locationRnd = Map.Rand(100, "");
 
-								local islThresh = 0;
-								local landvarDefault = 10;
+							-- MOD.EAP: Nerf island hill count, less towards outer, more towards inner
+							local hill_thresh = 70;
+							local inner_hill_thresh = 50;
 
-								local locationRnd = Map.Rand(100, "");
+							if (locationRnd > inner_hill_thresh) then
+								self.plotTypes[startingPlot] = PlotTypes.PLOT_LAND;
+							else
+								self.plotTypes[startingPlot] = PlotTypes.PLOT_HILLS;
+							end
 
-								-- MOD.EAP: Nerf island hill count, less towards outer, more towards inner
-								local hill_thresh = 70;
-								local inner_hill_thresh = 50;
-
-								if (locationRnd > inner_hill_thresh) then
-									self.plotTypes[startingPlot] = PlotTypes.PLOT_LAND;
-								else
-									self.plotTypes[startingPlot] = PlotTypes.PLOT_HILLS;
-								end
-
-								for ripple_radius = 1, islLandInRing do
-									local ripple_value = islLandInRing - ripple_radius + 1;
-									local currentX = x - ripple_radius;
-									local currentY = y;
-									for direction_index = 1, 6 do
-										for plot_to_handle = 1, ripple_radius do
-							 				if currentY / 2 > math.floor(currentY / 2) then
-												plot_adjustments = odd[direction_index];
-											else
-												plot_adjustments = even[direction_index];
+							for ripple_radius = 1, islLandInRing do
+								local ripple_value = islLandInRing - ripple_radius + 1;
+								local currentX = x - ripple_radius;
+								local currentY = y;
+								for direction_index = 1, 6 do
+									for plot_to_handle = 1, ripple_radius do
+										if currentY / 2 > math.floor(currentY / 2) then
+											plot_adjustments = odd[direction_index];
+										else
+											plot_adjustments = even[direction_index];
+										end
+										nextX = currentX + plot_adjustments[1];
+										nextY = currentY + plot_adjustments[2];
+										if wrapX == false and (nextX < 0 or nextX >= iW) then
+											-- X is out of bounds.
+										elseif wrapY == false and (nextY < 0 or nextY >= iH) then
+											-- Y is out of bounds.
+										else
+											local realX = nextX;
+											local realY = nextY;
+											if wrapX then
+												realX = realX % iW;
 											end
-											nextX = currentX + plot_adjustments[1];
-											nextY = currentY + plot_adjustments[2];
-											if wrapX == false and (nextX < 0 or nextX >= iW) then
-												-- X is out of bounds.
-											elseif wrapY == false and (nextY < 0 or nextY >= iH) then
-												-- Y is out of bounds.
-											else
-												local realX = nextX;
-												local realY = nextY;
-												if wrapX then
-													realX = realX % iW;
-												end
-												if wrapY then
-													realY = realY % iH;
-												end
-												-- We've arrived at the correct x and y for the current plot.
-												--local plot = Map.GetPlot(realX, realY);
-												local plotIndex = realY * iW + realX + 1;
-											
-												-- MOD.EAP: Nerf island size	
-												--local thisislandvar = Map.Rand(60, "") + landvarDefault; -- 10
-										
-												local thisislandvar = Map.Rand(30, "") + landvarDefault; -- x + 10 = 40 ~ 33~ smaller islands
-											
-
-												-- closer we get to outer edge increase chance of ocean.
-												if _lek_islands_nerfed then
-													if ripple_radius == 1  then --100%
-														islThresh = Map.Rand(50, "") + thisislandvar;
-													elseif ripple_radius == 2 then -- 57% to 74%
-														islThresh = Map.Rand(45, "") + (thisislandvar / 1.25);
-													elseif ripple_radius == 3 then --40% to 57%
-														islThresh = Map.Rand(37, "") + (thisislandvar / 1.5);
-													else --30% to 50%
-														islThresh = Map.Rand(30, "") + (thisislandvar / 2);
-													end
-												else
-													if ripple_radius == 1  then --100%
-														islThresh = Map.Rand(50, "") + thisislandvar;
-													elseif ripple_radius == 2 then -- 57% to 74%
-														islThresh = Map.Rand(45, "") + (thisislandvar / 1.25);
-													elseif ripple_radius == 3 then --40% to 57%
-														islThresh = Map.Rand(37, "") + (thisislandvar / 1.5);
-													else --30% to 50%
-														islThresh = Map.Rand(30, "") + (thisislandvar / 2);
-													end
-												end
-
-												local islRand = Map.Rand(100, "");
-												local islHill = Map.Rand(100, "");
-
-												--print("Rand: ", islRand, "Thresh: ", islThresh);
-
-												if islRand > islThresh then
-													self.plotTypes[plotIndex] = PlotTypes.PLOT_OCEAN
-													landvarDefault = landvarDefault + 5;
-												else
-													if islHill <= hill_thresh then
-														self.plotTypes[plotIndex] = PlotTypes.PLOT_LAND
-													else
-														self.plotTypes[plotIndex] = PlotTypes.PLOT_HILLS
-													end
-												end
-
-												currentX, currentY = nextX, nextY;
+											if wrapY then
+												realY = realY % iH;
 											end
+											-- We've arrived at the correct x and y for the current plot.
+											--local plot = Map.GetPlot(realX, realY);
+											local plotIndex = realY * iW + realX + 1;
+
+											-- MOD.EAP: Nerf island size	
+											--local thisislandvar = Map.Rand(60, "") + landvarDefault; -- 10
+
+											local thisislandvar = Map.Rand(30, "") + landvarDefault; -- x + 10 = 40 ~ 33~ smaller islands
+
+
+											-- closer we get to outer edge increase chance of ocean.
+											if _lek_islands_nerfed then
+												if ripple_radius == 1 then --100%
+													islThresh = Map.Rand(50, "") + thisislandvar;
+												elseif ripple_radius == 2 then -- 57% to 74%
+													islThresh = Map.Rand(45, "") + (thisislandvar / 1.25);
+												elseif ripple_radius == 3 then --40% to 57%
+													islThresh = Map.Rand(37, "") + (thisislandvar / 1.5);
+												else --30% to 50%
+													islThresh = Map.Rand(30, "") + (thisislandvar / 2);
+												end
+											else
+												if ripple_radius == 1 then --100%
+													islThresh = Map.Rand(50, "") + thisislandvar;
+												elseif ripple_radius == 2 then -- 57% to 74%
+													islThresh = Map.Rand(45, "") + (thisislandvar / 1.25);
+												elseif ripple_radius == 3 then --40% to 57%
+													islThresh = Map.Rand(37, "") + (thisislandvar / 1.5);
+												else --30% to 50%
+													islThresh = Map.Rand(30, "") + (thisislandvar / 2);
+												end
+											end
+
+											local islRand = Map.Rand(100, "");
+											local islHill = Map.Rand(100, "");
+
+											--print("Rand: ", islRand, "Thresh: ", islThresh);
+
+											if islRand > islThresh then
+												self.plotTypes[plotIndex] = PlotTypes.PLOT_OCEAN
+												landvarDefault = landvarDefault + 5;
+											else
+												if islHill <= hill_thresh then
+													self.plotTypes[plotIndex] = PlotTypes.PLOT_LAND
+												else
+													self.plotTypes[plotIndex] = PlotTypes.PLOT_HILLS
+												end
+											end
+
+											currentX, currentY = nextX, nextY;
 										end
 									end
 								end
-								islCount = islCount -1;
 							end
---						end
+							islCount = islCount - 1;
+						end
+						--						end
 					end
 				end
 			end
-			
-			escapeRedo = escapeRedo - 1;
 
+			escapeRedo = escapeRedo - 1;
 		end
 
 		-- make sure islands were created
@@ -1668,16 +1571,16 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 		end
 
 		print("######### Finished Islands #########");
-		
+
 		local iW, iH = Map.GetGridSize();
 		local centerX = iW / 2;
 		local centerY = iH / 2;
-		local fracFlags = {FRAC_POLAR = true};
+		local fracFlags = { FRAC_POLAR = true };
 		local baysFrac = Fractal.Create(iW, iH, 3, fracFlags, -1, -1);
-		local iBaysThreshold = baysFrac:GetHeight(96);  --lakes lavel size
-		local axis_list = {0.87, 0.81, 0.75};
+		local iBaysThreshold = baysFrac:GetHeight(96); --lakes lavel size
+		local axis_list = { 0.87, 0.81, 0.75 };
 		local axis_multiplier = axis_list[sea_level];
-		local cohesion_list = {0.36, 0.33, 0.30};
+		local cohesion_list = { 0.36, 0.33, 0.30 };
 		local cohesion_multiplier = cohesion_list[sea_level];
 		majorAxis = centerX * cohesion_multiplier;
 		minorAxis = centerY * cohesion_multiplier;
@@ -1689,7 +1592,7 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 				local deltaY = y - centerY;
 				local deltaXSquared = deltaX * deltaX;
 				local deltaYSquared = deltaY * deltaY;
-				local d = deltaXSquared/majorAxisSquared + deltaYSquared/minorAxisSquared;
+				local d = deltaXSquared / majorAxisSquared + deltaYSquared / minorAxisSquared;
 				if d > 1 then
 					local i = y * iW + x + 1;
 					local baysVal = baysFrac:GetHeight(x, y);
@@ -1699,7 +1602,10 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 				end
 			end
 		end
+
+
 		
+
 
 		--check to make sure map has not failed
 		local iNumLandTilesInUse = 0;
@@ -1725,13 +1631,24 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 		else
 			print("######### Map Failure #########");
 		end
+
+		-- Nova check that fjords did not break the landmass into small pieces
+		-- SetPlotTypes(self.plotTypes);
+		-- Map.RecalculateAreas();
+
+		-- biggest_area = Map.FindBiggestArea(false);
+		-- iNumBiggestAreaTiles = biggest_area:GetNumTiles();
+		-- -- Now test the biggest landmass to see if it is large enough.
+		-- if iNumBiggestAreaTiles >= iNumLandTilesInUse * 0.4 then -- require pangaea to be 40% given islands and stuff
+		-- 	Log("NovaPangea: Final landmass pass failed.")
+		-- 	allcomplete = false
+		-- end
+		-- nova end
+
 	end
 
 	return self.plotTypes;
 end
-
-
-
 
 ------------------------------------------------------------------------------
 
@@ -1739,16 +1656,16 @@ end
 function GeneratePlotTypes()
 	-- Plot generation customized to ensure enough land belongs to the Pangaea.
 	print("Generating Plot Types (Lua Pangaea) ...");
-	
+
 	local fractal_world = PangaeaFractalWorld.Create();
 	local plotTypes = fractal_world:GeneratePlotTypes();
-	
+
 	SetPlotTypes(plotTypes);
 	GenerateCoasts();
 end
+
 ------------------------------------------------------------------------------
 function GenerateTerrain()
-
 	local DesertPercent = 22;
 
 	-- Get Temperature setting input by user.
@@ -1760,22 +1677,21 @@ function GenerateTerrain()
 	local grassMoist = Map.GetCustomOption(8);
 
 	local args = {
-			temperature = temp,
-			iDesertPercent = DesertPercent,
-			iGrassMoist = grassMoist,
-			};
+		temperature = temp,
+		iDesertPercent = DesertPercent,
+		iGrassMoist = grassMoist,
+	};
 
 	local terraingen = TerrainGenerator.Create(args);
 
 	terrainTypes = terraingen:GenerateTerrain();
-	
+
 	SetTerrainTypes(terrainTypes);
 
 	-- MOD.EAP: New
 	FixCoastLine()
-	
-	FixIslands();
 
+	FixIslands();
 end
 
 ------------------------------------------------------------------------------
@@ -1807,9 +1723,13 @@ function FixIslands()
 		end
 	end
 end
+
+
+
+
+
 ------------------------------------------------------------------------------
 function FixCoastLine()
-
 	-- MOD.EAP: Add a few more hills to the coast
 	local iW, iH = Map.GetGridSize();
 	local biggest_area = Map.FindBiggestArea(false);
@@ -1822,45 +1742,51 @@ function FixCoastLine()
 			plotAreaID = plot:GetArea();
 			-- only the mainland please
 			if plotAreaID == iAreaID then
-
 				local plotType = plot:GetPlotType();
-				if plot:IsCoastalLand(50) then 
+				if plot:IsCoastalLand(50) then
 					if plotType ~= PlotTypes.PLOT_HILLS then
-					if not plot:IsRiverSide() then
-						local flatToHill = Map.Rand(100, "Plains Spawn Chance");
-						if flatToHill >= 80 then
-							print("Adding Hills to Coast");
+						if not plot:IsRiverSide() then
+							local flatToHill = Map.Rand(100, "Plains Spawn Chance");
+							if flatToHill >= 80 then
+								print("Adding Hills to Coast");
+								plot:SetPlotType(PlotTypes.PLOT_HILLS, false, true);
+							end
+						end
+					end
+					-- Nova, we flatten some costal mountains to hills. 
+					if plotType == PlotTypes.PLOT_MOUNTAIN then
+						local flattenCostalMountain = Map.Rand(100, "Flatten Coastal Mountain Chance");
+						if flattenCostalMountain >= 50 then 
+							Log("NovaPangea: Flattening Coastal Mountain!");
+							print("Flattening Coastal Mountain");
 							plot:SetPlotType(PlotTypes.PLOT_HILLS, false, true);
 						end
 					end
-					end
 				end
-				
 			end
 		end
 	end
-
 end
+
 ------------------------------------------------------------------------------
 function AddFeatures()
-
 	-- Get Rainfall setting input by user.
 	local rain = Map.GetCustomOption(3)
 	if rain == 4 then
 		rain = 1 + Map.Rand(3, "Random Rainfall - Lua");
 	end
-	
-	local args = {rainfall = rain}
+
+	local args = { rainfall = rain }
 	local featuregen = FeatureGenerator.Create(args);
 
 	-- False parameter removes mountains from coastlines.
-	featuregen:AddFeatures(false);
+	featuregen:AddFeatures(true); -- Nova false -> true: allows mountains on coast
 end
+
 ------------------------------------------------------------------------------
 
 ------------------------------------------------------------------------------
 function StartPlotSystem()
-
 	local RegionalMethod = 1;
 
 	-- Get Resources setting input by user.
@@ -1868,7 +1794,7 @@ function StartPlotSystem()
 	local res = Map.GetCustomOption(13)
 	local starts = Map.GetCustomOption(5)
 	--if starts == 7 then
-		--starts = 1 + Map.Rand(8, "Random Resources Option - Lua");
+	--starts = 1 + Map.Rand(8, "Random Resources Option - Lua");
 	--end
 
 	-- Handle coastal spawns and start bias
@@ -1876,38 +1802,38 @@ function StartPlotSystem()
 	if Map.GetCustomOption(16) == 1 then
 		OnlyCoastal = true;
 		BalancedCoastal = false;
-	end	
+	end
 	if Map.GetCustomOption(16) == 2 then
 		BalancedCoastal = false;
 		OnlyCoastal = false;
 	end
-	
+
 	if Map.GetCustomOption(16) == 3 then
 		OnlyCoastal = true;
 		BalancedCoastal = true;
 	end
-	
+
 	if Map.GetCustomOption(17) == 1 then
-	CoastLux = true
+		CoastLux = true
 	end
 
 	if Map.GetCustomOption(17) == 2 then
-	CoastLux = false
+		CoastLux = false
 	end
 
 	print("Creating start plot database.");
 	local start_plot_database = AssignStartingPlots.Create()
 
-	     start_plot_database._lek_prioritize_center = true
-	     -- _lek_stronger_bias 
-	     start_plot_database.centerBias = 20
-	     start_plot_database.middleBias = 50
-	     -- 
-	     start_plot_database._lek_collide_coastals = true
-		-- Interacts with CoastLux, makes that option undefined -- however true/false just marks guarantee/random
-		-- CoastLux = false
-		start_plot_database._lek_coastal_refish = false
-	
+	start_plot_database._lek_prioritize_center = true
+	-- _lek_stronger_bias
+	start_plot_database.centerBias = 50 -- Nova 20 -> 50, more "center region", more spread in starts
+	start_plot_database.middleBias = 75 -- Nova 50 -> 75, more "middle region", more spread in starts
+	--
+	start_plot_database._lek_collide_coastals = true
+	-- Interacts with CoastLux, makes that option undefined -- however true/false just marks guarantee/random
+	-- CoastLux = false
+	start_plot_database._lek_coastal_refish = false
+
 	print("Dividing the map in to Regions.");
 	-- Regional Division Method 1: Biggest Landmass
 	local args = {
@@ -1918,14 +1844,14 @@ function StartPlotSystem()
 		CoastLux = CoastLux,
 		NoCoastInland = OnlyCoastal,
 		BalancedCoastal = BalancedCoastal,
-		MixedBias = MixedBias;
-		};
+		MixedBias = MixedBias,
+	};
 	start_plot_database:GenerateRegions(args)
 
 	print("Choosing start locations for civilizations.");
 
 	start_plot_database:ChooseLocations()
-	
+
 	print("Normalizing start locations and assigning them to Players.");
 	start_plot_database:BalanceAndAssign(args)
 
@@ -1951,4 +1877,5 @@ function StartPlotSystem()
 	print("Placing Resources and City States.");
 	start_plot_database:PlaceResourcesAndCityStates()
 end
+
 ------------------------------------------------------------------------------

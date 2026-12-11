@@ -216,6 +216,14 @@ function AssignStartingPlots.Create()
 		startLocationConditions = {},   -- Stores info regarding conditions at each start location
 		bModLuxes = false,				-- Set to true if extra luxes exsist in database
 
+		-- NOVA MAP DATA MOD.Nova 
+		Nova_ClosestCivDist = table.fill (4000, iW * iH), -- MOD.Nova - track distance to closest civ for each plot, to prevent close starts
+		-- NOVA MAP PARAMS (Param.Nova)
+		Nova_HardMinCivDistance = 5,
+		Nova_SoftMinCivDistance = 7,
+		Nova_AllowSpawnsTwoFromCoast = true,
+		Nova_AllowSpawnsThreeFromCoast = true,
+
 		-- Team info variables (not used in the core process, but necessary to many Multiplayer map scripts)
 		bTeamGame,
 		iNumTeamsOfCivs,
@@ -1468,11 +1476,12 @@ function AssignStartingPlots:DivideIntoRegions(iNumDivisions, fertility_table, r
 		table.insert(self.regionData, rectangle_data_table);
 		--
 		local iNumberOfThisRegion = table.maxn(self.regionData);
-		print("-");
-		print("---------------------------------------------");
+
 		print("Defined location of Start Region #", iNumberOfThisRegion);
-		print("---------------------------------------------");
-		print("-");
+		Log("  Defined location of Start Region #"..iNumberOfThisRegion);
+		Log("    X:",rectangle_data_table[1],"-",rectangle_data_table[1] + rectangle_data_table[3] - 1,
+					"Y:", rectangle_data_table[2],"-",rectangle_data_table[2] + rectangle_data_table[4] - 1, 
+					"PlotCount:" ..rectangle_data_table[7], "FertilityCount:" .. rectangle_data_table[6])
 		--
 		return
 
@@ -1901,7 +1910,7 @@ function AssignStartingPlots:GenerateRegions(args)
 	self.iNumCivs, self.iNumCityStates, self.player_ID_list, self.bTeamGame, self.teams_with_major_civs, self.number_civs_per_team = GetPlayerAndTeamInfo()
 	self.iNumCityStatesUnassigned = self.iNumCityStates;
 	print("-"); print("Civs:", self.iNumCivs); print("City States:", self.iNumCityStates);
-
+	
 	if self.method == 1 then -- Biggest Landmass
 		-- Identify the biggest landmass.
 		local biggest_area = Map.FindBiggestArea(False);
@@ -1933,7 +1942,9 @@ function AssignStartingPlots:GenerateRegions(args)
 		-- Assemble the Rectangle data table:
 		local rect_table = {iWestX, iSouthY, iWidth, iHeight, iAreaID, fertCount, plotCount};
 		-- The data from this call is processed in to self.regionData during the process.
+		Log("Regions (method 1): Dividing biggest landmass into", self.iNumCivs, "regions.");
 		self:DivideIntoRegions(self.iNumCivs, fert_table, rect_table)
+
 		-- The regions have been defined.
 	
 	elseif self.method == 3 or self.method == 4 then -- Rectangular
@@ -2005,11 +2016,10 @@ function AssignStartingPlots:GenerateRegions(args)
 		for area_loop, AreaID in ipairs(land_area_IDs) do
 			print("Area ID " .. AreaID .. " is land.");
 		end ]]--
-		print("* * * * * * * * * *");
+
 		for AreaID, fert in pairs(land_area_fert) do
-			print("Area ID " .. AreaID .. " has fertility of " .. fert);
+			Log("  Area ID " .. AreaID .. " has fertility of " .. fert);
 		end
-		print("* * * * * * * * * *");
 		--		
 		
 		-- Sort areas, achieving a list of AreaIDs with best areas first.
@@ -2122,7 +2132,10 @@ function AssignStartingPlots:GenerateRegions(args)
 			if TestMembership(inhabitedAreaIDs, bestRemainingArea) == false then
 				table.insert(inhabitedAreaIDs, bestRemainingArea);
 			end
-			print("Civ #", civToAssign, "has been assigned to Area#", bestRemainingArea); print("-");
+			print("Civ#", civToAssign, "has been assigned to Area#", bestRemainingArea); print("-");
+			Log("Civ#", civToAssign, "has been assigned to Area#", bestRemainingArea);
+			
+
 		end
 		print("-"); print("--- End of Initial Readout ---"); print("-");
 		
@@ -2348,40 +2361,6 @@ function AssignStartingPlots:MeasureTerrainInRegions()
 			
 		-- Add array to the data table.
 		table.insert(self.regionTerrainCounts, regionCounts);
-		
-		--Activate printout only for debugging.
-		print("-");
-		print("--- Region Terrain Measurements for Region #", region_loop, "---");
-		print("Total Plots: ", totalPlots);
-		print("Area Plots: ", areaPlots);
-		print("-");
-		print("Mountains: ", peaksCount, " - Cannot belong to a landmass AreaID.");
-		print("Total Water Plots: ", waterCount, " - Cannot belong to a landmass AreaID.");
-		print("-");
-		print("Lake Plots: ", lakeCount);
-		print("Coast Plots: ", coastCount, " - Does not include Lakes.");
-		print("Ocean Plots: ", oceanCount);
-		print("Icebergs: ", iceCount);
-		print("-");
-		print("Flatlands: ", flatlandsCount);
-		print("Hills: ", hillsCount);
-		print("-");
-		print("Grass Plots: ", grassCount);
-		print("Plains Plots: ", plainsCount);
-		print("Desert Plots: ", desertCount);
-		print("Tundra Plots: ", tundraCount);
-		print("Snow Plots: ", snowCount);
-		print("-");
-		print("Forest Plots: ", forestCount);
-		print("Jungle Plots: ", jungleCount);
-		print("Marsh Plots: ", marshCount);
-		print("Flood Plains: ", floodplainCount);
-		print("Oases: ", oasisCount);
-		print("-");
-		print("Plots Along Rivers: ", riverCount);
-		print("Plots Along Oceans: ", coastalLandCount);
-		print("Plots Next To Plots Along Oceans: ", nextToCoastCount);
-		print("- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -");
 		
 	end
 end
@@ -2851,26 +2830,28 @@ function AssignStartingPlots:PlaceImpactAndRipples(x, y)
 	if ripple_decider == 3 then	
 		local ripple_values = {99, 98, 97, 89, 88, 83, 77, 70, 62, 51, 41, 30, 18, 12};
 	end
-	
+
 	--local ripple_values = {99, 99, 99, 99, 99, 99};
 
 	local odd = self.firstRingYIsOdd;
 	local even = self.firstRingYIsEven;
 	local nextX, nextY, plot_adjustments;
 	local plot = Map.GetPlot(x, y);
-
 	-- Start points need to impact the resource layers, so let's handle that first.
 	self:PlaceResourceImpact(x, y, 1, 0) -- Strategic layer, at impact site only.
 	self:PlaceResourceImpact(x, y, 2, 3) -- Luxury layer, set all plots within this civ start as off limits.
 	self:PlaceResourceImpact(x, y, 3, 3) -- Bonus layer
 	self:PlaceResourceImpact(x, y, 4, 3) -- Fish layer
 	if plot:IsCoastalLand() then
-		if self._lek_collide_coastals then
-			self:PlaceResourceImpactCoastalMod(x, y, 5, 3, 4) -- MOD: SAPHT 10 range city state coastal
-		else
+
+		-- if self._lek_collide_coastals then -- MOD.Nova removed, PlaceResourceImpactCoastalMod causes occational crash
+		--	Log("x2.6 AA") -- MOD.Nova
+		--	self:PlaceResourceImpactCoastalMod(x, y, 5, 3, 4) -- MOD: SAPHT 10 range city state coastal -- MOD.Nova
+		--else -- MOD.Nova
 			self:PlaceResourceImpact(x, y, 5, 5) -- Add CS layer with radius of 6 tiles
-		end
+		--end -- MOD.Nova
 	else
+
 		self:PlaceResourceImpact(x, y, 5, 5) -- Add CS layer with radius of 6 tiles
 	end
 
@@ -2881,6 +2862,7 @@ function AssignStartingPlots:PlaceImpactAndRipples(x, y)
 	self.distanceData[impactPlotIndex] = impact_value;
 	self.playerCollisionData[impactPlotIndex] = true;
 	self.cityStateData[impactPlotIndex] = 1;
+
 
 	-- self.playerCoastalCollisionData[impactPlotIndex] = true
 	-- Place Ripples
@@ -2895,6 +2877,7 @@ function AssignStartingPlots:PlaceImpactAndRipples(x, y)
 		-- Now loop through the six directions, moving ripple_radius number of times
 		-- per direction. At each plot in the ring, add the ripple_value for that ring 
 		-- to the plot's entry in the distance data table.
+
 		for direction_index = 1, 6 do
 			for plot_to_handle = 1, ripple_radius do
 				-- Must account for hex factor.
@@ -2921,8 +2904,15 @@ function AssignStartingPlots:PlaceImpactAndRipples(x, y)
 					if wrapY then
 						realY = realY % iH;
 					end
-					-- Record ripple data for this plot.
+					
+
 					local ringPlotIndex = realY * iW + realX + 1;
+
+					if ripple_radius <= self.Nova_SoftMinCivDistance + 1 then
+						self.Nova_ClosestCivDist[ringPlotIndex] = math.min(self.Nova_ClosestCivDist[ringPlotIndex], ripple_radius);
+					end
+
+					-- Record ripple data for this plot.
 					if self.distanceData[ringPlotIndex] > 0 then -- This plot is already in range of at least one other civ!
 						-- First choose the greater of the two, existing value or current ripple.
 						local stronger_value = math.max(self.distanceData[ringPlotIndex], ripple_value);
@@ -2933,7 +2923,7 @@ function AssignStartingPlots:PlaceImpactAndRipples(x, y)
 						self.distanceData[ringPlotIndex] = ripple_value;
 					end
 					-- Now impact the City State layer if appropriate.
-					if ripple_radius <= 6 then
+					if ripple_radius <= 6 then 
 						self.cityStateData[ringPlotIndex] = 1;
 					end
 				end
@@ -3085,7 +3075,7 @@ function AssignStartingPlots:EvaluateCandidatePlot(plotIndex, region_type)
 	local adjacentMountainCount = 0;
 	local foodTotal, prodTotal, goodTotal, junkTotal, riverTotal, coastScore = 0, 0, 0, 0, 0, 0;
 	local search_table = {};
-	
+
 	-- Check candidate plot to see if it's adjacent to saltwater.
 	if self.plotDataIsCoastal[plotIndex] == true then
 		coastScore = 40;
@@ -3109,7 +3099,6 @@ function AssignStartingPlots:EvaluateCandidatePlot(plotIndex, region_type)
 	if plot:IsRiverSide() or plot:IsFreshWater() then
 		riverTotal = riverTotal + 4;
 	end
-		
 	-- Evaluate First Ring
 	if isEvenY then
 		search_table = self.firstRingYIsEven;
@@ -3169,7 +3158,6 @@ function AssignStartingPlots:EvaluateCandidatePlot(plotIndex, region_type)
 			end
 		end
 	end
-
 	-- Now check the results from the first ring against the established targets.
 	if foodTotal < self.minFoodInner then
 		goodSoFar = false;
@@ -3193,7 +3181,6 @@ function AssignStartingPlots:EvaluateCandidatePlot(plotIndex, region_type)
 	else
 		search_table = self.secondRingYIsOdd;
 	end
-
 	for loop, plot_adjustments in ipairs(search_table) do
 		local searchX, searchY;
 		if wrapX then
@@ -3347,9 +3334,14 @@ function AssignStartingPlots:EvaluateCandidatePlot(plotIndex, region_type)
 		-- This candidate is near an already placed start. This invalidates its 
 		-- eligibility for first-pass placement; but it may still qualify as a 
 		-- fallback site, so we will reduce its Score according to the bias factor.
-		goodSoFar = false;
+		--goodSoFar = false; -- MOD.Nova, make civs that are close but not within the CivPlacedClose range still eligible.
 		finalScore = finalScore - math.floor(finalScore * distance_bias / 100);
 	end
+	
+	if self.Nova_ClosestCivDist[plotIndex] <= self.Nova_SoftMinCivDistance then -- MOD.Nova - prevent close spawns
+		goodSoFar = false; -- this makes it fallback only
+		finalScore = self.Nova_ClosestCivDist[plotIndex]; -- MOD.Nova - reduce score to distance from nearest civ.
+	end -- MOD.Nova
 
 	--[[ Debug
 	print(".");
@@ -3366,15 +3358,18 @@ function AssignStartingPlots:IterateThroughCandidatePlotList(plot_list, region_t
 	-- Each plot is identified by its global plot index.
 	-- This function assumes all candidate plots can have a city built on them.
 	-- Any plots not allowed to have a city should be weeded out when building the candidate list.
+
+
 	local found_eligible = false;
 	local bestPlotScore = -5000;
 	local bestPlotIndex;
 	local found_fallback = false;
 	local bestFallbackScore = -5000;
 	local bestFallbackIndex;
+
 	-- Process list of candidate plots.
 	for loop, plotIndex in ipairs(plot_list) do
-		local score, meets_minimums = self:EvaluateCandidatePlot(plotIndex, region_type)
+		local score, meets_minimums = self:EvaluateCandidatePlot(plotIndex, region_type);
 		-- Test current plot against best known plot.
 		if meets_minimums == true then
 			found_eligible = true;
@@ -3398,7 +3393,7 @@ end
 function AssignStartingPlots:FindStart(region_number, NoCoast)
 	
 	print("No Coast: ", NoCoast);
-	
+
 	-- This function attempts to choose a start position for a single region.
 	-- This function returns two boolean flags, indicating the success level of the operation.
 	local bSuccessFlag = false; -- Returns true when a start is placed, false when process fails.
@@ -3465,7 +3460,9 @@ function AssignStartingPlots:FindStart(region_number, NoCoast)
 	local middle_coastal = {};
 	local middle_inland_dry = {};
 	local outer_plots = {};
-	
+
+	local too_close_to_other = {}; -- Nova.MOD
+
 	-- Identify candidate plots.
 	for region_y = 0, iHeight - 1 do -- When handling global plot indices, process Y first.
 		for region_x = 0, iWidth - 1 do
@@ -3475,10 +3472,14 @@ function AssignStartingPlots:FindStart(region_number, NoCoast)
 			local plot = Map.GetPlot(x, y);
 			local plotType = plot:GetPlotType()
 			if plotType == PlotTypes.PLOT_HILLS or plotType == PlotTypes.PLOT_LAND then -- Could host a city.
-				-- Check if plot is two away from salt water.
-				if self.plotDataIsNextToCoast[plotIndex] == true then
+
+			
+			-- Check if plot is two away from salt water.
+				if self.Nova_ClosestCivDist[plotIndex] <= self.Nova_HardMinCivDistance then -- Nova.MOD - prevent any spawn where the distance is less than the hard minimum
+					table.insert(too_close_to_other, plotIndex); -- Nova.MOD -
+				elseif self.plotDataIsNextToCoast[plotIndex] == true and self.Nova_AllowSpawnsTwoFromCoast == false then
 					table.insert(two_plots_from_ocean, plotIndex);
-				elseif self.plotDataIsThreeFromCoast[plotIndex] == true then
+				elseif self.plotDataIsThreeFromCoast[plotIndex] == true and self.Nova_AllowSpawnsThreeFromCoast == false then
 					table.insert(three_plots_from_ocean, plotIndex);
 				else
 					local area_of_plot = plot:GetArea();
@@ -3531,10 +3532,9 @@ function AssignStartingPlots:FindStart(region_number, NoCoast)
 			end
 		end
 	end
-
 	
 	-- Check how many plots landed on each list.
-	local iNumDisqualified = table.maxn(two_plots_from_ocean) + table.maxn(three_plots_from_ocean);
+	local iNumDisqualified = table.maxn(two_plots_from_ocean); --+ table.maxn(three_plots_from_ocean); -- MOD.Nova allow plots that are three from ocean to be considered.
 	local iNumCenter = table.maxn(center_candidates);
 	local iNumCenterRiver = table.maxn(center_river);
 	local iNumCenterCoastLake = table.maxn(center_coastal);
@@ -3545,28 +3545,12 @@ function AssignStartingPlots:FindStart(region_number, NoCoast)
 	local iNumMiddleInlandDry = table.maxn(middle_inland_dry);
 	local iNumOuter = table.maxn(outer_plots);
 	
-	-- Debug printout.
-	print("-");
-	print("--- Number of Candidate Plots in Region #", region_number, " - Region Type:", region_type, " ---");
-	print("-");
-	print("Center Of Region at: " .. tostring(iCenterWestX) .. "," .. tostring(iCenterSouthY));
-	print("-");
-	print("Candidates in Center Bias area: ", iNumCenter);
-	print("Which are next to river: ", iNumCenterRiver);
-	print("Which are next to lake or sea: ", iNumCenterCoastLake);
-	print("Which are inland and dry: ", iNumCenterInlandDry);
-	print("-");
-	print("Candidates in Middle Donut area: ", iNumMiddle);
-	print("Which are next to river: ", iNumMiddleRiver);
-	print("Which are next to lake or sea: ", iNumMiddleCoastLake);
-	print("Which are inland and dry: ", iNumMiddleInlandDry);
-	print("-");
-	print("Candidate Plots in Outer area: ", iNumOuter);
-	print("-");
-	print("Disqualified, two or three plots away from salt water: ", iNumDisqualified);
-	print("- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -");
-	
-	
+	local iNumTooCloseToOther = table.maxn(too_close_to_other); -- Nova.MOD
+	Log("NumberTooCloseToOther: " .. iNumTooCloseToOther) -- Nova.MOD
+	Log("NumCandiates Total:".. (iNumCenter + iNumMiddle + iNumOuter) .. " - Center: " .. iNumCenter .. " Middle: " .. iNumMiddle .. " Outer: " .. iNumOuter) -- Nova.MOD
+	Log("NumTooCloseToCoast: " .. iNumDisqualified, ". 2/3 away ok=", self.Nova_AllowSpawnsTwoFromCoast, "/", self.Nova_AllowSpawnsThreeFromCoast) -- Nova.MOD
+
+
 	-- Process lists of candidate plots.
 	if iNumCenter + iNumMiddle > 0 then
 		if self._lek_prioritize_center then
@@ -3688,7 +3672,8 @@ function AssignStartingPlots:FindStart(region_number, NoCoast)
 		end
 	end
 	-- Reaching this point means no eligible sites in center bias or middle donut subregions!
-	
+
+
 	-- Process candidates from Outer subregion, if any.
 	if iNumOuter > 0 then
 		local outer_eligible_list = {};
@@ -3765,39 +3750,45 @@ function AssignStartingPlots:FindStart(region_number, NoCoast)
 		end
 	end
 	-- Reaching here means no plot in the entire region met the minimum standards for selection.
-	
+
 	-- The fallback plot contains the best-scored plots from each test area in this region.
 	-- We will compare all the fallback plots and choose the best to be the start plot.
 	local iNumFallbacks = table.maxn(fallback_plots);
 	if iNumFallbacks > 0 then
+
 		local best_fallback_score = 0
 		local best_fallback_x;
 		local best_fallback_y;
 		for loop, plotData in ipairs(fallback_plots) do
 			local score = plotData[3];
 			if score > best_fallback_score then
+
 				best_fallback_score = score;
 				best_fallback_x = plotData[1];
 				best_fallback_y = plotData[2];
 			end
 		end
 		-- Assign the start for this region.
+
 		self.startingPlots[region_number] = {best_fallback_x, best_fallback_y, best_fallback_score};
+
 		self:PlaceImpactAndRipples(best_fallback_x, best_fallback_y)
+
 		bSuccessFlag = true;
+		Log("  FindStart - Fallback.")
 	else
+		Log("  FindStart - Failure! FORCE PLACEMENT!!! potentially on a 1x1 snow")
 		-- This region cannot have a start and something has gone way wrong.
 		-- We'll force a one tile grass island in the SW corner of the region and put the start there.
 		local forcePlot = Map.GetPlot(iWestX, iSouthY);
 		bSuccessFlag = true;
 		bForcedPlacementFlag = true;
 		forcePlot:SetPlotType(PlotTypes.PLOT_LAND, false, true);
-		forcePlot:SetTerrainType(TerrainTypes.TERRAIN_GRASS, false, true);
+		forcePlot:SetTerrainType(TerrainTypes.TERRAIN_SNOW, false, true);
 		forcePlot:SetFeatureType(FeatureTypes.NO_FEATURE, -1);
 		self.startingPlots[region_number] = {iWestX, iSouthY, 0};
 		self:PlaceImpactAndRipples(iWestX, iSouthY)
 	end
-
 	return bSuccessFlag, bForcedPlacementFlag
 end
 ------------------------------------------------------------------------------
@@ -3826,6 +3817,7 @@ function AssignStartingPlots:FindCoastalStart(region_number)
 	-- Done setting up region data.
 	-- Set up contingency.
 	local fallback_plots = {};
+
 	
 	-- Check region for AlongOcean eligibility.
 	if coastalLandCount < 3 then
@@ -3887,6 +3879,7 @@ function AssignStartingPlots:FindCoastalStart(region_number)
 	local middle_fresh_plots = {};
 	local middle_dry_plots = {};
 	local outer_coastal_plots = {};
+
 	
 	-- Identify candidate plots.
 	for region_y = 0, iHeight - 1 do -- When handling global plot indices, process Y first.
@@ -3945,7 +3938,7 @@ function AssignStartingPlots:FindCoastalStart(region_number)
 	local iNumMiddleFresh = table.maxn(middle_fresh_plots);
 	local iNumMiddleDry = table.maxn(middle_dry_plots);
 	local iNumOuterCoastal = table.maxn(outer_coastal_plots);
-	
+
 	-- Debug printout.
 	print("-");
 	print("--- Number of Candidate Plots next to an ocean in Region #", region_number, " - Region Type:", region_type, " ---");
@@ -3965,7 +3958,6 @@ function AssignStartingPlots:FindCoastalStart(region_number)
 	print("Coastal Plots in Outer area: ", iNumOuterCoastal);
 	print("- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -");
 	--
-	
 	-- Process lists of candidate plots.
 	if iNumCenterCoastal + iNumMiddleCoastal > 0 then
 		local candidate_lists = {};
@@ -3989,6 +3981,7 @@ function AssignStartingPlots:FindCoastalStart(region_number)
 		end
 		--
 		for loop, plot_list in ipairs(candidate_lists) do -- Up to six plot lists, processed by priority.
+			
 			local election_returns = self:IterateThroughCandidatePlotList(plot_list, region_type)
 			-- If any riverside candidates are eligible, choose one.
 			local found_eligible = election_returns[1];
@@ -4013,7 +4006,6 @@ function AssignStartingPlots:FindCoastalStart(region_number)
 		end
 	end
 	-- Reaching this point means no strong coastal sites in center bias or middle donut subregions!
-	
 	-- Process candidates from Outer subregion, if any.
 	if iNumOuterCoastal > 0 then
 		local outer_eligible_list = {};
@@ -4091,7 +4083,7 @@ function AssignStartingPlots:FindCoastalStart(region_number)
 		end
 	end
 	-- Reaching here means no plot in the entire region met the minimum standards for selection.
-	
+
 	-- The fallback plot contains the best-scored plots from each test area in this region.
 	-- This region must be something awful on food, or had too few coastal plots with none being decent.
 	-- We will compare all the fallback plots and choose the best to be the start plot.
@@ -4310,6 +4302,8 @@ end
 ------------------------------------------------------------------------------
 function AssignStartingPlots:ChooseLocations(args)
 	print("Map Generation - Choosing Start Locations for Civilizations");
+
+	Log(">> Map Generation - Choosing Start Locations for Civilizations");
 	local args = args or {};
 	local iW, iH = Map.GetGridSize();
 	local mustBeCoast = args.mustBeCoast or false; -- if true, will force all starts on salt water coast if possible
@@ -4414,6 +4408,7 @@ function AssignStartingPlots:ChooseLocations(args)
 	
 	for regcount = 1, iNumRegions do
 		print("Region #", regcount, " Is type: ", self.regionTypes[regcount]);
+		Log("Region #", regcount, " Is type: ", self.regionTypes[regcount]);
 	end
 	
 	print("-"); print("-"); print("--- REGION PRIORITY READOUT ---"); print("-");
@@ -4506,7 +4501,7 @@ function AssignStartingPlots:ChooseLocations(args)
 		end
 	end
 	-- now we have reserved the bias region all civ left must be coastal, so give them the remanining regions
-	
+	Log("(", "looping over iNumRegions=", iNumRegions ,")");
 	for assignIndex = 1, iNumRegions do
 		local currentRegionNumber = regionAssignList[assignIndex];
 		local bSuccessFlag = false;
@@ -4517,10 +4512,12 @@ function AssignStartingPlots:ChooseLocations(args)
 		--print(tostring(self.startLocationConditions[currentRegionNumber][1]));
 
 		if res_reg[currentRegionNumber] == false and iNumCoastNeeded > 0 then
+			Log("(Region #", currentRegionNumber, " on coastal path!)");
 			-- not already reserved, can be coastal
 			bSuccessFlag, bForcedPlacementFlag = self:FindCoastalStart(currentRegionNumber)
 			iNumCoastNeeded = iNumCoastNeeded - 1;
 		else
+			Log("(Region #", currentRegionNumber, " on non-coastal path!)");
 			print("Don't Allow Spawning on Coast: " .. tostring(self.NoCoastInland));
 
 			bSuccessFlag, bForcedPlacementFlag = self:FindStart(currentRegionNumber, self.NoCoastInland)
@@ -4530,25 +4527,11 @@ function AssignStartingPlots:ChooseLocations(args)
 		print("- - -");
 		print("Start Plot for Region #", currentRegionNumber, " was successful: ", bSuccessFlag);
 		print("Start Plot for Region #", currentRegionNumber, " was forced: ", bForcedPlacementFlag);		
-	end
-	--
 
-	--[[ Printout of start plots. Debug use only.
-	print("-");
-	print("--- Table of results, New Start Finder ---");
-	for loop, startData in ipairs(self.startingPlots) do
-		print("-");
-		print("Region#", loop, " has start plot at: ", startData[1], startData[2], "with Fertility Rating of ", startData[3]);
+		Log("Start Plot for Region #", currentRegionNumber, ": Success:", bSuccessFlag, " Forced:", bForcedPlacementFlag);
 	end
-	print("-");
-	print("--- Table of results, New Start Finder ---");
-	print("-");
-	]]--
-	
-	--[[ Printout of Impact and Ripple data.
-	print("--- Impact and Ripple ---");
-	PrintContentsOfTable(self.distanceData)
-	print("-");  ]]--
+	Log("(we are out of the region loop)");
+	--
 end
 ------------------------------------------------------------------------------
 -- Start of functions tied to BalanceAndAssign()
@@ -7906,8 +7889,11 @@ function AssignStartingPlots:AssignCityStatesToRegionsOrToUninhabited(args)
 		self.iNumCityStatesUninhabited = math.min(self.iNumCityStatesUnassigned, max_by_ratio, max_by_method);
 		self.iNumCityStatesUnassigned = self.iNumCityStatesUnassigned - self.iNumCityStatesUninhabited;
 	end
+
+
 	--print("-"); print("City States assigned to Uninhabited Areas: ", self.iNumCityStatesUninhabited);
 	-- Update the city state number.
+	
 	current_cs_index = current_cs_index + self.iNumCityStatesUninhabited;
 	
 	if self.iNumCityStatesUnassigned > 0 then
@@ -7987,8 +7973,10 @@ function AssignStartingPlots:AssignCityStatesToRegionsOrToUninhabited(args)
 	-- Debug check
 	if self.iNumCityStatesUnassigned ~= 0 then
 		print("Wrong number of City States assigned at end of assignment process. This number unassigned: ", self.iNumCityStatesUnassigned);
+		Log("Wrong number of City States assigned at end of assignment process. This number unassigned: ", self.iNumCityStatesUnassigned);
 	else
 		print("All city states assigned.");
+		Log("All city states assigned.");
 	end
 end
 ------------------------------------------------------------------------------
@@ -8392,10 +8380,12 @@ function AssignStartingPlots:PlaceCityStateInRegion(city_state_number, region_nu
 	else
 		--print("-"); print("WARNING: Crowding issues for City State #", city_state_number, " - Could not find valid site in Region#", region_number);
 		self.iNumCityStatesDiscarded = self.iNumCityStatesDiscarded + 1;
+		Log("Failed to place City State #", city_state_number, " in Region#", region_number, ". This CS has been discarded. Total CS Discarded:", self.iNumCityStatesDiscarded);
 	end
 end
 ------------------------------------------------------------------------------
 function AssignStartingPlots:PlaceCityStates()
+	Log(">> Beginning City State placement process.");
 	print("Map Generation - Choosing sites for City States");
 	-- This function is dependent on AssignLuxuryRoles() having been executed first.
 	-- This is because some city state placements are made in compensation for drawing
@@ -9256,6 +9246,7 @@ end
 -- The original function is used in a ton of places. Replace calls to this one only for city placement
 -- and for coastal spawns. But a similar function might be useful for resource distribution.
 function AssignStartingPlots:PlaceResourceImpactCoastalMod(x, y, impact_table_number, radius, radiusCoastal)
+	Log("WARNING! Running PlaceResourceImpactCoastalMod, function known to cause crashes / illigal spawns on small maps!")
 	-- This function operates upon one of the "impact and ripple" data overlays for resources.
 	-- These data layers are a primary way of preventing assignments from clustering too much.
 	-- Impact #s - 1 strategic - 2 luxury - 3 bonus - 4 fish - 5 city states - 6 natural wonders - 7 marble - 8 sheep
@@ -9270,7 +9261,6 @@ function AssignStartingPlots:PlaceResourceImpactCoastalMod(x, y, impact_table_nu
 	local impactPlotIndex = y * iW + x + 1;
 
 	self.cityStateData[impactPlotIndex] = impact_value;
-
 	if radius == 0 then
 		return
 	end
@@ -9324,7 +9314,7 @@ function AssignStartingPlots:PlaceResourceImpactCoastalMod(x, y, impact_table_nu
 			end
 		end
 	else
-		print("Unsupported Radius length of ", radius, " passed to PlaceResourceImpact()");
+		Log("Unsupported Radius length of ", radius, " passed to PlaceResourceImpact()");
 	end
 
 	if radiusCoastal > 0 and radiusCoastal < iH / 2 then
@@ -9382,7 +9372,7 @@ function AssignStartingPlots:PlaceResourceImpactCoastalMod(x, y, impact_table_nu
 			end
 		end
 	else
-		print("Unsupported RadiusCoastal length of ", radiusCoastal, " passed to PlaceResourceImpact()");
+		Log("Unsupported RadiusCoastal length of ", radiusCoastal, " passed to PlaceResourceImpact()");
 	end
 end
 
@@ -14029,7 +14019,7 @@ function AssignStartingPlots:PlaceStrategicAndBonusResources()
 		local plotDataImmediateCoast = {};
 		local plotDataNextToImmediateCoast ={};
 		local plotDataIsThreeFromMainland = {};
-
+		
 		plotDataImmediateCoast, plotDataNextToImmediateCoast = GenerateMainlandExpandedCoastData();
 		plotDataIsThreeFromMainland = GenerateThreeFromMainlandCoast(plotDataImmediateCoast, plotDataNextToImmediateCoast);
 

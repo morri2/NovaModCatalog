@@ -12,9 +12,8 @@
 FractalWorld = {};
 -------------------------------------------------------------------------------------------
 function FractalWorld.Create(fracXExp, fracYExp)
-	
 	local gridWidth, gridHeight = Map.GetGridSize();
-	
+
 	local data = {
 		InitFractal = FractalWorld.InitFractal,
 		ShiftPlotTypes = FractalWorld.ShiftPlotTypes,
@@ -23,59 +22,62 @@ function FractalWorld.Create(fracXExp, fracYExp)
 		DetermineYShift = FractalWorld.DetermineYShift,
 		GenerateCenterRift = FractalWorld.GenerateCenterRift,
 		GeneratePlotTypes = FractalWorld.GeneratePlotTypes,
-		
+
 		iFlags = Map.GetFractalFlags(),
-		
+
 		fracXExp = fracXExp,
 		fracYExp = fracYExp,
-		
+
 		iNumPlotsX = gridWidth,
 		iNumPlotsY = gridHeight,
 		plotTypes = table.fill(PlotTypes.PLOT_OCEAN, gridWidth * gridHeight)
 	};
-		
+
 	return data;
-end	
+end
+
 -------------------------------------------------------------------------------------------
 function FractalWorld:InitFractal(args)
-	if(args == nil) then args = {}; end
-	
+	if (args == nil) then args = {}; end
+
 	print("=============== USING NQ PANGAEA FRACTAL ===============");
 
-	--local continent_grain = args.continent_grain or 2;
-	local continent_grain = 1;
-	--local rift_grain = args.rift_grain or -1; -- Default no rifts. Set grain to between 1 and 3 to add rifts. - Bob
-	local rift_grain = 1;
+	local continent_grain = args.continent_grain or 2; -- Nova, removed override
+	-- local continent_grain = 1; -- Nova, removed override
+	local rift_grain = args.rift_grain or -1;       -- Default no rifts. Set grain to between 1 and 3 to add rifts. - Bob -- Nova, removed override
+	-- local rift_grain = 1; -- Nova, removed override
 	--local invert_heights = args.invert_heights or false;
 	local invert_heights = false;
 	--local polar = args.polar or true;
 	local polar = true;
 	local ridge_flags = args.ridge_flags or self.iFlags;
-	
+
 	local fracFlags = {};
-	
-	if(invert_heights) then
+
+	if (invert_heights) then
 		fracFlags.FRAC_INVERT_HEIGHTS = true;
 	end
-	
-	if(polar) then
+
+	if (polar) then
 		fracFlags.FRAC_POLAR = true;
 	end
-	
-	if(rift_grain > 0 and rift_grain < 4) then
+
+	if (rift_grain > 0 and rift_grain < 4) then
 		self.riftsFrac = Fractal.Create((self.iNumPlotsX), self.iNumPlotsY, rift_grain, {}, self.fracXExp, self.fracYExp);
-		self.continentsFrac = Fractal.CreateRifts((self.iNumPlotsX * 1.1), self.iNumPlotsY, continent_grain, fracFlags, self.riftsFrac, self.fracXExp, self.fracYExp);
+		self.continentsFrac = Fractal.CreateRifts((self.iNumPlotsX * 1.1), self.iNumPlotsY, continent_grain, fracFlags,
+			self.riftsFrac, self.fracXExp, self.fracYExp);
 	else
-		self.continentsFrac = Fractal.Create(self.iNumPlotsX, self.iNumPlotsY, continent_grain, fracFlags, self.fracXExp, self.fracYExp);	
+		self.continentsFrac = Fractal.Create(self.iNumPlotsX, self.iNumPlotsY, continent_grain, fracFlags, self.fracXExp,
+			self.fracYExp);
 	end
 
 	-- Use Brian's tectonics method to weave ridgelines in to the continental fractal.
 	-- Without fractal variation, the tectonics come out too regular.
 	--
-	--[[ "The principle of the RidgeBuilder code is a modified Voronoi diagram. I 
-	added some minor randomness and the slope might be a little tricky. It was 
-	intended as a 'whole world' modifier to the fractal class. You can modify 
-	the number of plates, but that is about it." ]]-- Brian Wade - May 23, 2009
+	--[[ "The principle of the RidgeBuilder code is a modified Voronoi diagram. I
+	added some minor randomness and the slope might be a little tricky. It was
+	intended as a 'whole world' modifier to the fractal class. You can modify
+	the number of plates, but that is about it." ]] -- Brian Wade - May 23, 2009
 	--
 	local WorldSizeTypes = {};
 	for row in GameInfo.Worlds() do
@@ -88,7 +90,7 @@ function FractalWorld:InitFractal(args)
 		[WorldSizeTypes.WORLDSIZE_SMALL]    = 8,
 		[WorldSizeTypes.WORLDSIZE_STANDARD] = 20,
 		[WorldSizeTypes.WORLDSIZE_LARGE]    = 24,
-		[WorldSizeTypes.WORLDSIZE_HUGE]		= 32
+		[WorldSizeTypes.WORLDSIZE_HUGE]     = 32
 	}
 	--
 	local numPlates = sizevalues[sizekey] or 4
@@ -96,47 +98,50 @@ function FractalWorld:InitFractal(args)
 	-- This will do things like roughen the coastlines and build inland seas. - Brian
 	self.continentsFrac:BuildRidges(numPlates, ridge_flags, 1, 4);
 end
+
 -------------------------------------------------------------------------------------------
 function FractalWorld:ShiftPlotTypes()
 	local stripRadius = self.stripRadius;
-	local shift_x = 0; 
+	local shift_x = 0;
 	local shift_y = 0;
 
-	shift_x = self:DetermineXShift();	
-	shift_y = self:DetermineYShift();	
-	
+	shift_x = self:DetermineXShift();
+	shift_y = self:DetermineYShift();
+
 	self:ShiftPlotTypesBy(shift_x, shift_y);
 end
+
 -------------------------------------------------------------------------------------------	
 function FractalWorld:ShiftPlotTypesBy(xshift, yshift)
-	if(xshift > 0 or yshift > 0) then
+	if (xshift > 0 or yshift > 0) then
 		local iWH = self.iNumPlotsX * self.iNumPlotsY
 		local buf = {};
 		for i = 1, iWH + 1 do
 			buf[i] = self.plotTypes[i];
 		end
-		
+
 		for iDestY = 0, self.iNumPlotsY do
 			for iDestX = 0, self.iNumPlotsX do
 				local iDestI = self.iNumPlotsX * iDestY + iDestX;
 				local iSourceX = (iDestX + xshift) % self.iNumPlotsX;
 				local iSourceY = (iDestY + yshift) % self.iNumPlotsY;
-				
+
 				local iSourceI = self.iNumPlotsX * iSourceY + iSourceX
 				self.plotTypes[iDestI] = buf[iSourceI]
 			end
 		end
 	end
 end
+
 -------------------------------------------------------------------------------------------
 function FractalWorld:DetermineXShift()
-	--[[ This function will align the most water-heavy vertical portion of the map with the 
+	--[[ This function will align the most water-heavy vertical portion of the map with the
 	vertical map edge. This is a form of centering the landmasses, but it emphasizes the
 	edge not the middle. If there are columns completely empty of land, these will tend to
-	be chosen as the new map edge, but it is possible for a narrow column between two large 
+	be chosen as the new map edge, but it is possible for a narrow column between two large
 	continents to be passed over in favor of the thinnest section of a continent, because
-	the operation looks at a group of columns not just a single column, then picks the 
-	center of the most water heavy group of columns to be the new vertical map edge. ]]--
+	the operation looks at a group of columns not just a single column, then picks the
+	center of the most water heavy group of columns to be the new vertical map edge. ]] --
 
 	-- First loop through the map columns and record land plots in each column.
 	local land_totals = {};
@@ -150,7 +155,7 @@ function FractalWorld:DetermineXShift()
 		end
 		table.insert(land_totals, current_column);
 	end
-	
+
 	-- Now evaluate column groups, each record applying to the center column of the group.
 	local column_groups = {};
 	-- Determine the group size in relation to map width.
@@ -167,21 +172,22 @@ function FractalWorld:DetermineXShift()
 		end
 		table.insert(column_groups, current_group_total);
 	end
-	
+
 	-- Identify the group with the least amount of land in it.
 	local best_value = self.iNumPlotsY * (2 * group_radius + 1); -- Set initial value to max possible.
-	local best_group = 1; -- Set initial best group as current map edge.
+	local best_group = 1;                                     -- Set initial best group as current map edge.
 	for column_index, group_land_plots in ipairs(column_groups) do
 		if group_land_plots < best_value then
 			best_value = group_land_plots;
 			best_group = column_index;
 		end
 	end
-	
+
 	-- Determine X Shift
 	local x_shift = best_group - 1;
 	return x_shift;
 end
+
 -------------------------------------------------------------------------------------------
 function FractalWorld:DetermineYShift()
 	-- Counterpart to DetermineXShift()
@@ -198,7 +204,7 @@ function FractalWorld:DetermineYShift()
 		end
 		table.insert(land_totals, current_row);
 	end
-	
+
 	-- Now evaluate row groups, each record applying to the center row of the group.
 	local row_groups = {};
 	-- Determine the group size in relation to map height.
@@ -215,21 +221,22 @@ function FractalWorld:DetermineYShift()
 		end
 		table.insert(row_groups, current_group_total);
 	end
-	
+
 	-- Identify the group with the least amount of land in it.
 	local best_value = self.iNumPlotsX * (2 * group_radius + 1); -- Set initial value to max possible.
-	local best_group = 1; -- Set initial best group as current map edge.
+	local best_group = 1;                                     -- Set initial best group as current map edge.
 	for row_index, group_land_plots in ipairs(row_groups) do
 		if group_land_plots < best_value then
 			best_value = group_land_plots;
 			best_group = row_index;
 		end
 	end
-	
+
 	-- Determine Y Shift
 	local y_shift = best_group - 1;
 	return y_shift;
 end
+
 -------------------------------------------------------------------------------------------
 function FractalWorld:GenerateCenterRift()
 	-- Causes a rift to break apart and separate any landmasses overlaying the map center.
@@ -237,10 +244,10 @@ function FractalWorld:GenerateCenterRift()
 	-- Any land plots in the first or last map columns will be lost, overwritten.
 	-- This rift function is hex-dependent. It would have to be adapted to work with squares tiles.
 	-- Center rift not recommended for non-oceanic worlds or with continent grains higher than 2.
-	-- 
+	--
 	-- First determine the rift "lean". 0 = Starts west, leans east. 1 = Starts east, leans west.
 	local riftLean = Map.Rand(2, "FractalWorld Center Rift Lean - Lua");
-	
+
 	-- Set up tables recording the rift line and the edge plots to each side of the rift line.
 	local riftLine = {};
 	local westOfRift = {};
@@ -249,7 +256,7 @@ function FractalWorld:GenerateCenterRift()
 	local primaryMaxLength = math.max(1, math.floor(self.iNumPlotsY / 8));
 	local secondaryMaxLength = math.max(1, math.floor(self.iNumPlotsY / 11));
 	local tertiaryMaxLength = math.max(1, math.floor(self.iNumPlotsY / 14));
-	
+
 	-- Set rift line starting plot and direction.
 	local startDistanceFromCenterColumn = math.floor(self.iNumPlotsY / 8);
 	if riftLean == 0 then
@@ -263,7 +270,7 @@ function FractalWorld:GenerateCenterRift()
 	end
 	-- Set rift X boundary.
 	local riftXBoundary = math.floor(self.iNumPlotsX / 2) - startDistanceFromCenterColumn;
-	
+
 	-- Rift line is defined by a series of line segments traveling in one of three directions.
 	-- East-leaning lines move NE primarily, NW secondarily, and E tertiary.
 	-- West-leaning lines move NW primarily, NE secondarily, and W tertiary.
@@ -274,15 +281,15 @@ function FractalWorld:GenerateCenterRift()
 	local currentDirection = startingDirection;
 	local currentX = startX;
 	local currentY = startY;
-	table.insert(riftLine, {currentX, currentY});
+	table.insert(riftLine, { currentX, currentY });
 	-- Record west and east of the rift for this row.
 	local rowIndex = currentY + 1;
 	westOfRift[rowIndex] = currentX - 1;
 	eastOfRift[rowIndex] = currentX + 1;
 	-- Set this rift plot as type Ocean.
-	local plotIndex = currentX + 1; -- Lua arrays starting at 1 sure makes for a lot of extra work and chances for bugs.
+	local plotIndex = currentX + 1;                -- Lua arrays starting at 1 sure makes for a lot of extra work and chances for bugs.
 	self.plotTypes[plotIndex] = PlotTypes.PLOT_OCEAN; -- Tiles crossed by the rift all turn in to water.
-	
+
 	-- Generate the rift line.
 	if riftLean == 0 then -- Leans east
 		while currentY < self.iNumPlotsY - 1 do
@@ -313,7 +320,6 @@ function FractalWorld:GenerateCenterRift()
 					self.plotTypes[plotIndex] = PlotTypes.PLOT_OCEAN;
 					plotsToDo = plotsToDo - 1;
 				end
-
 			elseif currentDirection == DirectionTypes.DIRECTION_NORTHWEST then
 				local segmentLength = Map.Rand(secondaryMaxLength + 1, "FractalWorld Center Rift Segment Length - Lua");
 				-- Choose next direction
@@ -343,7 +349,6 @@ function FractalWorld:GenerateCenterRift()
 					self.plotTypes[plotIndex] = PlotTypes.PLOT_OCEAN;
 					plotsToDo = plotsToDo - 1;
 				end
-				
 			else -- NORTHEAST
 				local segmentLength = Map.Rand(primaryMaxLength + 1, "FractalWorld Center Rift Segment Length - Lua");
 				-- Choose next direction
@@ -374,11 +379,10 @@ function FractalWorld:GenerateCenterRift()
 					plotsToDo = plotsToDo - 1;
 				end
 			end
-			
+
 			-- Line segment is done, set next direction.
 			currentDirection = nextDirection;
 		end
-
 	else -- Leans west
 		while currentY < self.iNumPlotsY - 1 do
 			-- Generate a line segment
@@ -408,7 +412,6 @@ function FractalWorld:GenerateCenterRift()
 					self.plotTypes[plotIndex] = PlotTypes.PLOT_OCEAN;
 					plotsToDo = plotsToDo - 1;
 				end
-
 			elseif currentDirection == DirectionTypes.DIRECTION_NORTHEAST then
 				local segmentLength = Map.Rand(secondaryMaxLength + 1, "FractalWorld Center Rift Segment Length - Lua");
 				-- Choose next direction
@@ -438,7 +441,6 @@ function FractalWorld:GenerateCenterRift()
 					self.plotTypes[plotIndex] = PlotTypes.PLOT_OCEAN;
 					plotsToDo = plotsToDo - 1;
 				end
-				
 			else -- NORTHWEST
 				local segmentLength = Map.Rand(primaryMaxLength + 1, "FractalWorld Center Rift Segment Length - Lua");
 				-- Choose next direction
@@ -469,7 +471,7 @@ function FractalWorld:GenerateCenterRift()
 					plotsToDo = plotsToDo - 1;
 				end
 			end
-			
+
 			-- Line segment is done, set next direction.
 			currentDirection = nextDirection;
 		end
@@ -487,7 +489,7 @@ function FractalWorld:GenerateCenterRift()
 	if riftLean == 0 then
 		-- Process Western side from top down.
 		for y = self.iNumPlotsY - 1 - verticalDrift, 0, -1 do
-			local thisRowX = westOfRift[y+1];
+			local thisRowX = westOfRift[y + 1];
 			for x = horizontalDrift, thisRowX do
 				local sourcePlotIndex = y * self.iNumPlotsX + x + 1;
 				local destPlotIndex = (y + verticalDrift) * self.iNumPlotsX + (x - horizontalDrift) + 1;
@@ -496,7 +498,7 @@ function FractalWorld:GenerateCenterRift()
 		end
 		-- Process Eastern side from bottom up.
 		for y = verticalDrift, self.iNumPlotsY - 1 do
-			local thisRowX = eastOfRift[y+1];
+			local thisRowX = eastOfRift[y + 1];
 			for x = thisRowX, self.iNumPlotsX - horizontalDrift - 1 do
 				local sourcePlotIndex = y * self.iNumPlotsX + x + 1;
 				local destPlotIndex = (y - verticalDrift) * self.iNumPlotsX + (x + horizontalDrift) + 1;
@@ -506,7 +508,7 @@ function FractalWorld:GenerateCenterRift()
 		-- Clean up remainder of tiles (by turning them all to Ocean).
 		-- Clean up bottom left.
 		for y = 0, verticalDrift - 1 do
-			local thisRowX = westOfRift[y+1];
+			local thisRowX = westOfRift[y + 1];
 			for x = 0, thisRowX do
 				local plotIndex = y * self.iNumPlotsX + x + 1;
 				self.plotTypes[plotIndex] = PlotTypes.PLOT_OCEAN;
@@ -514,7 +516,7 @@ function FractalWorld:GenerateCenterRift()
 		end
 		-- Clean up top right.
 		for y = self.iNumPlotsY - verticalDrift, self.iNumPlotsY - 1 do
-			local thisRowX = eastOfRift[y+1];
+			local thisRowX = eastOfRift[y + 1];
 			for x = thisRowX, self.iNumPlotsX - 1 do
 				local plotIndex = y * self.iNumPlotsX + x + 1;
 				self.plotTypes[plotIndex] = PlotTypes.PLOT_OCEAN;
@@ -522,18 +524,17 @@ function FractalWorld:GenerateCenterRift()
 		end
 		-- Clean up the rift.
 		for y = verticalDrift, self.iNumPlotsY - 1 - verticalDrift do
-			local westX = westOfRift[y-verticalDrift+1] - horizontalDrift + 1;
-			local eastX = eastOfRift[y+verticalDrift+1] + horizontalDrift - 1;
+			local westX = westOfRift[y - verticalDrift + 1] - horizontalDrift + 1;
+			local eastX = eastOfRift[y + verticalDrift + 1] + horizontalDrift - 1;
 			for x = westX, eastX do
 				local plotIndex = y * self.iNumPlotsX + x + 1;
 				self.plotTypes[plotIndex] = PlotTypes.PLOT_OCEAN;
 			end
 		end
-
 	else -- riftLean = 1
 		-- Process Western side from bottom up.
 		for y = verticalDrift, self.iNumPlotsY - 1 do
-			local thisRowX = westOfRift[y+1];
+			local thisRowX = westOfRift[y + 1];
 			for x = horizontalDrift, thisRowX do
 				local sourcePlotIndex = y * self.iNumPlotsX + x + 1;
 				local destPlotIndex = (y - verticalDrift) * self.iNumPlotsX + (x - horizontalDrift) + 1;
@@ -542,7 +543,7 @@ function FractalWorld:GenerateCenterRift()
 		end
 		-- Process Eastern side from top down.
 		for y = self.iNumPlotsY - 1 - verticalDrift, 0, -1 do
-			local thisRowX = eastOfRift[y+1];
+			local thisRowX = eastOfRift[y + 1];
 			for x = thisRowX, self.iNumPlotsX - horizontalDrift - 1 do
 				local sourcePlotIndex = y * self.iNumPlotsX + x + 1;
 				local destPlotIndex = (y + verticalDrift) * self.iNumPlotsX + (x + horizontalDrift) + 1;
@@ -552,7 +553,7 @@ function FractalWorld:GenerateCenterRift()
 		-- Clean up remainder of tiles (by turning them all to Ocean).
 		-- Clean up top left.
 		for y = self.iNumPlotsY - verticalDrift, self.iNumPlotsY - 1 do
-			local thisRowX = westOfRift[y+1];
+			local thisRowX = westOfRift[y + 1];
 			for x = 0, thisRowX do
 				local plotIndex = y * self.iNumPlotsX + x + 1;
 				self.plotTypes[plotIndex] = PlotTypes.PLOT_OCEAN;
@@ -560,7 +561,7 @@ function FractalWorld:GenerateCenterRift()
 		end
 		-- Clean up bottom right.
 		for y = 0, verticalDrift - 1 do
-			local thisRowX = eastOfRift[y+1];
+			local thisRowX = eastOfRift[y + 1];
 			for x = thisRowX, self.iNumPlotsX - 1 do
 				local plotIndex = y * self.iNumPlotsX + x + 1;
 				self.plotTypes[plotIndex] = PlotTypes.PLOT_OCEAN;
@@ -568,8 +569,8 @@ function FractalWorld:GenerateCenterRift()
 		end
 		-- Clean up the rift.
 		for y = verticalDrift, self.iNumPlotsY - 1 - verticalDrift do
-			local westX = westOfRift[y+verticalDrift+1] - horizontalDrift + 1;
-			local eastX = eastOfRift[y-verticalDrift+1] + horizontalDrift - 1;
+			local westX = westOfRift[y + verticalDrift + 1] - horizontalDrift + 1;
+			local eastX = eastOfRift[y - verticalDrift + 1] + horizontalDrift - 1;
 			for x = westX, eastX do
 				local plotIndex = y * self.iNumPlotsX + x + 1;
 				self.plotTypes[plotIndex] = PlotTypes.PLOT_OCEAN;
@@ -577,11 +578,12 @@ function FractalWorld:GenerateCenterRift()
 		end
 	end
 end
+
 -------------------------------------------------------------------------------------------
 function FractalWorld:GeneratePlotTypes(args)
-	--[[ Civ4's truncated "Climate" setting has been abandoned. Civ5 has returned to 
-	Civ3-style map options for World Age, Temperature, and Rainfall. Control over the 
-	terrain has been removed from the XML.  - Bob Thomas, March 2010  ]]--
+	--[[ Civ4's truncated "Climate" setting has been abandoned. Civ5 has returned to
+	Civ3-style map options for World Age, Temperature, and Rainfall. Control over the
+	terrain has been removed from the XML.  - Bob Thomas, March 2010  ]] --
 	--
 	-- Sea Level and World Age map options affect only plot generation.
 	-- Temperature map options affect only terrain generation.
@@ -607,14 +609,14 @@ function FractalWorld:GeneratePlotTypes(args)
 	local hills_ridge_flags = args.hills_ridge_flags or self.iFlags;
 	local peaks_ridge_flags = args.peaks_ridge_flags or self.iFlags;
 	local has_center_rift = args.has_center_rift or false;
-	
+
 	-- Set Sea Level according to user selection. - Bob
 	local water_percent = sea_level_normal;
-	if sea_level == 1 then -- Low Sea Level
+	if sea_level == 1 then  -- Low Sea Level
 		water_percent = sea_level_low
 	elseif sea_level == 3 then -- High Sea Level
 		water_percent = sea_level_high
-	else -- Normal Sea Level
+	else                    -- Normal Sea Level
 	end
 
 	-- Set values for hills and mountains according to World Age chosen by user. - Bob
@@ -649,12 +651,12 @@ function FractalWorld:GeneratePlotTypes(args)
 		[WorldSizeTypes.WORLDSIZE_SMALL]    = 4,
 		[WorldSizeTypes.WORLDSIZE_STANDARD] = 4,
 		[WorldSizeTypes.WORLDSIZE_LARGE]    = 5,
-		[WorldSizeTypes.WORLDSIZE_HUGE]		= 5
+		[WorldSizeTypes.WORLDSIZE_HUGE]     = 5
 	};
 	local grain = sizevalues[sizekey] or 3;
 	-- Tectonics Plate Counts
 	local platevalues = {
-		[WorldSizeTypes.WORLDSIZE_DUEL]		= 6,
+		[WorldSizeTypes.WORLDSIZE_DUEL]     = 6,
 		[WorldSizeTypes.WORLDSIZE_TINY]     = 9,
 		[WorldSizeTypes.WORLDSIZE_SMALL]    = 12,
 		[WorldSizeTypes.WORLDSIZE_STANDARD] = 18,
@@ -667,15 +669,16 @@ function FractalWorld:GeneratePlotTypes(args)
 
 	-- Generate fractals to govern hills and mountains - Bob
 	self.hillsFrac = Fractal.Create(self.iNumPlotsX, self.iNumPlotsY, grain, self.iFlags, self.fracXExp, self.fracYExp);
-	self.mountainsFrac = Fractal.Create(self.iNumPlotsX, self.iNumPlotsY, grain, self.iFlags, self.fracXExp, self.fracYExp);
+	self.mountainsFrac = Fractal.Create(self.iNumPlotsX, self.iNumPlotsY, grain, self.iFlags, self.fracXExp,
+		self.fracYExp);
 
 	-- Use Brian's tectonics method to weave ridgelines in to the fractals.
 	-- Without fractal variation, the tectonics come out too regular.
 	--
-	--[[ "The principle of the RidgeBuilder code is a modified Voronoi diagram. I 
-	added some minor randomness and the slope might be a little tricky. It was 
-	intended as a 'whole world' modifier to the fractal class. You can modify 
-	the number of plates, but that is about it." ]]-- Brian Wade - May 23, 2009
+	--[[ "The principle of the RidgeBuilder code is a modified Voronoi diagram. I
+	added some minor randomness and the slope might be a little tricky. It was
+	intended as a 'whole world' modifier to the fractal class. You can modify
+	the number of plates, but that is about it." ]] -- Brian Wade - May 23, 2009
 	--
 	-- Have the hills be clumpy with a bit of ridges in them - Brian
 	self.hillsFrac:BuildRidges(numPlates, hills_ridge_flags, 1, 2);
@@ -698,7 +701,7 @@ function FractalWorld:GeneratePlotTypes(args)
 	local iMountain99 = self.mountainsFrac:GetHeight(99);
 	local iMountain97 = self.mountainsFrac:GetHeight(97);
 	local iMountain95 = self.mountainsFrac:GetHeight(95);
-	
+
 	--[[ Activate printout for debugging only.
 	print("-"); print("--- Plot Generation Readout ---");
 	print("- Sea Level Setting:", sea_level);
@@ -712,21 +715,20 @@ function FractalWorld:GeneratePlotTypes(args)
 	print("- Tectonic Islands?", tectonic_islands);
 	print("- Center Rift?", has_center_rift);
 	print("- - - - - - - - - - - - - - - - -");
-	]]--
+	]] --
 
 	-- Main loop
 	for x = 0, self.iNumPlotsX - 1 do
 		for y = 0, self.iNumPlotsY - 1 do
-		
 			local i = y * self.iNumPlotsX + x + 1;
 			local val = self.continentsFrac:GetHeight(x, y);
 			local mountainVal = self.mountainsFrac:GetHeight(x, y);
 			local hillVal = self.hillsFrac:GetHeight(x, y);
-	
-			if(val <= iWaterThreshold) then
+
+			if (val <= iWaterThreshold) then
 				self.plotTypes[i] = PlotTypes.PLOT_OCEAN;
-				
-				if tectonic_islands then -- Build islands in oceans along tectonic ridge lines - Brian
+
+				if tectonic_islands then   -- Build islands in oceans along tectonic ridge lines - Brian
 					if (mountainVal == iMountain100) then -- Isolated peak in the ocean
 						self.plotTypes[i] = PlotTypes.PLOT_MOUNTAIN;
 					elseif (mountainVal == iMountain99) then
@@ -735,12 +737,11 @@ function FractalWorld:GeneratePlotTypes(args)
 						self.plotTypes[i] = PlotTypes.PLOT_LAND;
 					end
 				end
-					
 			else
 				if (mountainVal >= iMountainThreshold) then
 					if (hillVal >= iPassThreshold) then -- Mountain Pass though the ridgeline - Brian
 						self.plotTypes[i] = PlotTypes.PLOT_HILLS;
-					else -- Mountain
+					else                 -- Mountain
 						self.plotTypes[i] = PlotTypes.PLOT_MOUNTAIN;
 					end
 				elseif (mountainVal >= iHillsNearMountains) then
@@ -756,14 +757,15 @@ function FractalWorld:GeneratePlotTypes(args)
 		end
 	end
 
-	if(shift_plot_types) then
+	if (shift_plot_types) then
 		self:ShiftPlotTypes();
 		-- Center Rift warrants plot shifting to guarantee centered landmasses.
-		if(has_center_rift) then
+		if (has_center_rift) then
 			self:GenerateCenterRift()
 		end
 	end
 
 	return self.plotTypes;
 end
+
 -------------------------------------------------------------------------------------------
