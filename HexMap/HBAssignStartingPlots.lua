@@ -9814,7 +9814,7 @@ function AssignStartingPlots:AssignLuxuryToRegion(region_number)
 	local region_type = self.regionTypes[region_number];
 	local luxury_candidates;
 	local CoastLux = self.CoastLux;
-	local BalancedRegionals = Map.GetCustomOption(14)
+	local BalancedRegionals = Map.GetCustomOption(13)
 
 	if region_type > 0 and region_type < 9 then -- Note: if number of Region Types is modified, this line and the table to which it refers need adjustment.
 		luxury_candidates = self.luxury_region_weights[region_type];

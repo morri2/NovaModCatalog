@@ -186,50 +186,15 @@ function GetMapScriptInfo()
 
 			-- 11
 			{
-				Name = "Land Size X", -- add setting for land type (11)
-				Values = {
-					"Default -10 tiles",
-					"Default -8 tiles",
-					"Default -6 tiles",
-					"Default -4 tiles",
-					"Default -2 tiles",
-					"Default (32 on Small)",
-					"Default +2 tiles",
-					"Default +4 tiles",
-					"Default +6 tiles",
-					"Default +8 tiles",
-					"Default +10 tiles",
-				},
-
-				DefaultValue = 6,
-				SortPriority = -89,
+				Name = "Map Size Modifier",
+				Values = {"80%", "100%", "120%", "150%"},
+				DefaultValue = 2,
+				SortPriority = -100,
 			},
 
 			-- 12
 			{
-				Name = "Land Size Y", -- add setting for land type (12)
-				Values = {
-					"Default -10 tiles",
-					"Default -8 tiles",
-					"Default -6 tiles",
-					"Default -4 tiles",
-					"Default -2 tiles",
-					"Default (28 on Small)",
-					"Default +2 tiles",
-					"Default +4 tiles",
-					"Default +6 tiles",
-					"Default +8 tiles",
-					"Default +10 tiles",
-
-				},
-
-				DefaultValue = 6,
-				SortPriority = -88,
-			},
-
-			-- 13
-			{
-				Name = "TXT_KEY_MAP_OPTION_RESOURCES", -- add setting for resources (13)
+				Name = "TXT_KEY_MAP_OPTION_RESOURCES", -- add setting for resources (12)
 				Values = {
 					"1 -- Nearly Nothing",
 					"2",
@@ -247,9 +212,9 @@ function GetMapScriptInfo()
 				SortPriority = -87,
 			},
 
-			-- 14
+			-- 13
 			{
-				Name = "Balanced Regionals", -- add setting for removing OP luxes from regional pool (14)
+				Name = "Balanced Regionals", -- add setting for removing OP luxes from regional pool (13)
 				Values = {
 					"Yes",
 					"No",
@@ -259,9 +224,9 @@ function GetMapScriptInfo()
 				SortPriority = -90,
 			},
 
-			-- 15
+			-- 14
 			{
-				Name = "Islands", -- add setting for islands (15)
+				Name = "Islands", -- add setting for islands (14)
 				Values = {
 					"No Islands",
 					"1",
@@ -297,9 +262,9 @@ function GetMapScriptInfo()
 				SortPriority = -86,
 			},
 
-			-- 16
+			-- 15
 			{
-				Name = "Coastal Spawns", -- Can inland civ spawn on the coast (16)
+				Name = "Coastal Spawns", -- Can inland civ spawn on the coast (15)
 				Values = {
 					"Coastal Civs Only",
 					"Random",
@@ -311,9 +276,9 @@ function GetMapScriptInfo()
 				SortPriority = -85,
 			},
 
-			-- 17
+			-- 16
 			{
-				Name = "Coastal Luxes", -- Can coast spawns have non-coastal luxes (17)
+				Name = "Coastal Luxes", -- Can coast spawns have non-coastal luxes (16)
 				Values = {
 					"Guaranteed",
 					"Random",
@@ -323,9 +288,9 @@ function GetMapScriptInfo()
 				SortPriority = -84,
 			},
 
-			-- 18
+			-- 17
 			{
-				Name = "Inland Sea Spawns", -- Can coastal civ spawn on inland seas (18)
+				Name = "Inland Sea Spawns", -- Can coastal civ spawn on inland seas (17)
 				Values = {
 					"Allowed",
 					"Not allowed",
@@ -335,9 +300,9 @@ function GetMapScriptInfo()
 				SortPriority = -83,
 			},
 
-			-- 19
+			-- 18
 			{
-				Name = "Fjord Distance", -- Distance between fjords (19)
+				Name = "Fjord Distance", -- Distance between fjords (18)
 				Values = {
 					"No fjords",
 					"20 tiles",
@@ -354,7 +319,7 @@ function GetMapScriptInfo()
 
 			--20
 			{
-				Name = "Fjord Length", -- Length of fjords (20)
+				Name = "Fjord Length", -- Length of fjords (19)
 				Values = {
 					"2 tiles -- Default",
 					"3 tiles",
@@ -369,7 +334,7 @@ function GetMapScriptInfo()
 
 			--21
 			{
-				Name = "Round Earth", -- Length of fjords (21)
+				Name = "Round Earth", -- Length of fjords (20)
 				Values = {
 					"Round! -- Default",
 					"Flat!?!",
@@ -386,61 +351,49 @@ function GetMapScriptInfo()
 end
 
 ------------------------------------------------------------------------------
-function GetMapInitData(worldSize)
-	local WrapMapX = Map.GetCustomOption(21) == 1 or (Map.GetCustomOption(21) == 3 and Map.Rand(2, "Random Wrap - Lua") == 0);
-	-- x minimum for rendering to work properly is ~28 if there is wrapX on
-	local xSizeMod = (Map.GetCustomOption(11) * 2) - 10;
-	local ySizeMod = (Map.GetCustomOption(12) * 2) - 10;
-	 
-	
-	local LandSizeXDuel = 22 + xSizeMod;
-	local LandSizeYDuel = 18 + ySizeMod;
-
-	local LandSizeXTiny = 28 + xSizeMod;
-	local LandSizeYTiny = 24 + ySizeMod;
-
-	local LandSizeXSmall = 32 + xSizeMod;
-	local LandSizeYSmall = 28 + ySizeMod;
-
-	local LandSizeXStandard = 36 + xSizeMod;
-	local LandSizeYStandard = 28 + ySizeMod;
-
-	local LandSizeXLarge = 40 + xSizeMod;
-	local LandSizeYLarge = 36 + ySizeMod;
-
-	local LandSizeXHuge = 60 + xSizeMod;
-	local LandSizeYHuge = 52 + ySizeMod;
-
-	local worldsizes = {};
-
-	worldsizes = {
-
-		[GameInfo.Worlds.WORLDSIZE_DUEL.ID] = { LandSizeXDuel, LandSizeYDuel },      
-		[GameInfo.Worlds.WORLDSIZE_TINY.ID] = { LandSizeXTiny, LandSizeYTiny },      
-		[GameInfo.Worlds.WORLDSIZE_SMALL.ID] = { LandSizeXSmall, LandSizeYSmall },    
-		[GameInfo.Worlds.WORLDSIZE_STANDARD.ID] = { LandSizeXStandard, LandSizeYStandard },
-		[GameInfo.Worlds.WORLDSIZE_LARGE.ID] = { LandSizeXLarge, LandSizeYLarge },    
-		[GameInfo.Worlds.WORLDSIZE_HUGE.ID] = { LandSizeXHuge, LandSizeYHuge }      
+local function DecideGridSize(modifier, wrapX)
+	local majorCivCount = GetPlayerAndTeamInfo()
+	local wrapMinWidth = 36;
+	local scales = {0.8, 1.0, 1.2, 1.5}
+	local sizesByPlayerCount = {
+		[2] = {22, 18},
+		[3] = {30, 24},
+		[4] = {40, 28},
+		[5] = {42, 36},
+		[6] = {46, 40},
+		[7] = {50, 44},
+		[8] = {54, 48},
+		[9] = {58, 52},
+		[10] = {62, 54},
+		[11] = {66, 58},
+		[12] = {70, 62},
 	}
 
-	local grid_size = worldsizes[worldSize];
+	local size = sizesByPlayerCount[math.max(2, math.min(12, majorCivCount))]
+	local scale = scales[modifier] or scales[2]
+	local width = math.floor(size[1] * scale + 0.5)
+	local height = math.floor(size[2] * scale + 0.5)
+	if wrapX == true
+	then
+		width = math.max(wrapMinWidth, width)
+	end
+
+	Log("Players:",majorCivCount, "SizeMult:", scale, "MapDims:", width, height, "wrapX=", wrapX)
+
+	return width, height
+end
+
+function GetMapInitData(worldSize)
+	local wrapOption = Map.GetCustomOption(20)
+	local wrapX = wrapOption == 1 or (wrapOption == 3 and Map.Rand(2, "Random Wrap - Lua") == 0)
+	local width, height = DecideGridSize(Map.GetCustomOption("11"), wrapX)
+
 	
-	-- set xSize to at least 28 to prevent graphics issues, if wrapX is on
-	if WrapMapX and grid_size[1] < 28 then
-		grid_size[1] = 28;
-	end
-
-	local world = GameInfo.Worlds[worldSize];
-
-
-
-	if (world ~= nil) then
-		return {
-			Width = grid_size[1],
-			Height = grid_size[2],
-			WrapX = WrapMapX,
-		};
-	end
+	return {
+		Width = width,
+		Height = height,
+		WrapX = wrapX,
+	}
 end
 
 ------------------------------------------------------------------------------
@@ -518,8 +471,8 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 
 		-- Set Sea Level according to user selection.
 		local water_percent = sea_level_normal;
-		local fjorddistmodif = Map.GetCustomOption(19); -- Small effect added based on fjord settings
-		local fjordlengthmodif = Map.GetCustomOption(20);
+		local fjorddistmodif = Map.GetCustomOption(18); -- Small effect added based on fjord settings
+		local fjordlengthmodif = Map.GetCustomOption(19);
 		local fjordmodif = (fjorddistmodif - 1) * (fjordlengthmodif + 1);
 		if sea_level == 1 then -- Low Sea Level
 			water_percent = sea_level_low
@@ -991,7 +944,7 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 		
         iW, iH = Map.GetGridSize();
 		--Fjordgenerator by t0m:
-		fjord_distance_setting = Map.GetCustomOption(19);
+		fjord_distance_setting = Map.GetCustomOption(18);
 		if fjord_distance_setting ~= 1 then
 			if fjord_distance_setting == 2 then
 				fjord_d = 20;
@@ -1007,7 +960,7 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 				fjord_d = 6;
 			end
 		
-			fjord_length_setting = Map.GetCustomOption(20);
+			fjord_length_setting = Map.GetCustomOption(19);
 			if fjord_length_setting == 1 then
 				fjord_l = 2;
 			elseif fjord_length_setting == 2 then
@@ -1326,10 +1279,10 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 
 		print("######### Creating Islands #########");
 
-		islandSetting = Map.GetCustomOption(15);
+		islandSetting = Map.GetCustomOption(14);
 
 		if islandSetting < 26 then
-			islCount = Map.GetCustomOption(15) - 1;
+			islCount = Map.GetCustomOption(14) - 1;
 		elseif islandSetting == 26 then
 			islCount = Map.Rand(5, "") + 6
 		elseif islandSetting == 27 then
@@ -1790,8 +1743,8 @@ function StartPlotSystem()
 	local RegionalMethod = 1;
 
 	-- Get Resources setting input by user.
-	local AllowInlandSea = Map.GetCustomOption(18)
-	local res = Map.GetCustomOption(13)
+	local AllowInlandSea = Map.GetCustomOption(17)
+	local res = Map.GetCustomOption(12)
 	local starts = Map.GetCustomOption(5)
 	--if starts == 7 then
 	--starts = 1 + Map.Rand(8, "Random Resources Option - Lua");
@@ -1799,25 +1752,25 @@ function StartPlotSystem()
 
 	-- Handle coastal spawns and start bias
 	MixedBias = false;
-	if Map.GetCustomOption(16) == 1 then
+	if Map.GetCustomOption(15) == 1 then
 		OnlyCoastal = true;
 		BalancedCoastal = false;
 	end
-	if Map.GetCustomOption(16) == 2 then
+	if Map.GetCustomOption(15) == 2 then
 		BalancedCoastal = false;
 		OnlyCoastal = false;
 	end
 
-	if Map.GetCustomOption(16) == 3 then
+	if Map.GetCustomOption(15) == 3 then
 		OnlyCoastal = true;
 		BalancedCoastal = true;
 	end
 
-	if Map.GetCustomOption(17) == 1 then
+	if Map.GetCustomOption(16) == 1 then
 		CoastLux = true
 	end
 
-	if Map.GetCustomOption(17) == 2 then
+	if Map.GetCustomOption(16) == 2 then
 		CoastLux = false
 	end
 
