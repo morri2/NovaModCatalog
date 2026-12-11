@@ -403,15 +403,24 @@ class TechTreeEditor:
                     continue
                 x, y = positions[start]
                 u, v = positions[end]
-                x += CARD_W*z
+                gap = (CELL_W-CARD_W)*z/2
+                if x < u:
+                    x += CARD_W*z
+                    bend = u-gap
+                else:
+                    if x == u:
+                        x += CARD_W*z
+                    u += CARD_W*z
+                    bend = u+gap
                 y += CARD_H*z/2
                 v += CARD_H*z/2
-                mid = (x + u)/2
-                radius = min(30*z, abs(mid-x), abs(v-y)/2)
-                dx = radius if u >= x else -radius
+                radius = min(30*z, abs(bend-x), abs(u-bend), abs(v-y)/2)
+                enter = radius if bend > x else -radius
+                leave = radius if u > bend else -radius
                 dy = radius if v >= y else -radius
-                c.create_line([(x, y), (mid-dx, y), (mid-dx, y), (mid, y), (mid, y+dy), (mid, y+dy),
-                               (mid, v-dy), (mid, v-dy), (mid, v), (mid+dx, v), (mid+dx, v), (u, v)],
+                c.create_line([(x, y), (bend-enter, y), (bend-enter, y), (bend, y),
+                               (bend, y+dy), (bend, y+dy), (bend, v-dy), (bend, v-dy),
+                               (bend, v), (bend+leave, v), (bend+leave, v), (u, v)],
                               arrow="last", smooth=True, width=2*z,
                               fill="#f3c477" if self.selected in (start, end) else "#8296a0",
                               dash=(4, 3) if kind == "Alternative" else ())
