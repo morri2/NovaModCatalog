@@ -20,7 +20,7 @@ include("MultilayeredFractal");
 
 
 -- include("Fjord") -- Moved below PangaeaFractalWorld definition
-include("Log")
+include("HexMapLog")
 
 
 
@@ -355,18 +355,19 @@ local function DecideGridSize(modifier, wrapX)
 	local majorCivCount = GetPlayerAndTeamInfo()
 	local wrapMinWidth = 36;
 	local scales = {0.8, 1.0, 1.2, 1.5}
+	-- Total area grows with the roster while tiles per major civ taper off.
 	local sizesByPlayerCount = {
-		[2] = {22, 18},
-		[3] = {30, 24},
-		[4] = {40, 28},
-		[5] = {42, 36},
-		[6] = {46, 40},
-		[7] = {50, 44},
-		[8] = {54, 48},
-		[9] = {58, 52},
-		[10] = {62, 54},
-		[11] = {66, 58},
-		[12] = {70, 62},
+		[2] = {28, 18},
+		[3] = {34, 22},
+		[4] = {36, 24},
+		[5] = {38, 26},
+		[6] = {40, 28},
+		[7] = {42, 30},
+		[8] = {44, 32},
+		[9] = {46, 34},
+		[10] = {48, 34},
+		[11] = {50, 35},
+		[12] = {52, 36},
 	}
 
 	local size = sizesByPlayerCount[math.max(2, math.min(12, majorCivCount))]

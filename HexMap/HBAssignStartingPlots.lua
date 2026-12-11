@@ -15,7 +15,7 @@
 include("HBMapmakerUtilities");
 include("NaturalWondersCustomMethods");
 
-include("Log");
+include("HexMapLog");
 Log("\n#### Custom (MOD.Nova) HBAssignStartingPlots loaded! ####\n");
 
 ------------------------------------------------------------------------------
