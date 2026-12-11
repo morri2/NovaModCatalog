@@ -42,11 +42,11 @@ function GetMapScriptInfo()
 			{
 				Name = "TXT_KEY_MAP_OPTION_WORLD_AGE", -- 1
 				Values = {
-					"TXT_KEY_MAP_OPTION_THREE_BILLION_YEARS",
-					"TXT_KEY_MAP_OPTION_FOUR_BILLION_YEARS",
-					"TXT_KEY_MAP_OPTION_FIVE_BILLION_YEARS",
+					"Young - Rough and Raw",
+					"Average",
+					"Old - Smooth and Flat",
 					"No Mountains",
-					"TXT_KEY_MAP_OPTION_RANDOM",
+					"Random",
 
 				},
 				DefaultValue = 2,
