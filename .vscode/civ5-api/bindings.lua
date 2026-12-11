@@ -92,6 +92,15 @@ function Map.CalculateAreas(...) end
 ---@return any
 function Map.RecalculateAreas(...) end
 
+---DLL binding: CvLuaMap::lPlotDistance.
+---@param arg1 integer
+---@param arg2 integer
+---@param arg3 integer
+---@param arg4 integer
+---@return integer
+---@param ... any
+function Map.PlotDistance(arg1, arg2, arg3, arg4, ...) end
+
 ---DLL binding: CvLuaMap::lPlotXYWithRangeCheck.
 ---@param arg1 integer
 ---@param arg2 integer

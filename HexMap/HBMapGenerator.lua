@@ -798,7 +798,7 @@ function StartPlotSystem()
 	start_plot_database:PlaceResourcesAndCityStates()
 end
 
-function GenerateMap()
+function GenerateMap() -- unused
 	print("Generating Map");
 	-- This is the core map generation function.
 	-- Every step in this process carries dependencies upon earlier steps.

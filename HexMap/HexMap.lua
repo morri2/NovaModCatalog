@@ -21,6 +21,7 @@ include("MultilayeredFractal");
 
 -- include("Fjord") -- Moved below PangaeaFractalWorld definition
 include("HexMapLog")
+include("RetryGenerator")
 
 
 
@@ -1768,7 +1769,7 @@ end
 ------------------------------------------------------------------------------
 
 ------------------------------------------------------------------------------
-function StartPlotSystem()
+function ChooseStartPlots()
 	local RegionalMethod = 1;
 
 	-- Get Resources setting input by user.
@@ -1833,7 +1834,13 @@ function StartPlotSystem()
 	print("Choosing start locations for civilizations.");
 
 	start_plot_database:ChooseLocations()
+	return start_plot_database, args
+end
 
+function StartPlotSystem(start_plot_database, args)
+	if start_plot_database == nil then
+		start_plot_database, args = ChooseStartPlots()
+	end
 	print("Normalizing start locations and assigning them to Players.");
 	start_plot_database:BalanceAndAssign(args)
 
@@ -1857,7 +1864,7 @@ function StartPlotSystem()
 	};
 	start_plot_database:PlaceNaturalWonders(wonderargs);
 	print("Placing Resources and City States.");
-	start_plot_database:PlaceResourcesAndCityStates()
+	return start_plot_database:PlaceResourcesAndCityStates()
 end
 
 ------------------------------------------------------------------------------

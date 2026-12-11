@@ -6148,6 +6148,14 @@ function AssignStartingPlots:NormalizeTeamLocations()
 	--Game:NormalizeStartingPlotLocations() 
 end
 ------------------------------------------------------------------------------
+local function AssignStartingPlot(database, player, plot)
+	if database.pendingStartingPlots then
+		table.insert(database.pendingStartingPlots, {player, plot})
+	else
+		player:SetStartingPlot(plot)
+	end
+end
+
 function AssignStartingPlots:BalanceAndAssign(args)
 	-- This function determines what level of Bonus Resource support a location
 	-- may need, identifies compatibility with civ-specific biases, and places starts.
@@ -6176,12 +6184,12 @@ function AssignStartingPlots:BalanceAndAssign(args)
 			local start_plot = Map.GetPlot(x, y)
 			local player = Players[player_ID]
 			local i = y * iW + x + 1;
-			player:SetStartingPlot(start_plot)
+			AssignStartingPlot(self, player, start_plot)
 		end
 		-- If this is a team game (any team has more than one Civ in it) then make 
 		-- sure team members start near each other if possible. (This may scramble 
 		-- Civ biases in some cases, but there is no cure).
-		if self.bTeamGame == true then
+		if self.bTeamGame == true and not self.pendingStartingPlots then
 			self:NormalizeTeamLocations()
 		end
 		-- Done with un-biased Civ placement.
@@ -6356,7 +6364,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 					local y = self.startingPlots[choose_this_region][2];
 					local plot = Map.GetPlot(x, y);
 					local player = Players[playerNum];
-					player:SetStartingPlot(plot);
+					AssignStartingPlot(self, player, plot);
 					--print("Player Number", playerNum, "assigned a COASTAL START BIAS location in Region#", choose_this_region, "at Plot", x, y);
 					region_status[choose_this_region] = true;
 					civ_status[playerNum + 1] = true;
@@ -6376,7 +6384,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 					local y = self.startingPlots[choose_this_region][2];
 					local plot = Map.GetPlot(x, y);
 					local player = Players[playerNum];
-					player:SetStartingPlot(plot);
+					AssignStartingPlot(self, player, plot);
 					--print("Player Number", playerNum, "with Coastal Bias assigned a fallback Lake location in Region#", choose_this_region, "at Plot", x, y);
 					region_status[choose_this_region] = true;
 					civ_status[playerNum + 1] = true;
@@ -6445,7 +6453,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 					local y = self.startingPlots[choose_this_region][2];
 					local plot = Map.GetPlot(x, y);
 					local player = Players[playerNum];
-					player:SetStartingPlot(plot);
+					AssignStartingPlot(self, player, plot);
 					--print("Player Number", playerNum, "assigned a RIVER START BIAS location in Region#", choose_this_region, "at Plot", x, y);
 					region_status[choose_this_region] = true;
 					civ_status[playerNum + 1] = true;
@@ -6460,7 +6468,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 					local y = self.startingPlots[choose_this_region][2];
 					local plot = Map.GetPlot(x, y);
 					local player = Players[playerNum];
-					player:SetStartingPlot(plot);
+					AssignStartingPlot(self, player, plot);
 					--print("Player Number", playerNum, "with River Bias assigned a fallback 'near river' location in Region#", choose_this_region, "at Plot", x, y);
 					region_status[choose_this_region] = true;
 					civ_status[playerNum + 1] = true;
@@ -6515,7 +6523,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 						local y = self.startingPlots[choose_this_region][2];
 						local plot = Map.GetPlot(x, y);
 						local player = Players[playerNum];
-						player:SetStartingPlot(plot);
+						AssignStartingPlot(self, player, plot);
 						--print("Player Number", playerNum, "with Coastal Bias assigned a fallback river location in Region#", choose_this_region, "at Plot", x, y);
 						region_status[choose_this_region] = true;
 						civ_status[playerNum + 1] = true;
@@ -6530,7 +6538,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 						local y = self.startingPlots[choose_this_region][2];
 						local plot = Map.GetPlot(x, y);
 						local player = Players[playerNum];
-						player:SetStartingPlot(plot);
+						AssignStartingPlot(self, player, plot);
 						--print("Player Number", playerNum, "with Coastal Bias assigned a fallback 'near river' location in Region#", choose_this_region, "at Plot", x, y);
 						region_status[choose_this_region] = true;
 						civ_status[playerNum + 1] = true;
@@ -6596,7 +6604,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 					local y = self.startingPlots[choose_this_region][2];
 					local plot = Map.GetPlot(x, y);
 					local player = Players[iPlayerNum];
-					player:SetStartingPlot(plot);
+					AssignStartingPlot(self, player, plot);
 					print("Player Number", iPlayerNum, "with single Region Priority assigned to Region#", choose_this_region, "at Plot", x, y);
 					region_status[choose_this_region] = true;
 					civ_status[iPlayerNum + 1] = true;
@@ -6644,7 +6652,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 					local y = self.startingPlots[choose_this_region][2];
 					local plot = Map.GetPlot(x, y);
 					local player = Players[iPlayerNum];
-					player:SetStartingPlot(plot);
+					AssignStartingPlot(self, player, plot);
 					--print("Player Number", iPlayerNum, "with multiple Region Priority assigned to Region#", choose_this_region, "at Plot", x, y);
 					region_status[choose_this_region] = true;
 					civ_status[iPlayerNum + 1] = true;
@@ -6671,7 +6679,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 					local y = self.startingPlots[choose_this_region][2];
 					local plot = Map.GetPlot(x, y);
 					local player = Players[iPlayerNum];
-					player:SetStartingPlot(plot);
+					AssignStartingPlot(self, player, plot);
 					--print("Player Number", iPlayerNum, "with single Region Priority assigned to FALLBACK Region#", choose_this_region, "at Plot", x, y);
 					region_status[choose_this_region] = true;
 					civ_status[iPlayerNum + 1] = true;
@@ -6728,7 +6736,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 				local y = self.startingPlots[choose_this_region][2];
 				local plot = Map.GetPlot(x, y);
 				local player = Players[iPlayerNum];
-				player:SetStartingPlot(plot);
+				AssignStartingPlot(self, player, plot);
 				--print("Player Number", iPlayerNum, "with Region Avoid assigned to allowed region type in Region#", choose_this_region, "at Plot", x, y);
 				region_status[choose_this_region] = true;
 				civ_status[iPlayerNum + 1] = true;
@@ -6771,14 +6779,14 @@ function AssignStartingPlots:BalanceAndAssign(args)
 			--print("Now placing Player#", player_ID, "in Region#", region_number, "at start plot:", x, y);
 			local start_plot = Map.GetPlot(x, y)
 			local player = Players[player_ID]
-			player:SetStartingPlot(start_plot)
+			AssignStartingPlot(self, player, start_plot)
 		end
 	end
 
 	-- If this is a team game (any team has more than one Civ in it) then make 
 	-- sure team members start near each other if possible. (This may scramble 
 	-- Civ biases in some cases, but there is no cure).
-	if self.bTeamGame == true then
+	if self.bTeamGame == true and not self.pendingStartingPlots then
 		self:NormalizeTeamLocations()
 	end
 	--	
@@ -7742,46 +7750,9 @@ end
 -- Start of functions tied to PlaceCityStates()
 ------------------------------------------------------------------------------
 function AssignStartingPlots:AssignCityStatesToRegionsOrToUninhabited(args)
-	-- Placement methods include:
-	-- 1. Assign n Per Region
-	-- 2. Assign to uninhabited landmasses
-	-- 3. Assign to regions with shared luxury IDs
-	-- 4. Assign to low fertility regions
-
-	-- Determine number to assign Per Region
+	-- Reserve island slots first, then assign the remaining city-states to mainland regions.
 	local iW, iH = Map.GetGridSize()
-	local ratio = self.iNumCityStates / self.iNumCivs;
-	if ratio > 14 then -- This is a ridiculous number of city states for a game with two civs, but we'll account for it anyway.
-		self.iNumCityStatesPerRegion = 10;
-	elseif ratio > 11 then -- This is a ridiculous number of cs for two or three civs.
-		self.iNumCityStatesPerRegion = 8;
-	elseif ratio > 8 then
-		self.iNumCityStatesPerRegion = 7;
-	elseif ratio > 5.7 then
-		self.iNumCityStatesPerRegion = 5;
-	elseif ratio > 4.35 then
-		self.iNumCityStatesPerRegion = 4;
-	elseif ratio > 2.7 then
-		self.iNumCityStatesPerRegion = 3;
-	elseif ratio > 1.35 then
-		self.iNumCityStatesPerRegion = 2;
-	else
-		self.iNumCityStatesPerRegion = 0;
-	end
-	-- Assign the "Per Region" City States to their regions.
-	--print("- - - - - - - - - - - - - - - - -"); print("Assigning City States to Regions");
-	local current_cs_index = 1;
-
-	if self.iNumCityStatesPerRegion > 0 then
-		for current_region = 1, self.iNumCivs do
-			for cs_to_assign_to_this_region = 1, self.iNumCityStatesPerRegion do
-				self.city_state_region_assignments[current_cs_index] = current_region;
-				--print("-"); print("City State", current_cs_index, "assigned to Region#", current_region);
-				current_cs_index = current_cs_index + 1;
-				self.iNumCityStatesUnassigned = self.iNumCityStatesUnassigned - 1;
-			end
-		end
-	end
+	self.iNumCityStatesUninhabited = 0
 
 	-- Determine how many City States to place on uninhabited landmasses.
 	-- Also generate lists of candidate plots from uninhabited areas.
@@ -7792,8 +7763,9 @@ function AssignStartingPlots:AssignCityStatesToRegionsOrToUninhabited(args)
 	local land_area_plot_count = {};
 	local land_area_plot_tables = {};
 	local areas_inhabited_by_civs = {};
-	local areas_too_small = {};
 	local areas_uninhabited = {};
+	local minimumIslandPlots = 8
+	local maximumIslandCityStates = 2
 	--
 	if self.method == 3 then -- Rectangular regional division spanning the entire globe, ALL plots belong to inhabited regions.
 		self.iNumCityStatesUninhabited = 0;
@@ -7851,9 +7823,7 @@ function AssignStartingPlots:AssignCityStatesToRegionsOrToUninhabited(args)
 					iNumCivLandmassPlots = iNumCivLandmassPlots + plot_count;
 				else
 					iNumUninhabitedLandmassPlots = iNumUninhabitedLandmassPlots + plot_count;
-					if plot_count < 60 then
-						table.insert(areas_too_small, areaID);
-					else
+					if plot_count >= minimumIslandPlots then
 						table.insert(areas_uninhabited, areaID);
 					end
 				end
@@ -7877,25 +7847,48 @@ function AssignStartingPlots:AssignCityStatesToRegionsOrToUninhabited(args)
 				end
 			end
 		end
-		-- Determine the number of City States to assign to uninhabited areas.
-		local uninhabited_ratio = iNumUninhabitedLandmassPlots / (iNumCivLandmassPlots + iNumUninhabitedLandmassPlots);
-		local max_by_ratio = math.floor(3 * uninhabited_ratio * self.iNumCityStates);
-		local max_by_method;
-		if self.method == 1 then
-			max_by_method = math.ceil(self.iNumCityStates / 4);
-		else
-			max_by_method = math.ceil(self.iNumCityStates / 2);
+		local islandCandidates = #self.uninhabited_areas_coastal_plots + #self.uninhabited_areas_inland_plots
+		if islandCandidates > 0 then
+			local uninhabited_ratio = iNumUninhabitedLandmassPlots / (iNumCivLandmassPlots + iNumUninhabitedLandmassPlots)
+			local max_by_ratio = math.max(1, math.floor(3 * uninhabited_ratio * self.iNumCityStates))
+			local max_by_method = math.ceil(self.iNumCityStates / (self.method == 1 and 4 or 2))
+			self.iNumCityStatesUninhabited = math.min(self.iNumCityStatesUnassigned, islandCandidates,
+				max_by_ratio, max_by_method, maximumIslandCityStates)
+			self.iNumCityStatesUnassigned = self.iNumCityStatesUnassigned - self.iNumCityStatesUninhabited
 		end
-		self.iNumCityStatesUninhabited = math.min(self.iNumCityStatesUnassigned, max_by_ratio, max_by_method);
-		self.iNumCityStatesUnassigned = self.iNumCityStatesUnassigned - self.iNumCityStatesUninhabited;
+		Log("Offshore city-state candidate tiles:", islandCandidates, "slots reserved:", self.iNumCityStatesUninhabited)
 	end
 
+	local ratio = self.iNumCityStates / self.iNumCivs;
+	if ratio > 14 then -- This is a ridiculous number of city states for a game with two civs, but we'll account for it anyway.
+		self.iNumCityStatesPerRegion = 10;
+	elseif ratio > 11 then -- This is a ridiculous number of cs for two or three civs.
+		self.iNumCityStatesPerRegion = 8;
+	elseif ratio > 8 then
+		self.iNumCityStatesPerRegion = 7;
+	elseif ratio > 5.7 then
+		self.iNumCityStatesPerRegion = 5;
+	elseif ratio > 4.35 then
+		self.iNumCityStatesPerRegion = 4;
+	elseif ratio > 2.7 then
+		self.iNumCityStatesPerRegion = 3;
+	elseif ratio > 1.35 then
+		self.iNumCityStatesPerRegion = 2;
+	else
+		self.iNumCityStatesPerRegion = 0;
+	end
+	self.iNumCityStatesPerRegion = math.min(self.iNumCityStatesPerRegion,
+		math.floor(self.iNumCityStatesUnassigned / self.iNumCivs))
+	-- The initial slots default to -1, which marks them for offshore placement.
+	local current_cs_index = self.iNumCityStatesUninhabited + 1
+	for current_region = 1, self.iNumCivs do
+		for _ = 1, self.iNumCityStatesPerRegion do
+			self.city_state_region_assignments[current_cs_index] = current_region
+			current_cs_index = current_cs_index + 1
+			self.iNumCityStatesUnassigned = self.iNumCityStatesUnassigned - 1
+		end
+	end
 
-	--print("-"); print("City States assigned to Uninhabited Areas: ", self.iNumCityStatesUninhabited);
-	-- Update the city state number.
-	
-	current_cs_index = current_cs_index + self.iNumCityStatesUninhabited;
-	
 	if self.iNumCityStatesUnassigned > 0 then
 		-- Determine how many to place in support of regions that share their luxury type with two other regions.
 		local iNumRegionsSharedLux = 0;
@@ -7987,10 +7980,8 @@ function AssignStartingPlots:CanPlaceCityStateAt(x, y, area_ID, force_it, ignore
 	local biggest_area = Map.FindBiggestArea(false);
 	local iAreaID = biggest_area:GetID();
 
-	if self.method == 1 then
-		if area_ID ~= iAreaID then
-			return false
-		end
+	if self.method == 1 and area ~= iAreaID then
+		return false
 	end
 
 	if area ~= area_ID and area_ID ~= -1 then
@@ -8365,7 +8356,7 @@ function AssignStartingPlots:PlaceCityStateInRegion(city_state_number, region_nu
 		local city_state_ID = city_state_number + GameDefines.MAX_MAJOR_CIVS - 1;
 		local cityState = Players[city_state_ID];
 		local cs_start_plot = Map.GetPlot(x, y)
-		cityState:SetStartingPlot(cs_start_plot)
+		AssignStartingPlot(self, cityState, cs_start_plot)
 		self:GenerateLuxuryPlotListsAtCitySite(x, y, 1, true) -- Removes Feature Ice from coasts adjacent to the city state's new location
 		self:PlaceResourceImpact(x, y, 5, 4) -- City State layer
 		self:PlaceResourceImpact(x, y, 2, 3) -- Luxury layer
@@ -8423,7 +8414,7 @@ function AssignStartingPlots:PlaceCityStates()
 					local city_state_ID = cs_number + GameDefines.MAX_MAJOR_CIVS - 1;
 					local cityState = Players[city_state_ID];
 					local cs_start_plot = Map.GetPlot(cs_x, cs_y)
-					cityState:SetStartingPlot(cs_start_plot)
+					AssignStartingPlot(self, cityState, cs_start_plot)
 					self:GenerateLuxuryPlotListsAtCitySite(cs_x, cs_y, 1, true) -- Removes Feature Ice from coasts adjacent to the city state's new location
 					self:PlaceResourceImpact(cs_x, cs_y, 5, 3) -- City State layer
 					self:PlaceResourceImpact(cs_x, cs_y, 2, 3) -- Luxury layer
@@ -8434,7 +8425,7 @@ function AssignStartingPlots:PlaceCityStates()
 
 					local impactPlotIndex = cs_y * iW + cs_x + 1;
 					self.playerCollisionData[impactPlotIndex] = true;
-					--print("-"); print("City State", cs_number, "has been started at Plot", cs_x, cs_y, "in Uninhabited Lands");
+					Log("Placed offshore city-state", cs_number, "at", cs_x, cs_y)
 				else
 					--print("-"); print("WARNING: Crowding issues for City State #", city_state_number, " - Could not find valid site in Uninhabited Lands.", region_number);
 					self.iNumCityStatesDiscarded = self.iNumCityStatesDiscarded + 1;
@@ -8484,7 +8475,7 @@ function AssignStartingPlots:PlaceCityStates()
 					local city_state_ID = cs_number + GameDefines.MAX_MAJOR_CIVS - 1;
 					local cityState = Players[city_state_ID];
 					local cs_start_plot = Map.GetPlot(cs_x, cs_y)
-					cityState:SetStartingPlot(cs_start_plot)
+					AssignStartingPlot(self, cityState, cs_start_plot)
 					self:GenerateLuxuryPlotListsAtCitySite(cs_x, cs_y, 1, true) -- Removes Feature Ice from coasts adjacent to the city state's new location
 					self:PlaceResourceImpact(cs_x, cs_y, 5, 3) -- City State layer
 					self:PlaceResourceImpact(cs_x, cs_y, 2, 3) -- Luxury layer
@@ -14179,7 +14170,7 @@ function AssignStartingPlots:PlaceResourcesAndCityStates()
 
 	-- Activate for debug only
 	self:PrintFinalResourceTotalsToLog()
-	--
+	return true
 end
 ------------------------------------------------------------------------------
 ------------------------------------------------------------------------------
