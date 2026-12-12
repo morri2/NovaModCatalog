@@ -14132,6 +14132,48 @@ function AssignStartingPlots:PlaceStrategicAndBonusResources()
 	
 end
 ------------------------------------------------------------------------------
+-- Give starts one or two tiles inland a sea luxury for a coastal expansion.
+function AssignStartingPlots:PlaceOffCoastStartLuxuries()
+	local width = Map.GetGridSize()
+	local types = {self.whale_ID, self.pearls_ID, self.crab_ID}
+	if self.bModLuxes and self.coral_ID then table.insert(types, self.coral_ID) end
+
+	for _, start in ipairs(self.startingPlots) do
+		local x, y = start[1], start[2]
+		local nearestSea = math.huge
+		local candidates = {}
+		for dx = -6, 6 do
+			for dy = -6, 6 do
+				local plot = Map.PlotXYWithRangeCheck(x, y, dx, dy, 6)
+				if plot and plot:IsWater() and not plot:IsLake() then
+					local distance = Map.PlotDistance(x, y, plot:GetX(), plot:GetY())
+					nearestSea = math.min(nearestSea, distance)
+					if distance >= 4 and distance <= 6 and plot:GetTerrainType() == TerrainTypes.TERRAIN_COAST
+						and plot:GetFeatureType() == FeatureTypes.NO_FEATURE and plot:GetResourceType(-1) == -1 then
+						table.insert(candidates, plot)
+					end
+				end
+			end
+		end
+
+		if (nearestSea == 2 or nearestSea == 3) and #candidates > 0 then
+			for _, id in ipairs(GetShuffledCopyOfTable(types)) do
+				local sites = {}
+				for _, plot in ipairs(candidates) do
+					if plot:CanHaveResource(id, false) then
+						table.insert(sites, plot:GetY() * width + plot:GetX() + 1)
+					end
+				end
+				if #sites > 0 then
+					local site = sites[1 + Map.Rand(#sites, "Off-coast start luxury")]
+					self:PlaceSpecificNumberOfResources(id, 1, 1, 1, -1, 0, 0, {site})
+					break
+				end
+			end
+		end
+	end
+end
+
 function AssignStartingPlots:PlaceResourcesAndCityStates()
 	-- This function controls nearly all resource placement. Only resources
 	-- placed during Normalization operations are handled elsewhere.
@@ -14160,6 +14202,9 @@ function AssignStartingPlots:PlaceResourcesAndCityStates()
 	
 	print("Map Generation - Placing Luxuries");
 	self:PlaceLuxuries()
+	if Option_coast_lux == 3 then
+		self:PlaceOffCoastStartLuxuries()
+	end
 
 	-- Place Strategic and Bonus resources.
 	self:PlaceStrategicAndBonusResources()

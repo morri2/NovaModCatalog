@@ -283,9 +283,10 @@ function GetMapScriptInfo()
 				Values = {
 					"Guaranteed",
 					"Random",
+					"Guaranteed + Off-Coast Bribe",
 				},
 
-				DefaultValue = 1,
+				DefaultValue = 2,
 				SortPriority = -84,
 			},
 
@@ -388,7 +389,7 @@ function MakeGlobalOptions()
 	Option_balanced_regionals = Map.GetCustomOption(13) -- Balanced regionals: 1 enabled, 2 disabled.
 	Option_island_setting = Map.GetCustomOption(14) -- Island count: 1-25 select 0-24 islands, 26 selects 6-10, 27 selects 8-12, 28 selects 10-14.
 	Option_mixed_bias = Map.GetCustomOption(15) -- Coastal starts: 1 coastal civs only, 2 random, 3 Random+.
-	Option_coast_lux = Map.GetCustomOption(16) -- Coastal luxuries: 1 guaranteed menu preset, 2 random.
+	Option_coast_lux = Map.GetCustomOption(16) -- Coastal luxuries: 1 guaranteed, 2 random, 3 guaranteed plus an off-coast luxury in rings 4-6.
 	Option_allow_inland_sea = Map.GetCustomOption(17) -- Inland sea starts: 1 allowed, 2 disallowed.
 	Option_fjords = Map.GetCustomOption(18) -- 1 none, 2 few, 3 normal, 4 extreme, 5 random.
 	activeFjordPreset = nil
@@ -1580,13 +1581,7 @@ function ChooseStartPlots()
 		BalancedCoastal = true;
 	end
 
-	if Option_coast_lux == 1 then
-		CoastLux = true
-	end
-
-	if Option_coast_lux == 2 then
-		CoastLux = false
-	end
+	CoastLux = Option_coast_lux == 1 or Option_coast_lux == 3
 
 	print("Creating start plot database.");
 	local start_plot_database = AssignStartingPlots.Create()
