@@ -7651,9 +7651,6 @@ function AssignStartingPlots:PlaceNaturalWonders(wonderargs)
 	end
 	print("-"); print("-"); ]]--
 	
-	--set wonder args
-	local wonderargs = wonderargs or 15;
-
 	-- Determine how many NWs to attempt to place. Target is regulated per map size.
 	-- The final number cannot exceed the number the map has locations to support.
 	local worldsizes = {
@@ -7665,15 +7662,7 @@ function AssignStartingPlots:PlaceNaturalWonders(wonderargs)
 		[GameInfo.Worlds.WORLDSIZE_HUGE.ID] = 7
 		}
 
-	local target_number = worldsizes[Map.GetWorldSize()];
-	
-	print("######################");
-	print("WonderArgs: ", wonderargs.wonderamt);
-	print("######################");
-
-	if wonderargs.wonderamt ~= 14 then
-		target_number = wonderargs.wonderamt;
-	end
+	local target_number = wonderargs and wonderargs.wonderamt or worldsizes[Map.GetWorldSize()]
 
 	local iNumNWtoPlace = math.min(target_number, iNumNWCandidates);
 	local selected_NWs, fallback_NWs = {}, {};

@@ -123,26 +123,8 @@ function GetMapScriptInfo()
 			-- 7
 			{
 				Name = "Natural Wonders", -- 7 number of natural wonders to spawn
-				Values = {
-					"0",
-					"1",
-					"2",
-					"3",
-					"4",
-					"5",
-					"6",
-					"7",
-					"8",
-					"9",
-					"10",
-					"11",
-					"12",
-					"Random",
-					"Default",
-					"Between 3-5",
-					"Between 2-6",
-				},
-				DefaultValue = 15,
+				Values = {"Fewer (-1)", "Default (1 per Civ)", "More (+1)", "Random"},
+				DefaultValue = 2,
 				SortPriority = -93,
 			},
 
@@ -196,20 +178,8 @@ function GetMapScriptInfo()
 			-- 12
 			{
 				Name = "TXT_KEY_MAP_OPTION_RESOURCES", -- add setting for resources (12)
-				Values = {
-					"1 -- Nearly Nothing",
-					"2",
-					"3",
-					"4",
-					"5 -- Default",
-					"6",
-					"7",
-					"8",
-					"9",
-					"10 -- Almost no normal tiles left",
-				},
-
-				DefaultValue = 5,
+				Values = {"Very Poor", "Poor", "Normal", "Plentiful"},
+				DefaultValue = 3,
 				SortPriority = -87,
 			},
 
@@ -228,38 +198,8 @@ function GetMapScriptInfo()
 			-- 14
 			{
 				Name = "Islands", -- add setting for islands (14)
-				Values = {
-					"No Islands",
-					"1",
-					"2",
-					"3",
-					"4",
-					"5",
-					"6",
-					"7",
-					"8 - Default",
-					"9",
-					"10",
-					"11",
-					"12",
-					"13",
-					"14",
-					"15",
-					"16",
-					"17",
-					"18",
-					"19",
-					"20",
-					"21",
-					"22",
-					"23",
-					"24",
-					"Between 6-10",
-					"Between 8-12",
-					"Between 10-14",
-				},
-
-				DefaultValue = 9,
+				Values = {"None", "Few (2-6)", "Normal (6-12)", "Plenty (10-20)"},
+				DefaultValue = 3,
 				SortPriority = -86,
 			},
 
@@ -380,14 +320,14 @@ function MakeGlobalOptions()
 	Option_sea_level = Map.GetCustomOption(4) -- Sea level: 1 low, 2 medium, 3 high, 4 random.
 	Option_starts = Map.GetCustomOption(5) -- Start quality: 1 legendary and balanced, 2 adds uranium, 3 balanced, 4 adds coal, 5 adds aluminum, 6 adds both, 7 Random menu preset.
 	Option_ripple_decider = Map.GetCustomOption(6) -- Start distance: 1 close, 2 normal, 3 far.
-	Option_wonders = Map.GetCustomOption(7) -- Wonder menu: 1-13 select 0-12 wonders, 14 random, 15 default, 16 labeled 3-5, 17 labeled 2-6.
+	Option_wonders = Map.GetCustomOption(7) -- One per major civ: 1 fewer, 2 default, 3 more, 4 random preset.
 	Option_grass_moist = Map.GetCustomOption(8) -- Grass moisture: 1 wet, 2 normal, 3 dry.
 	Option_river_level = Map.GetCustomOption(9) -- Rivers: 1 sparse, 2 average, 3 plentiful.
 	Option_tundra_level = Map.GetCustomOption(10) -- Tundra: 1 sparse, 2 average, 3 plentiful.
 	Option_map_size_mod = Map.GetCustomOption(11) -- Grid size: 1 scales to 80%, 2 to 100%, 3 to 120%, 4 to 150%.
-	Option_res = Map.GetCustomOption(12) -- Resource abundance: 1 scarcest, 5 default, 10 most abundant.
+	Option_res = ({2, 3, 5, 7})[Map.GetCustomOption(12)] or 5 -- Resources: Very Poor, Poor, Normal, Plentiful.
 	Option_balanced_regionals = Map.GetCustomOption(13) -- Balanced regionals: 1 enabled, 2 disabled.
-	Option_island_setting = Map.GetCustomOption(14) -- Island count: 1-25 select 0-24 islands, 26 selects 6-10, 27 selects 8-12, 28 selects 10-14.
+	Option_island_setting = Map.GetCustomOption(14) -- Island target: None, Few (2-6), Normal (6-12), Plenty (10-20).
 	Option_mixed_bias = Map.GetCustomOption(15) -- Coastal starts: 1 coastal civs only, 2 random, 3 Random+.
 	Option_coast_lux = Map.GetCustomOption(16) -- Coastal luxuries: 1 guaranteed, 2 random, 3 guaranteed plus an off-coast luxury in rings 4-6.
 	Option_allow_inland_sea = Map.GetCustomOption(17) -- Inland sea starts: 1 allowed, 2 disallowed.
@@ -1098,16 +1038,12 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 
 		print("######### Creating Islands #########");
 
-		islandSetting = Option_island_setting;
-
-		if islandSetting < 26 then
-			islCount = Option_island_setting - 1;
-		elseif islandSetting == 26 then
-			islCount = Map.Rand(5, "") + 6
-		elseif islandSetting == 27 then
-			islCount = Map.Rand(5, "") + 8
-		else
-			islCount = Map.Rand(5, "") + 10
+		if Option_island_setting == 2 then
+			islCount = 2 + Map.Rand(5, "Few islands")
+		elseif Option_island_setting == 3 then
+			islCount = 6 + Map.Rand(7, "Normal islands")
+		elseif Option_island_setting == 4 then
+			islCount = 10 + Map.Rand(11, "Plenty of islands")
 		end
 
 		-- MOD.EAP: Island Nerf
@@ -1624,16 +1560,10 @@ function StartPlotSystem(start_plot_database, args)
 	start_plot_database:BalanceAndAssign(args)
 
 	print("Placing Natural Wonders.");
-	local wonders = Option_wonders
-	if wonders == 14 then
-		wonders = Map.Rand(13, "Number of Wonders To Spawn - Lua");
-	elseif wonders == 15 then
-		wonders = Map.Rand(3, "") + 3
-	elseif wonders == 16 then
-		wonders = Map.Rand(5, "") + 2
-	else
-		wonders = wonders - 1;
+	if Option_wonders == 4 then
+		Option_wonders = 1 + Map.Rand(3, "Random natural wonder preset")
 	end
+	local wonders = math.max(0, start_plot_database.iNumCivs + Option_wonders - 2)
 
 	print("########## Wonders ##########");
 	print("Natural Wonders To Place: ", wonders);
