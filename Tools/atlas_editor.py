@@ -5,10 +5,11 @@ import math
 import re
 import tkinter as tk
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 from tkinter import filedialog, messagebox, ttk
 
-from PIL import Image, ImageOps, ImageTk
+import numpy as np
+from PIL import Image, ImageDraw, ImageOps, ImageTk
 
 if __package__:
     from .mod_util.editor_widgets import ScrollablePanel
@@ -27,6 +28,7 @@ else:
 
 
 ORIGINAL = "Original"
+SLOT_BOUND_COLOR = (255, 0, 0, 255)
 BADGE_MODES = {"promotion-square": 32, "promotion-circle": 256}
 RESCALE_MODES = ("canvas", "artwork", *BADGE_MODES)
 
@@ -132,11 +134,37 @@ def render_slot(tile: Image.Image, size: int, rule: tuple) -> Image.Image:
     return result
 
 
+def draw_slot_bounds(image: Image.Image, cell: int) -> Image.Image:
+    marked = image.copy()
+    draw = ImageDraw.Draw(marked)
+    for y in range(0, image.height, cell):
+        for x in range(0, image.width, cell):
+            draw.rectangle((x, y, x + cell - 1, y + cell - 1), outline=SLOT_BOUND_COLOR)
+    return marked
+
+
+def remove_slot_bounds(image: Image.Image, cell: int) -> tuple[Image.Image, bool]:
+    pixels = np.array(image)
+    border = np.zeros((cell, cell), dtype=bool)
+    border[[0, -1], :] = True
+    border[:, [0, -1]] = True
+    marked = False
+    for y in range(0, image.height, cell):
+        for x in range(0, image.width, cell):
+            slot = pixels[y:y + cell, x:x + cell]
+            red = (slot == SLOT_BOUND_COLOR).all(axis=2) & border
+            if red.sum() > border.sum() // 2:
+                slot[red] = 0
+                marked = True
+    return (Image.fromarray(pixels), True) if marked else (image, False)
+
+
 def export_atlas(image, metadata, folder, output=EXPORT_DIR, override_source=OVERRIDE_SOURCE, *, replace=False):
     plan = atlas_plan(metadata, image, folder)
+    cell = plan["cell"]
+    image, _ = remove_slot_bounds(image, cell)
     if metadata["strip_red_guides"]:
         image = strip_slot_guides(image)
-    cell = plan["cell"]
     columns, rows = image.width // cell, image.height // cell
     definitions = [
         {"Atlas": name, "IconSize": str(size), "Filename": atlas_filename(name, size),
@@ -171,11 +199,14 @@ class AtlasEditor:
         self.root, self.folder = root, folder
         self.source = None
         self.changed = False
+        self.source_changed = False
+        self.copy_from = None
         self.selected = (0, 0)
         self.filename = tk.StringVar(root)
         self.atlas = tk.StringVar(root)
         self.cell = tk.StringVar(root)
         self.guides = tk.BooleanVar(root)
+        self.show_slot_bounds = tk.BooleanVar(root)
         self.view = tk.StringVar(root, value=ORIGINAL)
         self.status = tk.StringVar(root)
         root.title("Art Atlas Editor")
@@ -191,6 +222,9 @@ class AtlasEditor:
         self.files.bind("<<ComboboxSelected>>", self.open_selected)
         ttk.Button(toolbar, text="Refresh PNG list", command=self.refresh_files).pack(side="left", padx=5)
         ttk.Button(toolbar, text="Save metadata", command=self.save).pack(side="left", padx=5)
+        self.copy_button = ttk.Button(toolbar, text="Duplicate icon…", command=self.start_copy)
+        self.copy_button.pack(side="left", padx=5)
+        ttk.Button(toolbar, text="Save source PNG", command=self.save_source).pack(side="left", padx=5)
         ttk.Button(toolbar, text="Export DDS", command=self.export).pack(side="left", padx=5)
         controls = ttk.Frame(root, padding=(8, 0, 8, 8))
         controls.grid(row=1, column=0, sticky="ew")
@@ -199,6 +233,8 @@ class AtlasEditor:
         ttk.Label(controls, text="Source cell (px)").pack(side="left")
         ttk.Entry(controls, textvariable=self.cell, width=5).pack(side="left", padx=5)
         ttk.Checkbutton(controls, text="Strip promotion guides", variable=self.guides).pack(side="left")
+        ttk.Checkbutton(controls, text="Show slot bounds", variable=self.show_slot_bounds,
+                        command=self.toggle_bounds).pack(side="left", padx=8)
         self.views = ttk.Combobox(controls, textvariable=self.view, state="readonly", width=17)
         self.views.pack(side="right")
         self.views.bind("<<ComboboxSelected>>", self.refresh_preview)
@@ -216,6 +252,8 @@ class AtlasEditor:
             bar.grid(row=row, column=col, sticky=sticky)
             self.canvas.configure(**{f"{axis}scrollcommand": bar.set})
         self.canvas.bind("<Button-1>", self.click)
+        for key, dx, dy in (("Left", -1, 0), ("Right", 1, 0), ("Up", 0, -1), ("Down", 0, 1)):
+            self.canvas.bind(f"<{key}>", lambda _, x=dx, y=dy: self.nudge_icon(x, y))
         self.canvas.bind("<MouseWheel>", lambda e: self.canvas.yview_scroll(-int(e.delta / 120), "units"))
         body.add(left, weight=3)
 
@@ -240,6 +278,11 @@ class AtlasEditor:
         ttk.Button(right, text="Hue shifts…", command=self.edit_shifts).pack(anchor="w", pady=5)
         self.detail = ttk.Label(right)
         self.detail.pack(anchor="w")
+        nudge = ttk.Frame(right)
+        nudge.pack(anchor="w", pady=4)
+        ttk.Label(nudge, text="Nudge 1 px").pack(side="left", padx=(0, 5))
+        for arrow, dx, dy in (("←", -1, 0), ("→", 1, 0), ("↑", 0, -1), ("↓", 0, 1)):
+            ttk.Button(nudge, text=arrow, width=3, command=lambda x=dx, y=dy: self.nudge_icon(x, y)).pack(side="left")
         self.preview_panel = ScrollablePanel(right)
         self.preview_panel.pack(fill="both", expand=True)
         ttk.Label(root, textvariable=self.status, padding=8).grid(row=3, column=0, sticky="w")
@@ -258,12 +301,13 @@ class AtlasEditor:
 
     def settings_changed(self, *_):
         if self.source is not None:
+            self.cancel_copy()
             self.changed = True
             self.refresh_preview()
 
     def discard(self):
-        return not self.changed or messagebox.askyesno(
-            "Unsaved metadata", "Discard unsaved atlas settings?", parent=self.root
+        return not (self.changed or self.source_changed) or messagebox.askyesno(
+            "Unsaved atlas", "Discard unsaved source PNG edits and atlas settings?", parent=self.root
         )
 
     def close(self):
@@ -281,7 +325,8 @@ class AtlasEditor:
             with Image.open(path) as source:
                 image = source.convert("RGBA")
             metadata = load_metadata(path, image.size)
-            atlas_plan(metadata, image, self.folder)
+            plan = atlas_plan(metadata, image, self.folder)
+            image, marked = remove_slot_bounds(image, plan["cell"])
         except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
             self.status.set(str(error))
             self.filename.set(self.source.name if self.source else "")
@@ -291,8 +336,11 @@ class AtlasEditor:
         self.atlas.set(metadata["atlas"])
         self.cell.set(metadata["cell_size"])
         self.guides.set(metadata["strip_red_guides"])
+        self.show_slot_bounds.set(marked)
         self.source = path
         self.changed = False
+        self.source_changed = False
+        self.cancel_copy()
         self.selected = (0, 0)
         self.view.set(ORIGINAL)
         self.refresh_settings()
@@ -300,6 +348,11 @@ class AtlasEditor:
     def config(self):
         return {**self.metadata, "atlas": self.atlas.get(), "cell_size": int(self.cell.get()),
                 "strip_red_guides": self.guides.get()}
+
+    def toggle_bounds(self):
+        if self.source is not None:
+            self.source_changed = True
+            self.refresh_preview()
 
     def refresh_settings(self):
         self.rules.delete(*self.rules.get_children())
@@ -329,6 +382,8 @@ class AtlasEditor:
         clean = strip_slot_guides(self.image) if config["strip_red_guides"] else self.image
         shift = config["hue_shifts"].get(self.view.get(), (0, 0, 0))
         shown = self.image if self.view.get() == ORIGINAL else shift_image(clean, shift)
+        if self.show_slot_bounds.get():
+            shown = draw_slot_bounds(shown, cell)
         self.photo = ImageTk.PhotoImage(shown, master=self.root)
         self.canvas.delete("all")
         self.canvas.create_image(0, 0, image=self.photo, anchor="nw")
@@ -352,8 +407,119 @@ class AtlasEditor:
     def click(self, event):
         x, y = int(self.canvas.canvasx(event.x)), int(self.canvas.canvasy(event.y))
         if self.source is not None and 0 <= x < self.image.width and 0 <= y < self.image.height:
+            self.canvas.focus_set()
+            if self.copy_from is not None:
+                self.copy_icon(x, y)
+                return
             self.selected = x, y
             self.refresh_preview()
+
+    def cancel_copy(self):
+        self.copy_from = None
+        self.copy_button.configure(text="Duplicate icon…")
+        self.canvas.configure(cursor="")
+
+    def nudge_icon(self, dx: int, dy: int) -> str:
+        if self.source is None:
+            return "break"
+        try:
+            cell = int(self.cell.get())
+            if cell <= 0 or self.image.width % cell or self.image.height % cell:
+                raise ValueError
+            if self.guides.get() and cell != 64:
+                raise ValueError
+        except ValueError:
+            self.status.set("Set a valid source cell size before nudging.")
+            return "break"
+        x, y = self.selected
+        clean = strip_slot_guides(self.image) if self.guides.get() else self.image
+        tile = clean.crop((x, y, x + cell, y + cell))
+        bounds = tile.getchannel("A").getbbox()
+        if bounds is None:
+            self.status.set("Select a filled slot to nudge.")
+            return "break"
+        left, top, right, bottom = bounds
+        if left + dx < 0 or top + dy < 0 or right + dx > cell or bottom + dy > cell:
+            self.status.set("The icon is at the slot edge.")
+            return "break"
+        moved = Image.new("RGBA", (cell, cell))
+        moved.paste(tile, (dx, dy))
+        self.image.paste(moved, (x, y))
+        self.cancel_copy()
+        self.source_changed = True
+        self.refresh_preview()
+        self.status.set("Moved icon by 1 px. Use Save source PNG to keep the edit.")
+        return "break"
+
+    def start_copy(self):
+        if self.copy_from is not None:
+            self.cancel_copy()
+            self.refresh_preview()
+            return
+        if self.source is None:
+            return
+        try:
+            config = self.config()
+            cell = atlas_plan(config, self.image, self.folder)["cell"]
+        except (OSError, ValueError, TypeError) as error:
+            self.status.set(str(error))
+            return
+        x, y = self.selected
+        clean = strip_slot_guides(self.image) if config["strip_red_guides"] else self.image
+        tile = clean.crop((x, y, x + cell, y + cell))
+        if tile.getbbox() is None:
+            self.status.set("Select a filled slot to duplicate.")
+            return
+        self.copy_from = (self.selected, cell, tile)
+        self.copy_button.configure(text="Cancel duplicate")
+        self.canvas.configure(cursor="crosshair")
+        self.status.set("Click the destination slot.")
+
+    def copy_icon(self, x, y):
+        origin, cell, tile = self.copy_from
+        destination = x // cell * cell, y // cell * cell
+        if origin == destination:
+            self.status.set("Choose a different destination slot.")
+            return
+        x, y = destination
+        clean = strip_slot_guides(self.image) if self.guides.get() else self.image
+        if (clean.crop((x, y, x + cell, y + cell)).getbbox() and not messagebox.askyesno(
+                "Replace icon", "Replace the icon in this slot?", parent=self.root)):
+            return
+        self.image.paste(tile, destination)
+        self.selected = destination
+        self.source_changed = True
+        self.cancel_copy()
+        self.refresh_preview()
+        self.status.set("Icon duplicated. Use Save source PNG to keep the edit.")
+
+    def save_source(self):
+        if self.source is None or not self.source_changed:
+            self.status.set("No unsaved source PNG edits.")
+            return
+        try:
+            image = self.image
+            if self.show_slot_bounds.get():
+                cell = int(self.cell.get())
+                if cell <= 0 or image.width % cell or image.height % cell:
+                    raise ValueError("Set a valid source cell size before saving guides.")
+                alpha = np.asarray(image.getchannel("A"))
+                if any(np.any(edge) for edge in
+                       (alpha[::cell], alpha[cell - 1::cell], alpha[:, ::cell], alpha[:, cell - 1::cell])):
+                    raise ValueError("Artwork touches a slot edge. Move it inward or turn off bounds before saving.")
+                image = draw_slot_bounds(image, cell)
+            with NamedTemporaryFile(dir=self.source.parent, suffix=".png", delete=False) as file:
+                temporary = Path(file.name)
+            try:
+                image.save(temporary)
+                temporary.replace(self.source)
+            finally:
+                temporary.unlink(missing_ok=True)
+        except (OSError, ValueError) as error:
+            self.status.set(str(error))
+            return
+        self.source_changed = False
+        self.status.set(f"Saved {self.source.name}")
 
     def edit_size(self, *, edit=False):
         selected = self.rules.selection()

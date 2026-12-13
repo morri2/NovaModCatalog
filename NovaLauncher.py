@@ -22,7 +22,7 @@ Release = tuple[str, str, bool, str]
 Choice = (
     tuple[Literal["release"], str, str]
     | tuple[Literal["local"], Path]
-    | tuple[Literal["skip"]]
+    | tuple[Literal["skip", "vanilla"]]
 )
 MenuOption = tuple[str, Choice]
 
@@ -147,6 +147,7 @@ def get_options(
         ))
 
     options.append(("skip", ("skip",)))
+    options.append(("Vanilla", ("vanilla",)))
     return options
 
 
@@ -187,15 +188,26 @@ def download(url: str, file: BinaryIO) -> None:
     print()
 
 
-def clear_installation(kind: Kind, destination: Path, *, staging: Path | None = None) -> None:
+def clear_installation(
+    kind: Kind, destination: Path, *, staging: Path | None = None, launcher_only: bool = False
+) -> None:
+    pack_name = "HexMap" if kind == "Map" else "NovaMod"
     for folder in destination.iterdir():
         if folder == staging or not folder.is_dir():
             continue
-        if kind.casefold() in folder.name.casefold():
-            if folder.is_symlink():
-                folder.unlink()
-            else:
-                shutil.rmtree(folder)
+        if launcher_only:
+            release = PATTERN.fullmatch(folder.name)
+            if folder.name not in {pack_name, f"{pack_name}_DEV"} and (
+                release is None or release.group(1) != pack_name
+            ):
+                continue
+        elif kind.casefold() not in folder.name.casefold():
+            continue
+        if folder.is_symlink():
+            folder.unlink()
+        else:
+            shutil.rmtree(folder)
+
 
 def install(kind: Kind, choice: Choice, game_dir: Path) -> None:
     if choice == ("skip",):
@@ -211,6 +223,11 @@ def install(kind: Kind, choice: Choice, game_dir: Path) -> None:
             raise RuntimeError("Error: Civ5 is running.")
 
     destination = install_directory(kind, game_dir)
+    if choice == ("vanilla",):
+        if destination.exists():
+            clear_installation(kind, destination, launcher_only=True)
+        return
+
     destination.mkdir(parents=True, exist_ok=True)
     match choice:
         case ("local", source):
@@ -334,6 +351,8 @@ def main() -> None:
         mod_name = mod[1]
     elif mod[0] == "local":
         mod_name = "dev"
+    elif mod[0] == "vanilla":
+        mod_name = "Vanilla"
     else:
         mod_name = "None"
 
