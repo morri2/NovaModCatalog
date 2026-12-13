@@ -25,14 +25,29 @@ permissions:
   contents: write
 
 jobs:
+  game-core:
+    if: inputs.folder == 'NovaMod'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/game-core.yml
+
   release:
+    needs: game-core
+    if: >-
+      ${{ !cancelled() && (inputs.folder == 'HexMap' || needs.game-core.result == 'success') }}
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref }}
+          ref: ${{ github.sha }}
           fetch-depth: 0
+
+      - uses: actions/download-artifact@v4
+        if: inputs.folder == 'NovaMod'
+        with:
+          name: game-core
+          path: dist
 
       - name: Build and publish
         env:
@@ -97,6 +112,9 @@ jobs:
             python3 OverrideSource/apply_overrides.py
           fi
           cp -a "$FOLDER/." "$RUNNER_TEMP/$ARCHIVE_NAME/"
+          if [[ "$FOLDER" == "NovaMod" ]]; then
+            cp dist/CvGameCore_Expansion2.dll "$RUNNER_TEMP/$ARCHIVE_NAME/"
+          fi
 
           (cd "$RUNNER_TEMP" && zip -qr "$ZIP" "$ARCHIVE_NAME")
 

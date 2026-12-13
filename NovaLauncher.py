@@ -238,6 +238,12 @@ def install(kind: Kind, choice: Choice, game_dir: Path) -> None:
                 if kind == "Mod":
                     from runpy import run_path
 
+                    if os.environ.get("NOVA_BUILD_DLL") == "1":
+                        from Tools.build_dll import build_dll
+
+                        build_dll(pack)
+                    elif not (pack / "CvGameCore_Expansion2.dll").is_file():
+                        raise RuntimeError("Missing NovaMod DLL. Pull the latest DLL build or set NOVA_BUILD_DLL=1.")
                     print("Building gameplay and localization XML...")
                     builder = run_path(str(SCRIPT_DIR / "OverrideSource" / "apply_overrides.py"))
                     builder["build_mod_xml"](pack / "Override")

@@ -5,7 +5,9 @@
 __pycache__
 IconCatalog
 /Civilopedia/index.html
-LEKMOD_DLL
+/LEKMOD_DLL/
+/DLL/**/BuildOutput/
+/DLL/**/BuildTemp/
 /.mod-drafts/
 
 # Local map references

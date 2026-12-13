@@ -1,0 +1,71 @@
+name: Build NovaMod DLL
+
+on:
+  workflow_call:
+  push:
+    branches: ['**']
+    paths:
+      - 'DLL/**'
+      - 'Tools/build_dll.py'
+      - '.github/workflows/game-core.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: JohnsterID/vc9-toolset@48b240fe51f34b94ee1b48273967f67ad975030a # v1.0.0
+      - name: Compile NovaMod game core
+        run: python Tools/build_dll.py dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: game-core
+          path: dist/CvGameCore_Expansion2.dll
+          if-no-files-found: error
+
+  update-branch:
+    if: github.event_name == 'push' && !github.event.deleted
+    needs: compile
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: game-core
+          path: dist
+      - name: Commit the compiled DLL to the source branch
+        run: |
+          set -euo pipefail
+          dll=NovaMod/CvGameCore_Expansion2.dll
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin "$GITHUB_REF"
+            git checkout --detach FETCH_HEAD
+            # Allow unrelated pushes during compilation, but never publish stale output.
+            changes=$(git diff --name-only "$GITHUB_SHA" HEAD -- DLL Tools/build_dll.py .github/workflows/game-core.yml "$dll")
+            if [[ -n "$changes" ]]; then
+              echo "Build inputs or DLL changed while compiling. Skipping this result."
+              exit 0
+            fi
+            cp dist/CvGameCore_Expansion2.dll "$dll"
+            git add -- "$dll"
+            if git diff --cached --quiet; then
+              exit 0
+            fi
+            git commit -m "Rebuild NovaMod DLL for ${GITHUB_SHA:0:12}" -- "$dll"
+            if git push origin "HEAD:$GITHUB_REF"; then
+              exit 0
+            fi
+          done
+          exit 1
