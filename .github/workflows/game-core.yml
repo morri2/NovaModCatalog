@@ -6,8 +6,6 @@ on:
     branches: ['**']
     paths:
       - 'DLL/**'
-      - 'Tools/build_dll.py'
-      - '.github/workflows/game-core.yml'
 
 permissions:
   contents: read
