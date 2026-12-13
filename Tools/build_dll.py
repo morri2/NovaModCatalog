@@ -32,10 +32,15 @@ def build_dll(destination: Path) -> None:
         raise RuntimeError("Building NovaMod from source requires Windows and the v90 toolset.")
     print("Building NovaMod game core (Mod x86)...", flush=True)
     solution = PROJECT / "CvGameCoreDLL_Expansion2.vs2013.sln"
+    local = PROJECT.parents[1] / ".toolchain" / "v170"
+    options = []
+    if (local / "Platforms/Win32/PlatformToolsets/v90/Toolset.props").is_file():
+        print("Using workspace VC9 toolchain.", flush=True)
+        options = [f"/p:VCTargetsPath={local}/"]
     subprocess.run(
         [find_msbuild(), str(solution), "/p:Configuration=Mod", "/p:Platform=x86",
          "/p:PlatformToolset=v90", "/p:WindowsTargetPlatformVersion=10.0",
-         "/v:minimal", "/nologo"],
+         *options, "/v:minimal", "/nologo"],
         cwd=PROJECT, check=True,
     )
     output = PROJECT / "BuildOutput" / "VS2013_ModWin32" / DLL

@@ -6,6 +6,7 @@ __pycache__
 IconCatalog
 /Civilopedia/index.html
 /LEKMOD_DLL/
+/.toolchain/
 /DLL/**/BuildOutput/
 /DLL/**/BuildTemp/
 /.mod-drafts/
