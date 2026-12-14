@@ -27,17 +27,20 @@ Choice = (
 MenuOption = tuple[str, Choice]
 
 
-def load_config() -> tuple[Path, str, bool]:
+def load_config() -> tuple[Path, str, bool, bool]:
     settings = json.loads(CONFIG.read_text(encoding="utf-8")) if CONFIG.exists() else {}
     if not isinstance(settings, dict):
         raise ValueError(f"{CONFIG.name} must contain a JSON object.")
     original = settings.copy()
     repo = settings.setdefault("repo_name", REPO)
     launch = settings.setdefault("launch_game", True)
+    build_local = settings.setdefault("build_dll", False)
     if not isinstance(repo, str) or not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
         raise ValueError("repo_name must be a GitHub owner/repository.")
     if not isinstance(launch, bool):
         raise ValueError("launch_game must be true or false.")
+    if not isinstance(build_local, bool):
+        raise ValueError("build_dll must be true or false.")
 
     value = settings.get("game_dir")
     while not isinstance(value, str) or not value or not Path(value).expanduser().is_dir():
@@ -46,7 +49,7 @@ def load_config() -> tuple[Path, str, bool]:
     settings["game_dir"] = str(path)
     if settings != original:
         CONFIG.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
-    return path, repo, launch
+    return path, repo, launch, build_local
 
 
 def read_key() -> str | None:
@@ -209,7 +212,7 @@ def clear_installation(
             shutil.rmtree(folder)
 
 
-def install(kind: Kind, choice: Choice, game_dir: Path) -> None:
+def install(kind: Kind, choice: Choice, game_dir: Path, *, build_local: bool = False) -> None:
     if choice == ("skip",):
         return
 
@@ -238,6 +241,12 @@ def install(kind: Kind, choice: Choice, game_dir: Path) -> None:
                 if kind == "Mod":
                     from runpy import run_path
 
+                    if os.environ.get("NOVA_BUILD_DLL", "1" if build_local else "0") == "1":
+                        from Tools.build_dll import build_dll
+
+                        build_dll(pack)
+                    elif not (pack / "CvGameCore_Expansion2.dll").is_file():
+                        raise RuntimeError("Missing NovaMod DLL. Pull the latest build or enable build_dll in the config.")
                     print("Building gameplay and localization XML...")
                     builder = run_path(str(SCRIPT_DIR / "OverrideSource" / "apply_overrides.py"))
                     builder["build_mod_xml"](pack / "Override")
@@ -331,7 +340,7 @@ def get_releases(repo: str) -> dict[Kind, list[Release]]:
 
 
 def main() -> None:
-    game_dir, repo, launch = load_config()
+    game_dir, repo, launch, build_local = load_config()
     title = "Select a mod"
     try:
         releases: dict[Kind, list[Release]] = get_releases(repo)
@@ -365,7 +374,7 @@ def main() -> None:
     if map_choice is None:
         return
 
-    install("Mod", mod, game_dir)
+    install("Mod", mod, game_dir, build_local=build_local)
     install("Map", map_choice, game_dir)
 
     if launch and os.name == "nt":
