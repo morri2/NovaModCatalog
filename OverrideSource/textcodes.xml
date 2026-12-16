@@ -9,6 +9,9 @@
 		<!-- Version Number, Leave at top -->
 		<Replace Tag="TXT_KEY_LEKMOD_VERSION"><Text>LEKMOD v35.4.003</Text></Replace>
 	
+		<Replace Tag="TXT_KEY_NOVA_MAKE_PUPPET"><Text>Make Puppet</Text></Replace>
+		<Replace Tag="TXT_KEY_NOVA_MAKE_PUPPET_TT"><Text>Make the city an autonomus puppet. It will choose its own production.</Text></Replace>
+
 		<!-- Mali National Treasury -->
 		<Replace Tag="TXT_KEY_BUILDING_MALI_NATIONAL_TREASURY_DESC"><Text>Grand Treasury of Mali[COLOR_CULTURE_STORED]*[ENDCOLOR]</Text></Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MALI_NATIONAL_TREASURY_PEDIA"><Text>[COLOR_XP_BLUE]https://www.worldhistory.org/Mali_Empire/[ENDCOLOR][NEWLINE][NEWLINE]The Grand Treasury of Mali represents the imperial wealth of the mansa: gold from Bambuk, Bure, and Galam; salt from Saharan trade; tribute from subject peoples; and taxes from caravans crossing Mali's domains. Though not a single documented building, it reflects the financial power that made Mali one of the richest states of the medieval world and made Mansa Musa's pilgrimage famous from West Africa to Cairo.</Text></Replace>

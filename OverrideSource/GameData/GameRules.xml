@@ -130,6 +130,20 @@
 	<Defines>
 		<Delete />
 
+		<!-- Puppet governor. Yield weights use 100 for one unit of value. -->
+		<Row><Name>NOVA_PUPPET_GROWTH_LIMIT</Name><Value>10</Value></Row>
+		<Row><Name>NOVA_PUPPET_FOCUS_PERCENT</Name><Value>150</Value></Row>
+		<Row><Name>NOVA_PUPPET_WORKED_PERCENT</Name><Value>100</Value></Row>
+		<Row><Name>NOVA_PUPPET_UNWORKED_PERCENT</Name><Value>50</Value></Row>
+		<Row><Name>NOVA_PUPPET_FOOD</Name><Value>125</Value></Row>
+		<Row><Name>NOVA_PUPPET_PRODUCTION</Name><Value>150</Value></Row>
+		<Row><Name>NOVA_PUPPET_GOLD</Name><Value>50</Value></Row>
+		<Row><Name>NOVA_PUPPET_SCIENCE</Name><Value>125</Value></Row>
+		<Row><Name>NOVA_PUPPET_CULTURE</Name><Value>100</Value></Row>
+		<Row><Name>NOVA_PUPPET_FAITH</Name><Value>75</Value></Row>
+		<Row><Name>NOVA_PUPPET_GOLDEN_AGE</Name><Value>100</Value></Row>
+		<Row><Name>NOVA_PUPPET_HAPPINESS</Name><Value>100</Value></Row>
+
 		<Row>
 			<Name>POLICY_YIELD_CAP</Name>
 			<Value>30</Value>

@@ -9729,6 +9729,12 @@ int CvCity::getPopulation() const
 	return m_iPopulation;
 }
 
+static int PuppetGrowthLimit()
+{
+	int limit = GC.GetPuppetSetting("NOVA_PUPPET_GROWTH_LIMIT", 10);
+	return limit > 0 ? limit : 10;
+}
+
 //	---------------------------------------------------------------------------------
 //	Be very careful with setting bReassignPop to false.  This assumes that the caller
 //  is manually adjusting the worker assignments *and* handling the setting of
@@ -9799,6 +9805,14 @@ void CvCity::setPopulation(int iNewValue, bool bReassignPop /* = true */)
 				GetCityCitizens()->DoSelfConsistencyCheck();
 #endif
 			}
+		}
+
+		// Toggle once on crossing the limit so a manual override survives later growth.
+		if (IsPuppet() && isHuman() && iPopChange > 0)
+		{
+			const int limit = PuppetGrowthLimit();
+			if (iOldPopulation < limit && iNewValue >= limit)
+				GetCityCitizens()->SetForcedAvoidGrowth(true);
 		}
 
 		setLayoutDirty(true);
@@ -11419,13 +11433,15 @@ void CvCity::SetPuppet(bool bValue)
 		{
 			if (bValue)
 			{
-				GetCityCitizens()->SetFocusType(CITY_AI_FOCUS_TYPE_GOLD);
+				GetCityCitizens()->SetFocusType(isHuman() ? NO_CITY_AI_FOCUS_TYPE : CITY_AI_FOCUS_TYPE_GOLD);
 				GetCityCitizens()->SetNoAutoAssignSpecialists(false);
-				GetCityCitizens()->SetForcedAvoidGrowth(false);
+				GetCityCitizens()->SetForcedAvoidGrowth(isHuman() && getPopulation() >= PuppetGrowthLimit());
 			}
 			else
 			{
 				GetCityCitizens()->SetFocusType(NO_CITY_AI_FOCUS_TYPE);
+				if (isHuman())
+					GetCityCitizens()->SetForcedAvoidGrowth(false);
 			}
 		}
 #endif
@@ -11581,7 +11597,6 @@ int CvCity::GetLocalHappiness() const
 	CvPlayer& kPlayer = GET_PLAYER(m_eOwner);
 
 	int iLocalHappiness = GetBaseHappinessFromBuildings();
-	int iLocalHappinessCap = getPopulation();
 #if defined(LEKMOD_NONCIV_BUILDINGCLASS_YIELD_CHANGE)
 	int iBuildingLoop;
 	int iNumBuildingInfos = GC.getNumBuildingInfos();
@@ -11784,6 +11799,24 @@ int CvCity::GetLocalHappiness() const
 #if defined(LEKMOD_GREAT_WORK_YIELD_EFFECTS) // Legacy Great Works Happiness
 	iLocalHappiness += GetCityBuildings()->GetHappinessFromGreatWorks();
 #endif
+	return std::min(GetLocalHappinessCap(), iLocalHappiness);
+}
+
+int CvCity::GetLocalResourceBuildingYield(const CvBuildingEntry& building, YieldTypes yield) const
+{
+	int total = 0;
+	for (int i = 0; i < GC.getNumResourceInfos(); ++i)
+	{
+		if (m_paiNumResourcesLocal[i] > 0)
+			total += m_paiNumResourcesLocal[i] * building.GetBuildingLocalResourceYieldChange(i, yield);
+	}
+	return total;
+}
+
+int CvCity::GetLocalHappinessCap() const
+{
+	CvPlayer& kPlayer = GET_PLAYER(m_eOwner);
+	int iLocalHappinessCap = getPopulation();
 	// India has unique way to compute local happiness cap
 	if(kPlayer.GetPlayerTraits()->GetPopulationUnhappinessModifier() != 0)
 	{
@@ -11792,7 +11825,7 @@ int CvCity::GetLocalHappiness() const
 		iLocalHappinessCap /= 30;
 	}
 
-	return std::min(iLocalHappinessCap, iLocalHappiness);
+	return iLocalHappinessCap;
 }
 
 //	--------------------------------------------------------------------------------

@@ -734,6 +734,12 @@ end
 -------------------------------------------------
 -- City View Update
 -------------------------------------------------
+local function CanMakePuppet(city)
+	return city ~= nil and city:GetOwner() == Game.GetActivePlayer()
+		and not UI.IsCityScreenViewingMode() and not city:IsCapital()
+		and not city:IsPuppet() and not city:IsRazing()
+end
+
 function OnCityViewUpdate()
     if( ContextPtr:IsHidden() ) then
         return;
@@ -1602,6 +1608,9 @@ function OnCityViewUpdate()
 			end
 		end
 
+		Controls.MakePuppetButton:SetHide(not CanMakePuppet(pCity))
+		Controls.MakePuppetButton:SetOffsetVal(Controls.RazeCityButton:GetOffsetX(), Controls.RazeCityButton:IsHidden() and 200 or 250)
+
 		-- Stop city razing
 		if (pCity:IsRazing()) then
 			g_bRazeButtonDisabled = false;
@@ -1696,16 +1705,17 @@ function OnCityViewUpdate()
 			Controls.NextCityButton:SetDisabled( true );
 			
 			-- Governor
-			Controls.BalancedFocusButton:SetDisabled( true );
-			Controls.FoodFocusButton:SetDisabled( true );
-			Controls.ProductionFocusButton:SetDisabled( true );
-			Controls.GoldFocusButton:SetDisabled( true );
-			Controls.ResearchFocusButton:SetDisabled( true );
-			Controls.CultureFocusButton:SetDisabled( true );
-			Controls.GPFocusButton:SetDisabled( true );
-			Controls.FaithFocusButton:SetDisabled( true );
-			Controls.GoldenAgePointsFocusButton:SetDisabled( true ); -- v34
-			Controls.AvoidGrowthButton:SetDisabled( true );
+			local lockGovernor = not (pCity:IsPuppet() and pCity:GetOwner() == Game.GetActivePlayer())
+			Controls.BalancedFocusButton:SetDisabled( lockGovernor );
+			Controls.FoodFocusButton:SetDisabled( lockGovernor );
+			Controls.ProductionFocusButton:SetDisabled( lockGovernor );
+			Controls.GoldFocusButton:SetDisabled( lockGovernor );
+			Controls.ResearchFocusButton:SetDisabled( lockGovernor );
+			Controls.CultureFocusButton:SetDisabled( lockGovernor );
+			Controls.GPFocusButton:SetDisabled( lockGovernor );
+			Controls.FaithFocusButton:SetDisabled( lockGovernor );
+			Controls.GoldenAgePointsFocusButton:SetDisabled( lockGovernor ); -- v34
+			Controls.AvoidGrowthButton:SetDisabled( lockGovernor );
 			Controls.ResetButton:SetDisabled( true );
 			
 			Controls.BoxOSlackers:SetDisabled( true );
@@ -2466,6 +2476,14 @@ function OnReturnToMapButton()
 	Events.SerialEventExitCityScreen();
 end
 Controls.ReturnToMapButton:RegisterCallback( Mouse.eLClick, OnReturnToMapButton);
+
+Controls.MakePuppetButton:RegisterCallback(Mouse.eLClick, function()
+	local city = UI.GetHeadSelectedCity()
+	if CanMakePuppet(city) and Players[Game.GetActivePlayer()]:IsTurnActive() then
+		Network.SendDoTask(city:GetID(), TaskTypes.TASK_CREATE_PUPPET, -1, -1, false, false, false, false)
+		OnReturnToMapButton()
+	end
+end)
 
 -------------------------------------------------
 -------------------------------------------------

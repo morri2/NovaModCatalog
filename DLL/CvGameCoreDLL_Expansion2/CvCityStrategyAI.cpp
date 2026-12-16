@@ -758,6 +758,136 @@ double CvCityStrategyAI::GetDeficientYieldValue(YieldTypes eYieldType)
 	return fDesiredYield;
 }
 
+namespace
+{
+	struct PuppetPlot
+	{
+		CvPlot* plot;
+		ResourceTypes resource;
+		int percent;
+	};
+
+	struct PuppetPriorities
+	{
+		int weights[NUM_YIELD_TYPES];
+		int happinessWeight;
+		int happinessRoom;
+		int foodSurplus;
+		int specialistPercent;
+		std::vector<PuppetPlot> plots;
+	};
+
+	void SetPuppetPriorities(CvCity& city, PuppetPriorities& priorities)
+	{
+		CvPlayer& owner = GET_PLAYER(city.getOwner());
+		CvCityCitizens* citizens = city.GetCityCitizens();
+		const CityAIFocusTypes focus = citizens->GetFocusType();
+		const int focusPercent = GC.GetPuppetSetting("NOVA_PUPPET_FOCUS_PERCENT", 150);
+		const int worked = GC.GetPuppetSetting("NOVA_PUPPET_WORKED_PERCENT", 100);
+		const int unworked = GC.GetPuppetSetting("NOVA_PUPPET_UNWORKED_PERCENT", 50);
+		const struct YieldPreference
+		{
+			YieldTypes yield;
+			CityAIFocusTypes focus;
+			const char* name;
+			int defaultWeight;
+		} preferences[] = {
+			{ YIELD_FOOD, CITY_AI_FOCUS_TYPE_FOOD, "NOVA_PUPPET_FOOD", 125 },
+			{ YIELD_PRODUCTION, CITY_AI_FOCUS_TYPE_PRODUCTION, "NOVA_PUPPET_PRODUCTION", 150 },
+			{ YIELD_GOLD, CITY_AI_FOCUS_TYPE_GOLD, "NOVA_PUPPET_GOLD", 50 },
+			{ YIELD_SCIENCE, CITY_AI_FOCUS_TYPE_SCIENCE, "NOVA_PUPPET_SCIENCE", 125 },
+			{ YIELD_CULTURE, CITY_AI_FOCUS_TYPE_CULTURE, "NOVA_PUPPET_CULTURE", 100 },
+			{ YIELD_FAITH, CITY_AI_FOCUS_TYPE_FAITH, "NOVA_PUPPET_FAITH", 75 },
+			{ YIELD_GOLDEN_AGE_POINTS, CITY_AI_FOCUS_TYPE_GOLDEN_AGE_POINTS, "NOVA_PUPPET_GOLDEN_AGE", 100 }
+		};
+		for (int i = 0; i < NUM_YIELD_TYPES; ++i)
+			priorities.weights[i] = 0;
+		for (unsigned i = 0; i < sizeof(preferences) / sizeof(preferences[0]); ++i)
+		{
+			const YieldPreference& pref = preferences[i];
+			int weight = GC.GetPuppetSetting(pref.name, pref.defaultWeight);
+			priorities.weights[pref.yield] = pref.focus == focus ? weight * focusPercent / 100 : weight;
+		}
+
+		priorities.foodSurplus = city.foodDifference(false);
+		if (priorities.foodSurplus < 0)
+			priorities.weights[YIELD_FOOD] *= 4;
+		else if (citizens->IsForcedAvoidGrowth())
+			priorities.weights[YIELD_FOOD] = 0;
+		if (owner.calculateGoldRate() < 0)
+			priorities.weights[YIELD_GOLD] *= 2;
+
+		priorities.happinessWeight = GC.GetPuppetSetting("NOVA_PUPPET_HAPPINESS", 100) * (owner.IsEmpireUnhappy() ? 3 : 1);
+		priorities.happinessRoom = max(0, city.GetLocalHappinessCap() - city.GetLocalHappiness());
+		priorities.specialistPercent = focus == CITY_AI_FOCUS_TYPE_GREAT_PEOPLE ? focusPercent : 100;
+
+		for (int i = 0; i < NUM_CITY_PLOTS; ++i)
+		{
+			CvPlot* plot = citizens->GetCityPlotFromIndex(i);
+			if (!plot || plot->getOwner() != city.getOwner() || !citizens->IsCanWork(plot))
+				continue;
+			PuppetPlot tile = { plot, plot->getResourceType(city.getTeam()), citizens->IsWorkingPlot(plot) ? worked : unworked };
+			priorities.plots.push_back(tile);
+		}
+	}
+
+	// Estimate the additional yield in hundredths, discounting unworked plots.
+	int PuppetTileYield(const PuppetPlot& tile, CvBuildingEntry& building, YieldTypes yield)
+	{
+		CvPlot& plot = *tile.plot;
+		int bonus = building.GetTerrainYieldChange(plot.getTerrainType(), yield);
+		if (plot.isHills())
+			bonus += building.GetTerrainYieldChange(TERRAIN_HILL, yield);
+		if (plot.getFeatureType() != NO_FEATURE)
+			bonus += building.GetFeatureYieldChange(plot.getFeatureType(), yield);
+		if (plot.getImprovementType() != NO_IMPROVEMENT && !plot.IsImprovementPillaged())
+			bonus += building.GetImprovementYieldChange(plot.getImprovementType(), yield);
+		if (plot.isRiver())
+			bonus += building.GetRiverPlotYieldChange(yield);
+		if (plot.isWater())
+		{
+			int lakeBonus = plot.isLake() ? building.GetLakePlotYieldChange(yield) : 0;
+			bonus += lakeBonus > 0 ? lakeBonus : building.GetSeaPlotYieldChange(yield);
+			if (tile.resource != NO_RESOURCE)
+				bonus += building.GetSeaResourceYieldChange(yield);
+		}
+		if (tile.resource != NO_RESOURCE)
+			bonus += building.GetResourceYieldChange(tile.resource, yield);
+		return bonus * tile.percent;
+	}
+
+	__int64 PuppetBuildingValue(CvCity& city, CvBuildingEntry& building, const PuppetPriorities& priorities)
+	{
+		const int happiness = min(building.GetHappiness(), priorities.happinessRoom) + building.GetUnmoddedHappiness();
+		__int64 value = 100LL * happiness * priorities.happinessWeight;
+		value -= (__int64)(100 + city.GetPlayer()->GetBuildingGoldMaintenanceMod()) * building.GetGoldMaintenance() * priorities.weights[YIELD_GOLD];
+		const int slots = min(building.GetSpecialistCount(), city.getPopulation() / 4);
+		for (int i = 0; i < NUM_YIELD_TYPES; ++i)
+		{
+			if (!priorities.weights[i])
+				continue;
+			const YieldTypes yield = (YieldTypes)i;
+			int extra = 100 * (building.GetYieldChange(i) + city.GetCityBuildings()->GetBuildingYieldChange((BuildingClassTypes)building.GetBuildingClassType(), yield));
+			extra += 100 * city.GetLocalResourceBuildingYield(building, yield);
+			extra += 100 * city.GetFreeTerrainYieldChangeFromBuilding(&building, yield);
+			extra += city.getPopulation() * building.GetYieldChangePerPop(i);
+			for (size_t j = 0; j < priorities.plots.size(); ++j)
+				extra += PuppetTileYield(priorities.plots[j], building, yield);
+
+			// A specialist displaces a tile worker, so credit half the slot's gross output.
+			if (slots > 0 && building.GetSpecialistType() != NO_SPECIALIST)
+				extra += slots * city.GetPlayer()->specialistYield((SpecialistTypes)building.GetSpecialistType(), yield) * priorities.specialistPercent / 2;
+			if (yield == YIELD_FOOD)
+				extra += max(0, priorities.foodSurplus) * building.GetFoodKept();
+
+			int base = city.getBaseYieldRate(yield) * 100 + city.GetYieldPerPopTimes100(yield) * city.getPopulation();
+			int modifier = building.GetYieldModifier(i);
+			value += ((__int64)extra * city.getBaseYieldRateModifier(yield) + (__int64)(base + extra) * modifier) * priorities.weights[i] / 100;
+		}
+		return value;
+	}
+}
+
 /// Pick the next build for a city (unit, building or wonder)
 void CvCityStrategyAI::ChooseProduction(bool bUseAsyncRandom, BuildingTypes eIgnoreBldg /* = NO_BUILDING */, UnitTypes eIgnoreUnit/*  = NO_UNIT */)
 {
@@ -886,6 +1016,14 @@ void CvCityStrategyAI::ChooseProduction(bool bUseAsyncRandom, BuildingTypes eIgn
 EndHarborLoop:;
 #endif
 
+	const bool humanPuppet = kPlayer.isHuman() && m_pCity->IsPuppet();
+	PuppetPriorities priorities;
+	if (humanPuppet)
+		SetPuppetPriorities(*m_pCity, priorities);
+	BuildingTypes bestBuilding = NO_BUILDING;
+	__int64 bestValue = 0;
+	int bestCost = 1;
+
 	// Loop through adding the available buildings
 	for(iBldgLoop = 0; iBldgLoop < GC.GetGameBuildings()->GetNumBuildings(); iBldgLoop++)
 	{
@@ -1010,16 +1148,31 @@ EndHarborLoop:;
 					iTempWeight *= 2;
 				}
 #endif
+				bool needsResource = false;
 				// and they avoid any buildings that require resources
 				int iNumResources = GC.getNumResourceInfos();
 				for(int iResourceLoop = 0; iResourceLoop < iNumResources; iResourceLoop++)
 				{
 					if(pkBuildingInfo->GetResourceQuantityRequirement(iResourceLoop) > 0)
 					{
+						needsResource = true;
 						iTempWeight = 0;
 #ifdef AUI_CITYSTRATEGY_PUPPETS_ALLOW_BAD_BUILDS_IF_NO_OTHER_CHOICE
 						break;
 #endif
+					}
+				}
+				if (humanPuppet && !needsResource)
+				{
+					const int cost = max(100, 100 * m_pCity->getProductionNeeded(eLoopBuilding) -
+						m_pCity->GetCityBuildings()->GetBuildingProductionTimes100(eLoopBuilding));
+					const __int64 value = PuppetBuildingValue(*m_pCity, *pkBuildingInfo, priorities);
+					// Compare ratios without rounding. Building ID breaks ties deterministically.
+					if (value * bestCost > bestValue * cost)
+					{
+						bestBuilding = eLoopBuilding;
+						bestValue = value;
+						bestCost = cost;
 					}
 				}
 #ifdef AUI_CITYSTRATEGY_PUPPETS_ALLOW_BAD_BUILDS_IF_NO_OTHER_CHOICE
@@ -1029,6 +1182,12 @@ EndHarborLoop:;
 			if(iTempWeight > 0)
 				m_Buildables.push_back(buildable, iTempWeight);
 		}
+	}
+
+	if (bestBuilding != NO_BUILDING)
+	{
+		m_pCity->pushOrder(ORDER_CONSTRUCT, bestBuilding, -1, false, true, false, false);
+		return;
 	}
 
 	// If the City is a puppet, it avoids training Units and projects

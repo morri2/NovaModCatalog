@@ -590,6 +590,8 @@ public:
 	void DoAnnex();
 #endif
 
+	int GetLocalResourceBuildingYield(const CvBuildingEntry& building, YieldTypes yield) const;
+	int GetLocalHappinessCap() const;
 	int GetLocalHappiness() const;
 	int GetHappinessFromBuildings() const;
 	int GetBaseHappinessFromBuildings() const;

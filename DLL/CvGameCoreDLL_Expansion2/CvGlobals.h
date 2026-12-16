@@ -6096,6 +6096,12 @@ public:
 	{
 		return m_iNEW_CITY_BUILDING_VALUE_MODIFIER;
 	}
+	int GetPuppetSetting(const char* name, int defaultValue)
+	{
+		int value;
+		return getDefineValue(name, value, false) ? value : defaultValue;
+	}
+
 	inline int getPATH_DAMAGE_WEIGHT()
 	{
 		return m_iPATH_DAMAGE_WEIGHT;

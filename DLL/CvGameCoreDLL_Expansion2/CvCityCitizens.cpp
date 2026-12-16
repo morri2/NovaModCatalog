@@ -284,7 +284,7 @@ void CvCityCitizens::DoTurn()
 
 	CvPlayerAI& thisPlayer = GET_PLAYER(GetOwner());
 
-	if(m_pCity->IsPuppet())
+	if(m_pCity->IsPuppet() && !thisPlayer.isHuman())
 	{
 		SetFocusType(CITY_AI_FOCUS_TYPE_GOLD);
 		SetNoAutoAssignSpecialists(false);
